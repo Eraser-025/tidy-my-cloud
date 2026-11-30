@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-11-30
+- **📂 Apri percorso** ovunque si vedono percorsi (DOPPIONI: copie, cartelle gemelle, omonimi, spazzatura,
+  cerca file; ANALISI; STRUTTURA; CONFLITTI) e nel tasto destro: il pulsante è sempre visibile, grigio
+  senza selezione e verde quando selezioni qualcosa. Apre il file manager sul file (selezionato) o sulla
+  cartella. Cartelle del PC: direttamente; cloud: attraverso il mount di Cloud-sync (`~/Cloud/<cloud>`),
+  e se quella parte del cloud non è montata spiega perché.
+
 ## 0.6.0 — 2026-11-30
 - **Verifica aggiornamenti** in ⚙ Opzioni: controlla su GitHub (solo `git fetch`, i file non cambiano) e
   mostra versione e novità; *Installa e riavvia* lancia `tidy-my-cloud-update` (senza sudo, sessioni e
