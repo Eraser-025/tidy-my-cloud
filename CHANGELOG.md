@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 — 2026-11-30
+- Prima Release con l'installatore per Windows (la 0.8.0 non è stata pubblicata: un test del
+  motore dava per scontato Linux). Su Windows il campo «Cloud o cartella» suggerisce `C:\Users\…`.
+
 ## 0.8.0 — 2026-11-30
 - **Versione per Windows**: installatore `TidyMyCloud-Setup-X.exe` (per l'utente, senza permessi di
   amministratore), costruito e provato da GitHub su Windows a ogni Release; aggiornamento da ⚙ Opzioni.
