@@ -612,6 +612,7 @@ def menu(a):
 # ------------------------------------------------------------------ main
 
 def main(argv=None):
+    core.sistema.output_sicuro()
     ap = argparse.ArgumentParser(prog="tidy-my-cloud", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sessione", help="nome della sessione (default: l'ultima usata)")

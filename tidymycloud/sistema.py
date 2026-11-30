@@ -127,6 +127,24 @@ def nel_cestino(percorsi):
     return fatti, errori
 
 
+# ---------------------------------------------------------------- testo nel terminale
+
+def output_sicuro():
+    """Su Windows, con l'output rediretto in un file o in una pipe, Python usa la codifica della console
+    (es. cp1252) e i simboli (▶ ✔ ◢◤) farebbero fallire print: si scrive in UTF-8. Nella console vera
+    Python usa già l'API Unicode di Windows."""
+    if not WINDOWS:
+        return
+    for flusso in (sys.stdout, sys.stderr):
+        try:
+            if flusso is not None and not flusso.isatty():
+                flusso.reconfigure(encoding="utf-8", errors="replace")
+            elif flusso is not None:
+                flusso.reconfigure(errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 # ---------------------------------------------------------------- processi senza finestra (Windows)
 
 def senza_console():
