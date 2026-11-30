@@ -418,7 +418,9 @@ class TestAggiornamenti(unittest.TestCase):
         self.assertEqual(info["ultima"], "1.1.0")
         self.assertTrue(any("versione nuova" in n for n in info["novita"]))
         self.assertEqual((self.installata / "VERSION").read_text().strip(), "1.0.0")   # fetch non tocca i file
-        self.assertIn("FATTO", core.installa_aggiornamento())
+        uscita = core.installa_aggiornamento()
+        if not core.sistema.WINDOWS:            # su Windows niente script sh: basta git pull
+            self.assertIn("FATTO", uscita)
         self.assertEqual((self.installata / "VERSION").read_text().strip(), "1.1.0")
         self.assertFalse(core.controlla_aggiornamenti()["disponibile"])
 
