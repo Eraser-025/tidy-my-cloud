@@ -17,5 +17,7 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 - Il restore lo installa nella sezione 6 (`BACKUP CONFIG/repo/restore/app-personali.txt`, `restore-ready(-v2).fish`). `sys-update` e `sys-update-apt` lo aggiornano. `config-backup` salva l'updater in `repo/extra`.
 
 ## Stato (30/11/2026)
-- 0.4.0: nuovo nome Tidy My Cloud (dati migrati da `riordina-onedrive` con `core.migra_dal_vecchio_nome`), icona a nuvola con 10 varianti (`tidymycloud/icone/`, predefinita 3-glitch), tray, opzioni «X nella tray» e avvio automatico. Restore v1/v2 provati nella sezione 6 (dry-run in `restore-test`).
-- Non ancora provato: la finestra su uno schermo vero, le chiamate a Gemini e a Claude Code, l'uso su OneDrive (prima su `Marco-Live:Cloud-sync-Test`).
+- 0.4.0 pubblicata e installata da GitHub; sessione reale `pulizia-2026-11-30` (232.914 file, 504,6 GB) pronta per la richiesta all'IA.
+- Aperto: in sessione 1 risposta IA ma 0 regole applicate (verificare); tray/finestra su schermo vero, Gemini, Claude Code ed esecuzione su OneDrive non ancora provati (prima su `Marco-Live:Cloud-sync-Test`).
+
+Storico dettagliato: ~/.claude/storico/Tidy My Cloud.md. Non leggerlo tutto: cercare con grep -n -i "parola" "~/.claude/storico/Tidy My Cloud.md" e leggere solo la voce trovata.
