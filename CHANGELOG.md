@@ -3,6 +3,7 @@
 ## 0.8.2 — 2026-11-30
 - Prima Release con l'installatore per Windows (0.8.0 e 0.8.1 non pubblicate: due test del motore
   davano per scontato Linux o un disco lento). Su Windows il campo «Cloud o cartella» suggerisce `C:\Users\…`.
+- Windows: il terminale non va più in errore con i simboli quando l'output è rediretto (UTF-8).
 
 ## 0.8.0 — 2026-11-30
 - **Versione per Windows**: installatore `TidyMyCloud-Setup-X.exe` (per l'utente, senza permessi di
