@@ -1,26 +1,28 @@
-# Riordina OneDrive
+# Tidy My Cloud
+
+*(prima si chiamava «Riordina OneDrive»: dalla 0.4.0 i dati si spostano da soli.)*
 
 Elimina i doppioni e riorganizza le cartelle di OneDrive, o di qualunque remote rclone.
 Il lavoro pesante si fa **in locale**. L'IA viene interpellata **una sola volta** e riceve solo
 un riepilogo delle cartelle, mai l'elenco dei file. Ogni scelta resta salvata nella **sessione**.
 
-Si può usare da terminale (`riordina-onedrive`) o dalla finestra (`riordina-onedrive-gui`).
+Si può usare da terminale (`tidy-my-cloud`) o dalla finestra (`tidy-my-cloud-gui`).
 
 ## Installazione
 
 Il repository è privato, quindi serve prima `gh auth login`.
 
 ```fish
-gh repo clone Eraser-025/riordina-onedrive ~/.local/src/riordina-onedrive
-~/.local/src/riordina-onedrive/install.sh
+gh repo clone Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
+~/.local/src/tidy-my-cloud/install.sh
 ```
 
-`install.sh` lavora solo a livello utente, senza sudo: mette `riordina-onedrive`, `riordina-onedrive-gui` e
-`riordina-onedrive-update` in `~/.local/bin` e aggiunge la voce «Riordina OneDrive» nel menu.
+`install.sh` lavora solo a livello utente, senza sudo: mette `tidy-my-cloud`, `tidy-my-cloud-gui` e
+`tidy-my-cloud-update` in `~/.local/bin` e aggiunge la voce «Tidy My Cloud» nel menu.
 Servono `rclone` e, per la finestra, `python-pyqt6`.
 
-- **Aggiornare:** `riordina-onedrive-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
-- **Rimuovere:** `~/.local/src/riordina-onedrive/install.sh --rimuovi`.
+- **Aggiornare:** `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
+- **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
 - **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
 
 ## Le 7 schermate
@@ -34,11 +36,12 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 | 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
 | 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |
 | — | **Altro** | tasto destro su file e cartelle: elimina subito dal cloud, riscansiona la cartella, copia il percorso. Colonne allargabili col mouse |
+| ⚙ | **Opzioni** | icona (10 varianti), «la X manda nella tray», «avvia all'accesso al sistema» (nascosta nella tray). Uscire davvero: tray → Esci o Ctrl+Q |
 | 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
 
 ## Sessioni, salvataggi, ripresa
 
-- Le sessioni stanno in `~/.local/share/riordina-onedrive/sessioni/<nome>/`. Ogni scelta viene scritta subito, con una scrittura atomica e una copia `.bak`. Una chiusura improvvisa o uno spegnimento non fanno perdere nulla.
+- Le sessioni stanno in `~/.local/share/tidy-my-cloud/sessioni/<nome>/`. Ogni scelta viene scritta subito, con una scrittura atomica e una copia `.bak`. Una chiusura improvvisa o uno spegnimento non fanno perdere nulla.
 - Le risposte dell'IA restano nella sessione. Se il riepilogo non cambia, non serve una nuova richiesta: basta *Riapplica risposta salvata*.
 - Prima di partire, l'esecuzione reale viene **bloccata** in sessione, e ogni operazione completata viene segnata. Dopo un'interruzione compare **RIPRENDI** e le operazioni già fatte vengono saltate.
 - Le regole che scrivi a mano vincono su quelle dell'IA, anche se richiedi una nuova risposta.
@@ -55,17 +58,17 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 ## Da terminale
 
 ```fish
-riordina-onedrive                        # menu interattivo
-riordina-onedrive nuova pulizia OneDrive:
-riordina-onedrive scansiona [--cartella "Foto/2014"]   # solo alcune cartelle
-riordina-onedrive elimina "Copia/IMG_1.jpg"          # subito, nel cestino di OneDrive
-riordina-onedrive analizza [--profondita 4]
-riordina-onedrive ia --provider manuale  # copia negli appunti (wl-copy/xclip se presenti)
-riordina-onedrive importa risposta.txt   # oppure: importa -   e incolla
-riordina-onedrive piano                  # report in <sessione>/report/
-riordina-onedrive esegui                 # prova
-riordina-onedrive esegui --davvero [--vuote]
-riordina-onedrive gui
+tidy-my-cloud                        # menu interattivo
+tidy-my-cloud nuova pulizia OneDrive:
+tidy-my-cloud scansiona [--cartella "Foto/2014"]   # solo alcune cartelle
+tidy-my-cloud elimina "Copia/IMG_1.jpg"          # subito, nel cestino di OneDrive
+tidy-my-cloud analizza [--profondita 4]
+tidy-my-cloud ia --provider manuale  # copia negli appunti (wl-copy/xclip se presenti)
+tidy-my-cloud importa risposta.txt   # oppure: importa -   e incolla
+tidy-my-cloud piano                  # report in <sessione>/report/
+tidy-my-cloud esegui                 # prova
+tidy-my-cloud esegui --davvero [--vuote]
+tidy-my-cloud gui
 ```
 
 Per le scelte caso per caso, cioè su gruppi, cartelle gemelle e conflitti, conviene la finestra.
@@ -76,7 +79,7 @@ Per le scelte caso per caso, cioè su gruppi, cartelle gemelle e conflitti, conv
 python3 -B -m unittest discover -s tests -v   # dati finti, niente rete né cloud
 ```
 
-Variabili utili per le prove: `RIORDINA_DATI` e `RIORDINA_CONF` (cartelle separate), `RCLONE_CONFIG`
-(un file vuoto, insieme a una cartella locale usata come remote) e `RIORDINA_GEMINI_MODEL`.
+Variabili utili per le prove: `TMC_DATI` e `TMC_CONF` (cartelle separate), `RCLONE_CONFIG`
+(un file vuoto, insieme a una cartella locale usata come remote) e `TMC_GEMINI_MODEL`.
 
-I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`riordina/fonts/OFL-*.txt`).
+I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`tidymycloud/fonts/OFL-*.txt`).

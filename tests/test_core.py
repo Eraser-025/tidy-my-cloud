@@ -9,12 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-TMP = tempfile.mkdtemp(prefix="riordina-test-")
-os.environ["RIORDINA_DATI"] = os.path.join(TMP, "dati")
-os.environ["RIORDINA_CONF"] = os.path.join(TMP, "conf")
+TMP = tempfile.mkdtemp(prefix="tidymycloud-test-")
+os.environ["TMC_DATI"] = os.path.join(TMP, "dati")
+os.environ["TMC_CONF"] = os.path.join(TMP, "conf")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from riordina import core  # noqa: E402
+from tidymycloud import core  # noqa: E402
 
 
 def voce(p, s, h, t="2015-01-01T00:00:00Z"):
