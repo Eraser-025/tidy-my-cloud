@@ -139,10 +139,15 @@ class TestMotore(unittest.TestCase):
         self.assertEqual(s.d["inventario"]["file"], len(INVENTARIO))
         self.assertEqual(len(s.d["inventario"]["avvisi"]), 1)
         self.assertFalse(s.scansione_recuperabile())
+        # rclone finito con errori: manca solo la "]" finale -> si ripara
+        s.scansione_parziale.write_text("[\n" + ",\n".join(json.dumps(v) for v in INVENTARIO[:3]) + "\n")
+        self.assertTrue(s.scansione_recuperabile())
+        s.registra_inventario(s.scansione_parziale)
+        self.assertEqual(s.d["inventario"]["file"], 3)
         s.scansione_parziale.write_text('[{"Path": "a"')       # interrotta a metà
         with self.assertRaises(core.Errore):
             s.registra_inventario(s.scansione_parziale)
-        self.assertEqual(s.d["inventario"]["file"], len(INVENTARIO))   # l'inventario buono resta
+        self.assertEqual(s.d["inventario"]["file"], 3)   # l'inventario buono resta
 
 
 if __name__ == "__main__":

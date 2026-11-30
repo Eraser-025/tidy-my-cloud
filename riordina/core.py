@@ -327,7 +327,9 @@ class Sessione:
         try:
             with open(p, "rb") as f:
                 f.seek(max(0, p.stat().st_size - 64))
-                return f.read().rstrip().endswith(b"]")
+                fine = f.read().rstrip()
+            # "]" = elenco chiuso; "}" = rclone ha finito con errori e non ha scritto la "]" finale
+            return fine.endswith(b"]") or fine.endswith(b"}")
         except OSError:
             return False
 
@@ -337,8 +339,11 @@ class Sessione:
         try:
             with open(tmp_path, encoding="utf-8") as f:
                 json.load(f)
-        except (OSError, json.JSONDecodeError) as e:
-            raise Errore(f"la scansione non è completa ({e}): rifalla")
+        except json.JSONDecodeError as e:
+            if not ripara_elenco(tmp_path):
+                raise Errore(f"la scansione non è completa ({e}): rifalla")
+        except OSError as e:
+            raise Errore(f"la scansione non è leggibile ({e})")
         Path(tmp_path).replace(self.inv)
         self._files = None
         self._analisi = None
@@ -440,6 +445,23 @@ def leggi_inventario(path):
         files.append(File(norm(e["Path"]), int(e.get("Size", 0) or 0), e.get("ModTime", ""),
                           f"{hk}:{h[hk]}" if hk else None))
     return files
+
+
+def ripara_elenco(path):
+    """rclone lsjson che finisce con errori (es. il Vault personale di OneDrive) non scrive la "]"
+    finale. Se l'ultima voce è intera, si chiude l'elenco; se è troncata, no. Ritorna True se riparato."""
+    p = Path(path)
+    testo = p.read_text(encoding="utf-8")
+    t = testo.rstrip()
+    if not t.startswith("[") or not t.endswith("}"):
+        return False
+    riparato = t + "\n]\n"
+    try:
+        json.loads(riparato)
+    except json.JSONDecodeError:
+        return False
+    scrivi_atomico(p, riparato)
+    return True
 
 
 def conta_righe_parziali(path):
