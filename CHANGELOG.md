@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — 2026-11-30
+- **Versione per Windows**: installatore `TidyMyCloud-Setup-X.exe` (per l'utente, senza permessi di
+  amministratore), costruito e provato da GitHub su Windows a ogni Release; aggiornamento da ⚙ Opzioni.
+  Cestino di Windows, «Apri percorso» con Esplora file, avvio all'accesso, dati in %LOCALAPPDATA%.
+- **OneDrive del client di Windows senza download per sbaglio**: nella cartella OneDrive i file «solo
+  online» (File su richiesta) vengono riconosciuti dagli attributi e non vengono mai aperti (doppio
+  controllo prima di ogni lettura); restano fuori dal confronto e la scansione dice quanti sono. Per
+  confrontare tutto senza scaricare c'è la sessione sul cloud OneDrive (rclone). Pulsante ☁ OneDrive
+  nella nuova sessione.
+- **Cartelle del PC senza rclone** (Linux e Windows): scansione dei soli metadati, spostamenti come
+  rinomine sullo stesso disco (mai copie, mai sovrascritture: le cartelle si uniscono file per file),
+  cestino del sistema. *Annulla spostamenti* in ESEGUI e `tidy-my-cloud annulla`.
+- Riavvio dopo un aggiornamento uguale su Linux e Windows (la nuova finestra aspetta la vecchia).
+
 ## 0.7.0 — 2026-11-30
 - **📂 Apri percorso** ovunque si vedono percorsi (DOPPIONI: copie, cartelle gemelle, omonimi, spazzatura,
   cerca file; ANALISI; STRUTTURA; CONFLITTI) e nel tasto destro: il pulsante è sempre visibile, grigio

@@ -107,6 +107,22 @@ def cmd_sessioni(a):
     print(c(GREY, f"cartella: {core.SESSIONI}"))
 
 
+def cmd_annulla(a):
+    s = sessione_corrente(a)
+    if not s.locale:
+        errore(f"per un cloud usa lo script {core.nome_script_annulla(s)}")
+        sys.exit(1)
+    if input("Rimetto ogni file spostato dov'era? Scrivi SI: ").strip() != "SI":
+        errore("annullato")
+        return
+    try:
+        rimessi, problemi = core.annulla_spostamenti(s)
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    (avviso if problemi else ok)(f"{rimessi} file rimessi a posto, {problemi} problemi. Rifai la scansione.")
+
+
 def cmd_aggiorna(a):
     titolo("aggiornamenti")
     try:
@@ -121,6 +137,15 @@ def cmd_aggiorna(a):
     for n in info["novita"]:
         print("    " + n)
     if a.controlla:
+        return
+    if core.sistema.CONGELATO:
+        try:
+            setup = core.scarica_installatore()
+        except Errore as e:
+            errore(str(e))
+            sys.exit(1)
+        subprocess.Popen([str(setup), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"])
+        ok("installatore avviato: Tidy My Cloud si chiude e si riapre aggiornato")
         return
     try:
         print(core.installa_aggiornamento())
@@ -192,6 +217,8 @@ def cmd_scansiona(a):
     if s.inv.exists() and not a.rifai:
         avviso("inventario già presente: uso quello (--rifai per rifarlo)")
         return
+    if s.locale:
+        return scansiona_locale_cli(s)
     if not shutil.which("rclone"):
         errore("rclone non trovato")
         sys.exit(1)
@@ -232,6 +259,28 @@ def cmd_scansiona(a):
     ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
 
 
+def scansiona_locale_cli(s):
+    titolo("scansione della cartella")
+    print(c(GREY, "sola lettura: solo i metadati (nome, dimensione, data); nessun file viene aperto"))
+    tmp = s.dir / "inventario.json.parziale"
+    try:
+        avvisi = core.scansiona_locale(s.remote, tmp)
+        s.registra_inventario(tmp, avvisi)
+    except KeyboardInterrupt:
+        errore("scansione interrotta")
+        sys.exit(1)
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    for r in avvisi[:10]:
+        avviso(r)
+    ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+    completa_hash(s)
+    n_on = s.d["inventario"].get("solo_online")
+    if n_on:
+        avviso(f"{n_on} file «solo online» (OneDrive): mai aperti né scaricati, esclusi dal confronto")
+
+
 def scansiona_cartelle(s, cartelle):
     """Riscansiona solo alcune cartelle e le sostituisce nell'inventario."""
     if not s.inv.exists():
@@ -242,18 +291,26 @@ def scansiona_cartelle(s, cartelle):
         cart = core.norm(cart)
         tmp = s.dir / "cartella.json.parziale"
         print(c(CYA, "◢◤ ") + cart)
-        with open(tmp, "w", encoding="utf-8") as out:
-            r = subprocess.run(core.comando_scansione(core.rpath(s.remote, cart)), stdout=out,
-                               stderr=subprocess.PIPE, text=True)
-        for riga_err in r.stderr.splitlines():
-            if "ERROR" in riga_err:
-                avviso(riga_err)
+        if s.locale:
+            radice_c = Path(os.path.expanduser(s.remote)) / cart
+            codice = core.CARTELLA_NON_TROVATA if not radice_c.is_dir() else 0
+            if not codice:
+                for riga_err in core.scansiona_locale(radice_c, tmp):
+                    avviso(riga_err)
+        else:
+            with open(tmp, "w", encoding="utf-8") as out:
+                r = subprocess.run(core.comando_scansione(core.rpath(s.remote, cart)), stdout=out,
+                                   stderr=subprocess.PIPE, text=True, **core.sistema.senza_console())
+            for riga_err in r.stderr.splitlines():
+                if "ERROR" in riga_err:
+                    avviso(riga_err)
+            codice = r.returncode
         try:
-            prima, dopo = s.unisci_scansione_cartella(cart, tmp, non_trovata=r.returncode == core.CARTELLA_NON_TROVATA)
+            prima, dopo = s.unisci_scansione_cartella(cart, tmp, non_trovata=codice == core.CARTELLA_NON_TROVATA)
         except Errore as e:
             errore(str(e))
             sys.exit(1)
-        ok(f"{cart}: {prima} → {dopo} file" + ("  (cartella non più presente)" if r.returncode == core.CARTELLA_NON_TROVATA else ""))
+        ok(f"{cart}: {prima} → {dopo} file" + ("  (cartella non più presente)" if codice == core.CARTELLA_NON_TROVATA else ""))
     tmp.unlink(missing_ok=True)
     completa_hash(s)
     an = s.analisi(ricalcola=True)
@@ -317,6 +374,13 @@ def cmd_analizza(a):
 
 
 def copia_appunti(testo):
+    if core.sistema.WINDOWS:
+        try:
+            subprocess.run(["powershell", "-NoProfile", "-Command", "$input | Set-Clipboard"], input=testo,
+                           text=True, encoding="utf-8", timeout=20, check=True, **core.sistema.senza_console())
+            return True
+        except (OSError, subprocess.SubprocessError):
+            return False
     for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "-b", "-i"]):
         if shutil.which(cmd[0]):
             try:
@@ -436,9 +500,12 @@ def cmd_esegui(a):
             print(c(GREY, f"[{i}/{len(ops)}] già fatto: {op['desc']}"))
             continue
         print(c(CYA, f"[{i}/{len(ops)}] ") + op["desc"])
-        r = subprocess.run(core.comando_rclone(op, prova, log))
-        if r.returncode != 0:
-            errore(f"rclone ha fallito (codice {r.returncode}). Rilancia lo stesso comando per riprendere.")
+        if op.get("programma") == "locale":
+            codice = core.esegui_locale(s, op, prova)
+        else:
+            codice = subprocess.run(core.comando_rclone(op, prova, log)).returncode
+        if codice != 0:
+            errore(f"operazione non riuscita (codice {codice}). Rilancia lo stesso comando per riprendere.")
             sys.exit(1)
         if not prova:
             core.segna_fatta(s, op["id"])
@@ -449,7 +516,7 @@ def cmd_esegui(a):
         if q:
             s.d["quota_dopo"] = q
             s.salva()
-        ok(f"fatto. Log: {log}. Per annullare gli spostamenti: {s.dir / 'annulla_spostamenti.sh'}")
+        ok(f"fatto. Log: {log}. Per annullare gli spostamenti: {core.nome_script_annulla(s)}")
         avviso(f"controlla il risultato, poi svuota il {core.cestino_di(s)} per liberare spazio")
 
 
@@ -553,6 +620,7 @@ def main(argv=None):
 
     sub.add_parser("sessioni", help="elenca le sessioni").set_defaults(f=cmd_sessioni)
     sub.add_parser("cloud", help="elenca i cloud configurati in rclone").set_defaults(f=cmd_cloud)
+    sub.add_parser("annulla", help="cartella del PC: rimette dov'erano i file spostati").set_defaults(f=cmd_annulla)
     p = sub.add_parser("aggiorna", help="controlla e installa la versione nuova da GitHub")
     p.add_argument("--controlla", action="store_true", help="controlla soltanto, senza installare")
     p.set_defaults(f=cmd_aggiorna)

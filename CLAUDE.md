@@ -16,6 +16,11 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 - `tidy-my-cloud-update` clona o aggiorna in `~/.local/src/tidy-my-cloud` e lancia `install.sh`, che collega i comandi in `~/.local/bin`, aggiunge la voce di menu e copia l'updater.
 - Il restore lo installa nella sezione 6 (`BACKUP CONFIG/repo/restore/app-personali.txt`, `restore-ready(-v2).fish`). `sys-update` e `sys-update-apt` lo aggiornano. `config-backup` salva l'updater in `repo/extra`.
 
+## Windows
+- Codice comune; le differenze stanno in `tidymycloud/sistema.py` (cartelle, file «solo online» di OneDrive, cestino, avvio automatico). Cartelle del PC: scansione (`scansiona_locale`), spostamenti e cestino (`esegui_locale`) in Python, mai rclone; un file con attributi OFFLINE/RECALL_ON_* non si apre mai.
+- Build: `packaging/windows/build.ps1` (PyInstaller: TidyMyCloud.exe finestra + tidy-my-cloud.exe terminale; Inno Setup `installatore.iss`, per utente). Workflow `.github/workflows/windows.yml`: test su Linux e Windows a ogni push, installatore allegato alla Release quando la si pubblica. Prova completa: `tests/fumo_windows.py`.
+- VM di prova: podman `tmc-windows` (dockur/windows, Windows 11 IT) in `/mnt/DATI/VM/tmc-windows`; cartella condivisa `shared` = `Z:`; l'agente esegue gli script messi in `shared/cmd` e scrive in `shared/out`. Web: http://127.0.0.1:8006.
+
 ## Stato (30/11/2026)
 - 0.5.0: elenco cloud di rclone (nomi/icone/radice di Cloud-sync), cartelle del PC (hash solo sui file di uguale dimensione, eliminazioni con `tidymycloud/cestino.py` → `gio trash`), filtro per percorso in DOPPIONI, cache delle pagine pesanti (`Pagina.in_cache` + `Finestra.gen`).
 - Sessione reale `pulizia-2026-11-30`: risposta IA vera salvata (44 regole); 5 regole verso `da_decidere/…` → Marco deve premere *Riapplica* in IA (diventano 39 regole + 8 da decidere, 0 conflitti, 30,5 GB).

@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
                              QVBoxLayout, QWidget)
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import core, stile
+from . import core, sistema, stile
 from .core import Errore, Sessione, dentro, human, nome, padre, parts
 from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
 
@@ -541,7 +541,9 @@ class DialogoSessioni(QDialog):
         self.remote = QComboBox()
         self.remote.setEditable(True)
         self.remote.setMinimumContentsLength(28)
-        self.remote.lineEdit().setPlaceholderText("cloud di rclone (es. OneDrive:) o cartella del PC (/home/…)")
+        self.remote.lineEdit().setPlaceholderText(
+            "cloud di rclone (es. OneDrive:) o cartella del PC ("
+            + ("C:\\Users\\…" if sistema.WINDOWS else "/home/…") + ")")
         self.remoti = core.elenco_remote()
         for r in self.remoti:
             ic = QIcon(r["icona"]) if r["icona"] else QIcon()
@@ -571,11 +573,26 @@ class DialogoSessioni(QDialog):
         g.addWidget(self.sotto, 2, 1)
         g.addWidget(self.b_sfoglia, 2, 2)
         g.addWidget(self.b_radice, 3, 1, 1, 2, Qt.AlignmentFlag.AlignLeft)
+        cart_od = sistema.cartelle_onedrive()
+        if cart_od:
+            # Windows: la cartella del client OneDrive ufficiale, con un clic
+            h_od = QHBoxLayout()
+            for c in cart_od:
+                b = bottone(f"☁ {c.name}", "magenta", lambda _=False, c=c: self._usa_locale(str(c)),
+                            f"Cartella {c} del client OneDrive di Windows: i file «solo online» non vengono mai "
+                            "aperti né scaricati")
+                b.setStyleSheet("text-transform:none; letter-spacing:0;")
+                h_od.addWidget(b)
+            h_od.addStretch(1)
+            g.addWidget(etichetta("OneDrive del PC"), 4, 0)
+            g.addLayout(h_od, 4, 1, 1, 2)
         g.setColumnStretch(1, 1)
         v.addLayout(g)
         v.addWidget(etichetta("I cloud sono quelli già collegati in rclone (gli stessi nomi di Cloud-sync). "
-                              "Con una cartella del PC i file eliminati vanno nel cestino del sistema.",
-                              "nota", True))
+                              "Con una cartella del PC i file eliminati vanno nel cestino del sistema."
+                              + (" Sulla cartella OneDrive i file «solo online» non vengono mai scaricati: "
+                                 "per confrontare anche quelli usa il cloud OneDrive di rclone."
+                                 if sistema.WINDOWS else ""), "nota", True))
         v.addLayout(riga(bottone("Crea", "primario", self.crea), bottone("Apri selezionata", None, self.apri),
                          None, bottone("Elimina selezionata", "pericolo", self.elimina),
                          bottone("Chiudi", None, self.reject), stretch_fine=False))
@@ -614,8 +631,10 @@ class DialogoSessioni(QDialog):
 
     def _scegli_locale(self):
         d = QFileDialog.getExistingDirectory(self, "Cartella del PC da riordinare", str(Path.home()))
-        if not d:
-            return
+        if d:
+            self._usa_locale(str(Path(d)))
+
+    def _usa_locale(self, d):
         i = self.remote.findData(d)
         if i < 0:
             self.remote.addItem(QIcon.fromTheme("folder"), d, d)
@@ -916,6 +935,16 @@ class DialogoOpzioni(QDialog):
             self.b_verifica.setEnabled(True)
             self.agg_stato.setText(f"<span style='color:{RED}'>Aggiornamento non riuscito:</span> {e}")
 
+        if sistema.CONGELATO:
+            # Windows: si scarica l'installatore, si chiude e lui installa e riapre il programma
+            def ok_setup(setup):
+                self.agg_stato.setText(f"<span style='color:{GRN}'>✔ Scaricato: installo e riapro…</span>")
+                self.reject()
+                QProcess.startDetached(str(setup), ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
+                                                    "/CLOSEAPPLICATIONS"])
+                QTimer.singleShot(300, win.esci)
+            win.lavora(core.scarica_installatore, ok_setup, ko)
+            return
         win.lavora(core.installa_aggiornamento, ok, ko)
 
     def valori(self):
@@ -978,6 +1007,9 @@ class PaginaScansione(Pagina):
         self.avvisi = etichetta("", "avviso", True)
         self.avvisi.hide()
         self.v.addWidget(self.avvisi)
+        self.online = etichetta("", "nota", True)
+        self.online.hide()
+        self.v.addWidget(self.online)
         self.barra = QProgressBar()
         self.barra.setRange(0, 0)
         self.barra.hide()
@@ -1050,6 +1082,14 @@ class PaginaScansione(Pagina):
             self.avvisi.setText(f"▲ {n} ({esempi}). "
                                 "Il loro contenuto non viene analizzato né toccato. Il «Vault personale» di "
                                 "OneDrive è sempre chiuso per rclone: è normale." if s.tipo == "onedrive" else "")
+        n_online = (s.d.get("inventario") or {}).get("solo_online") or 0
+        self.online.setVisible(bool(n_online))
+        if n_online:
+            self.online.setText(
+                f"<span style='color:{CYA}'>☁ {n_online:,} file sono «solo online» (OneDrive, File su richiesta)</span>: "
+                "non vengono mai aperti, per non farli scaricare, quindi non entrano nel confronto dei doppioni. "
+                "Per confrontare anche quelli crea una sessione sul <b>cloud OneDrive</b> (con rclone): "
+                "usa le impronte che OneDrive ha già, senza scaricare niente.".replace(",", "."))
         self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")
@@ -1075,13 +1115,15 @@ class PaginaScansione(Pagina):
 
     def avvia(self):
         s = self.sess
-        if not shutil.which("rclone"):
-            return messaggio(self, "rclone non trovato.", True)
+        if not s.locale and not shutil.which("rclone"):
+            return messaggio(self, "rclone non trovato: serve per i cloud (le cartelle del PC no).", True)
         if s.d.get("inventario") and not chiedi_conferma(
                 self, "Rifare la scansione?", "L'inventario attuale verrà sostituito. Le tue scelte restano "
                 "salvate; quelle su file o cartelle che non esistono più verranno ignorate."):
             return
         self.tmp = s.dir / "inventario.json.parziale"
+        if s.locale:
+            return self._avvia_locale()
         self.proc = QProcess(self)
         self.proc.setStandardOutputFile(str(self.tmp))
         self.proc.readyReadStandardError.connect(
@@ -1099,6 +1141,41 @@ class PaginaScansione(Pagina):
         self.timer.start()
         self._progresso()
         self.win.occupato(True)
+
+    # -- cartella del PC: elenco fatto da Tidy My Cloud (solo metadati, niente file aperti)
+    def _avvia_locale(self):
+        s = self.sess
+        self._ferma_locale = False
+        self.proc = "locale"
+        self.t0 = time.time()
+        self.errori.clear()
+        self.barra.show()
+        self.b_avvia.setEnabled(False)
+        self.b_rc.setEnabled(False)
+        self.b_ferma.setEnabled(True)
+        self.timer.start()
+        self._progresso()
+
+        def fatto(avvisi):
+            self.timer.stop()
+            self.barra.hide()
+            self.b_ferma.setEnabled(False)
+            self.proc = None
+            for a in avvisi[:200]:
+                self.errori.appendPlainText(a)
+            self.errori.setVisible(bool(avvisi))
+            self._registra(avvisi, 0)
+
+        def fallito(e):
+            self.timer.stop()
+            self.barra.hide()
+            self.b_ferma.setEnabled(False)
+            self.proc = None
+            self.stato.setText(f"✖ {e}")
+            self.aggiorna()
+
+        self.win.lavora(lambda: core.scansiona_locale(s.remote, self.tmp, lambda: self._ferma_locale),
+                        fatto, fallito)
 
     def riscansiona(self, cartelle):
         cart = list(dict.fromkeys(c for c in (core.norm(x) for x in cartelle if x and x.strip()) if c))
@@ -1127,6 +1204,25 @@ class PaginaScansione(Pagina):
         self.stato.setText(f"◢◤ riscansiono «{c}»…")
         self.barra.show()
         self.tmp_c = self.sess.dir / "cartella.json.parziale"
+        if self.sess.locale:
+            self.proc_c = "locale"
+            radice = Path(os.path.expanduser(self.sess.remote)) / c
+
+            def lavoro():
+                if not radice.is_dir():
+                    return None              # cartella sparita
+                return core.scansiona_locale(radice, self.tmp_c)
+
+            def fatto(avvisi):
+                for a in (avvisi or [])[:100]:
+                    self.errori.appendPlainText(a)
+                self._fine_c(c, core.CARTELLA_NON_TROVATA if avvisi is None else 0, QProcess.ExitStatus.NormalExit)
+
+            def fallito(e):
+                self.errori.appendPlainText(e)
+                self._fine_c(c, 1, QProcess.ExitStatus.CrashExit)
+            self.win.lavora(lavoro, fatto, fallito)
+            return
         self.proc_c = QProcess(self)
         self.proc_c.setStandardOutputFile(str(self.tmp_c))
         self.proc_c.readyReadStandardError.connect(
@@ -1231,6 +1327,12 @@ class PaginaScansione(Pagina):
     def ferma(self):
         if self.hash_in_corso:
             self.hash_in_corso["ferma"] = True
+        if self.proc == "locale":
+            self._ferma_locale = True
+            return
+        if self.proc_c == "locale":
+            self.coda_c = self.coda_c[:1]
+            return
         if self.proc:
             self.proc.kill()
         if self.proc_c:
@@ -2388,7 +2490,10 @@ class PaginaEsegui(Pagina):
         self.b_vero = bottone("⚠ Esegui davvero", "pericolo", lambda: self.avvia(False))
         self.b_stop = bottone("■ Ferma", None, self.ferma)
         self.b_stop.setEnabled(False)
-        self.v.addLayout(riga(self.b_prova, self.b_vero, self.b_stop, None,
+        self.b_annulla = bottone("↶ Annulla spostamenti", "magenta", self.annulla_spostamenti,
+                                 "Rimette ogni file spostato o rinominato dov'era (le eliminazioni restano nel cestino)")
+        self.b_annulla.hide()
+        self.v.addLayout(riga(self.b_prova, self.b_vero, self.b_stop, self.b_annulla, None,
                               bottone("Report…", None, self.report, "Scrive i CSV del piano e apre la cartella"),
                               bottone("Cartella sessione", None,
                                       lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.sess.dir)))),
@@ -2437,6 +2542,8 @@ class PaginaEsegui(Pagina):
                           RED if not pl.eseguibile else GRN)
         finita = bool(ex and ex.get("finita"))
         libero = self.proc is None
+        self.b_annulla.setVisible(bool(s.locale and (s.dir / "annulla.json").exists() and ex and ex.get("fatti")))
+        self.b_annulla.setEnabled(libero)
         self.b_prova.setEnabled(libero and pl.eseguibile)
         self.b_vero.setEnabled(libero and pl.eseguibile and not finita and not interrotta)
         self.b_vero.setToolTip("Sessione già eseguita: rifai la scansione" if finita else "")
@@ -2466,7 +2573,8 @@ class PaginaEsegui(Pagina):
                 seg, col = "○", DIM
             it = QListWidgetItem(f"{seg}  {op['desc']}")
             it.setForeground(QBrush(QColor(col)))
-            it.setToolTip("rclone " + " ".join(op["args"]))
+            it.setToolTip(("Tidy My Cloud: " + op["azione"] if op.get("programma") == "locale" else "rclone")
+                          + " " + " ".join(op["args"]))
             self.lista.addItem(it)
         self.barra.setMaximum(max(1, len(ops)))
         self.barra.setValue(len([o for o in ops if o["id"] in fatti]))
@@ -2494,7 +2602,7 @@ class PaginaEsegui(Pagina):
                             f"Verranno eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)}) e spostate "
                             f"{len(pl.spostamenti)} cartelle su {s.remote}.\n\nI file eliminati vanno "
                             f"nel {core.cestino_di(s)}: si recuperano da lì finché non lo svuoti. Gli spostamenti si annullano "
-                            f"con lo script annulla_spostamenti.sh nella cartella della sessione.{extra}", "SI"):
+                            f"con {core.nome_script_annulla(s)}.{extra}", "SI"):
                         return
                 ex = core.inizia_esecuzione(s, self._opz())
                 self.ops, self.fatti = ex["ops"], set(ex["fatti"])
@@ -2513,6 +2621,24 @@ class PaginaEsegui(Pagina):
         self.win.occupato(True)
         self._prossima()
 
+    def annulla_spostamenti(self):
+        s = self.sess
+        if not chiedi_conferma(self, "Annullare gli spostamenti?",
+                               "Ogni file spostato o rinominato torna dov'era. I file eliminati restano nel "
+                               f"{core.cestino_di(s)} (si recuperano da lì). Poi conviene rifare la scansione."):
+            return
+        righe = []
+
+        def fatto(esito):
+            rimessi, problemi = esito
+            self.console.clear()
+            self._log("\n".join(righe[-300:]))
+            self._log(f"↶ {rimessi} file rimessi a posto" + (f", {problemi} problemi" if problemi else "")
+                      + ". Rifai la scansione prima di un nuovo piano.", ORG if problemi else GRN)
+            self.esito_visibile = True
+            self.aggiorna()
+        self.win.lavora(lambda: core.annulla_spostamenti(s, righe.append), fatto)
+
     def _log(self, t, col=None):
         if col:
             self.console.appendHtml(f"<span style='color:{col}'>{t}</span>")
@@ -2525,6 +2651,28 @@ class PaginaEsegui(Pagina):
         op = self.coda[0]
         self._lista(self.ops, self.fatti, corrente=op["id"])
         self._log(f"\n▶ {op['desc']}", CYA)
+        if op.get("programma") == "locale":
+            # cartella del PC: lo fa Tidy My Cloud stesso (rinomine sullo stesso disco, cestino del sistema)
+            self.proc = "locale"
+            righe = []
+            s, prova = self.sess, self.prova
+
+            def lavoro():
+                problemi = core.esegui_locale(s, op, prova, righe.append)
+                if not prova:
+                    with open(s.dir / "esecuzione.log", "a", encoding="utf-8") as f:
+                        f.write(f"# {core.adesso()} {op['desc']}\n" + "".join(r + "\n" for r in righe))
+                return problemi
+
+            def fatto(problemi):
+                self._log("\n".join(righe[-300:]))
+                self._finita_op(op, 1 if problemi else 0, QProcess.ExitStatus.NormalExit)
+
+            def fallito(e):
+                self._log(f"✖ {e}", RED)
+                self._finita_op(op, 1, QProcess.ExitStatus.NormalExit)
+            self.win.lavora(lavoro, fatto, fallito)
+            return
         cmd = core.comando_rclone(op, self.prova, None if self.prova else self.sess.dir / "esecuzione.log")
         self.proc = QProcess(self)
         self.proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
@@ -2545,7 +2693,8 @@ class PaginaEsegui(Pagina):
         self.proc = None
         if codice != 0 or st != QProcess.ExitStatus.NormalExit:
             self._lista(self.ops, self.fatti, fallita=op["id"])
-            self._log(f"✖ l'operazione ha fallito (codice {codice}). Puoi riprendere: le operazioni fatte restano segnate.",
+            self._log(f"✖ l'operazione ha avuto problemi (codice {codice}). Puoi riprendere: le operazioni fatte "
+                      "restano segnate.",
                       RED)
             return self._fine(False)
         self.fatti.add(op["id"])
@@ -2553,6 +2702,10 @@ class PaginaEsegui(Pagina):
             core.segna_fatta(self.sess, op["id"])
             self.win.intestazione_salvata()
         self.coda.pop(0)
+        if getattr(self, "_ferma_dopo", False):
+            self._ferma_dopo = False
+            self._log("■ fermato: le operazioni fatte restano segnate, puoi riprendere", ORG)
+            return self._fine(False)
         self._prossima()
 
     def _fine(self, ok):
@@ -2562,7 +2715,7 @@ class PaginaEsegui(Pagina):
             self._log("\n✔ PROVA COMPLETATA: nulla è stato modificato. Controlla qui sopra cosa succederebbe.", GRN)
         elif ok:
             self._log(f"\n✔ FATTO. Log: {self.sess.dir / 'esecuzione.log'}\n"
-                      f"Per annullare gli spostamenti: {self.sess.dir / 'annulla_spostamenti.sh'}\n"
+                      f"Per annullare gli spostamenti: {core.nome_script_annulla(self.sess)}\n"
                       f"Controlla il risultato, poi svuota il {core.cestino_di(self.sess)} per liberare davvero "
                       "lo spazio.", GRN)
             self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota_dopo)
@@ -2578,6 +2731,11 @@ class PaginaEsegui(Pagina):
                       "(il cestino conta finché non lo svuoti)", CYA)
 
     def ferma(self):
+        if self.proc == "locale":
+            # un'operazione sul PC non si interrompe a metà: ci si ferma appena finisce
+            self._ferma_dopo = True
+            self._log("■ mi fermo dopo l'operazione in corso…", ORG)
+            return
         self.coda = []
         if self.proc:
             self.proc.kill()
@@ -2816,13 +2974,14 @@ class Finestra(QMainWindow):
             self.mostra()
 
     def riavvia(self):
-        """Riparte con il codice nuovo: una shell staccata aspetta la chiusura di questa istanza (la
-        finestra è a istanza unica) e poi rilancia la stessa sessione."""
-        import shlex
-        lanciatore = core.SORGENTE / "tidy-my-cloud-gui"
-        cmd = [sys.executable, str(lanciatore)] + (["--sessione", self.sess.nome] if self.sess else [])
-        QProcess.startDetached("/bin/sh", ["-c", "sleep 2; exec " + " ".join(shlex.quote(x) for x in cmd)
-                                           + " >/dev/null 2>&1"])
+        """Riparte con il codice nuovo sulla stessa sessione. La nuova istanza (--dopo-riavvio) aspetta che
+        questa chiuda, perché la finestra è a istanza unica. Uguale su Linux e Windows."""
+        if sistema.CONGELATO:
+            programma, args = sys.executable, []
+        else:
+            programma, args = sys.executable, [str(core.SORGENTE / "tidy-my-cloud-gui")]
+        args += ["--dopo-riavvio"] + (["--sessione", self.sess.nome] if self.sess else [])
+        QProcess.startDetached(programma, args)
         self.esci()
 
     def esci(self):
@@ -3008,7 +3167,17 @@ class Finestra(QMainWindow):
 
 def mostra_nel_file_manager(percorsi):
     """File: cartella aperta con il file selezionato (org.freedesktop.FileManager1.ShowItems, come fanno
-    Dolphin, Nautilus, Nemo, Thunar…). Cartelle: aperte direttamente. Senza D-Bus: xdg-open della cartella."""
+    Dolphin, Nautilus, Nemo, Thunar…; su Windows «explorer /select,»). Cartelle: aperte direttamente.
+    Non apre i file: su OneDrive per Windows un file solo online resta tale."""
+    if sistema.WINDOWS:
+        import subprocess
+        for p in percorsi[:10]:
+            p = str(Path(p))
+            if Path(p).is_dir():
+                os.startfile(p)       # noqa: S606 - apre la cartella in Esplora file
+            else:
+                subprocess.Popen(["explorer", f"/select,{p}"])
+        return
     from PyQt6.QtDBus import QDBusConnection, QDBusMessage
     file_ = [p for p in percorsi if not Path(p).is_dir()]
     cartelle = [p for p in percorsi if Path(p).is_dir()]
@@ -3040,7 +3209,18 @@ def main(nome_sessione=None, tray=False):
     app.setApplicationName("tidy-my-cloud")
     app.setDesktopFileName("tidy-my-cloud")
     # una sola finestra: se è già aperta (anche nascosta nella tray) la si mostra e basta
-    nome_server = f"tidy-my-cloud-{os.getuid()}"
+    utente = os.getuid() if hasattr(os, "getuid") else re.sub(r"\W", "_", os.environ.get("USERNAME", "utente"))
+    nome_server = f"tidy-my-cloud-{utente}"
+    if "--dopo-riavvio" in sys.argv:
+        # dopo un aggiornamento: si aspetta (al massimo 20 s) che la vecchia istanza abbia chiuso
+        fine = time.time() + 20
+        while time.time() < fine:
+            prova_ = QLocalSocket()
+            prova_.connectToServer(nome_server)
+            if not prova_.waitForConnected(200):
+                break
+            prova_.disconnectFromServer()
+            time.sleep(0.5)
     sock = QLocalSocket()
     sock.connectToServer(nome_server)
     if sock.waitForConnected(300):
