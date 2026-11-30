@@ -221,7 +221,7 @@ def elenco_remote():
     """I cloud già configurati in rclone: [{"remote", "nome", "tipo", "etichetta", "icona", "radice"}].
     Il nome è quello di rclone, lo stesso che mostra Cloud-sync; da Cloud-sync si prendono icona e
     cartella radice (se impostate)."""
-    if not shutil.which("rclone"):
+    if not sistema.trova_rclone():
         return []
     try:
         r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=20,
@@ -256,7 +256,7 @@ def collega_onedrive(nome="OneDrive", al_link=None):
     --non-interactive» una domanda alla volta; i drive con id «b!…», che su alcuni account personali
     rispondono 400 (rclone issue #8695), si provano per ultimi. Ritorna il nome del remote creato.
     al_link(url): chiamata con l'indirizzo del login, da aprire a mano se il browser non parte."""
-    if not shutil.which("rclone"):
+    if not sistema.trova_rclone():
         raise Errore("manca rclone")
     esistenti = {r["nome"] for r in elenco_remote()}
     base, n = nome, 2

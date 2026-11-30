@@ -465,6 +465,25 @@ class TestPercorsoSulPC(unittest.TestCase):
 
 
 @unittest.skipIf(core.sistema.WINDOWS, "rclone finto scritto come script sh")
+class TestTrovaRclone(unittest.TestCase):
+    """Windows: rclone installato da winget nella cartella del pacchetto (senza il collegamento in
+    WinGet\\Links, che senza Modalità sviluppatore manca) va trovato lo stesso, senza riavviare."""
+
+    def test_cartella_del_pacchetto(self):
+        from tidymycloud import sistema
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "Microsoft/WinGet/Packages/Rclone.Rclone_Microsoft.Winget.Source_8wekyb3d8bbwe" \
+                / "rclone-v1.75.2-windows-amd64/rclone.exe"
+            exe.parent.mkdir(parents=True)
+            exe.write_bytes(b"")
+            env = {"LOCALAPPDATA": tmp, "PATH": tmp, "ProgramFiles": tmp}
+            with mock.patch.object(sistema, "WINDOWS", True), mock.patch.dict(os.environ, env, clear=False), \
+                    mock.patch("shutil.which", return_value=None), \
+                    mock.patch.dict(sys.modules, {"winreg": None}):
+                self.assertEqual(sistema.trova_rclone(), str(exe))
+                self.assertTrue(os.environ["PATH"].startswith(str(exe.parent)))
+
+
 class TestCollegaOneDrive(unittest.TestCase):
     """rclone finto: risponde alle domande di «config create/update --non-interactive» come quello vero."""
 
