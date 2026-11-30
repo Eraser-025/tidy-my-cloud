@@ -1423,6 +1423,53 @@ def elimina_subito(sess, percorsi):
     return uscita
 
 
+# ================================================================ aggiornamenti (da GitHub)
+
+SORGENTE = Path(__file__).resolve().parents[1]     # la copia che sta girando (~/.local/src/tidy-my-cloud)
+
+
+def _git(*args, timeout=60):
+    return subprocess.run(["git", "-C", str(SORGENTE), *args], capture_output=True, text=True, timeout=timeout)
+
+
+def controlla_aggiornamenti():
+    """Scarica solo le informazioni dei commit nuovi (git fetch, nessuna modifica ai file) e dice se c'è
+    una versione più recente: {"installata", "ultima", "disponibile", "novita": [righe], "aggiornabile"}.
+    Il repository è privato: git usa il login di gh, come tidy-my-cloud-update. Nessuna IA coinvolta."""
+    if not (SORGENTE / ".git").exists() or not shutil.which("git"):
+        raise Errore(f"questa copia ({SORGENTE}) non è una copia git: aggiorna con tidy-my-cloud-update")
+    try:
+        r = _git("fetch", "--quiet", "origin", "main")
+        if r.returncode != 0:
+            raise Errore("GitHub non raggiungibile o accesso negato (serve «gh auth login»):\n"
+                         + r.stderr.strip()[-400:])
+        locale_ = _git("rev-parse", "HEAD").stdout.strip()
+        remoto = _git("rev-parse", "origin/main").stdout.strip()
+        ultima = _git("show", "origin/main:VERSION").stdout.strip() or "?"
+        novita = _git("log", "--oneline", "--no-decorate", f"{locale_}..{remoto}").stdout.splitlines()
+    except subprocess.TimeoutExpired:
+        raise Errore("GitHub non ha risposto in tempo")
+    return {"installata": VERSIONE, "ultima": ultima, "disponibile": bool(novita), "novita": novita[:30],
+            "aggiornabile": (SORGENTE / "tidy-my-cloud-update").exists()}
+
+
+def installa_aggiornamento():
+    """Lancia tidy-my-cloud-update della copia installata (git pull + install.sh, senza sudo).
+    Sessioni e chiave Gemini non vengono toccate. Ritorna l'output; solleva Errore se fallisce."""
+    script = SORGENTE / "tidy-my-cloud-update"
+    if not script.exists():
+        raise Errore("manca tidy-my-cloud-update nella copia installata")
+    env = dict(os.environ, TMC_SRC=str(SORGENTE))
+    try:
+        r = subprocess.run(["sh", str(script)], capture_output=True, text=True, timeout=600, env=env)
+    except subprocess.TimeoutExpired:
+        raise Errore("l'aggiornamento non è terminato in 10 minuti")
+    uscita = re.sub(r"\x1b\[[0-9;]*m", "", (r.stdout + r.stderr)).strip()
+    if r.returncode != 0:
+        raise Errore(f"aggiornamento non riuscito (codice {r.returncode}):\n{uscita[-1200:]}")
+    return uscita
+
+
 # ================================================================ impostazioni dell'app (finestra)
 
 IMPOSTAZIONI = CONF / "impostazioni.json"

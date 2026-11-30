@@ -299,3 +299,50 @@ class TestCartellaLocale(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("fuori dalla cartella", r.stderr)
+
+
+class TestAggiornamenti(unittest.TestCase):
+    """Repository finti in locale: 'origin' è una cartella bare, nessuna rete."""
+
+    def git(self, *args, cwd):
+        import subprocess
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd, check=True,
+                       capture_output=True)
+
+    def setUp(self):
+        self.base = Path(tempfile.mkdtemp(prefix="tmc-agg-"))
+        self.git("init", "-q", "--bare", "-b", "main", str(self.base / "origin.git"), cwd=self.base)
+        lavoro = self.base / "lavoro"
+        self.git("clone", "-q", str(self.base / "origin.git"), str(lavoro), cwd=self.base)
+        (lavoro / "VERSION").write_text("1.0.0\n")
+        (lavoro / "tidy-my-cloud-update").write_text('#!/bin/sh\ngit -C "$TMC_SRC" pull -q --ff-only\necho FATTO\n')
+        self.git("add", ".", cwd=lavoro)
+        self.git("commit", "-qm", "primo", cwd=lavoro)
+        self.git("push", "-q", "origin", "HEAD:main", cwd=lavoro)
+        self.installata = self.base / "installata"
+        self.git("clone", "-q", str(self.base / "origin.git"), str(self.installata), cwd=self.base)
+        self.lavoro = lavoro
+        self._vecchia = core.SORGENTE
+        core.SORGENTE = self.installata
+
+    def tearDown(self):
+        core.SORGENTE = self._vecchia
+
+    def test_nessuna_novita_poi_versione_nuova_e_installazione(self):
+        self.assertFalse(core.controlla_aggiornamenti()["disponibile"])
+        (self.lavoro / "VERSION").write_text("1.1.0\n")
+        self.git("commit", "-qam", "versione nuova", cwd=self.lavoro)
+        self.git("push", "-q", "origin", "HEAD:main", cwd=self.lavoro)
+        info = core.controlla_aggiornamenti()
+        self.assertTrue(info["disponibile"])
+        self.assertEqual(info["ultima"], "1.1.0")
+        self.assertTrue(any("versione nuova" in n for n in info["novita"]))
+        self.assertEqual((self.installata / "VERSION").read_text().strip(), "1.0.0")   # fetch non tocca i file
+        self.assertIn("FATTO", core.installa_aggiornamento())
+        self.assertEqual((self.installata / "VERSION").read_text().strip(), "1.1.0")
+        self.assertFalse(core.controlla_aggiornamenti()["disponibile"])
+
+    def test_copia_non_git(self):
+        core.SORGENTE = self.base
+        with self.assertRaises(core.Errore):
+            core.controlla_aggiornamenti()

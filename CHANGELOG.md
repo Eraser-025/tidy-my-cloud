@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-11-30
+- **Verifica aggiornamenti** in ⚙ Opzioni: controlla su GitHub (solo `git fetch`, i file non cambiano) e
+  mostra versione e novità; *Installa e riavvia* lancia `tidy-my-cloud-update` (senza sudo, sessioni e
+  chiave restano) e riapre la finestra sulla stessa sessione. Non parte se c'è un'operazione in corso.
+  Da terminale: `tidy-my-cloud aggiorna [--controlla]`.
+
 ## 0.5.1 — 2026-11-30
 - Pulsante ⚙ Opzioni: il bordo destro non è più coperto dalla linea che separa la barra laterale
   (lo stile della barra passava anche al pulsante).

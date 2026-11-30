@@ -22,7 +22,7 @@ gh repo clone Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
 `tidy-my-cloud-update` in `~/.local/bin` e aggiunge la voce «Tidy My Cloud» nel menu.
 Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serve `gio` (glib2, quasi sempre già presente).
 
-- **Aggiornare:** `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
+- **Aggiornare:** ⚙ Opzioni → *Verifica aggiornamenti* (poi *Installa e riavvia*), oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
 - **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
 - **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
 
