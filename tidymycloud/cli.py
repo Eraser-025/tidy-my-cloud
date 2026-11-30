@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import core
+from . import core, sistema
 from .core import Errore, Sessione, human
 
 # palette dello splash di audio-guida-generate
@@ -219,7 +219,7 @@ def cmd_scansiona(a):
         return
     if s.locale:
         return scansiona_locale_cli(s)
-    if not shutil.which("rclone"):
+    if not sistema.trova_rclone():
         errore("rclone non trovato")
         sys.exit(1)
     titolo("scansione")

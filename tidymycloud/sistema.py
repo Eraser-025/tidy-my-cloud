@@ -18,31 +18,75 @@ WINDOWS = sys.platform == "win32"
 CONGELATO = bool(getattr(sys, "frozen", False))      # eseguibile creato con PyInstaller
 
 
-def _percorso_winget():
-    """Windows: i programmi installati con winget (es. rclone) stanno qui; il PATH del processo già
-    avviato non lo sa ancora, quindi lo si aggiunge."""
-    if not WINDOWS:
-        return
-    links = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "Microsoft/WinGet/Links"
-    if links.is_dir() and str(links).lower() not in os.environ.get("PATH", "").lower():
-        os.environ["PATH"] = str(links) + os.pathsep + os.environ.get("PATH", "")
+def _cartelle_rclone_windows():
+    """Dove può trovarsi rclone.exe installato con winget, in ordine di probabilità:
+    - WinGet\\Links: il collegamento che winget crea per i pacchetti «portable»;
+    - il PATH dell'utente e di sistema scritto nel registro: se Windows non permette a winget di creare
+      il collegamento (niente Modalità sviluppatore), winget aggiunge lì la cartella del pacchetto, ma il
+      PATH di un programma già avviato non cambia;
+    - la cartella del pacchetto stesso (WinGet\\Packages\\Rclone.Rclone_*), per utente o per il computer."""
+    locale = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local")
+    cartelle = [locale / "Microsoft/WinGet/Links"]
+    try:
+        import winreg
+        for radice, chiave in ((winreg.HKEY_CURRENT_USER, "Environment"),
+                               (winreg.HKEY_LOCAL_MACHINE,
+                                r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment")):
+            try:
+                with winreg.OpenKey(radice, chiave) as k:
+                    valore = winreg.QueryValueEx(k, "Path")[0]
+            except OSError:
+                continue
+            cartelle += [Path(os.path.expandvars(x)) for x in valore.split(";") if x.strip()]
+    except ImportError:
+        pass
+    for base in (locale / "Microsoft/WinGet/Packages",
+                 Path(os.environ.get("ProgramFiles") or "C:/Program Files") / "WinGet/Packages",
+                 Path(os.environ.get("ProgramFiles") or "C:/Program Files") / "rclone"):
+        try:
+            cartelle += sorted({x.parent for x in base.glob("Rclone.Rclone*/**/rclone.exe")} |
+                               {x.parent for x in base.glob("rclone.exe")}, reverse=True)
+        except OSError:
+            pass
+    return cartelle
 
 
-_percorso_winget()
+def trova_rclone():
+    """Windows: se rclone non è nel PATH del processo, lo cerca dove winget lo mette e aggiunge la sua
+    cartella al PATH (così «rclone» funziona in tutto il programma). Ritorna il percorso o None."""
+    trovato = shutil.which("rclone")
+    if trovato or not WINDOWS:
+        return trovato
+    for cartella in _cartelle_rclone_windows():
+        try:
+            if (cartella / "rclone.exe").is_file():
+                os.environ["PATH"] = str(cartella) + os.pathsep + os.environ.get("PATH", "")
+                return shutil.which("rclone") or str(cartella / "rclone.exe")
+        except OSError:
+            continue
+    return None
+
+
+trova_rclone()
 
 
 def installa_rclone():
     """Windows: installa rclone con winget (per l'utente, senza permessi di amministratore se possibile).
-    Ritorna l'output; solleva RuntimeError se non riesce."""
+    Ritorna l'output; solleva RuntimeError se non riesce. Se winget dice che è già installato va bene lo
+    stesso: conta solo che poi rclone.exe si trovi."""
+    if trova_rclone():
+        return "rclone già presente"
     winget = shutil.which("winget")
     if not winget:
         raise RuntimeError("manca winget: installa rclone da https://rclone.org/downloads/")
     r = subprocess.run([winget, "install", "--id", "Rclone.Rclone", "-e", "--silent",
                         "--accept-source-agreements", "--accept-package-agreements"],
-                       capture_output=True, text=True, timeout=900, **senza_console())
-    _percorso_winget()
-    if not shutil.which("rclone"):
-        raise RuntimeError(f"installazione di rclone non riuscita:\n{(r.stdout + r.stderr).strip()[-600:]}")
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
+                       **senza_console())
+    if not trova_rclone():
+        raise RuntimeError("winget ha finito ma rclone.exe non si trova. Chiudi e riapri Tidy My Cloud "
+                           "(oppure riavvia il PC) e riprova.\n\nUltime righe di winget:\n"
+                           f"{(r.stdout + r.stderr).strip()[-600:]}")
     return r.stdout
 
 

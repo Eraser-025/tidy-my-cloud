@@ -614,7 +614,7 @@ class DialogoSessioni(QDialog):
 
     def _collega_onedrive(self):
         win = self.parent()
-        if not shutil.which("rclone"):
+        if not sistema.trova_rclone():
             if not sistema.WINDOWS:
                 return messaggio(self, "Serve rclone: installalo (es. con Cloud-sync o il gestore pacchetti).", True)
             if not chiedi_conferma(self, "Installare rclone?",
@@ -1177,7 +1177,7 @@ class PaginaScansione(Pagina):
 
     def avvia(self):
         s = self.sess
-        if not s.locale and not shutil.which("rclone"):
+        if not s.locale and not sistema.trova_rclone():
             return messaggio(self, "rclone non trovato: serve per i cloud (le cartelle del PC no).", True)
         if s.d.get("inventario") and not chiedi_conferma(
                 self, "Rifare la scansione?", "L'inventario attuale verrà sostituito. Le tue scelte restano "
