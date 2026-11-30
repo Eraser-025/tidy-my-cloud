@@ -1423,6 +1423,55 @@ def elimina_subito(sess, percorsi):
     return uscita
 
 
+# ================================================================ percorsi sul PC (apri nel file manager)
+
+def _decodifica_mounts(campo):
+    """In /proc/mounts spazi, tab, a capo e \\ sono scritti in ottale (\\040…)."""
+    return re.sub(r"\\([0-7]{3})", lambda m: chr(int(m.group(1), 8)), campo)
+
+
+def mount_rclone(file_mounts="/proc/mounts"):
+    """[(sorgente rclone, cartella sul PC)] dei mount di rclone attivi (es. quelli di Cloud-sync)."""
+    out = []
+    try:
+        with open(file_mounts, encoding="utf-8", errors="replace") as f:
+            for riga_ in f:
+                campi = riga_.split()
+                if len(campi) >= 3 and campi[2] == "fuse.rclone":
+                    out.append((_decodifica_mounts(campi[0]), _decodifica_mounts(campi[1])))
+    except OSError:
+        pass
+    return out
+
+
+def _dividi_remote(r):
+    nome_r, _, resto = r.partition(":")
+    return nome_r, "/".join(parts(resto))
+
+
+def percorso_sul_pc(sess, rel, mounts=None):
+    """Dove sta sul PC un file o una cartella dell'inventario. Ritorna (Path, "") oppure (None, motivo).
+    Cartella del PC: direttamente. Cloud: attraverso un mount di rclone (Cloud-sync) che lo contiene."""
+    rel = "/".join(parts(rel))
+    if sess.locale:
+        p = Path(os.path.expanduser(sess.remote)) / rel if rel else Path(os.path.expanduser(sess.remote))
+        return (p, "") if p.exists() else (None, f"{p} non esiste più (rifai la scansione di quella cartella)")
+    nome_r, base = _dividi_remote(sess.remote)
+    completo = "/".join(x for x in (base, rel) if x)
+    for sorgente, cartella in (mount_rclone() if mounts is None else mounts):
+        m_nome, m_base = _dividi_remote(sorgente)
+        if m_nome != nome_r or not (not m_base or completo == m_base or completo.startswith(m_base + "/")):
+            continue
+        resto = completo[len(m_base):].lstrip("/") if m_base else completo
+        p = Path(cartella) / resto if resto else Path(cartella)
+        return p, ""
+    montati = [s for s, _ in (mount_rclone() if mounts is None else mounts) if _dividi_remote(s)[0] == nome_r]
+    if montati:
+        return None, (f"«{nome_r}:» è montato solo in parte ({', '.join(montati)}): questo percorso è fuori "
+                      "dalla cartella montata (in Cloud-sync: radice dell'account).")
+    return None, f"«{nome_r}:» non è montato sul PC: montalo con Cloud-sync per aprirlo nel file manager."
+
+
 # ================================================================ aggiornamenti (da GitHub)
 
 SORGENTE = Path(__file__).resolve().parents[1]     # la copia che sta girando (~/.local/src/tidy-my-cloud)

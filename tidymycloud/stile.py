@@ -75,6 +75,9 @@ QPushButton#primario:hover {{ background: #fff87a; }}
 QPushButton#primario:disabled {{ background: #3b3a14; color: #807d30; border-color: #3b3a14; }}
 QPushButton#pericolo {{ color: {RED}; border-color: {RED}; background: rgba(255,51,85,0.07); }}
 QPushButton#pericolo:hover {{ background: {RED}; color: {BG}; }}
+QPushButton#apri {{ color: {GRN}; border-color: {GRN}; background: rgba(57,255,20,0.07); }}
+QPushButton#apri:hover {{ background: rgba(57,255,20,0.22); color: #fff; }}
+QPushButton#apri:disabled {{ color: {DIM}; border-color: {BORDO}; background: transparent; }}
 QPushButton#magenta {{ color: {MAG}; border-color: {MAG}; background: rgba(255,0,168,0.06); }}
 QPushButton#magenta:hover {{ background: rgba(255,0,168,0.2); color: #fff; }}
 

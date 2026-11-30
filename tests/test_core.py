@@ -346,3 +346,33 @@ class TestAggiornamenti(unittest.TestCase):
         core.SORGENTE = self.base
         with self.assertRaises(core.Errore):
             core.controlla_aggiornamenti()
+
+
+class TestPercorsoSulPC(unittest.TestCase):
+    def test_cloud_montato_tutto_o_in_parte(self):
+        class S:
+            locale = False
+            remote = "Live:"
+        mounts = [("Live:Sandbox", "/home/io/Cloud/Live"), ("Altro Cloud:", "/home/io/Cloud/Altro Cloud")]
+        self.assertEqual(core.percorso_sul_pc(S(), "Sandbox/a b/x.jpg", mounts)[0],
+                         Path("/home/io/Cloud/Live/a b/x.jpg"))
+        p, motivo = core.percorso_sul_pc(S(), "Foto/x.jpg", mounts)
+        self.assertIsNone(p)
+        self.assertIn("in parte", motivo)
+        S.remote = "Altro Cloud:Doc"
+        self.assertEqual(core.percorso_sul_pc(S(), "x.pdf", mounts)[0], Path("/home/io/Cloud/Altro Cloud/Doc/x.pdf"))
+        S.remote = "Nessuno:"
+        self.assertIn("non è montato", core.percorso_sul_pc(S(), "x", mounts)[1])
+
+    def test_mounts_con_spazi(self):
+        f = Path(TMP) / "mounts"
+        f.write_text("Villa\\040Cambiaso: /home/io/Cloud/Villa\\040Cambiaso fuse.rclone rw 0 0\n"
+                     "/dev/sda1 / ext4 rw 0 0\n")
+        self.assertEqual(core.mount_rclone(str(f)), [("Villa Cambiaso:", "/home/io/Cloud/Villa Cambiaso")])
+
+    def test_cartella_locale(self):
+        radice = Path(tempfile.mkdtemp(prefix="tmc-pc-"))
+        (radice / "a").mkdir()
+        s = core.Sessione.nuova("pcloc", str(radice))
+        self.assertEqual(core.percorso_sul_pc(s, "a")[0], radice / "a")
+        self.assertIsNone(core.percorso_sul_pc(s, "sparita")[0])

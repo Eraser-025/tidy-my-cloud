@@ -60,6 +60,26 @@ def bottone(testo, tipo=None, cb=None, tip=None):
     return b
 
 
+def bottone_apri(win, vista, prendi, testo="📂 Apri percorso"):
+    """Pulsante sempre visibile, grigio finché non c'è una selezione e verde quando c'è: apre nel file
+    manager il percorso degli elementi scelti. prendi() -> [percorsi dell'inventario]."""
+    b = bottone(testo, "apri", lambda: win.apri_percorsi(prendi()),
+                "Apri nel file manager (cartella del PC o cloud montato da Cloud-sync)")
+    b.setEnabled(False)
+
+    def aggiorna(*_):
+        try:
+            b.setEnabled(bool(prendi()))
+        except (RuntimeError, AttributeError):
+            b.setEnabled(False)
+    if isinstance(vista, QTreeWidget):
+        vista.itemSelectionChanged.connect(aggiorna)
+    else:
+        vista.selectionModel().selectionChanged.connect(aggiorna)
+        vista.modello.modelReset.connect(lambda: QTimer.singleShot(0, aggiorna))
+    return b
+
+
 def riga(*widgets, stretch_fine=True):
     h = QHBoxLayout()
     h.setSpacing(8)
@@ -1290,7 +1310,9 @@ class PaginaAnalisi(Pagina):
             [i.data(0, Qt.ItemDataRole.UserRole) for i in self.albero.selectedItems()]))
         self.v.addWidget(self.albero, 1)
         self.token = etichetta("", "nota")
-        self.v.addWidget(self.token)
+        self.v.addLayout(riga(self.token, None, bottone_apri(
+            self.win, self.albero, lambda: [i.data(0, Qt.ItemDataRole.UserRole) for i in self.albero.selectedItems()]),
+            stretch_fine=False))
 
     def ricalcola(self):
         o = self.sess.d["opzioni"]
@@ -1716,6 +1738,7 @@ class PaginaDoppioni(Pagina):
                           bottone("Nessuna copia", "magenta", self._nessuna,
                                   "Elimina tutte le copie quando esegui il piano (chiede conferma)"),
                           None,
+                          bottone_apri(self.win, self.t_cp, self.t_cp.dati_selezionati),
                           bottone("🗑 Elimina ora", "pericolo",
                                   lambda: self.win.elimina_subito(self.t_cp.dati_selezionati()),
                                   "Elimina subito le copie selezionate (vanno nel cestino del cloud o del PC)"),
@@ -1834,7 +1857,11 @@ class PaginaDoppioni(Pagina):
         v.addLayout(riga(bottone("◀ Tieni in A", "primario", lambda: self._gemella("A")),
                          bottone("Tieni in B ▶", "primario", lambda: self._gemella("B")),
                          bottone("Tieni entrambe", None, lambda: self._gemella("AB")),
-                         bottone("Automatico", None, lambda: self._gemella(None))))
+                         bottone("Automatico", None, lambda: self._gemella(None)),
+                         None,
+                         bottone_apri(self.win, self.t_gm, lambda: list(self.t_gm.dato_selezionato() or ()),
+                                      "📂 Apri le due cartelle")))
+        menu_contestuale(self.t_gm, lambda: self.win.voci_cartelle(list(self.t_gm.dato_selezionato() or ())))
         self.tabs.addTab(w, "CARTELLE GEMELLE")
 
     def _cartella_tr(self, p):
@@ -1910,6 +1937,7 @@ class PaginaDoppioni(Pagina):
         menu_contestuale(self.t_ov, lambda: self.win.voci_file(self.t_ov.dati_selezionati()))
         sp.addWidget(self.t_ov)
         v.addWidget(sp, 1)
+        v.addLayout(riga(bottone_apri(self.win, self.t_ov, self.t_ov.dati_selezionati)))
         self.tabs.addTab(w, "OMONIMI")
 
     def _riempi_omonimi(self):
@@ -1951,6 +1979,7 @@ class PaginaDoppioni(Pagina):
         self.t_sz = Tabella(self.m_sz, ordina=(1, False), nome_v="spazzatura", multipla=True)
         menu_contestuale(self.t_sz, lambda: self.win.voci_file(self.t_sz.dati_selezionati()))
         v.addWidget(self.t_sz, 1)
+        v.addLayout(riga(bottone_apri(self.win, self.t_sz, self.t_sz.dati_selezionati)))
         self.tabs.addTab(w, "SPAZZATURA")
 
     def _riempi_spazzatura(self):
@@ -1995,7 +2024,8 @@ class PaginaDoppioni(Pagina):
         self.t_ce = Tabella(self.m_ce, ordina=(0, False), nome_v="cerca", multipla=True)
         menu_contestuale(self.t_ce, lambda: self.win.voci_file(self.t_ce.dati_selezionati()))
         v.addWidget(self.t_ce, 1)
-        v.addLayout(riga(bottone("🗑 Elimina ora", "pericolo",
+        v.addLayout(riga(bottone_apri(self.win, self.t_ce, self.t_ce.dati_selezionati),
+                         bottone("🗑 Elimina ora", "pericolo",
                                  lambda: self.win.elimina_subito(self.t_ce.dati_selezionati())),
                          bottone("↻ Riscansiona la cartella", None,
                                  lambda: self.win.riscansiona(sorted({padre(p) for p in self.t_ce.dati_selezionati()
@@ -2073,6 +2103,7 @@ class PaginaStruttura(Pagina):
                           bottone("Resta dov'è", None, self.rimuovi),
                           bottone("Usa suggerimento", None, self.suggerimento,
                                   "Applica la sezione indicata dall'indizio (es. Vecchi PC/<nome>)"),
+                          bottone_apri(self.win, self.albero, self._selezionate),
                           bottone("⧉ Doppioni qui", "magenta",
                                   lambda: self._selezionate() and self.win.mostra_doppioni(self._selezionate()),
                                   "Apre DOPPIONI mostrando solo i file delle cartelle selezionate")))
@@ -2243,11 +2274,14 @@ class PaginaConflitti(Pagina):
         self.v.addWidget(etichetta(
             "File DIVERSI che dopo gli spostamenti finirebbero nello stesso posto con lo stesso nome. "
             "Senza una scelta, l'esecuzione è bloccata (rclone sovrascriverebbe un file).", "nota", True))
-        self.v.addLayout(riga(bottone("Rinomina tutti", "primario", self.rinomina_tutti,
-                                      "Aggiunge (2), (3)… e tiene tutte le versioni")))
         sp = QSplitter(Qt.Orientation.Vertical)
         self.m = Modello(["Percorso finale", "Versioni", "Scelta"])
         self.t = Tabella(self.m, ordina=(0, False), nome_v="conflitti")
+        self.v.addLayout(riga(bottone("Rinomina tutti", "primario", self.rinomina_tutti,
+                                      "Aggiunge (2), (3)… e tiene tutte le versioni"), None,
+                              bottone_apri(self.win, self.t, lambda: list((self.t.dato_selezionato() or (None, []))[1]),
+                                           "📂 Apri le versioni"), stretch_fine=False))
+        menu_contestuale(self.t, lambda: self.win.voci_file(list((self.t.dato_selezionato() or (None, []))[1])))
         self.t.selectionModel().selectionChanged.connect(self._mostra)
         sp.addWidget(self.t)
         basso = QWidget()
@@ -2813,11 +2847,29 @@ class Finestra(QMainWindow):
             self.tray.setIcon(ic)
         self.notifica(f"opzioni salvate · icona {imp['icona']} · avvio automatico {'sì' if avvio else 'no'}")
 
+    def apri_percorsi(self, percorsi):
+        """Mostra nel file manager i file (selezionati) o le cartelle, sul PC o nel cloud montato."""
+        percorsi = list(dict.fromkeys(p for p in percorsi if p is not None))
+        if not percorsi or not self.sess:
+            return
+        if len(percorsi) > 20:
+            self.notifica(f"apro solo i primi 20 di {len(percorsi)}")
+            percorsi = percorsi[:20]
+        trovati, motivi = [], []
+        for p in percorsi:
+            loc, motivo = core.percorso_sul_pc(self.sess, p)
+            (trovati.append(loc) if loc else motivi.append(motivo))
+        if not trovati:
+            return messaggio(self, motivi[0] if motivi else "percorso non trovato", True)
+        mostra_nel_file_manager(trovati)
+        self.notifica(f"aperto nel file manager: {trovati[0]}" + (f" (+{len(trovati) - 1})" if len(trovati) > 1 else "")
+                      + (f" · {len(motivi)} non raggiungibili" if motivi else ""))
+
     def voci_cartelle(self, cartelle):
         cartelle = [c for c in cartelle if c]
         if not cartelle:
             return []
-        return [(f"⧉ Vedi i doppioni di {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
+        return [("📂 Apri percorso", lambda: self.apri_percorsi(cartelle)),(f"⧉ Vedi i doppioni di {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
                  lambda: self.mostra_doppioni(cartelle)),
                 (f"↻ Riscansiona {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
                  lambda: self.riscansiona(cartelle)),
@@ -2828,7 +2880,8 @@ class Finestra(QMainWindow):
         if not percorsi:
             return []
         cartelle = sorted({padre(p) for p in percorsi if padre(p)})
-        voci = [(f"🗑 Elimina ora {core.dove(self.sess)} ({len(percorsi)} file)", lambda: self.elimina_subito(percorsi))]
+        voci = [("📂 Apri percorso", lambda: self.apri_percorsi(percorsi)),
+                (f"🗑 Elimina ora {core.dove(self.sess)} ({len(percorsi)} file)", lambda: self.elimina_subito(percorsi))]
         if cartelle:
             voci.append(("↻ Riscansiona la cartella", lambda: self.riscansiona(cartelle)))
         voci.append(("⧉ Copia percorso", lambda: QGuiApplication.clipboard().setText("\n".join(percorsi))))
@@ -2951,6 +3004,24 @@ class Finestra(QMainWindow):
             self.tray.hide()
         e.accept()
         QApplication.quit()
+
+
+def mostra_nel_file_manager(percorsi):
+    """File: cartella aperta con il file selezionato (org.freedesktop.FileManager1.ShowItems, come fanno
+    Dolphin, Nautilus, Nemo, Thunar…). Cartelle: aperte direttamente. Senza D-Bus: xdg-open della cartella."""
+    from PyQt6.QtDBus import QDBusConnection, QDBusMessage
+    file_ = [p for p in percorsi if not Path(p).is_dir()]
+    cartelle = [p for p in percorsi if Path(p).is_dir()]
+    for metodo, lista in (("ShowItems", file_), ("ShowFolders", cartelle)):
+        if not lista:
+            continue
+        msg = QDBusMessage.createMethodCall("org.freedesktop.FileManager1", "/org/freedesktop/FileManager1",
+                                            "org.freedesktop.FileManager1", metodo)
+        msg.setArguments([[QUrl.fromLocalFile(str(p)).toString() for p in lista], ""])
+        risposta = QDBusConnection.sessionBus().call(msg)
+        if risposta.type() == QDBusMessage.MessageType.ErrorMessage:
+            for p in lista:
+                QDesktopServices.openUrl(QUrl.fromLocalFile(str(p if p in cartelle else Path(p).parent)))
 
 
 def icona():
