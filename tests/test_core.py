@@ -145,6 +145,9 @@ class TestMotore(unittest.TestCase):
         self.assertFalse(s.scansione_recuperabile())
         # rclone finito con errori: manca solo la "]" finale -> si ripara
         s.scansione_parziale.write_text("[\n" + ",\n".join(json.dumps(v) for v in INVENTARIO[:3]) + "\n")
+        # più recente dell'inventario anche su un disco veloce (stessa ora di modifica)
+        m = s.inv.stat().st_mtime
+        os.utime(s.scansione_parziale, (m + 5, m + 5))
         self.assertTrue(s.scansione_recuperabile())
         s.registra_inventario(s.scansione_parziale)
         self.assertEqual(s.d["inventario"]["file"], 3)
