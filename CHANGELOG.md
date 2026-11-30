@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.8.4 — 2026-12-01
+## 0.8.5 — 2026-12-01
 - **Windows: rclone installato ma non trovato (ciclo «Collega OneDrive» → installa → «già presente»).**
   Se Windows non permette a winget di creare il collegamento in `WinGet\Links` (senza Modalità
   sviluppatore), winget mette rclone nella cartella del pacchetto e la aggiunge al PATH, che il programma
   già aperto non vede. Ora rclone si cerca anche nel PATH salvato nel registro e nelle cartelle dei
   pacchetti winget, subito dopo l'installazione e all'avvio; se c'è già non si reinstalla.
+  (0.8.4: tag senza Release, un test fuori posto faceva fallire la build su Windows.)
 
 ## 0.8.3 — 2026-11-30
 - **OneDrive come su Linux, anche su Windows**: nella nuova sessione un pulsante ☁ per ogni OneDrive
