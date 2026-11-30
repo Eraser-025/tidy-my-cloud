@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-11-30
+- Quando rclone termina con errori (es. Vault personale) non scrive la "]" finale dell'elenco: ora
+  l'elenco viene chiuso automaticamente se l'ultima voce è intera, invece di scartare la scansione.
+
 ## 0.2.1 — 2026-11-30
 - La scansione non viene più scartata quando rclone segnala cartelle illeggibili (es. il «Vault
   personale» di OneDrive, sempre chiuso per rclone): se l'elenco è completo si usa, con un avviso.
