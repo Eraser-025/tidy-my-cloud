@@ -1,9 +1,9 @@
-"""Riordina OneDrive da terminale: comandi singoli e menu interattivo.
+"""Tidy My Cloud da terminale: comandi singoli e menu interattivo.
 
-  riordina-onedrive                     menu interattivo
-  riordina-onedrive gui                 apre la finestra grafica
-  riordina-onedrive nuova NOME REMOTE   crea una sessione (es. nuova pulizia OneDrive:)
-  riordina-onedrive scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]
+  tidy-my-cloud                     menu interattivo
+  tidy-my-cloud gui                 apre la finestra grafica
+  tidy-my-cloud nuova NOME REMOTE   crea una sessione (es. nuova pulizia OneDrive:)
+  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]
 """
 
 import argparse
@@ -46,19 +46,19 @@ def errore(t):
 
 
 BANNER = r"""
- ██████╗ ██╗ ██████╗ ██████╗ ██████╗ ██╗███╗   ██╗ █████╗
- ██╔══██╗██║██╔═══██╗██╔══██╗██╔══██╗██║████╗  ██║██╔══██╗
- ██████╔╝██║██║   ██║██████╔╝██║  ██║██║██╔██╗ ██║███████║
- ██╔══██╗██║██║   ██║██╔══██╗██║  ██║██║██║╚██╗██║██╔══██║
- ██║  ██║██║╚██████╔╝██║  ██║██████╔╝██║██║ ╚████║██║  ██║
- ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝"""
+████████╗██╗██████╗ ██╗   ██╗
+╚══██╔══╝██║██╔══██╗╚██╗ ██╔╝
+   ██║   ██║██║  ██║ ╚████╔╝
+   ██║   ██║██║  ██║  ╚██╔╝
+   ██║   ██║██████╔╝   ██║
+   ╚═╝   ╚═╝╚═════╝    ╚═╝"""
 
 
 def banner():
     righe = BANNER.strip("\n").splitlines()
     for i, r in enumerate(righe):
         print(c(YEL if i < 3 else MAG, r, True))
-    print(c(CYA, "   //ONEDRIVE  ") + c(GREY, f"doppioni · struttura · ia minima   v{core.VERSIONE}"))
+    print(c(CYA, "   MY CLOUD //  ") + c(GREY, f"doppioni · struttura · ia minima   v{core.VERSIONE}"))
 
 
 # ------------------------------------------------------------------ sessione
@@ -70,7 +70,7 @@ def sessione_corrente(a, obbligatoria=True):
         errore(str(e))
         sys.exit(1)
     if s is None and obbligatoria:
-        errore("nessuna sessione: creane una con  riordina-onedrive nuova NOME REMOTE:")
+        errore("nessuna sessione: creane una con  tidy-my-cloud nuova NOME REMOTE:")
         sys.exit(1)
     return s
 
@@ -113,7 +113,7 @@ def cmd_nuova(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"sessione '{s.nome}' creata su {s.remote}. Ora: riordina-onedrive scansiona")
+    ok(f"sessione '{s.nome}' creata su {s.remote}. Ora: tidy-my-cloud scansiona")
 
 
 def cmd_usa(a):
@@ -287,7 +287,7 @@ def cmd_ia(a):
         else:
             print(f"apri e copia: {f}")
         print("incollala in claude.ai o gemini.google.com, salva la risposta in un file e poi:\n"
-              f"  riordina-onedrive importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
+              f"  tidy-my-cloud importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
         return
     titolo(f"richiesta a {prov}")
     print(f"UNA richiesta, ~{len(prompt) // 4} token")
@@ -330,7 +330,7 @@ def cmd_piano(a):
     print(f"conflitti      " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
     for e in pl.errori:
         errore(e)
-    print(c(GREY, f"dettagli in {d}/  (per scegliere caso per caso: riordina-onedrive gui)"))
+    print(c(GREY, f"dettagli in {d}/  (per scegliere caso per caso: tidy-my-cloud gui)"))
 
 
 def cmd_esegui(a):
@@ -484,7 +484,7 @@ def menu(a):
 # ------------------------------------------------------------------ main
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="riordina-onedrive", description=__doc__,
+    ap = argparse.ArgumentParser(prog="tidy-my-cloud", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sessione", help="nome della sessione (default: l'ultima usata)")
     ap.add_argument("--version", action="version", version=core.VERSIONE)
@@ -534,6 +534,8 @@ def main(argv=None):
     sub.add_parser("gui", help="apre la finestra grafica").set_defaults(f=cmd_gui)
 
     a = ap.parse_args(argv)
+    for x in core.migra_dal_vecchio_nome():
+        ok(f"spostato dal vecchio nome: {x}")
     if not a.cmd:
         menu(a)
     else:

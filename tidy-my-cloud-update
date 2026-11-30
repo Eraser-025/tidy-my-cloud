@@ -1,25 +1,25 @@
 #!/bin/sh
-# riordina-onedrive-update: installa o aggiorna Riordina OneDrive da GitHub
-# (Eraser-025/riordina-onedrive, repository privato: serve "gh auth login").
+# tidy-my-cloud-update: installa o aggiorna Tidy My Cloud da GitHub
+# (Eraser-025/tidy-my-cloud, repository privato: serve "gh auth login").
 #
-# Prima volta: scarica il repository in ~/.local/src/riordina-onedrive e lo installa
-# (comandi in ~/.local/bin e voce «Riordina OneDrive» nel menu; niente sudo).
+# Prima volta: scarica il repository in ~/.local/src/tidy-my-cloud e lo installa
+# (comandi in ~/.local/bin e voce «Tidy My Cloud» nel menu; niente sudo).
 # Volte successive: scarica solo i commit nuovi e reinstalla. Le sessioni e la chiave
-# Gemini (~/.local/share e ~/.config/riordina-onedrive) non vengono mai toccate.
+# Gemini (~/.local/share e ~/.config/tidy-my-cloud) non vengono mai toccate.
 #
-#   riordina-onedrive-update            aggiorna all'ultimo commit di main
-#   riordina-onedrive-update --force    reinstalla anche se non è cambiato nulla
+#   tidy-my-cloud-update            aggiorna all'ultimo commit di main
+#   tidy-my-cloud-update --force    reinstalla anche se non è cambiato nulla
 set -eu
 
-REPO="Eraser-025/riordina-onedrive"
-SRC="${RIORDINA_SRC:-$HOME/.local/src/riordina-onedrive}"
-STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/riordina-onedrive-installed-commit"
+REPO="Eraser-025/tidy-my-cloud"
+SRC="${TMC_SRC:-$HOME/.local/src/tidy-my-cloud}"
+STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/tidy-my-cloud-installed-commit"
 FORCE=0
 [ "${1:-}" = "--force" ] && FORCE=1
 
 say() { printf '\033[1;38;2;252;238;9m◢◤\033[0m \033[1;38;2;0;240;255m%s\033[0m\n' "$*"; }
 # titolone neon scelto nel composer (silenzioso se manca la grafica o non c'è un terminale)
-fx-title riordina 2>/dev/null || true
+fx-title tidymycloud 2>/dev/null || true
 
 # 1. scarica o aggiorna il codice
 if [ -d "$SRC/.git" ]; then
@@ -33,7 +33,7 @@ fi
 
 head=$(git -C "$SRC" rev-parse HEAD)
 installed=$(cat "$STAMP" 2>/dev/null || true)
-if [ "$installed" = "$head" ] && [ "$FORCE" = 0 ] && command -v riordina-onedrive >/dev/null 2>&1; then
+if [ "$installed" = "$head" ] && [ "$FORCE" = 0 ] && command -v tidy-my-cloud >/dev/null 2>&1; then
     say "Già aggiornato ($(cat "$SRC/VERSION")). Usa --force per reinstallare."
     exit 0
 fi
@@ -46,4 +46,4 @@ fi
 "$SRC/install.sh"
 mkdir -p "$(dirname "$STAMP")"
 echo "$head" > "$STAMP"
-say "Fatto: Riordina OneDrive $(cat "$SRC/VERSION"). Se la finestra era aperta, chiudila e riaprila."
+say "Fatto: Tidy My Cloud $(cat "$SRC/VERSION"). Se la finestra era aperta, chiudila e riaprila."

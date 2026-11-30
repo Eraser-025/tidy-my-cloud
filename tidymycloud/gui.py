@@ -1,4 +1,4 @@
-"""Finestra grafica di Riordina OneDrive (PyQt6), stile cyberpunk.
+"""Finestra grafica di Tidy My Cloud (PyQt6), stile cyberpunk.
 
 Ogni scelta viene scritta subito nella sessione (core.Sessione.salva, scrittura atomica):
 chiudere la finestra, un crash o uno spegnimento non fanno perdere nulla, e le risposte
@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QObject, QPointF, QProcess, QRectF,
+from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QSize, QObject, QPointF, QProcess, QRectF,
                           QSortFilterProxyModel, Qt, QThread, QTimer, QUrl, pyqtSignal)
 from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
                          QKeySequence, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
@@ -23,7 +23,9 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
                              QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu,
                              QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
                              QSpinBox, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView,
-                             QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+                             QSystemTrayIcon, QTabWidget, QToolButton, QTreeWidget, QTreeWidgetItem,
+                             QVBoxLayout, QWidget)
+from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
 from . import core, stile
 from .core import Errore, Sessione, dentro, human, nome, padre, parts
@@ -159,18 +161,24 @@ class Intestazione(QWidget):
         p.setPen(QPen(colore("#000000", 30), 1))
         for y in range(0, int(r.height()), 3):
             p.drawLine(0, y, 330, y)
-        f = QFont(stile.TITOLO, 21, QFont.Weight.Black)
-        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+        titolo = "TIDY MY CLOUD"
+        dim = 21
+        while dim > 12:
+            f = QFont(stile.TITOLO, dim, QFont.Weight.Black)
+            f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+            if QFontMetrics(f).horizontalAdvance(titolo) <= 268:
+                break
+            dim -= 1
         p.setFont(f)
         if self.glitch:
             p.setPen(colore(CYA, 200))
-            p.drawText(QRectF(22 + random.randint(-4, 4), 10, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
+            p.drawText(QRectF(22 + random.randint(-4, 4), 10, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
             p.setPen(colore(MAG, 200))
-            p.drawText(QRectF(18 + random.randint(-4, 4), 12, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
+            p.drawText(QRectF(18 + random.randint(-4, 4), 12, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
         p.setPen(QColor(BG))
-        p.drawText(QRectF(20, 11, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
-        f2 = QFont(stile.TITOLO, 10, QFont.Weight.Bold)
-        f2.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 5)
+        p.drawText(QRectF(20, 11, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
+        f2 = QFont(stile.TITOLO, 9, QFont.Weight.Bold)
+        f2.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 4)
         p.setFont(f2)
         p.drawText(QRectF(22, 48, 300, 20), Qt.AlignmentFlag.AlignLeft, "//ONEDRIVE  " + core.VERSIONE)
         # linea inferiore neon
@@ -484,7 +492,7 @@ def chiedi_conferma(parent, titolo, testo, parola=None):
 def messaggio(parent, testo, errore=False):
     box = QMessageBox(parent)
     box.setIcon(QMessageBox.Icon.Warning if errore else QMessageBox.Icon.Information)
-    box.setWindowTitle("Riordina OneDrive")
+    box.setWindowTitle("Tidy My Cloud")
     box.setText(testo)
     box.exec()
 
@@ -627,6 +635,59 @@ class DialogoDestinazione(QDialog):
         if self.dentro.isChecked():
             return {s: f"{base}/{nome(s)}" for s in self.sorgenti}
         return {self.sorgenti[0]: base}
+
+
+class DialogoOpzioni(QDialog):
+    def __init__(self, parent, tray_disponibile):
+        super().__init__(parent)
+        self.setWindowTitle("Opzioni")
+        self.resize(760, 560)
+        imp = core.impostazioni()
+        v = QVBoxLayout(self)
+        v.addWidget(sezione("Icona"))
+        griglia = QGridLayout()
+        self.gr = QButtonGroup(self)
+        for i, (nome_i, etich) in enumerate(core.icone_disponibili()):
+            b = QToolButton()
+            b.setCheckable(True)
+            b.setIcon(QIcon(str(core.file_icona(nome_i))))
+            b.setIconSize(QSize(64, 64))
+            b.setText(f"{nome_i.split('-')[0]} · {etich}")
+            b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
+            b.setMinimumSize(128, 104)
+            b.setStyleSheet(f"QToolButton {{ background:{PANEL}; border:1px solid {BORDO}; color:{TXT}; "
+                            f"font-weight:600; padding:6px; }} QToolButton:hover {{ border-color:{CYA}; }} "
+                            f"QToolButton:checked {{ border:2px solid {YEL}; background:rgba(252,238,9,0.10); "
+                            f"color:{YEL}; }}")
+            b.setProperty("nome_icona", nome_i)
+            b.setChecked(nome_i == imp["icona"])
+            self.gr.addButton(b)
+            griglia.addWidget(b, i // 5, i % 5)
+        v.addLayout(griglia)
+        v.addWidget(sezione("Comportamento"))
+        self.cb_tray = QCheckBox("Quando premo la X, mandala nella tray invece di chiuderla "
+                                 "(le operazioni in corso continuano)")
+        self.cb_tray.setChecked(imp["chiudi_in_tray"] and tray_disponibile)
+        self.cb_tray.setEnabled(tray_disponibile)
+        v.addWidget(self.cb_tray)
+        self.cb_avvio = QCheckBox("Avvia all'accesso al sistema (parte nascosta nella tray)")
+        self.cb_avvio.setChecked(core.avvio_automatico_attivo())
+        v.addWidget(self.cb_avvio)
+        if not tray_disponibile:
+            v.addWidget(etichetta("La tray di sistema non è disponibile in questa sessione.", "avviso"))
+        v.addWidget(etichetta("Per uscire davvero: menu della tray → Esci (oppure Ctrl+Q).", "nota"))
+        v.addStretch(1)
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("Salva", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        v.addWidget(bb)
+
+    def valori(self):
+        b = self.gr.checkedButton()
+        return {"icona": b.property("nome_icona") if b else core.ICONA_PREDEFINITA,
+                "chiudi_in_tray": self.cb_tray.isChecked()}, self.cb_avvio.isChecked()
 
 
 # ====================================================================== pagine
@@ -2107,7 +2168,7 @@ class PaginaEsegui(Pagina):
 class Finestra(QMainWindow):
     def __init__(self, nome_sessione=None):
         super().__init__()
-        self.setWindowTitle("Riordina OneDrive")
+        self.setWindowTitle("Tidy My Cloud")
         self.resize(1360, 860)
         self.sess = None
         self.analisi = None
@@ -2134,7 +2195,16 @@ class Finestra(QMainWindow):
         self.nav.setMouseTracking(True)
         self.nav.setStyleSheet(f"QListWidget {{ background: rgba(13,16,25,0.92); border: none; "
                                f"border-right: 1px solid {BORDO}; padding-top: 10px; }}")
-        corpo.addWidget(self.nav)
+        lato = QWidget()
+        lato.setFixedWidth(236)
+        lato.setStyleSheet(f"background: rgba(13,16,25,0.92); border-right: 1px solid {BORDO};")
+        vl = QVBoxLayout(lato)
+        vl.setContentsMargins(0, 0, 0, 10)
+        vl.addWidget(self.nav, 1)
+        self.b_opzioni = bottone("⚙ Opzioni", None, self.opzioni, "Icona, tray, avvio con il sistema")
+        self.b_opzioni.setStyleSheet("margin: 0 12px;")
+        vl.addWidget(self.b_opzioni)
+        corpo.addWidget(lato)
         self.stack = QStackedWidget()
         corpo.addWidget(self.stack, 1)
         self.pagine = [PaginaScansione(self), PaginaAnalisi(self), PaginaIA(self), PaginaDoppioni(self),
@@ -2161,6 +2231,25 @@ class Finestra(QMainWindow):
             a.triggered.connect(lambda _=False, i=i: self.nav.setCurrentRow(i))
             self.addAction(a)
 
+        self._esci = False
+        self._avvisato_tray = False
+        self.tray = None
+        if QSystemTrayIcon.isSystemTrayAvailable():
+            self.tray = QSystemTrayIcon(icona(), self)
+            self.tray.setToolTip("Tidy My Cloud")
+            m = QMenu(self)
+            m.addAction("Mostra / nascondi", self.mostra_nascondi)
+            m.addAction("Opzioni…", self.opzioni)
+            m.addSeparator()
+            m.addAction("Esci", self.esci)
+            self.tray.setContextMenu(m)
+            self.tray.activated.connect(
+                lambda r: self.mostra_nascondi() if r == QSystemTrayIcon.ActivationReason.Trigger else None)
+            self.tray.show()
+        esci_a = QAction(self)
+        esci_a.setShortcut(QKeySequence("Ctrl+Q"))
+        esci_a.triggered.connect(self.esci)
+        self.addAction(esci_a)
         self._carica_geometria()
         QTimer.singleShot(50, lambda: self._avvio(nome_sessione))
 
@@ -2269,6 +2358,40 @@ class Finestra(QMainWindow):
             it.setData(Qt.ItemDataRole.UserRole + 1, t)
             it.setData(Qt.ItemDataRole.UserRole + 2, c)
 
+    # --- tray e opzioni
+    def mostra(self):
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def mostra_nascondi(self):
+        if self.isVisible() and not self.isMinimized():
+            self.hide()
+        else:
+            self.mostra()
+
+    def esci(self):
+        self._esci = True
+        if self.close():
+            QApplication.quit()
+        else:
+            self._esci = False
+
+    def opzioni(self):
+        d = DialogoOpzioni(self, self.tray is not None)
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return
+        imp, avvio = d.valori()
+        core.salva_impostazioni(imp)
+        core.imposta_avvio_automatico(avvio)
+        core.installa_icona_menu(imp["icona"])
+        ic = icona()
+        QApplication.instance().setWindowIcon(ic)
+        self.setWindowIcon(ic)
+        if self.tray:
+            self.tray.setIcon(ic)
+        self.notifica(f"opzioni salvate · icona {imp['icona']} · avvio automatico {'sì' if avvio else 'no'}")
+
     def voci_cartelle(self, cartelle):
         cartelle = [c for c in cartelle if c]
         if not cartelle:
@@ -2362,6 +2485,14 @@ class Finestra(QMainWindow):
             self.restoreGeometry(bytes.fromhex(g))
 
     def closeEvent(self, e):
+        if not self._esci and self.tray and core.impostazioni()["chiudi_in_tray"]:
+            e.ignore()
+            self.hide()
+            if not self._avvisato_tray:
+                self.tray.showMessage("Tidy My Cloud", "Continua nella tray: clic sull'icona per riaprire, "
+                                      "tasto destro → Esci per chiudere.", icona(), 4000)
+                self._avvisato_tray = True
+            return
         if self._occupato and not chiedi_conferma(
                 self, "Operazione in corso", "C'è un'operazione in corso. Chiudendo si interrompe; le scelte sono "
                 "già salvate e un'esecuzione si potrà riprendere. Chiudere?"):
@@ -2384,37 +2515,47 @@ class Finestra(QMainWindow):
                                                       "pagina": self.nav.currentRow(), "colonne": colonne}))
         except OSError:
             pass
+        if self.tray:
+            self.tray.hide()
         e.accept()
+        QApplication.quit()
 
 
 def icona():
-    svg = Path(__file__).resolve().parent / "icona.svg"
-    if svg.exists():
-        ic = QIcon(str(svg))
-        if not ic.isNull():
-            return ic
+    f = core.file_icona()
+    ic = QIcon(str(f))
+    if not ic.isNull():
+        return ic
     pm = QPixmap(64, 64)
-    pm.fill(Qt.GlobalColor.transparent)
-    p = QPainter(pm)
-    p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.setBrush(QColor(YEL))
-    p.setPen(Qt.PenStyle.NoPen)
-    p.drawPolygon(angolo_tagliato(QRectF(4, 4, 56, 56), 14))
-    p.setPen(QColor(BG))
-    p.setFont(QFont(stile.TITOLO, 26, QFont.Weight.Black))
-    p.drawText(QRectF(4, 4, 56, 56), Qt.AlignmentFlag.AlignCenter, "R")
-    p.end()
+    pm.fill(QColor(YEL))
     return QIcon(pm)
 
 
-def main(nome_sessione=None):
+def main(nome_sessione=None, tray=False):
+    core.migra_dal_vecchio_nome()
     app = QApplication.instance() or QApplication(sys.argv[:1])
-    app.setApplicationName("riordina-onedrive")
-    app.setDesktopFileName("riordina-onedrive")
+    app.setApplicationName("tidy-my-cloud")
+    app.setDesktopFileName("tidy-my-cloud")
+    # una sola finestra: se è già aperta (anche nascosta nella tray) la si mostra e basta
+    nome_server = f"tidy-my-cloud-{os.getuid()}"
+    sock = QLocalSocket()
+    sock.connectToServer(nome_server)
+    if sock.waitForConnected(300):
+        sock.write(b"mostra")
+        sock.flush()
+        sock.waitForBytesWritten(300)
+        return 0
+    QLocalServer.removeServer(nome_server)
+    server = QLocalServer()
+    server.listen(nome_server)
     app.setStyle("Fusion")
     stile.carica_caratteri()
     app.setStyleSheet(stile.foglio())
     app.setWindowIcon(icona())
     w = Finestra(nome_sessione)
-    w.show()
+    server.newConnection.connect(lambda: (server.nextPendingConnection(), w.mostra()))
+    if w.tray:
+        app.setQuitOnLastWindowClosed(False)
+    if not (tray and w.tray):
+        w.show()
     return app.exec()

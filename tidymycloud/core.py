@@ -1,4 +1,4 @@
-"""Motore di Riordina OneDrive: sessioni, analisi, IA, piano, operazioni.
+"""Motore di Tidy My Cloud: sessioni, analisi, IA, piano, operazioni.
 
 Usato sia dal terminale (cli.py) sia dalla finestra (gui.py). Solo libreria standard.
 
@@ -31,12 +31,30 @@ except OSError:
 
 _XDG_DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 _XDG_CONF = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-DATI = Path(os.environ.get("RIORDINA_DATI") or _XDG_DATA / "riordina-onedrive")
-CONF = Path(os.environ.get("RIORDINA_CONF") or _XDG_CONF / "riordina-onedrive")
+DATI = Path(os.environ.get("TMC_DATI") or _XDG_DATA / "tidy-my-cloud")
+CONF = Path(os.environ.get("TMC_CONF") or _XDG_CONF / "tidy-my-cloud")
 SESSIONI = DATI / "sessioni"
+# nome precedente del programma (fino alla 0.3.0): i dati si spostano da soli alla prima apertura
+_VECCHIO = "riordina-onedrive"
+
+
+def migra_dal_vecchio_nome():
+    """Sposta sessioni, impostazioni e avvio automatico da 'riordina-onedrive' a 'tidy-my-cloud'."""
+    fatto = []
+    for var, base, nuovo in (("TMC_DATI", _XDG_DATA, DATI), ("TMC_CONF", _XDG_CONF, CONF)):
+        vecchio = base / _VECCHIO
+        if not os.environ.get(var) and vecchio.is_dir() and not nuovo.exists():
+            vecchio.rename(nuovo)
+            fatto.append(f"{vecchio} → {nuovo}")
+    v_auto = _XDG_CONF / "autostart" / f"{_VECCHIO}.desktop"
+    if v_auto.exists():
+        v_auto.unlink()
+        imposta_avvio_automatico(True)
+        fatto.append("avvio automatico")
+    return fatto
 CHIAVE_GEMINI = CONF / "gemini.key"
 ULTIMA = CONF / "ultima_sessione"
-MODELLO_GEMINI = os.environ.get("RIORDINA_GEMINI_MODEL", "gemini-2.5-flash")
+MODELLO_GEMINI = os.environ.get("TMC_GEMINI_MODEL", "gemini-2.5-flash")
 
 PREF_HASH = ["quickxor", "sha1", "md5", "sha256", "crc32", "dropbox", "whirlpool"]
 
@@ -976,7 +994,7 @@ def script_annulla(sess, ops, pl):
         r = regola_per(nome_reale, idx)
         if r:
             per_regola[r["da"]].append(nome_reale[len(r["da"]) + 1:])
-    righe = ["#!/bin/sh", "# Annulla gli spostamenti fatti da Riordina OneDrive: ogni file torna dov'era.",
+    righe = ["#!/bin/sh", "# Annulla gli spostamenti fatti da Tidy My Cloud: ogni file torna dov'era.",
              "# I file eliminati si recuperano dal cestino di OneDrive, non da qui.", "set -e",
              'cd "$(dirname "$0")"']
     fatti_spost = any(op["id"].startswith("sposta") for op in ops)
@@ -1105,3 +1123,72 @@ def elimina_subito(sess, percorsi):
     sess.registra_eliminazione(percorsi, "eliminati")
     sess.togli_dall_inventario(percorsi)
     return uscita
+
+
+# ================================================================ impostazioni dell'app (finestra)
+
+IMPOSTAZIONI = CONF / "impostazioni.json"
+ICONE_DIR = Path(__file__).resolve().parent / "icone"
+ICONA_PREDEFINITA = "3-glitch"
+NOME_APP = "tidy-my-cloud"
+AUTOSTART = _XDG_CONF / "autostart" / f"{NOME_APP}.desktop"
+ICONA_MENU = _XDG_DATA / "icons/hicolor/scalable/apps" / f"{NOME_APP}.svg"
+
+
+def icone_disponibili():
+    """Varianti dell'icona: [(nome file senza .svg, etichetta)], in ordine."""
+    out = []
+    for f in ICONE_DIR.glob("*.svg"):
+        n, _, etichetta = f.stem.partition("-")
+        out.append((int(n) if n.isdigit() else 99, f.stem, etichetta.replace("-", " ").capitalize()))
+    return [(s, e) for _, s, e in sorted(out)]
+
+
+def impostazioni():
+    d = {"icona": ICONA_PREDEFINITA, "chiudi_in_tray": True}
+    try:
+        d.update(json.loads(IMPOSTAZIONI.read_text()))
+    except (OSError, json.JSONDecodeError):
+        pass
+    if not (ICONE_DIR / f"{d['icona']}.svg").exists():
+        d["icona"] = ICONA_PREDEFINITA
+    return d
+
+
+def salva_impostazioni(d):
+    scrivi_atomico(IMPOSTAZIONI, json.dumps(d, ensure_ascii=False, indent=1))
+    # copia semplice per install.sh (che è in sh e non legge JSON)
+    scrivi_atomico(CONF / "icona", d["icona"] + "\n")
+
+
+def file_icona(nome=None):
+    return ICONE_DIR / f"{nome or impostazioni()['icona']}.svg"
+
+
+def installa_icona_menu(nome):
+    """Aggiorna l'icona della voce di menu (stessa variante scelta nell'app)."""
+    try:
+        ICONA_MENU.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file_icona(nome), ICONA_MENU)
+    except OSError:
+        pass
+
+
+def avvio_automatico_attivo():
+    return AUTOSTART.exists()
+
+
+def imposta_avvio_automatico(attivo):
+    """Avvio all'accesso: parte nascosta nella tray. Percorso con $HOME: vale su ogni PC (restore)."""
+    if not attivo:
+        AUTOSTART.unlink(missing_ok=True)
+        return
+    scrivi_atomico(AUTOSTART, f"""[Desktop Entry]
+Type=Application
+Name=Tidy My Cloud
+Comment=Avvio nascosto nella tray
+Exec=sh -c 'exec "$HOME/.local/bin/{NOME_APP}-gui" --tray'
+Icon={NOME_APP}
+Terminal=false
+X-GNOME-Autostart-enabled=true
+""")
