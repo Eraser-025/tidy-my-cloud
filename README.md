@@ -35,14 +35,14 @@ utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggi
 `winget install GitHub.cli`, poi `gh auth login`).
 
 - **Cartelle del PC**: funzionano subito, senza rclone.
-- **OneDrive del client di Windows**: due modi, entrambi senza scaricare nulla per sbaglio.
-  1. *Cloud OneDrive con rclone* (consigliato per il confronto completo): le impronte dei file le dà
-     OneDrive, niente viene scaricato; le modifiche fatte sul cloud arrivano poi al PC col client.
-     Serve rclone (`winget install Rclone.Rclone`, poi `rclone config` per collegare OneDrive).
-  2. *Cartella OneDrive del PC* (pulsante ☁ nella nuova sessione): i file «solo online» (File su
-     richiesta) vengono riconosciuti dagli attributi di Windows e **non vengono mai aperti**, quindi non
-     si scaricano; restano fuori dal confronto dei doppioni (la scansione dice quanti sono). Spostamenti
-     e cestino sono rinomine sullo stesso disco e Cestino di Windows: il client OneDrive li riporta sul cloud.
+- **OneDrive**: come su Linux, una sessione sola e una lista unica. Nella nuova sessione premi
+  **☁ <il tuo OneDrive>** (o **＋ Collega OneDrive…** la prima volta: se manca, rclone viene installato
+  con winget e si apre il login Microsoft nel browser). Tidy My Cloud legge dal cloud nomi e impronte
+  di **tutti** i file, senza scaricare nulla; spostamenti ed eliminazioni si fanno sul cloud e il client
+  OneDrive li riporta sul PC da solo. «Apri percorso» apre il file nella cartella OneDrive del PC.
+- Se invece scegli la cartella `C:\Users\…\OneDrive` come cartella del PC, i file «solo online» non
+  vengono mai aperti (non si scaricano) e restano fuori dal confronto: per questo per OneDrive conviene
+  il pulsante ☁.
 
 ## Le 7 schermate
 

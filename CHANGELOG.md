@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.3 — 2026-11-30
+- **OneDrive come su Linux, anche su Windows**: nella nuova sessione un pulsante ☁ per ogni OneDrive
+  collegato a rclone: una sola scansione dal cloud, una lista unica di doppioni, niente download.
+  **＋ Collega OneDrive…** installa rclone con winget se manca (Windows) e apre il login Microsoft nel
+  browser; il drive si sceglie da solo (quelli «b!…» per ultimi, come in Cloud-sync). Tolto il pulsante
+  della cartella OneDrive locale, che creava confusione.
+
 ## 0.8.2 — 2026-11-30
 - Prima Release con l'installatore per Windows (0.8.0 e 0.8.1 non pubblicate: due test del motore
   davano per scontato Linux o un disco lento). Su Windows il campo «Cloud o cartella» suggerisce `C:\Users\…`.
