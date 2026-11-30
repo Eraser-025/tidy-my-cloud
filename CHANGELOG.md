@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 — 2026-11-30
+- Pulsante ⚙ Opzioni: il bordo destro non è più coperto dalla linea che separa la barra laterale
+  (lo stile della barra passava anche al pulsante).
+
 ## 0.5.0 — 2026-11-30
 - **Tutti i cloud di rclone**: nella nuova sessione compare l'elenco dei cloud già collegati, col nome
   di rclone (lo stesso di Cloud-sync), il tipo di servizio e l'icona scelta in Cloud-sync; pulsante
