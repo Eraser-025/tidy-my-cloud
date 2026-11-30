@@ -2,7 +2,8 @@
 
 *(prima si chiamava «Riordina OneDrive»: dalla 0.4.0 i dati si spostano da soli.)*
 
-Elimina i doppioni e riorganizza le cartelle di OneDrive, o di qualunque remote rclone.
+Elimina i doppioni e riorganizza le cartelle di OneDrive, di qualunque cloud collegato a rclone
+(gli stessi che usa Cloud-sync) o di una **cartella del PC**.
 Il lavoro pesante si fa **in locale**. L'IA viene interpellata **una sola volta** e riceve solo
 un riepilogo delle cartelle, mai l'elenco dei file. Ogni scelta resta salvata nella **sessione**.
 
@@ -19,7 +20,7 @@ gh repo clone Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
 
 `install.sh` lavora solo a livello utente, senza sudo: mette `tidy-my-cloud`, `tidy-my-cloud-gui` e
 `tidy-my-cloud-update` in `~/.local/bin` e aggiunge la voce «Tidy My Cloud» nel menu.
-Servono `rclone` e, per la finestra, `python-pyqt6`.
+Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serve `gio` (glib2, quasi sempre già presente).
 
 - **Aggiornare:** `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
 - **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
@@ -29,13 +30,13 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 
 | | | |
 |---|---|---|
-| 01 | **Scansione** | `rclone lsjson` con gli hash: sola lettura, non scarica nulla. Mostra anche la quota del cloud |
+| 01 | **Scansione** | `rclone lsjson` con gli hash: sola lettura, non scarica nulla. Mostra anche la quota del cloud. Su una cartella del PC legge solo i file con dimensione uguale a un altro |
 | 02 | **Analisi** | doppioni, omonimi, spazzatura e albero delle cartelle con l'indizio del dispositivo (Nexus, Dell…) |
 | 03 | **IA** | istruzioni modificabili e una sola richiesta: *Copia richiesta per l'IA* (gratis, da incollare in claude.ai o Gemini), *Gemini API* (chiave salvata con permessi 600) oppure *Claude Code* (Haiku) |
-| 04 | **Doppioni** | gruppi (spunti le copie da tenere), cartelle gemelle (una scelta per due cartelle intere), omonimi, spazzatura |
+| 04 | **Doppioni** | gruppi (spunti le copie da tenere), cartelle gemelle (una scelta per due cartelle intere), omonimi, spazzatura. Campo *Percorso*: solo i doppioni di una cartella, con *Tieni le copie QUI / FUORI* |
 | 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
 | 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |
-| — | **Altro** | tasto destro su file e cartelle: elimina subito dal cloud, riscansiona la cartella, copia il percorso. Colonne allargabili col mouse |
+| — | **Altro** | tasto destro su file e cartelle: elimina subito (nel cestino), vedi i doppioni della cartella, riscansiona, copia il percorso. Colonne allargabili col mouse |
 | ⚙ | **Opzioni** | icona (10 varianti), «la X manda nella tray», «avvia all'accesso al sistema» (nascosta nella tray). Uscire davvero: tray → Esci o Ctrl+Q |
 | 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
 
@@ -50,7 +51,8 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 
 - Niente parte senza una prova (dry-run) e una conferma: per l'esecuzione reale bisogna scrivere `SI`.
 - I conflitti di nome bloccano l'esecuzione finché non li risolvi. File **identici** che finiscono nello stesso posto vengono uniti da soli.
-- Su OneDrive i file eliminati vanno nel **cestino**. Lo spazio si libera solo dopo averlo svuotato, quindi controlla prima il risultato.
+- Su OneDrive (e sui cloud che lo hanno) i file eliminati vanno nel **cestino**. Lo spazio si libera solo dopo averlo svuotato, quindi controlla prima il risultato.
+- Su una cartella del PC vanno nel **cestino del sistema** (`gio trash`); se la cartella non ha un cestino (es. `/tmp`) l'operazione si ferma senza cancellare nulla.
 - `annulla_spostamenti.sh`, nella cartella della sessione, rimette **ogni file** dov'era, anche quelli delle cartelle unite.
 - Dopo un'esecuzione serve una nuova scansione prima di un nuovo piano. Se l'inventario ha più di 3 giorni compare un avviso.
 - I doppioni sono file con lo stesso hash **e** la stessa dimensione. Foto ricompresse o con contenuto diverso non vengono considerate doppioni.
@@ -59,9 +61,11 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 
 ```fish
 tidy-my-cloud                        # menu interattivo
+tidy-my-cloud cloud                  # cloud collegati in rclone
 tidy-my-cloud nuova pulizia OneDrive:
+tidy-my-cloud nuova pulizia-doc ~/Documenti     # cartella del PC
 tidy-my-cloud scansiona [--cartella "Foto/2014"]   # solo alcune cartelle
-tidy-my-cloud elimina "Copia/IMG_1.jpg"          # subito, nel cestino di OneDrive
+tidy-my-cloud elimina "Copia/IMG_1.jpg"          # subito, nel cestino (cloud o PC)
 tidy-my-cloud analizza [--profondita 4]
 tidy-my-cloud ia --provider manuale  # copia negli appunti (wl-copy/xclip se presenti)
 tidy-my-cloud importa risposta.txt   # oppure: importa -   e incolla

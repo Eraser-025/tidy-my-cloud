@@ -19,7 +19,7 @@ from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QSize, Q
 from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
                          QKeySequence, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
-                             QCompleter, QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout,
+                             QCompleter, QDialog, QDialogButtonBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
                              QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu,
                              QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
                              QSpinBox, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView,
@@ -126,6 +126,7 @@ class Intestazione(QWidget):
         self.setFixedHeight(78)
         self.sessione = "—"
         self.remote = ""
+        self.tipo = "CLOUD"
         self.salvato = ""
         self.acceso = True
         self.glitch = 0
@@ -180,7 +181,7 @@ class Intestazione(QWidget):
         f2 = QFont(stile.TITOLO, 9, QFont.Weight.Bold)
         f2.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 4)
         p.setFont(f2)
-        p.drawText(QRectF(22, 48, 300, 20), Qt.AlignmentFlag.AlignLeft, "//ONEDRIVE  " + core.VERSIONE)
+        p.drawText(QRectF(22, 48, 300, 20), Qt.AlignmentFlag.AlignLeft, f"//{self.tipo}  " + core.VERSIONE)
         # linea inferiore neon
         p.setPen(QPen(colore(CYA, 160), 2))
         p.drawLine(QPointF(300, r.height() - 1), QPointF(r.width(), r.height() - 1))
@@ -515,23 +516,101 @@ class DialogoSessioni(QDialog):
         v.addWidget(self.tab, 1)
         v.addWidget(sezione("Nuova sessione"))
         self.nome = QLineEdit(time.strftime("pulizia-%Y-%m-%d"))
+        self._nome_auto = True
+        self.nome.textEdited.connect(lambda *_: setattr(self, "_nome_auto", False))
         self.remote = QComboBox()
         self.remote.setEditable(True)
-        self.remote.addItems(core.remote_disponibili())
+        self.remote.setMinimumContentsLength(28)
+        self.remote.lineEdit().setPlaceholderText("cloud di rclone (es. OneDrive:) o cartella del PC (/home/…)")
+        self.remoti = core.elenco_remote()
+        for r in self.remoti:
+            ic = QIcon(r["icona"]) if r["icona"] else QIcon()
+            self.remote.addItem(ic, r["etichetta"], r["remote"])
+            self.remote.setItemData(self.remote.count() - 1,
+                                    f"rclone: {r['remote']} ({r['tipo']})" +
+                                    (f"\nradice in Cloud-sync: {r['radice']}" if r["radice"] else ""),
+                                    Qt.ItemDataRole.ToolTipRole)
+        if not self.remoti:
+            self.remote.setCurrentText("")
+        self.remote.currentIndexChanged.connect(self._sorgente_cambiata)
+        self.b_locale = bottone("📁 Cartella del PC…", None, self._scegli_locale,
+                                "Lavora su una cartella del computer invece che su un cloud")
         self.sotto = QLineEdit()
-        self.sotto.setPlaceholderText("sottocartella (vuoto = tutto il remote)")
+        self.sotto.setPlaceholderText("sottocartella (vuoto = tutto)")
+        self.b_sfoglia = bottone("Sfoglia…", None, self._sfoglia, "Scegli la sottocartella navigando")
+        self.b_radice = bottone("", "magenta", self._usa_radice)
+        self.b_radice.setStyleSheet("text-transform:none; letter-spacing:0;")
+        self.b_radice.hide()
         g = QGridLayout()
         g.addWidget(etichetta("Nome"), 0, 0)
-        g.addWidget(self.nome, 0, 1)
-        g.addWidget(etichetta("Remote"), 1, 0)
+        g.addWidget(self.nome, 0, 1, 1, 2)
+        g.addWidget(etichetta("Cloud o cartella"), 1, 0)
         g.addWidget(self.remote, 1, 1)
-        g.addWidget(etichetta("Cartella"), 2, 0)
+        g.addWidget(self.b_locale, 1, 2)
+        g.addWidget(etichetta("Sottocartella"), 2, 0)
         g.addWidget(self.sotto, 2, 1)
+        g.addWidget(self.b_sfoglia, 2, 2)
+        g.addWidget(self.b_radice, 3, 1, 1, 2, Qt.AlignmentFlag.AlignLeft)
+        g.setColumnStretch(1, 1)
         v.addLayout(g)
+        v.addWidget(etichetta("I cloud sono quelli già collegati in rclone (gli stessi nomi di Cloud-sync). "
+                              "Con una cartella del PC i file eliminati vanno nel cestino del sistema.",
+                              "nota", True))
         v.addLayout(riga(bottone("Crea", "primario", self.crea), bottone("Apri selezionata", None, self.apri),
                          None, bottone("Elimina selezionata", "pericolo", self.elimina),
                          bottone("Chiudi", None, self.reject), stretch_fine=False))
         self.ricarica()
+        self._sorgente_cambiata()
+
+    def _sorgente(self):
+        """Il remote (o la cartella) scelto: dalla lista o scritto a mano."""
+        i = self.remote.currentIndex()
+        testo = self.remote.currentText().strip()
+        if i >= 0 and self.remote.itemText(i) == testo and self.remote.itemData(i):
+            return self.remote.itemData(i)
+        r = next((x for x in self.remoti if testo in (x["nome"], x["etichetta"])), None)
+        return r["remote"] if r else testo
+
+    def _info_remote(self):
+        src = self._sorgente()
+        return next((x for x in self.remoti if x["remote"] == src), None)
+
+    def _sorgente_cambiata(self, *_):
+        r = self._info_remote()
+        if r and r["radice"]:
+            self.b_radice.setText(f"Usa la radice di Cloud-sync: {r['radice']}")
+            self.b_radice.show()
+        else:
+            self.b_radice.hide()
+        if self._nome_auto:
+            src = self._sorgente()
+            base = r["nome"] if r else (Path(src).name if src else "pulizia")
+            self.nome.setText(Sessione.nome_valido(f"{base or 'pulizia'}-{time.strftime('%Y-%m-%d')}"))
+
+    def _usa_radice(self):
+        r = self._info_remote()
+        if r:
+            self.sotto.setText(r["radice"])
+
+    def _scegli_locale(self):
+        d = QFileDialog.getExistingDirectory(self, "Cartella del PC da riordinare", str(Path.home()))
+        if not d:
+            return
+        i = self.remote.findData(d)
+        if i < 0:
+            self.remote.addItem(QIcon.fromTheme("folder"), d, d)
+            i = self.remote.count() - 1
+        self.remote.setCurrentIndex(i)
+        self.sotto.clear()
+        self._sorgente_cambiata()
+
+    def _sfoglia(self):
+        src = self._sorgente()
+        if not src:
+            return messaggio(self, "Scegli prima un cloud o una cartella del PC.", True)
+        d = DialogoSfoglia(self, src, self.sotto.text())
+        if d.exec() == QDialog.DialogCode.Accepted:
+            self.sotto.setText(d.percorso)
 
     def ricarica(self):
         el = Sessione.elenco()
@@ -547,9 +626,13 @@ class DialogoSessioni(QDialog):
             self.accept()
 
     def crea(self):
-        rem = self.remote.currentText().strip()
+        rem = self._sorgente()
         if not rem:
-            return messaggio(self, "Scegli un remote rclone (es. OneDrive:) o una cartella locale.", True)
+            return messaggio(self, "Scegli un cloud di rclone (es. OneDrive:) o una cartella del PC.", True)
+        if not core.e_locale(rem) and not any(rem.split(":", 1)[0] + ":" == x["remote"] for x in self.remoti):
+            if not chiedi_conferma(self, "Cloud sconosciuto", f"«{rem.split(':', 1)[0]}:» non è tra i cloud "
+                                   "configurati in rclone. Creo comunque la sessione?"):
+                return
         sub = "/".join(parts(self.sotto.text()))
         if sub:
             rem = core.rpath(rem, sub)
@@ -566,6 +649,83 @@ class DialogoSessioni(QDialog):
                                  "Il cloud non viene toccato.", "ELIMINA"):
             shutil.rmtree(core.SESSIONI / n, ignore_errors=True)
             self.ricarica()
+
+
+class DialogoCartelle(QDialog):
+    """Sceglie una o più cartelle dell'inventario (con filtro)."""
+
+    def __init__(self, parent, tutte, titolo):
+        super().__init__(parent)
+        self.setWindowTitle(titolo)
+        self.resize(760, 560)
+        self.scelte = []
+        v = QVBoxLayout(self)
+        filtro = QLineEdit()
+        filtro.setPlaceholderText("filtra…")
+        self.lista = QListWidget()
+        self.lista.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+
+        def riempi():
+            q = filtro.text().lower()
+            self.lista.clear()
+            self.lista.addItems([c for c in tutte if q in c.lower()][:3000])
+        filtro.textChanged.connect(riempi)
+        riempi()
+        self.lista.itemDoubleClicked.connect(lambda *_: self.accept())
+        v.addWidget(etichetta("Seleziona una o più cartelle (Ctrl/Shift per più di una):", "nota"))
+        v.addWidget(filtro)
+        v.addWidget(self.lista, 1)
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("Usa queste", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        v.addWidget(bb)
+
+    def accept(self):
+        self.scelte = [i.text() for i in self.lista.selectedItems()]
+        super().accept()
+
+
+class DialogoSfoglia(QDialog):
+    """Naviga le cartelle di un cloud (rclone lsf) o del PC per scegliere una sottocartella."""
+
+    def __init__(self, parent, sorgente, iniziale=""):
+        super().__init__(parent)
+        self.setWindowTitle("Scegli la cartella")
+        self.resize(620, 520)
+        self.sorgente = sorgente
+        self.percorso = "/".join(parts(iniziale))
+        v = QVBoxLayout(self)
+        self.dove = etichetta("", "grande", True)
+        v.addWidget(self.dove)
+        self.lista = QListWidget()
+        self.lista.itemDoubleClicked.connect(lambda it: self._vai(core.rpath(self.percorso, it.text())
+                                                                  if self.percorso else it.text()))
+        v.addWidget(etichetta("Doppio clic per entrare in una cartella.", "nota"))
+        v.addWidget(self.lista, 1)
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("⬆ Su", None, lambda: self._vai(padre(self.percorso))),
+                     QDialogButtonBox.ButtonRole.ActionRole)
+        bb.addButton(bottone("Usa questa cartella", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        v.addWidget(bb)
+        QTimer.singleShot(0, lambda: self._vai(self.percorso))
+
+    def _vai(self, p):
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            el = core.cartelle_remote(core.rpath(self.sorgente, p) if p else self.sorgente)
+        except Errore as e:
+            QApplication.restoreOverrideCursor()
+            return messaggio(self, str(e), True)
+        QApplication.restoreOverrideCursor()
+        self.percorso = p
+        self.dove.setText(f"{self.sorgente}  /  {p or '(radice)'}")
+        self.lista.clear()
+        self.lista.addItems(el)
 
 
 class DialogoDestinazione(QDialog):
@@ -694,9 +854,11 @@ class DialogoOpzioni(QDialog):
 
 class Pagina(QWidget):
     titolo = ""
+    in_cache = False    # True: si ricostruisce solo se analisi o scelte sono cambiate (pagine pesanti)
 
     def __init__(self, win):
         super().__init__()
+        self._gen = None
         self.win = win
         self.v = QVBoxLayout(self)
         self.v.setContentsMargins(22, 16, 22, 16)
@@ -719,11 +881,10 @@ class PaginaScansione(Pagina):
         self.info_sess = etichetta("", wrap=True)
         self.v.addWidget(pannello(riga(self.info_sess, None, bottone("Sessioni…", None, win.dialogo_sessioni),
                                        stretch_fine=False)))
-        self.v.addWidget(sezione("Inventario del cloud"))
-        self.v.addWidget(etichetta(
-            "rclone elenca tutti i file con il loro hash, <b>senza scaricarli</b> e senza modificare nulla. "
-            "Su centinaia di GB può volerci parecchio: puoi lasciarlo andare e chiudere la finestra solo alla fine.",
-            "nota", True))
+        self.tit_inv = sezione("Inventario del cloud")
+        self.v.addWidget(self.tit_inv)
+        self.nota_inv = etichetta("", "nota", True)
+        self.v.addWidget(self.nota_inv)
         self.cards = QHBoxLayout()
         self.c_file, self.c_spazio, self.c_quota, self.c_eta = (Card("File"), Card("Spazio", YEL),
                                                                 Card("Quota cloud", MAG), Card("Inventario"))
@@ -736,7 +897,10 @@ class PaginaScansione(Pagina):
         self.b_recupera = bottone("⇪ Usa la scansione completata", "magenta", self.recupera,
                                   "rclone ha finito ma ha segnalato cartelle illeggibili: usa comunque i risultati")
         self.b_recupera.hide()
-        self.v.addLayout(riga(self.b_avvia, self.b_ferma, self.b_recupera))
+        self.b_hash = bottone("▶ Completa il confronto dei file", "magenta", lambda: self._hash_locali(None),
+                              "Il confronto dei file era stato fermato: riprendilo da dove era arrivato")
+        self.b_hash.hide()
+        self.v.addLayout(riga(self.b_avvia, self.b_ferma, self.b_recupera, self.b_hash))
         self.avvisi = etichetta("", "avviso", True)
         self.avvisi.hide()
         self.v.addWidget(self.avvisi)
@@ -753,7 +917,7 @@ class PaginaScansione(Pagina):
         self.v.addWidget(self.errori)
         self.v.addWidget(sezione("Aggiorna solo alcune cartelle"))
         self.v.addWidget(etichetta(
-            "Hai cambiato qualcosa a mano sul cloud? Riscansiona solo quelle cartelle: il loro contenuto "
+            "Hai cambiato qualcosa a mano? Riscansiona solo quelle cartelle: il loro contenuto "
             "nell'inventario viene sostituito, il resto e le tue scelte restano. Anche col tasto destro "
             "sulle cartelle in ANALISI e STRUTTURA.", "nota", True))
         self.campo_c = QLineEdit()
@@ -768,7 +932,9 @@ class PaginaScansione(Pagina):
         self.proc_c = None
         self.coda_c = []
         self.proc = None
+        self.hash_in_corso = None      # {"fatti", "totale", "byte", "ferma"} mentre calcola gli hash
         self.timer = QTimer(self, timeout=self._progresso, interval=1500)
+        self.timer_h = QTimer(self, timeout=self._progresso_hash, interval=500)
 
     def aggiorna(self):
         s = self.sess
@@ -776,7 +942,23 @@ class PaginaScansione(Pagina):
             self.info_sess.setText("Nessuna sessione aperta.")
             self.b_avvia.setEnabled(False)
             return
-        libero = self.proc is None and self.proc_c is None
+        libero = self.proc is None and self.proc_c is None and self.hash_in_corso is None
+        if s.locale:
+            self.tit_inv.setText("Inventario della cartella")
+            self.nota_inv.setText(
+                "rclone elenca i file della cartella senza modificare nulla. Poi Tidy My Cloud legge "
+                "<b>solo i file che hanno la stessa dimensione di un altro</b> per capire se sono identici "
+                "(prima pochi KB, il file intero solo se serve). Puoi fermarlo e riprenderlo.")
+            self.c_quota.titolo = "DISCO"
+        else:
+            self.tit_inv.setText("Inventario del cloud")
+            self.nota_inv.setText(
+                "rclone elenca tutti i file con il loro hash, <b>senza scaricarli</b> e senza modificare nulla. "
+                "Su centinaia di GB può volerci parecchio: puoi lasciarlo andare e chiudere la finestra solo "
+                "alla fine.")
+            self.c_quota.titolo = "QUOTA CLOUD"
+        self.b_hash.setVisible(libero and s.locale and s.inv.exists()
+                               and not (s.d.get("inventario") or {}).get("hash_completi", True))
         self.b_avvia.setEnabled(libero)
         self.b_rc.setEnabled(libero and s.inv.exists())
         self.b_scegli_c.setEnabled(libero and self.win.analisi is not None)
@@ -793,7 +975,7 @@ class PaginaScansione(Pagina):
                 f"{len(av)} cartelle non leggibili sono state saltate"
             self.avvisi.setText(f"▲ {n} ({esempi}). "
                                 "Il loro contenuto non viene analizzato né toccato. Il «Vault personale» di "
-                                "OneDrive è sempre chiuso per rclone: è normale.")
+                                "OneDrive è sempre chiuso per rclone: è normale." if s.tipo == "onedrive" else "")
         self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")
@@ -904,42 +1086,68 @@ class PaginaScansione(Pagina):
             pass
         if not self.errori.toPlainText().strip():
             self.errori.hide()
-        self.stato.setText(("✔ " if ok else "✖ ") + " · ".join(self.fatte_c or ["nessuna cartella aggiornata"]))
+        testo = ("✔ " if ok else "✖ ") + " · ".join(self.fatte_c or ["nessuna cartella aggiornata"])
+        self.stato.setText(testo)
         if self.fatte_c:
+            if self.sess.locale:
+                return self._hash_locali(testo)
             self.win.nuova_analisi(vai=None)
         self.aggiorna()
+
+    # -- cartelle del PC: hash solo dei possibili doppioni
+    def _hash_locali(self, testo_prima):
+        s = self.sess
+        st = self.hash_in_corso = {"fatti": 0, "totale": 0, "byte": 0, "ferma": False, "t0": time.time()}
+
+        def avanz(f, tot, b):
+            st.update(fatti=f, totale=tot, byte=b)
+
+        def fatto(n):
+            self.timer_h.stop()
+            self.hash_in_corso = None
+            self.b_ferma.setEnabled(False)
+            self.barra.hide()
+            fermato = st["ferma"]
+            self.stato.setText((testo_prima + " · " if testo_prima else "") +
+                               (f"■ confronto fermato ({n} file confrontati): riprendilo col pulsante"
+                                if fermato else f"✔ confronto completato: {n} file letti per trovare i doppioni"))
+            self.win.nuova_analisi(vai=None)
+            self.aggiorna()
+
+        def fallito(e):
+            self.timer_h.stop()
+            self.hash_in_corso = None
+            self.b_ferma.setEnabled(False)
+            self.barra.hide()
+            self.aggiorna()
+            messaggio(self, e, True)
+
+        self.barra.setRange(0, 0)
+        self.barra.show()
+        self.b_ferma.setEnabled(True)
+        self.b_avvia.setEnabled(False)
+        self.b_hash.hide()
+        self.timer_h.start()
+        self.win.lavora(lambda: s.completa_hash_locali(avanz, lambda: st["ferma"]), fatto, fallito)
+
+    def _progresso_hash(self):
+        st = self.hash_in_corso
+        if not st:
+            return
+        if st["totale"]:
+            self.barra.setRange(0, st["totale"])
+            self.barra.setValue(st["fatti"])
+        t = int(time.time() - st["t0"])
+        self.stato.setText(f"◢◤ confronto dei file con la stessa dimensione: {st['fatti']:,}/{st['totale']:,} · "
+                           f"{human(st['byte'])} letti · {t // 60:02d}:{t % 60:02d}".replace(",", "."))
 
     def _scegli_cartelle(self):
         a = self.win.analisi
         if not a:
             return
-        d = QDialog(self)
-        d.setWindowTitle("Scegli le cartelle")
-        d.resize(760, 560)
-        v = QVBoxLayout(d)
-        filtro = QLineEdit()
-        filtro.setPlaceholderText("filtra…")
-        lista = QListWidget()
-        lista.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        tutte = sorted(a.cartelle, key=str.lower)
-
-        def riempi():
-            q = filtro.text().lower()
-            lista.clear()
-            lista.addItems([c for c in tutte if q in c.lower()][:3000])
-        filtro.textChanged.connect(riempi)
-        riempi()
-        v.addWidget(etichetta("Seleziona una o più cartelle (Ctrl/Shift per più di una):", "nota"))
-        v.addWidget(filtro)
-        v.addWidget(lista, 1)
-        bb = QDialogButtonBox()
-        bb.addButton(bottone("Usa queste", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
-        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
-        bb.accepted.connect(d.accept)
-        bb.rejected.connect(d.reject)
-        v.addWidget(bb)
-        if d.exec() == QDialog.DialogCode.Accepted and lista.selectedItems():
-            self.campo_c.setText("; ".join(i.text() for i in lista.selectedItems()))
+        d = DialogoCartelle(self, sorted(a.cartelle, key=str.lower), "Scegli le cartelle")
+        if d.exec() == QDialog.DialogCode.Accepted and d.scelte:
+            self.campo_c.setText("; ".join(d.scelte))
 
     def _progresso(self):
         n = core.conta_righe_parziali(self.tmp)
@@ -947,6 +1155,8 @@ class PaginaScansione(Pagina):
         self.stato.setText(f"◢◤ {n:,} file trovati · {t // 60:02d}:{t % 60:02d}".replace(",", "."))
 
     def ferma(self):
+        if self.hash_in_corso:
+            self.hash_in_corso["ferma"] = True
         if self.proc:
             self.proc.kill()
         if self.proc_c:
@@ -978,10 +1188,13 @@ class PaginaScansione(Pagina):
             return messaggio(self, str(e), True)
         if not self.errori.toPlainText().strip():
             self.errori.hide()
-        self.stato.setText("✔ scansione completata" + (f" ({len(avvisi)} cartell{'a' if len(avvisi) == 1 else 'e'}"
-                                                       " non leggibil" + ("e" if len(avvisi) == 1 else "i") +
-                                                       ")" if avvisi else ""))
+        testo = "✔ scansione completata" + (f" ({len(avvisi)} cartell{'a' if len(avvisi) == 1 else 'e'}"
+                                            " non leggibil" + ("e" if len(avvisi) == 1 else "i") +
+                                            ")" if avvisi else "")
+        self.stato.setText(testo)
         self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota)
+        if self.sess.locale:
+            return self._hash_locali(testo)
         self.win.nuova_analisi(vai=None)
         self.aggiorna()
 
@@ -1182,6 +1395,11 @@ class PaginaIA(Pagina):
                       f"({salv['provider']}, {data_breve(salv['quando'])}): <b>non serve un'altra richiesta</b>.")
         else:
             testo += f"<span style='color:{DIM}'>Nessuna risposta salvata per questo riepilogo.</span>"
+        _, vecchie = core.separa_da_decidere([r for r in s.d["regole"] if r.get("origine") == "ia"])
+        if vecchie and salv:
+            testo += (f"<br><span style='color:{ORG}'>▲ {len(vecchie)} regole dell'IA spostano cartelle in "
+                      "«da_decidere/…» (creerebbero una cartella con quel nome). Premi <b>Riapplica</b>: "
+                      "restano dove sono e passano tra quelle da decidere.</span>")
         if n > 120_000:
             testo += (f"<br><span style='color:{ORG}'>Richiesta lunga: con un account gratuito conviene "
                       f"ridurre la profondità in ANALISI.</span>")
@@ -1295,9 +1513,12 @@ class PaginaIA(Pagina):
 
 class PaginaDoppioni(Pagina):
     titolo = "DOPPIONI"
+    in_cache = True
 
     def __init__(self, win):
         super().__init__(win)
+        self.cartelle = []          # filtro: mostra solo ciò che sta in queste cartelle
+        self._crea_filtro()
         self.tabs = QTabWidget()
         self.v.addWidget(self.tabs, 1)
         self._crea_gruppi()
@@ -1306,6 +1527,108 @@ class PaginaDoppioni(Pagina):
         self._crea_spazzatura()
         self._crea_cerca()
         self.gruppi_di_coppia = {}
+
+    # ---- filtro per cartella
+    def _crea_filtro(self):
+        self.f_cart = QLineEdit()
+        self.f_cart.setPlaceholderText("tutte le cartelle — scrivi o scegli una cartella per vedere solo i suoi "
+                                       "doppioni (più cartelle separate da ;)")
+        self.f_cart.returnPressed.connect(lambda: self.imposta_cartelle(self.f_cart.text().split(";")))
+        self.modo = QComboBox()
+        self.modo.addItems(["almeno una copia qui", "tutte le copie qui dentro", "copie qui E fuori"])
+        self.modo.setToolTip("Quali gruppi mostrare per la cartella scelta:\n"
+                             "· almeno una copia qui: tutti i file della cartella che hanno doppioni\n"
+                             "· tutte le copie qui dentro: doppioni interni alla cartella\n"
+                             "· copie qui E fuori: file della cartella che esistono anche altrove")
+        self.modo.currentIndexChanged.connect(lambda *_: self.aggiorna())
+        self.b_tutto = bottone("✖", None, lambda: self.imposta_cartelle([]), "Togli il filtro: tutte le cartelle")
+        self.v.addLayout(riga(etichetta("Percorso"), self.f_cart, bottone("Scegli…", None, self._scegli_cartella),
+                              self.modo, self.b_tutto, stretch_fine=False))
+        self.b_qui = bottone("Tieni le copie QUI", "primario", lambda: self._tieni_dove(True),
+                             "Per ogni gruppo mostrato tiene una copia dentro la cartella e "
+                             "manda nel cestino le altre")
+        self.b_fuori = bottone("Tieni le copie FUORI", "magenta", lambda: self._tieni_dove(False),
+                               "Per ogni gruppo mostrato che ha una copia anche fuori, tiene quella fuori e "
+                               "manda nel cestino le copie in questa cartella")
+        self.info_filtro = etichetta("", "nota")
+        self.riga_az = QWidget()
+        h = QHBoxLayout(self.riga_az)
+        h.setContentsMargins(0, 0, 0, 0)
+        for w in (self.b_qui, self.b_fuori, self.info_filtro):
+            h.addWidget(w)
+        h.addStretch(1)
+        self.v.addWidget(self.riga_az)
+        self.riga_az.hide()
+
+    def imposta_cartelle(self, cartelle):
+        """Mostra solo i doppioni di queste cartelle (lista vuota = tutto)."""
+        out = []
+        for c in cartelle:
+            try:
+                c = core.norm(c)
+            except ValueError:
+                continue
+            if c:
+                out.append(c)
+        self.cartelle = list(dict.fromkeys(out))
+        self.f_cart.setText("; ".join(self.cartelle))
+        self.riga_az.setVisible(bool(self.cartelle))
+        self.aggiorna()
+
+    def _scegli_cartella(self):
+        a = self.win.analisi
+        if not a:
+            return
+        d = DialogoCartelle(self, sorted(a.cartelle, key=str.lower), "Doppioni di quali cartelle?")
+        if d.exec() == QDialog.DialogCode.Accepted and d.scelte:
+            self.imposta_cartelle(d.scelte)
+
+    def _qui(self, p):
+        return any(p == c or p.startswith(c + "/") for c in self.cartelle)
+
+    def _gruppo_visibile(self, g):
+        if not self.cartelle:
+            return True
+        n_qui = sum(1 for f in g.files if self._qui(f.p))
+        m = self.modo.currentIndex()
+        if m == 0:
+            return n_qui > 0
+        if m == 1:
+            return n_qui == len(g.files)
+        return 0 < n_qui < len(g.files)
+
+    def _tieni_dove(self, qui):
+        s = self.sess
+        rango = core.criterio_copia(s)
+        cambiati, liberati = [], 0
+        for g in self.m_gr.dati:
+            dentro_ = [f for f in g.files if self._qui(f.p)]
+            fuori = [f for f in g.files if not self._qui(f.p)]
+            scelta = dentro_ if qui else fuori
+            if not scelta:
+                continue
+            tieni = min(scelta, key=rango).p
+            cambiati.append((g, tieni))
+            liberati += g.s * (len(g.files) - 1)
+        if not cambiati:
+            return self.win.notifica("nessun gruppo a cui applicarlo")
+        dove_ = "dentro" if qui else "fuori da"
+        if not chiedi_conferma(self, "Scelta per tutti i gruppi mostrati",
+                               f"{len(cambiati)} gruppi: tengo una copia {dove_} «{'; '.join(self.cartelle)}» e "
+                               f"le altre andranno nel cestino quando esegui il piano ({human(liberati)}).\n\n"
+                               "Le scelte fatte a mano su questi gruppi vengono sostituite."):
+            return
+        for g, p in cambiati:
+            s.d["doppioni"][g.chiave] = {"tieni": [p]}
+        s.salva()
+        self._riempi_gruppi()
+        self._cambiato()
+        self.win.notifica(f"{len(cambiati)} gruppi aggiornati")
+
+    def _cambiato(self):
+        """Scelta fatta da questa pagina: la pagina è già aggiornata, non serve ricostruirla."""
+        self.win.cambiato(ricarica_pagina=False)
+        self._gen = self.win.gen
 
     # ---- gruppi
     def _crea_gruppi(self):
@@ -1339,9 +1662,9 @@ class PaginaDoppioni(Pagina):
                           bottone("Nessuna copia", "magenta", self._nessuna,
                                   "Elimina tutte le copie quando esegui il piano (chiede conferma)"),
                           None,
-                          bottone("🗑 Elimina ora dal cloud", "pericolo",
+                          bottone("🗑 Elimina ora", "pericolo",
                                   lambda: self.win.elimina_subito(self.t_cp.dati_selezionati()),
-                                  "Elimina subito le copie selezionate (vanno nel cestino di OneDrive)"),
+                                  "Elimina subito le copie selezionate (vanno nel cestino del cloud o del PC)"),
                           stretch_fine=False))
         menu_contestuale(self.t_cp, lambda: self.win.voci_file(self.t_cp.dati_selezionati()))
         sp.addWidget(basso)
@@ -1352,15 +1675,23 @@ class PaginaDoppioni(Pagina):
     def _riempi_gruppi(self):
         a, s = self.win.analisi, self.sess
         righe, dati, colori = [], [], []
+        rango = core.criterio_copia(s)
+        spreco = 0
         for g in a.gruppi:
-            tieni, manuale = core.tenuti_gruppo(g, s)
+            if not self._gruppo_visibile(g):
+                continue
+            tieni, manuale = core.tenuti_gruppo(g, s, rango)
+            spreco += g.s * (len(g.files) - 1)
             testo, col = stato_gruppo(tieni, manuale)
             righe.append([nome(g.files[0].p), len(g.files), Dimensione(g.s),
                           Dimensione(g.s * (len(g.files) - len(tieni))), testo])
             dati.append(g)
             colori.append({4: col, 3: MAG})
         self.m_gr.imposta(righe, dati, colori)
-        self.info_gr.setText(f"{len(a.gruppi)} gruppi · {human(a.recuperabile)} recuperabili")
+        self.info_gr.setText(f"{len(dati)} gruppi · {human(spreco)} recuperabili" +
+                             (f" (su {len(a.gruppi)} in tutto)" if self.cartelle else ""))
+        if self.cartelle:
+            self.info_filtro.setText(f"{len(dati)} gruppi in questo percorso · {human(spreco)} recuperabili")
         self.m_cp.imposta([])
 
     def _mostra_gruppo(self, *_):
@@ -1394,7 +1725,7 @@ class PaginaDoppioni(Pagina):
             self.m_gr.colori[r] = {4: col, 3: MAG}
             self.m_gr.dataChanged.emit(self.m_gr.index(r, 0), self.m_gr.index(r, 4))
         self._mostra_gruppo()
-        self.win.cambiato(ricarica_pagina=False)
+        self._cambiato()
 
     def _spunta_copia(self, riga_, col, stato):
         g = self.t_gr.dato_selezionato()
@@ -1412,8 +1743,8 @@ class PaginaDoppioni(Pagina):
             return
         if chiedi_conferma(self, "Eliminare TUTTE le copie?",
                            f"Non resterà NESSUNA copia di «{nome(g.files[0].p)}» ({len(g.files)} copie, "
-                           f"{human(g.s * len(g.files))}).\n\nAvverrà solo quando esegui il piano; su OneDrive "
-                           "finiscono nel cestino, recuperabili finché non lo svuoti."):
+                           f"{human(g.s * len(g.files))}).\n\nAvverrà solo quando esegui il piano; "
+                           f"finiscono nel {core.cestino_di(self.sess)}, recuperabili finché non lo svuoti."):
             self._scegli(g, [])
         else:
             self._mostra_gruppo()
@@ -1465,6 +1796,8 @@ class PaginaDoppioni(Pagina):
                     self.gruppi_di_coppia.setdefault((dirs[i], dirs[j]), []).append(g)
         righe, dati, colori = [], [], []
         for x, y, b, n in a.coppie:
+            if self.cartelle and not (self._qui(x) or self._qui(y)):
+                continue
             righe.append([x, y, n, Dimensione(b), self._stato_coppia(x, y)])
             dati.append((x, y))
             colori.append({0: CYA, 1: CYA, 4: YEL})
@@ -1498,7 +1831,7 @@ class PaginaDoppioni(Pagina):
         self.m_gm.righe[r][4] = self._stato_coppia(x, y)
         self.m_gm.dataChanged.emit(self.m_gm.index(r, 4), self.m_gm.index(r, 4))
         self._riempi_gruppi()
-        self.win.cambiato(ricarica_pagina=False)
+        self._cambiato()
         self.win.notifica(f"{len(self.gruppi_di_coppia.get(sel, []))} gruppi aggiornati")
 
     # ---- omonimi
@@ -1527,8 +1860,10 @@ class PaginaDoppioni(Pagina):
 
     def _riempi_omonimi(self):
         a = self.win.analisi
-        self.m_om.imposta([[n, len(lst), Dimensione(sum(f.s for f in lst))] for n, lst in a.omonimi],
-                          [lst for _, lst in a.omonimi])
+        om = [(n, lst) for n, lst in a.omonimi if not self.cartelle or any(self._qui(f.p) for f in lst)]
+        self.m_om.imposta([[n, len(lst), Dimensione(sum(f.s for f in lst))] for n, lst in om],
+                          [lst for _, lst in om])
+        self.n_om = len(om)
         self.m_ov.imposta([])
 
     def _mostra_omonimo(self, *_):
@@ -1546,7 +1881,7 @@ class PaginaDoppioni(Pagina):
             el.remove(p)
         self.sess.salva()
         self._mostra_omonimo()
-        self.win.cambiato(ricarica_pagina=False)
+        self._cambiato()
 
     # ---- spazzatura
     def _crea_spazzatura(self):
@@ -1570,15 +1905,16 @@ class PaginaDoppioni(Pagina):
         self.cb_spazz.setChecked(sz["attiva"])
         self.cb_spazz.blockSignals(False)
         esc = set(sz["esclusi"])
-        self.m_sz.imposta([[None, f.p, Dimensione(f.s)] for f in a.spazzatura], [f.p for f in a.spazzatura],
-                          check=[{0: f.p not in esc} for f in a.spazzatura])
+        lst = [f for f in a.spazzatura if not self.cartelle or self._qui(f.p)]
+        self.m_sz.imposta([[None, f.p, Dimensione(f.s)] for f in lst], [f.p for f in lst],
+                          check=[{0: f.p not in esc} for f in lst])
         self.t_sz.setEnabled(sz["attiva"])
 
     def _attiva_spazz(self, on):
         self.sess.d["spazzatura"]["attiva"] = on
         self.sess.salva()
         self.t_sz.setEnabled(on)
-        self.win.cambiato(ricarica_pagina=False)
+        self._cambiato()
 
     def _spunta_spazz(self, r, c, stato):
         p = self.m_sz.dati[r]
@@ -1588,14 +1924,14 @@ class PaginaDoppioni(Pagina):
         elif stato and p in esc:
             esc.remove(p)
         self.sess.salva()
-        self.win.cambiato(ricarica_pagina=False)
+        self._cambiato()
 
     # ---- cerca file
     def _crea_cerca(self):
         w = QWidget()
         v = QVBoxLayout(w)
         v.addWidget(etichetta("Cerca qualunque file dell'inventario (nome o percorso). Puoi eliminarlo subito "
-                              "dal cloud o riscansionare la sua cartella. Tasto destro per le azioni.", "nota", True))
+                              "(nel cestino) o riscansionare la sua cartella. Tasto destro per le azioni.", "nota", True))
         self.f_ce = QLineEdit()
         self.f_ce.setPlaceholderText("parole da cercare (tutte), es.  nexus dcim 2014  — Invio per cercare")
         self.f_ce.returnPressed.connect(self._cerca)
@@ -1605,7 +1941,7 @@ class PaginaDoppioni(Pagina):
         self.t_ce = Tabella(self.m_ce, ordina=(0, False), nome_v="cerca", multipla=True)
         menu_contestuale(self.t_ce, lambda: self.win.voci_file(self.t_ce.dati_selezionati()))
         v.addWidget(self.t_ce, 1)
-        v.addLayout(riga(bottone("🗑 Elimina ora dal cloud", "pericolo",
+        v.addLayout(riga(bottone("🗑 Elimina ora", "pericolo",
                                  lambda: self.win.elimina_subito(self.t_ce.dati_selezionati())),
                          bottone("↻ Riscansiona la cartella", None,
                                  lambda: self.win.riscansiona(sorted({padre(p) for p in self.t_ce.dati_selezionati()
@@ -1620,7 +1956,8 @@ class PaginaDoppioni(Pagina):
         if not parole:
             return self.m_ce.imposta([])
         gruppi = {g.chiave: len(g.files) for g in a.gruppi}
-        trovati = [f for f in self.sess.files() if all(x in f.p.lower() for x in parole)]
+        trovati = [f for f in self.sess.files() if all(x in f.p.lower() for x in parole)
+                   and (not self.cartelle or self._qui(f.p))]
         mostrati = trovati[:5000]
         self.m_ce.imposta([[f.p, Dimensione(f.s), data_breve(f.t),
                             gruppi.get(a.gruppo_di.get(f.p), "") or ""] for f in mostrati],
@@ -1639,11 +1976,11 @@ class PaginaDoppioni(Pagina):
         self._riempi_spazzatura()
         if self.f_ce.text().strip():
             self._cerca()
-        a = self.win.analisi
-        self.tabs.setTabText(0, f"GRUPPI  {len(a.gruppi)}")
-        self.tabs.setTabText(1, f"CARTELLE GEMELLE  {len(a.coppie)}")
-        self.tabs.setTabText(2, f"OMONIMI  {len(a.omonimi)}")
-        self.tabs.setTabText(3, f"SPAZZATURA  {len(a.spazzatura)}")
+        self.tabs.setTabText(0, f"GRUPPI  {self.m_gr.rowCount()}")
+        self.tabs.setTabText(1, f"CARTELLE GEMELLE  {self.m_gm.rowCount()}")
+        self.tabs.setTabText(2, f"OMONIMI  {self.n_om}")
+        self.tabs.setTabText(3, f"SPAZZATURA  {self.m_sz.rowCount()}")
+        self._gen = self.win.gen
 
 
 class PaginaStruttura(Pagina):
@@ -1664,10 +2001,11 @@ class PaginaStruttura(Pagina):
         self.cerca.textChanged.connect(self._riempi)
         vs.addLayout(riga(self.filtro, self.cerca, stretch_fine=False))
         self.albero = QTreeWidget()
-        self.albero.setHeaderLabels(["Cartella", "Spazio", "Indizio", "→ Destinazione"])
+        self.albero.setHeaderLabels(["Cartella", "Spazio", "Doppioni", "Indizio", "→ Destinazione"])
         self.albero.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.albero.setAlternatingRowColors(True)
-        regolabili(self.albero, "struttura", [320, 90, 150, 300])
+        regolabili(self.albero, "struttura-2", [320, 90, 90, 150, 300])
+        self.albero.headerItem().setToolTip(2, "Spazio occupato da file che hanno una copia identica altrove")
         menu_contestuale(self.albero, lambda: [("Scegli destinazione…", self.scegli),
                                                ("Resta dov'è", self.rimuovi), None]
                          + self.win.voci_cartelle(self._selezionate()))
@@ -1680,7 +2018,10 @@ class PaginaStruttura(Pagina):
         vs.addLayout(riga(bottone("Scegli destinazione…", "primario", self.scegli),
                           bottone("Resta dov'è", None, self.rimuovi),
                           bottone("Usa suggerimento", None, self.suggerimento,
-                                  "Applica la sezione indicata dall'indizio (es. Vecchi PC/<nome>)")))
+                                  "Applica la sezione indicata dall'indizio (es. Vecchi PC/<nome>)"),
+                          bottone("⧉ Doppioni qui", "magenta",
+                                  lambda: self._selezionate() and self.win.mostra_doppioni(self._selezionate()),
+                                  "Apre DOPPIONI mostrando solo i file delle cartelle selezionate")))
         sp.addWidget(sx)
         dx = QWidget()
         vd = QVBoxLayout(dx)
@@ -1723,21 +2064,25 @@ class PaginaStruttura(Pagina):
             if not mostra:
                 continue
             ind = f"{st['indizio'][0]}: {st['indizio'][1]}" if st["indizio"][0] else ""
-            it = QTreeWidgetItem([nome(p) if f == 0 and not q else p, human(st["s"]), ind, r["a"] if r else ""])
+            it = QTreeWidgetItem([nome(p) if f == 0 and not q else p, human(st["s"]),
+                                  human(st["dup"]) if st.get("dup") else "", ind, r["a"] if r else ""])
             it.setData(0, Qt.ItemDataRole.UserRole, p)
-            it.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            for col_ in (1, 2):
+                it.setTextAlignment(col_, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            if st.get("dup"):
+                it.setForeground(2, QBrush(QColor(MAG)))
             if r:
                 col = YEL if r.get("origine") == "manuale" else CYA
-                it.setForeground(3, QBrush(QColor(col)))
+                it.setForeground(4, QBrush(QColor(col)))
                 it.setForeground(0, QBrush(QColor(col)))
-                it.setToolTip(3, r.get("motivo", ""))
+                it.setToolTip(4, r.get("motivo", ""))
             elif stato == "incerta":
                 it.setForeground(0, QBrush(QColor(MAG)))
-                it.setText(3, "? " + incerte[p])
-                it.setForeground(3, QBrush(QColor(MAG)))
+                it.setText(4, "? " + incerte[p])
+                it.setForeground(4, QBrush(QColor(MAG)))
                 it.setToolTip(0, incerte[p])
             if ind:
-                it.setForeground(2, QBrush(QColor(DIM if "?" in ind else ORG)))
+                it.setForeground(3, QBrush(QColor(DIM if "?" in ind else ORG)))
             genitore = nodi.get(padre(p)) if f == 0 and not q else None
             (genitore or self.albero.invisibleRootItem()).addChild(it)
             nodi[p] = it
@@ -2055,12 +2400,12 @@ class PaginaEsegui(Pagina):
                     tutte = [x for x in pl.elimina if "TUTTE" in x[1]]
                     if tutte:
                         extra += (f"\n\n⚠ {len(tutte)} file sono doppioni di cui hai scelto di NON tenere nessuna "
-                                  "copia: non ne resterà nessuna sul cloud.")
+                                  "copia: non ne resterà nessuna.")
                     if not chiedi_conferma(
                             self, "Esecuzione reale",
                             f"Verranno eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)}) e spostate "
-                            f"{len(pl.spostamenti)} cartelle su {s.remote}.\n\nSu OneDrive i file eliminati vanno "
-                            "nel cestino: si recuperano da lì finché non lo svuoti. Gli spostamenti si annullano "
+                            f"{len(pl.spostamenti)} cartelle su {s.remote}.\n\nI file eliminati vanno "
+                            f"nel {core.cestino_di(s)}: si recuperano da lì finché non lo svuoti. Gli spostamenti si annullano "
                             f"con lo script annulla_spostamenti.sh nella cartella della sessione.{extra}", "SI"):
                         return
                 ex = core.inizia_esecuzione(s, self._opz())
@@ -2112,7 +2457,7 @@ class PaginaEsegui(Pagina):
         self.proc = None
         if codice != 0 or st != QProcess.ExitStatus.NormalExit:
             self._lista(self.ops, self.fatti, fallita=op["id"])
-            self._log(f"✖ rclone ha fallito (codice {codice}). Puoi riprendere: le operazioni fatte restano segnate.",
+            self._log(f"✖ l'operazione ha fallito (codice {codice}). Puoi riprendere: le operazioni fatte restano segnate.",
                       RED)
             return self._fine(False)
         self.fatti.add(op["id"])
@@ -2130,7 +2475,8 @@ class PaginaEsegui(Pagina):
         elif ok:
             self._log(f"\n✔ FATTO. Log: {self.sess.dir / 'esecuzione.log'}\n"
                       f"Per annullare gli spostamenti: {self.sess.dir / 'annulla_spostamenti.sh'}\n"
-                      "Controlla OneDrive, poi svuota il cestino per liberare davvero lo spazio.", GRN)
+                      f"Controlla il risultato, poi svuota il {core.cestino_di(self.sess)} per liberare davvero "
+                      "lo spazio.", GRN)
             self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota_dopo)
         self._lista(self.ops, self.fatti)
         self.esito_visibile = True
@@ -2173,6 +2519,7 @@ class Finestra(QMainWindow):
         self.sess = None
         self.analisi = None
         self._piano = None
+        self.gen = 0            # cresce a ogni cambiamento: le pagine in cache si ricostruiscono solo allora
         self._lavori = []
         self._occupato = 0
 
@@ -2279,6 +2626,7 @@ class Finestra(QMainWindow):
         self.analisi = None
         self._piano = None
         self.testata.sessione, self.testata.remote = s.nome, s.remote
+        self.testata.tipo = "PC" if s.locale else core.NOMI_TIPO.get(s.tipo, s.tipo or "cloud").upper()
         self.intestazione_salvata()
         if s.inv.exists():
             self.nuova_analisi(vai=None)
@@ -2321,6 +2669,7 @@ class Finestra(QMainWindow):
     def cambiato(self, ricarica_pagina=True):
         """Una scelta è cambiata (già salvata): ricalcola il piano dopo un attimo."""
         self._piano = None
+        self.gen += 1
         self._ricarica_pagina = ricarica_pagina
         self.t_piano.start()
         self.intestazione_salvata()
@@ -2330,10 +2679,13 @@ class Finestra(QMainWindow):
         pag = self.stack.currentWidget()
         if getattr(self, "_ricarica_pagina", True) or isinstance(pag, (PaginaStruttura, PaginaEsegui)):
             pag.aggiorna()
+            pag._gen = self.gen
 
     def aggiorna_tutto(self):
+        self.gen += 1
         for p in self.pagine:
             p.aggiorna()
+            p._gen = self.gen
         self._aggiorna_nav()
 
     def _aggiorna_nav(self):
@@ -2396,7 +2748,9 @@ class Finestra(QMainWindow):
         cartelle = [c for c in cartelle if c]
         if not cartelle:
             return []
-        return [(f"↻ Riscansiona {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
+        return [(f"⧉ Vedi i doppioni di {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
+                 lambda: self.mostra_doppioni(cartelle)),
+                (f"↻ Riscansiona {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
                  lambda: self.riscansiona(cartelle)),
                 ("⧉ Copia percorso", lambda: QGuiApplication.clipboard().setText("\n".join(cartelle)))]
 
@@ -2405,7 +2759,7 @@ class Finestra(QMainWindow):
         if not percorsi:
             return []
         cartelle = sorted({padre(p) for p in percorsi if padre(p)})
-        voci = [(f"🗑 Elimina ora dal cloud ({len(percorsi)} file)", lambda: self.elimina_subito(percorsi))]
+        voci = [(f"🗑 Elimina ora {core.dove(self.sess)} ({len(percorsi)} file)", lambda: self.elimina_subito(percorsi))]
         if cartelle:
             voci.append(("↻ Riscansiona la cartella", lambda: self.riscansiona(cartelle)))
         voci.append(("⧉ Copia percorso", lambda: QGuiApplication.clipboard().setText("\n".join(percorsi))))
@@ -2428,24 +2782,33 @@ class Finestra(QMainWindow):
                                                                if len(percorsi) > 12 else "")
         extra = ""
         if unici or gruppi:
-            extra = (f"\n\n⚠ ATTENZIONE: {unici + gruppi} file non avranno più NESSUNA copia sul cloud "
-                     "(restano solo nel cestino di OneDrive finché non lo svuoti).")
+            extra = (f"\n\n⚠ ATTENZIONE: {unici + gruppi} file non avranno più NESSUNA copia "
+                     f"(restano solo nel {core.cestino_di(s)} finché non lo svuoti).")
         if not chiedi_conferma(
-                self, "Eliminare ora dal cloud?",
+                self, f"Eliminare ora {core.dove(s)}?",
                 f"{len(percorsi)} file ({human(sum(dim.get(p, 0) for p in percorsi))}) verranno eliminati SUBITO "
                 f"da {s.remote} e tolti dall'inventario:\n\n{elenco}{extra}", "ELIMINA"):
             return
         self.notifica(f"eliminazione di {len(percorsi)} file in corso…")
 
         def fatto(_):
-            self.notifica(f"✔ {len(percorsi)} file eliminati (nel cestino di OneDrive) · ricalcolo l'analisi…")
+            self.notifica(f"✔ {len(percorsi)} file eliminati (nel {core.cestino_di(s)}) · ricalcolo l'analisi…")
             self.nuova_analisi(vai=None)
 
         self.lavora(lambda: core.elimina_subito(s, percorsi), fatto)
 
     def _vai(self, i):
         self.stack.setCurrentIndex(i)
-        self.pagine[i].aggiorna()
+        p = self.pagine[i]
+        if not p.in_cache or p._gen != self.gen:
+            p.aggiorna()
+            p._gen = self.gen
+
+    def mostra_doppioni(self, cartelle):
+        """Apre DOPPIONI mostrando solo ciò che sta in queste cartelle."""
+        pag = self.pagine[3]
+        self.nav.setCurrentRow(3)
+        pag.imposta_cartelle(cartelle)
 
     # --- servizi
     def lavora(self, fn, ok=None, ko=None):

@@ -107,6 +107,36 @@ def cmd_sessioni(a):
     print(c(GREY, f"cartella: {core.SESSIONI}"))
 
 
+def cmd_cloud(a):
+    titolo("cloud configurati in rclone")
+    rem = core.elenco_remote()
+    for r in rem:
+        print(f"  {c(CYA, r['remote'], True)}  {c(GREY, core.NOMI_TIPO.get(r['tipo'], r['tipo']))}"
+              + (f"  {c(GREY, '(radice in Cloud-sync: ' + r['radice'] + ')')}" if r["radice"] else ""))
+    if not rem:
+        avviso("nessun cloud trovato (rclone config per aggiungerne)")
+    print(c(GREY, "anche una cartella del PC va bene, es.: tidy-my-cloud nuova pulizia-doc /home/io/Documenti"))
+
+
+def completa_hash(s):
+    """Cartella del PC: confronta i file con la stessa dimensione (hash solo dove serve)."""
+    if not s.locale:
+        return
+    t0 = time.time()
+
+    def avanz(f, tot, b):
+        print(f"\r{c(CYA, '◢◤')} confronto file con la stessa dimensione: {f}/{tot} · {human(b)} letti · "
+              f"{int(time.time() - t0)} s   ", end="", flush=True)
+    try:
+        n = s.completa_hash_locali(avanz)
+    except KeyboardInterrupt:
+        print()
+        avviso("confronto fermato: rilancia 'scansiona --hash' per completarlo")
+        return
+    print()
+    ok(f"{n} file letti per trovare i doppioni")
+
+
 def cmd_nuova(a):
     try:
         s = Sessione.nuova(a.nome, a.remote)
@@ -132,7 +162,10 @@ def cmd_scansiona(a):
             errore(str(e))
             sys.exit(1)
         ok(f"usata la scansione già completata: {s.d['inventario']['file']} file")
+        completa_hash(s)
         return
+    if getattr(a, "hash", False):
+        return completa_hash(s)
     if s.inv.exists() and not a.rifai:
         avviso("inventario già presente: uso quello (--rifai per rifarlo)")
         return
@@ -165,8 +198,10 @@ def cmd_scansiona(a):
     except Errore as e:
         errore(f"rclone è uscito con codice {p.returncode}: {e}")
         sys.exit(1)
+    completa_hash(s)
     if avvisi:
-        avviso(f"{len(avvisi)} cartelle non leggibili saltate (il Vault personale di OneDrive è normale)")
+        avviso(f"{len(avvisi)} cartelle non leggibili saltate" +
+               (" (il Vault personale di OneDrive è normale)" if s.tipo == "onedrive" else ""))
     q = core.spazio_remote(s.remote)
     if q:
         s.d["quota_prima"] = q
@@ -197,6 +232,7 @@ def scansiona_cartelle(s, cartelle):
             sys.exit(1)
         ok(f"{cart}: {prima} → {dopo} file" + ("  (cartella non più presente)" if r.returncode == core.CARTELLA_NON_TROVATA else ""))
     tmp.unlink(missing_ok=True)
+    completa_hash(s)
     an = s.analisi(ricalcola=True)
     print(f"inventario: {s.d['inventario']['file']} file · doppioni {len(an.gruppi)} gruppi, "
           f"{human(an.recuperabile)} recuperabili")
@@ -222,7 +258,7 @@ def cmd_elimina(a):
     if len(percorsi) > 20:
         print(f"  … e altri {len(percorsi) - 20}")
     if unici or gruppi:
-        avviso(f"{unici + gruppi} file non avranno più NESSUNA copia (restano solo nel cestino di OneDrive)")
+        avviso(f"{unici + gruppi} file non avranno più NESSUNA copia (restano solo nel {core.cestino_di(s)})")
     if input(f"Eliminare ora {len(percorsi)} file da {s.remote}? Scrivi SI: ").strip() != "SI":
         errore("annullato")
         return
@@ -231,7 +267,7 @@ def cmd_elimina(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"{len(percorsi)} file eliminati (nel cestino di OneDrive) e tolti dall'inventario")
+    ok(f"{len(percorsi)} file eliminati (nel {core.cestino_di(s)}) e tolti dall'inventario")
 
 
 def _avvisi_scansione(s):
@@ -355,7 +391,7 @@ def cmd_esegui(a):
             ex = s.d.get("esecuzione")
             ripresa = bool(ex and not ex.get("finita"))
             if not ripresa:
-                avviso("modifiche REALI. Su OneDrive i file eliminati vanno nel cestino.")
+                avviso(f"modifiche REALI. I file eliminati vanno nel {core.cestino_di(s)}.")
                 if input("Scrivi SI per procedere: ").strip() != "SI":
                     errore("annullato")
                     return
@@ -391,7 +427,7 @@ def cmd_esegui(a):
             s.d["quota_dopo"] = q
             s.salva()
         ok(f"fatto. Log: {log}. Per annullare gli spostamenti: {s.dir / 'annulla_spostamenti.sh'}")
-        avviso("controlla il risultato, poi svuota il cestino di OneDrive per liberare spazio")
+        avviso(f"controlla il risultato, poi svuota il {core.cestino_di(s)} per liberare spazio")
 
 
 def cmd_gui(a):
@@ -407,7 +443,7 @@ def cmd_gui(a):
 
 def menu(a):
     voci = [
-        ("1", "scansiona", "inventario del cloud (rclone, sola lettura)"),
+        ("1", "scansiona", "inventario (rclone, sola lettura)"),
         ("2", "analizza", "doppioni e riepilogo per l'IA"),
         ("3", "ia", "una richiesta all'IA (o copia manuale)"),
         ("4", "importa", "importa la risposta copiata dall'IA"),
@@ -467,9 +503,11 @@ def menu(a):
                 x = input("Nome da aprire, '+' per crearne una, Invio per tornare: ").strip()
                 if x == "+":
                     ns.nome = input("Nome nuova sessione: ")
-                    rem = core.remote_disponibili()
-                    print("remote:", " ".join(rem) or "(nessuno trovato)")
-                    ns.remote = input("Remote (es. OneDrive: oppure OneDrive:Cartella): ").strip()
+                    rem = core.elenco_remote()
+                    for i, r in enumerate(rem, 1):
+                        print(f"  {i}) {r['etichetta']}" + (f"   (radice Cloud-sync: {r['radice']})" if r["radice"] else ""))
+                    x = input("Numero del cloud, oppure remote (OneDrive:Cartella) o cartella del PC (/home/…): ").strip()
+                    ns.remote = rem[int(x) - 1]["remote"] if x.isdigit() and 0 < int(x) <= len(rem) else x
                     cmd_nuova(ns)
                     a.sessione = None
                 elif x:
@@ -491,9 +529,10 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd")
 
     sub.add_parser("sessioni", help="elenca le sessioni").set_defaults(f=cmd_sessioni)
+    sub.add_parser("cloud", help="elenca i cloud configurati in rclone").set_defaults(f=cmd_cloud)
     p = sub.add_parser("nuova", help="crea una sessione")
     p.add_argument("nome")
-    p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella")
+    p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella  oppure  /home/io/Documenti")
     p.set_defaults(f=cmd_nuova)
     p = sub.add_parser("usa", help="rende attiva una sessione")
     p.add_argument("nome")
@@ -504,6 +543,8 @@ def main(argv=None):
                    help="riscansiona solo questa cartella (ripetibile) e aggiorna l'inventario")
     p.add_argument("--recupera", action="store_true",
                    help="usa una scansione finita con avvisi (es. Vault personale) senza rifarla")
+    p.add_argument("--hash", action="store_true",
+                   help="cartella del PC: completa il confronto dei file se era stato fermato")
     p.set_defaults(f=cmd_scansiona)
     p = sub.add_parser("analizza", help="doppioni e riepilogo per l'IA (locale)")
     p.add_argument("--profondita", type=int)
