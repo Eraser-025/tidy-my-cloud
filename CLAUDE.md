@@ -19,6 +19,8 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 ## Stato (30/11/2026)
 - 0.5.0: elenco cloud di rclone (nomi/icone/radice di Cloud-sync), cartelle del PC (hash solo sui file di uguale dimensione, eliminazioni con `tidymycloud/cestino.py` → `gio trash`), filtro per percorso in DOPPIONI, cache delle pagine pesanti (`Pagina.in_cache` + `Finestra.gen`).
 - Sessione reale `pulizia-2026-11-30`: risposta IA vera salvata (44 regole); 5 regole verso `da_decidere/…` → Marco deve premere *Riapplica* in IA (diventano 39 regole + 8 da decidere, 0 conflitti, 30,5 GB).
+- 0.6.0: *Verifica aggiornamenti* in Opzioni (`core.controlla_aggiornamenti` = git fetch su `core.SORGENTE`, `installa_aggiornamento` = tidy-my-cloud-update, `Finestra.riavvia`). Da provare dal vero il primo aggiornamento 0.6.0 → successiva.
+- Gli hash delle cartelle locali li calcola il programma (hashlib), mai un'IA: l'unica richiesta IA resta quella delle regole.
 - Aperto: tray/finestra su schermo vero, Gemini, Claude Code, esecuzione su OneDrive (prima su `Marco-Live:Cloud-sync-Test`).
 - La chiave della risposta IA è l'hash della richiesta: non cambiare il testo di `PROMPT` per OneDrive (`descrizione_archivio`), o le risposte salvate non vengono più riconosciute.
 

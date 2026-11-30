@@ -836,6 +836,15 @@ class DialogoOpzioni(QDialog):
         if not tray_disponibile:
             v.addWidget(etichetta("La tray di sistema non è disponibile in questa sessione.", "avviso"))
         v.addWidget(etichetta("Per uscire davvero: menu della tray → Esci (oppure Ctrl+Q).", "nota"))
+        v.addWidget(sezione("Aggiornamenti"))
+        self.agg_stato = etichetta(f"Versione installata: {core.VERSIONE}", wrap=True)
+        self.b_verifica = bottone("↻ Verifica aggiornamenti", None, self._verifica,
+                                  "Controlla su GitHub se c'è una versione nuova (non modifica nulla)")
+        self.b_installa = bottone("Installa e riavvia", "primario", self._installa,
+                                  "Scarica i commit nuovi e reinstalla (senza sudo); sessioni e chiave restano")
+        self.b_installa.hide()
+        v.addWidget(self.agg_stato)
+        v.addLayout(riga(self.b_verifica, self.b_installa))
         v.addStretch(1)
         bb = QDialogButtonBox()
         bb.addButton(bottone("Salva", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
@@ -843,6 +852,51 @@ class DialogoOpzioni(QDialog):
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         v.addWidget(bb)
+
+    def _verifica(self):
+        self.b_verifica.setEnabled(False)
+        self.b_installa.hide()
+        self.agg_stato.setText("Controllo su GitHub…")
+
+        def ok(info):
+            self.b_verifica.setEnabled(True)
+            if not info["disponibile"]:
+                self.agg_stato.setText(f"<span style='color:{GRN}'>✔ Tidy My Cloud è aggiornato</span> "
+                                       f"(versione {info['installata']}).")
+                return
+            novita = "<br>".join("· " + n.split(" ", 1)[-1] for n in info["novita"][:8])
+            self.agg_stato.setText(f"<span style='color:{YEL}'>Disponibile la versione {info['ultima']}</span> "
+                                   f"(installata: {info['installata']}).<br><span style='color:{DIM}'>{novita}</span>")
+            if info["aggiornabile"]:
+                self.b_installa.setText(f"Installa {info['ultima']} e riavvia")
+                self.b_installa.show()
+
+        def ko(e):
+            self.b_verifica.setEnabled(True)
+            self.agg_stato.setText(f"<span style='color:{RED}'>Controllo non riuscito:</span> {e}")
+
+        self.parent().lavora(core.controlla_aggiornamenti, ok, ko)
+
+    def _installa(self):
+        win = self.parent()
+        if win._occupato:
+            return messaggio(self, "C'è un'operazione in corso (scansione, esecuzione…): aspetta che finisca, "
+                                   "poi aggiorna.", True)
+        self.b_installa.setEnabled(False)
+        self.b_verifica.setEnabled(False)
+        self.agg_stato.setText("Aggiornamento in corso…")
+
+        def ok(_uscita):
+            self.agg_stato.setText(f"<span style='color:{GRN}'>✔ Aggiornato: Tidy My Cloud si riavvia…</span>")
+            self.reject()                       # chiude le Opzioni prima di riavviare
+            QTimer.singleShot(600, win.riavvia)
+
+        def ko(e):
+            self.b_installa.setEnabled(True)
+            self.b_verifica.setEnabled(True)
+            self.agg_stato.setText(f"<span style='color:{RED}'>Aggiornamento non riuscito:</span> {e}")
+
+        win.lavora(core.installa_aggiornamento, ok, ko)
 
     def valori(self):
         b = self.gr.checkedButton()
@@ -2726,6 +2780,16 @@ class Finestra(QMainWindow):
             self.hide()
         else:
             self.mostra()
+
+    def riavvia(self):
+        """Riparte con il codice nuovo: una shell staccata aspetta la chiusura di questa istanza (la
+        finestra è a istanza unica) e poi rilancia la stessa sessione."""
+        import shlex
+        lanciatore = core.SORGENTE / "tidy-my-cloud-gui"
+        cmd = [sys.executable, str(lanciatore)] + (["--sessione", self.sess.nome] if self.sess else [])
+        QProcess.startDetached("/bin/sh", ["-c", "sleep 2; exec " + " ".join(shlex.quote(x) for x in cmd)
+                                           + " >/dev/null 2>&1"])
+        self.esci()
 
     def esci(self):
         self._esci = True

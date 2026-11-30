@@ -107,6 +107,29 @@ def cmd_sessioni(a):
     print(c(GREY, f"cartella: {core.SESSIONI}"))
 
 
+def cmd_aggiorna(a):
+    titolo("aggiornamenti")
+    try:
+        info = core.controlla_aggiornamenti()
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    if not info["disponibile"]:
+        ok(f"Tidy My Cloud è aggiornato ({info['installata']})")
+        return
+    print(f"Disponibile la versione {info['ultima']} (installata: {info['installata']}):")
+    for n in info["novita"]:
+        print("    " + n)
+    if a.controlla:
+        return
+    try:
+        print(core.installa_aggiornamento())
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    ok("aggiornato: se la finestra era aperta, chiudila e riaprila")
+
+
 def cmd_cloud(a):
     titolo("cloud configurati in rclone")
     rem = core.elenco_remote()
@@ -530,6 +553,9 @@ def main(argv=None):
 
     sub.add_parser("sessioni", help="elenca le sessioni").set_defaults(f=cmd_sessioni)
     sub.add_parser("cloud", help="elenca i cloud configurati in rclone").set_defaults(f=cmd_cloud)
+    p = sub.add_parser("aggiorna", help="controlla e installa la versione nuova da GitHub")
+    p.add_argument("--controlla", action="store_true", help="controlla soltanto, senza installare")
+    p.set_defaults(f=cmd_aggiorna)
     p = sub.add_parser("nuova", help="crea una sessione")
     p.add_argument("nome")
     p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella  oppure  /home/io/Documenti")
