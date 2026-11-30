@@ -1,0 +1,136 @@
+"""Test del motore con dati finti: nessuna rete, nessun cloud, nessun rclone.
+
+    python3 -m unittest discover -s tests -v
+"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TMP = tempfile.mkdtemp(prefix="riordina-test-")
+os.environ["RIORDINA_DATI"] = os.path.join(TMP, "dati")
+os.environ["RIORDINA_CONF"] = os.path.join(TMP, "conf")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from riordina import core  # noqa: E402
+
+
+def voce(p, s, h, t="2015-01-01T00:00:00Z"):
+    return {"Path": p, "Name": p.rsplit("/", 1)[-1], "Size": s, "ModTime": t, "IsDir": False,
+            "Hashes": {"quickxor": h}}
+
+
+INVENTARIO = [
+    voce("Backup telefono/Nexus 5/DCIM/IMG_1.jpg", 100, "h1"),
+    voce("Backup telefono/Nexus5 copia/DCIM/IMG_1.jpg", 100, "h1"),
+    voce("Backup telefono/Nexus5 copia/DCIM/IMG_9.jpg", 50, "h9"),
+    voce("PC Dell/tesi.doc", 10, "ht"),
+    voce("Roba/tesi.doc", 10, "ht"),
+    voce("Roba/Thumbs.db", 3, "hz"),
+    voce("A/foto.jpg", 5, "ha"),
+    voce("B/foto.jpg", 6, "hb"),
+]
+
+
+class TestMotore(unittest.TestCase):
+    def setUp(self):
+        self.s = core.Sessione.nuova(f"t{self.id().rsplit('.', 1)[-1]}", "Finto:")
+        tmp = self.s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(INVENTARIO))
+        self.s.registra_inventario(tmp)
+
+    def risposta(self, spost, **extra):
+        d = {"spostamenti": spost, "da_decidere": [], "preferisci_tenere": []}
+        d.update(extra)
+        return "```json\n" + json.dumps(d) + "\n```"
+
+    def test_analisi(self):
+        a = self.s.analisi()
+        self.assertEqual(len(a.gruppi), 2)
+        self.assertEqual(a.recuperabile, 110)
+        self.assertEqual([f.p for f in a.spazzatura], ["Roba/Thumbs.db"])
+        self.assertEqual([n for n, _ in a.omonimi], ["foto.jpg"])
+        self.assertIn("telefono: Nexus 5", a.testo)
+
+    def test_risposta_scarta_cartelle_inventate(self):
+        err = self.s.applica_risposta(self.risposta([{"da": "Inventata", "a": "X"},
+                                                     {"da": "PC Dell", "a": "Vecchi PC/Dell"}]), "manuale")
+        self.assertEqual([r["da"] for r in self.s.d["regole"]], ["PC Dell"])
+        self.assertTrue(any("Inventata" in e for e in err))
+        # la risposta resta in sessione: niente nuove richieste
+        self.assertIsNotNone(core.Sessione.apri(self.s.nome).risposta_salvata())
+
+    def test_regola_manuale_vince_su_ia(self):
+        self.s.imposta_regola("PC Dell", "Vecchi PC/Dell Inspiron")
+        self.s.applica_risposta(self.risposta([{"da": "PC Dell", "a": "Altro"}]), "manuale")
+        self.assertEqual(self.s.regola_di("PC Dell")["a"], "Vecchi PC/Dell Inspiron")
+
+    def test_preferisci_tenere(self):
+        self.s.applica_risposta(self.risposta([], preferisci_tenere=["Backup telefono/Nexus5 copia"]), "m")
+        pl = self.s.piano()
+        self.assertIn("Backup telefono/Nexus 5/DCIM/IMG_1.jpg", [x[0] for x in pl.elimina])
+
+    def test_identici_uniti_non_sono_conflitto(self):
+        self.s.applica_risposta(self.risposta([
+            {"da": "Backup telefono/Nexus 5", "a": "Vecchi telefoni/Nexus 5"},
+            {"da": "Backup telefono/Nexus5 copia", "a": "Vecchi telefoni/Nexus 5"}]), "m")
+        g = next(g for g in self.s.analisi().gruppi if g.s == 100)
+        self.s.d["doppioni"][g.chiave] = {"tieni": [f.p for f in g.files]}   # "tieni tutte"
+        pl = self.s.piano()
+        self.assertEqual(pl.conflitti, {})
+        self.assertTrue(pl.eseguibile)
+
+    def test_conflitto_blocca_poi_rinomina(self):
+        self.s.applica_risposta(self.risposta([{"da": "A", "a": "Unita"}, {"da": "B", "a": "Unita"}]), "m")
+        pl = self.s.piano()
+        self.assertIn("Unita/foto.jpg", pl.conflitti)
+        self.assertFalse(pl.eseguibile)
+        with self.assertRaises(core.Errore):
+            core.inizia_esecuzione(self.s, {})
+        self.s.d["conflitti"]["Unita/foto.jpg"] = "rinomina"
+        pl = self.s.piano()
+        self.assertTrue(pl.eseguibile)
+        self.assertEqual(pl.rinomina, [("B/foto.jpg", "B/foto (2).jpg")])
+        self.assertEqual(pl.finale["B/foto.jpg"], "Unita/foto (2).jpg")
+
+    def test_destinazione_dentro_cartella_spostata(self):
+        self.s.applica_risposta(self.risposta([{"da": "A", "a": "B/A"}, {"da": "B", "a": "Z"}]), "m")
+        self.assertTrue(self.s.piano().errori)
+
+    def test_esecuzione_congelata_e_ripresa(self):
+        self.s.applica_risposta(self.risposta([{"da": "PC Dell", "a": "Vecchi PC/Dell"}]), "m")
+        ex = core.inizia_esecuzione(self.s, {"doppioni": True, "spostamenti": True})
+        core.segna_fatta(self.s, ex["ops"][0]["id"])
+        # "riavvio": la sessione riletta da disco riprende la stessa esecuzione
+        s2 = core.Sessione.apri(self.s.nome)
+        ex2 = core.inizia_esecuzione(s2, {"doppioni": False})
+        self.assertEqual(ex2["ops"], ex["ops"])
+        self.assertEqual(ex2["fatti"], [ex["ops"][0]["id"]])
+        for op in ex2["ops"][1:]:
+            core.segna_fatta(s2, op["id"])
+        with self.assertRaises(core.Errore):   # già eseguita: serve una nuova scansione
+            core.inizia_esecuzione(s2, {})
+        self.assertTrue((s2.dir / "annulla_spostamenti.sh").exists())
+
+    def test_sessione_danneggiata_usa_copia(self):
+        self.s.d["note_ia"] = "prima"
+        self.s.salva()
+        self.s.d["note_ia"] = "dopo"
+        self.s.salva()
+        self.s.file.write_text("{rotto")
+        s2 = core.Sessione.apri(self.s.nome)
+        self.assertEqual(s2.d["note_ia"], "prima")
+
+    def test_operazioni_e_elenco_eliminati(self):
+        self.s.d["spazzatura"]["attiva"] = True
+        pl = self.s.piano()
+        ops = core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": True})
+        self.assertEqual(ops[0]["args"][:2], ["delete", "Finto:"])
+        righe = (self.s.dir / "da_eliminare.txt").read_text().splitlines()
+        self.assertIn("Roba/Thumbs.db", righe)
+
+
+if __name__ == "__main__":
+    unittest.main()

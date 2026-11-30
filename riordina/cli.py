@@ -1,0 +1,448 @@
+"""Riordina OneDrive da terminale: comandi singoli e menu interattivo.
+
+  riordina-onedrive                     menu interattivo
+  riordina-onedrive gui                 apre la finestra grafica
+  riordina-onedrive nuova NOME REMOTE   crea una sessione (es. nuova pulizia OneDrive:)
+  riordina-onedrive scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from . import core
+from .core import Errore, Sessione, human
+
+# palette dello splash di audio-guida-generate
+YEL, CYA, MAG, RED, GRN = "252;238;9", "0;240;255", "255;0;168", "255;51;85", "57;255;20"
+GREY = "100;112;140"
+TTY = sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
+
+
+def c(rgb, t, bold=False):
+    if not TTY:
+        return t
+    return f"\033[{'1;' if bold else ''}38;2;{rgb}m{t}\033[0m"
+
+
+def titolo(t):
+    print("\n" + c(YEL, "▌", True) + c(YEL, f" {t.upper()} ", True) + c(GREY, "─" * max(4, 60 - len(t))))
+
+
+def ok(t):
+    print(c(GRN, "✔ ") + t)
+
+
+def avviso(t):
+    print(c(YEL, "▲ ") + t)
+
+
+def errore(t):
+    print(c(RED, "✖ ") + t, file=sys.stderr)
+
+
+BANNER = r"""
+ ██████╗ ██╗ ██████╗ ██████╗ ██████╗ ██╗███╗   ██╗ █████╗
+ ██╔══██╗██║██╔═══██╗██╔══██╗██╔══██╗██║████╗  ██║██╔══██╗
+ ██████╔╝██║██║   ██║██████╔╝██║  ██║██║██╔██╗ ██║███████║
+ ██╔══██╗██║██║   ██║██╔══██╗██║  ██║██║██║╚██╗██║██╔══██║
+ ██║  ██║██║╚██████╔╝██║  ██║██████╔╝██║██║ ╚████║██║  ██║
+ ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝"""
+
+
+def banner():
+    righe = BANNER.strip("\n").splitlines()
+    for i, r in enumerate(righe):
+        print(c(YEL if i < 3 else MAG, r, True))
+    print(c(CYA, "   //ONEDRIVE  ") + c(GREY, f"doppioni · struttura · ia minima   v{core.VERSIONE}"))
+
+
+# ------------------------------------------------------------------ sessione
+
+def sessione_corrente(a, obbligatoria=True):
+    try:
+        s = Sessione.apri(a.sessione) if a.sessione else Sessione.ultima()
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    if s is None and obbligatoria:
+        errore("nessuna sessione: creane una con  riordina-onedrive nuova NOME REMOTE:")
+        sys.exit(1)
+    return s
+
+
+def stato(s):
+    inv = s.d.get("inventario")
+    print(c(GREY, "sessione ") + c(CYA, s.nome, True) + c(GREY, "  remote ") + c(CYA, s.remote))
+    if inv:
+        eta = s.eta_inventario_giorni()
+        e = f" ({eta} giorni fa)" if eta else ""
+        print(c(GREY, "inventario ") + f"{inv['file']} file, {human(inv['byte'])}{e}")
+    else:
+        print(c(GREY, "inventario ") + c(MAG, "non ancora fatto"))
+    if s.inv.exists():
+        a = s.analisi()
+        print(c(GREY, "doppioni ") + f"{len(a.gruppi)} gruppi, {c(YEL, human(a.recuperabile))} recuperabili")
+    print(c(GREY, "regole ") + f"{len(s.d['regole'])}   " + c(GREY, "risposta IA ") +
+          (c(GRN, "presente") if s.inv.exists() and s.risposta_salvata() else c(GREY, "nessuna")))
+    ex = s.d.get("esecuzione")
+    if ex:
+        st = "abbandonata" if ex.get("abbandonata") else "completata" if ex.get("finita") else "INTERROTTA"
+        print(c(GREY, "esecuzione ") + c(MAG if st == "INTERROTTA" else GRN, st) +
+              f"  {len(ex['fatti'])}/{len(ex['ops'])} operazioni")
+
+
+# ------------------------------------------------------------------ comandi
+
+def cmd_sessioni(a):
+    titolo("sessioni")
+    ult = core.ULTIMA.read_text().strip() if core.ULTIMA.exists() else ""
+    for x in Sessione.elenco():
+        seg = c(YEL, "▶ ") if x["nome"] == ult else "  "
+        print(f"{seg}{c(CYA, x['nome'], True)}  {x['remote']}  {c(GREY, x['aggiornata'][:16].replace('T', ' '))}")
+    print(c(GREY, f"cartella: {core.SESSIONI}"))
+
+
+def cmd_nuova(a):
+    try:
+        s = Sessione.nuova(a.nome, a.remote)
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    ok(f"sessione '{s.nome}' creata su {s.remote}. Ora: riordina-onedrive scansiona")
+
+
+def cmd_usa(a):
+    s = Sessione.apri(a.nome)
+    ok(f"sessione attiva: {s.nome}")
+
+
+def cmd_scansiona(a):
+    s = sessione_corrente(a)
+    if s.inv.exists() and not a.rifai:
+        avviso("inventario già presente: uso quello (--rifai per rifarlo)")
+        return
+    if not shutil.which("rclone"):
+        errore("rclone non trovato")
+        sys.exit(1)
+    titolo("scansione")
+    print(c(GREY, "sola lettura: rclone elenca i file con il loro hash, senza scaricarli"))
+    tmp = s.dir / "inventario.json.parziale"
+    t0 = time.time()
+    with open(tmp, "w", encoding="utf-8") as out:
+        p = subprocess.Popen(core.comando_scansione(s.remote), stdout=out)
+        try:
+            while p.poll() is None:
+                time.sleep(2)
+                n = core.conta_righe_parziali(tmp)
+                print(f"\r{c(CYA, '◢◤')} {n} file trovati  {int(time.time() - t0)} s   ", end="", flush=True)
+        except KeyboardInterrupt:
+            p.terminate()
+            print()
+            errore("scansione interrotta")
+            sys.exit(1)
+    print()
+    if p.returncode != 0:
+        errore(f"rclone è uscito con codice {p.returncode}")
+        sys.exit(1)
+    s.registra_inventario(tmp)
+    q = core.spazio_remote(s.remote)
+    if q:
+        s.d["quota_prima"] = q
+        s.salva()
+    ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+
+
+def cmd_analizza(a):
+    s = sessione_corrente(a)
+    for k in ("profondita", "max_figli", "min_dim"):
+        v = getattr(a, k, None)
+        if v is not None:
+            s.d["opzioni"][k] = v
+    s.salva()
+    an = s.analisi(ricalcola=True)
+    titolo("analisi")
+    print(f"file {an.totale_file}  ·  spazio {human(an.totale_byte)}")
+    print(f"doppioni {len(an.gruppi)} gruppi  ·  recuperabili {c(YEL, human(an.recuperabile), True)}")
+    print(f"omonimi con contenuto diverso {len(an.omonimi)}  ·  file spazzatura {len(an.spazzatura)}")
+    print(f"riepilogo per l'IA: {len(an.righe)} cartelle, ~{len(s.prompt()) // 4} token "
+          f"(profondità {an.profondita})")
+
+
+def copia_appunti(testo):
+    for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "-b", "-i"]):
+        if shutil.which(cmd[0]):
+            try:
+                subprocess.run(cmd, input=testo, text=True, timeout=10, check=True)
+                return True
+            except (OSError, subprocess.SubprocessError):
+                pass
+    return False
+
+
+def cmd_ia(a):
+    s = sessione_corrente(a)
+    prompt = s.prompt()
+    salvata = s.risposta_salvata()
+    if salvata and not a.forza:
+        ok(f"risposta già in sessione ({salvata['provider']}, {salvata['quando'][:16]}): nessuna richiesta.")
+        if a.riapplica:
+            mostra_errori(s.applica_risposta(salvata["testo"], salvata["provider"]))
+        return
+    prov = a.provider or s.d["ia"].get("provider", "manuale")
+    if prov == "manuale":
+        f = s.dir / "richiesta_ia.txt"
+        core.scrivi_atomico(f, prompt)
+        titolo("richiesta per l'ia")
+        if copia_appunti(prompt):
+            ok(f"richiesta copiata negli appunti ({len(prompt)} caratteri, ~{len(prompt) // 4} token)")
+        else:
+            print(f"apri e copia: {f}")
+        print("incollala in claude.ai o gemini.google.com, salva la risposta in un file e poi:\n"
+              f"  riordina-onedrive importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
+        return
+    titolo(f"richiesta a {prov}")
+    print(f"UNA richiesta, ~{len(prompt) // 4} token")
+    try:
+        testo = core.chiama_gemini(prompt, a.modello or s.d["ia"]["modello_gemini"]) if prov == "gemini" \
+            else core.chiama_claude(prompt, s.dir, a.modello or "haiku")
+        mostra_errori(s.applica_risposta(testo, prov))
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    ok(f"{len(s.d['regole'])} regole, {len(s.d['da_decidere'])} cartelle da decidere")
+    if s.d["note_ia"]:
+        print(c(CYA, "note IA: ") + s.d["note_ia"])
+
+
+def mostra_errori(err):
+    for e in err:
+        avviso(e)
+
+
+def cmd_importa(a):
+    s = sessione_corrente(a)
+    testo = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+    try:
+        mostra_errori(s.applica_risposta(testo, "manuale"))
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    ok(f"risposta importata: {len(s.d['regole'])} regole, {len(s.d['da_decidere'])} da decidere")
+
+
+def cmd_piano(a):
+    s = sessione_corrente(a)
+    pl = s.piano()
+    d = core.scrivi_report(s, pl)
+    titolo("piano")
+    print(f"da eliminare   {len(pl.elimina)} file, {c(YEL, human(pl.byte_liberati), True)}")
+    print(f"spostamenti    {len(pl.spostamenti)} cartelle, {pl.file_spostati} file")
+    print(f"rinomine       {len(pl.rinomina)}")
+    print(f"conflitti      " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
+    for e in pl.errori:
+        errore(e)
+    print(c(GREY, f"dettagli in {d}/  (per scegliere caso per caso: riordina-onedrive gui)"))
+
+
+def cmd_esegui(a):
+    s = sessione_corrente(a)
+    if a.abbandona:
+        core.abbandona_esecuzione(s)
+        ok("esecuzione interrotta dimenticata")
+        return
+    eta = s.eta_inventario_giorni()
+    if eta and eta >= 3:
+        avviso(f"l'inventario ha {eta} giorni: se hai cambiato file, rifai la scansione")
+    opz = {"doppioni": not a.no_doppioni, "spostamenti": not a.no_spostamenti, "vuote": a.vuote}
+    prova = not a.davvero
+    try:
+        if prova:
+            pl = s.piano()
+            if not pl.eseguibile:
+                raise Errore("il piano ha conflitti o errori: vedi 'piano' o risolvili nella finestra")
+            ops = core.operazioni(s, pl, opz)
+            fatti = []
+        else:
+            ex = s.d.get("esecuzione")
+            ripresa = bool(ex and not ex.get("finita"))
+            if not ripresa:
+                avviso("modifiche REALI. Su OneDrive i file eliminati vanno nel cestino.")
+                if input("Scrivi SI per procedere: ").strip() != "SI":
+                    errore("annullato")
+                    return
+                q = core.spazio_remote(s.remote)
+                if q:
+                    s.d["quota_prima"] = q
+            ex = core.inizia_esecuzione(s, opz)
+            if ripresa:
+                avviso(f"riprendo l'esecuzione interrotta: {len(ex['fatti'])}/{len(ex['ops'])} già fatte")
+            ops, fatti = ex["ops"], ex["fatti"]
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+
+    titolo("prova (dry-run)" if prova else "esecuzione")
+    log = None if prova else s.dir / "esecuzione.log"
+    for i, op in enumerate(ops, 1):
+        if op["id"] in fatti:
+            print(c(GREY, f"[{i}/{len(ops)}] già fatto: {op['desc']}"))
+            continue
+        print(c(CYA, f"[{i}/{len(ops)}] ") + op["desc"])
+        r = subprocess.run(core.comando_rclone(op, prova, log))
+        if r.returncode != 0:
+            errore(f"rclone ha fallito (codice {r.returncode}). Rilancia lo stesso comando per riprendere.")
+            sys.exit(1)
+        if not prova:
+            core.segna_fatta(s, op["id"])
+    if prova:
+        ok("prova finita: nulla è stato modificato. Per eseguire: esegui --davvero")
+    else:
+        q = core.spazio_remote(s.remote)
+        if q:
+            s.d["quota_dopo"] = q
+            s.salva()
+        ok(f"fatto. Log: {log}. Per annullare gli spostamenti: {s.dir / 'annulla_spostamenti.sh'}")
+        avviso("controlla il risultato, poi svuota il cestino di OneDrive per liberare spazio")
+
+
+def cmd_gui(a):
+    try:
+        from . import gui
+    except ImportError as e:
+        errore(f"interfaccia grafica non disponibile ({e}): installa python-pyqt6")
+        sys.exit(1)
+    sys.exit(gui.main(a.sessione))
+
+
+# ------------------------------------------------------------------ menu
+
+def menu(a):
+    voci = [
+        ("1", "scansiona", "inventario del cloud (rclone, sola lettura)"),
+        ("2", "analizza", "doppioni e riepilogo per l'IA"),
+        ("3", "ia", "una richiesta all'IA (o copia manuale)"),
+        ("4", "importa", "importa la risposta copiata dall'IA"),
+        ("5", "piano", "calcola il piano e i report"),
+        ("6", "prova", "esegui in prova (dry-run)"),
+        ("7", "esegui", "esegui davvero"),
+        ("g", "gui", "apri la finestra grafica"),
+        ("s", "sessioni", "elenco / cambia / nuova sessione"),
+        ("q", "esci", ""),
+    ]
+    banner()
+    while True:
+        s = sessione_corrente(a, obbligatoria=False)
+        print()
+        if s:
+            stato(s)
+        else:
+            avviso("nessuna sessione: premi s per crearne una")
+        print()
+        for k, n, d in voci:
+            print(f"  {c(YEL, k, True)} {c(CYA, n.ljust(10))} {c(GREY, d)}")
+        try:
+            scelta = input(c(MAG, "\n▶ ")).strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+        ns = argparse.Namespace(**vars(a))
+        ns.__dict__.update(rifai=False, forza=False, riapplica=False, provider=None, modello=None,
+                           davvero=False, abbandona=False, no_doppioni=False, no_spostamenti=False,
+                           vuote=False, profondita=None, max_figli=None, min_dim=None)
+        try:
+            if scelta == "q":
+                return
+            elif scelta == "1":
+                ns.rifai = s is not None and s.inv.exists() and input("Rifare la scansione? [s/N] ").lower() == "s"
+                cmd_scansiona(ns)
+            elif scelta == "2":
+                cmd_analizza(ns)
+            elif scelta == "3":
+                p = input("IA: [m]anuale (gratis), [g]emini, [c]laude code? ").strip().lower()[:1]
+                ns.provider = {"g": "gemini", "c": "claude"}.get(p, "manuale")
+                cmd_ia(ns)
+            elif scelta == "4":
+                print("Incolla la risposta e premi Ctrl+D:")
+                ns.file = "-"
+                cmd_importa(ns)
+            elif scelta == "5":
+                cmd_piano(ns)
+            elif scelta in ("6", "7"):
+                ns.davvero = scelta == "7"
+                ns.vuote = input("Rimuovere alla fine le cartelle vuote? [s/N] ").lower() == "s"
+                cmd_esegui(ns)
+            elif scelta == "g":
+                cmd_gui(ns)
+            elif scelta == "s":
+                cmd_sessioni(ns)
+                x = input("Nome da aprire, '+' per crearne una, Invio per tornare: ").strip()
+                if x == "+":
+                    ns.nome = input("Nome nuova sessione: ")
+                    rem = core.remote_disponibili()
+                    print("remote:", " ".join(rem) or "(nessuno trovato)")
+                    ns.remote = input("Remote (es. OneDrive: oppure OneDrive:Cartella): ").strip()
+                    cmd_nuova(ns)
+                    a.sessione = None
+                elif x:
+                    cmd_usa(argparse.Namespace(nome=x))
+                    a.sessione = None
+        except SystemExit:
+            pass
+        except Errore as e:
+            errore(str(e))
+
+
+# ------------------------------------------------------------------ main
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="riordina-onedrive", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sessione", help="nome della sessione (default: l'ultima usata)")
+    ap.add_argument("--version", action="version", version=core.VERSIONE)
+    sub = ap.add_subparsers(dest="cmd")
+
+    sub.add_parser("sessioni", help="elenca le sessioni").set_defaults(f=cmd_sessioni)
+    p = sub.add_parser("nuova", help="crea una sessione")
+    p.add_argument("nome")
+    p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella")
+    p.set_defaults(f=cmd_nuova)
+    p = sub.add_parser("usa", help="rende attiva una sessione")
+    p.add_argument("nome")
+    p.set_defaults(f=cmd_usa)
+    p = sub.add_parser("scansiona", help="inventario con rclone (sola lettura)")
+    p.add_argument("--rifai", action="store_true")
+    p.set_defaults(f=cmd_scansiona)
+    p = sub.add_parser("analizza", help="doppioni e riepilogo per l'IA (locale)")
+    p.add_argument("--profondita", type=int)
+    p.add_argument("--max-figli", type=int)
+    p.add_argument("--min-dim", type=int)
+    p.set_defaults(f=cmd_analizza)
+    p = sub.add_parser("ia", help="UNA richiesta all'IA, o copia manuale")
+    p.add_argument("--provider", choices=["manuale", "gemini", "claude"])
+    p.add_argument("--modello")
+    p.add_argument("--forza", action="store_true", help="ignora la risposta già salvata")
+    p.add_argument("--riapplica", action="store_true", help="riapplica la risposta salvata")
+    p.set_defaults(f=cmd_ia)
+    p = sub.add_parser("importa", help="importa la risposta dell'IA (file o - per incollare)")
+    p.add_argument("file")
+    p.set_defaults(f=cmd_importa)
+    sub.add_parser("piano", help="calcola il piano (nessuna modifica)").set_defaults(f=cmd_piano)
+    p = sub.add_parser("esegui", help="applica il piano (prova finché non metti --davvero)")
+    p.add_argument("--davvero", action="store_true")
+    p.add_argument("--vuote", action="store_true", help="alla fine rimuove le cartelle vuote")
+    p.add_argument("--no-doppioni", action="store_true")
+    p.add_argument("--no-spostamenti", action="store_true")
+    p.add_argument("--abbandona", action="store_true", help="dimentica un'esecuzione interrotta")
+    p.set_defaults(f=cmd_esegui)
+    sub.add_parser("gui", help="apre la finestra grafica").set_defaults(f=cmd_gui)
+
+    a = ap.parse_args(argv)
+    if not a.cmd:
+        menu(a)
+    else:
+        a.f(a)

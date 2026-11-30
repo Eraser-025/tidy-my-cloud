@@ -1,0 +1,80 @@
+# Riordina OneDrive
+
+Elimina i doppioni e riorganizza le cartelle di OneDrive, o di qualunque remote rclone.
+Il lavoro pesante si fa **in locale**. L'IA viene interpellata **una sola volta** e riceve solo
+un riepilogo delle cartelle, mai l'elenco dei file. Ogni scelta resta salvata nella **sessione**.
+
+Si può usare da terminale (`riordina-onedrive`) o dalla finestra (`riordina-onedrive-gui`).
+
+## Installazione
+
+Il repository è privato, quindi serve prima `gh auth login`.
+
+```fish
+gh repo clone Eraser-025/riordina-onedrive ~/.local/src/riordina-onedrive
+~/.local/src/riordina-onedrive/install.sh
+```
+
+`install.sh` lavora solo a livello utente, senza sudo: mette `riordina-onedrive`, `riordina-onedrive-gui` e
+`riordina-onedrive-update` in `~/.local/bin` e aggiunge la voce «Riordina OneDrive» nel menu.
+Servono `rclone` e, per la finestra, `python-pyqt6`.
+
+- **Aggiornare:** `riordina-onedrive-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
+- **Rimuovere:** `~/.local/src/riordina-onedrive/install.sh --rimuovi`.
+- **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
+
+## Le 7 schermate
+
+| | | |
+|---|---|---|
+| 01 | **Scansione** | `rclone lsjson` con gli hash: sola lettura, non scarica nulla. Mostra anche la quota del cloud |
+| 02 | **Analisi** | doppioni, omonimi, spazzatura e albero delle cartelle con l'indizio del dispositivo (Nexus, Dell…) |
+| 03 | **IA** | istruzioni modificabili e una sola richiesta: *Copia richiesta per l'IA* (gratis, da incollare in claude.ai o Gemini), *Gemini API* (chiave salvata con permessi 600) oppure *Claude Code* (Haiku) |
+| 04 | **Doppioni** | gruppi (spunti le copie da tenere), cartelle gemelle (una scelta per due cartelle intere), omonimi, spazzatura |
+| 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
+| 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |
+| 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
+
+## Sessioni, salvataggi, ripresa
+
+- Le sessioni stanno in `~/.local/share/riordina-onedrive/sessioni/<nome>/`. Ogni scelta viene scritta subito, con una scrittura atomica e una copia `.bak`. Una chiusura improvvisa o uno spegnimento non fanno perdere nulla.
+- Le risposte dell'IA restano nella sessione. Se il riepilogo non cambia, non serve una nuova richiesta: basta *Riapplica risposta salvata*.
+- Prima di partire, l'esecuzione reale viene **bloccata** in sessione, e ogni operazione completata viene segnata. Dopo un'interruzione compare **RIPRENDI** e le operazioni già fatte vengono saltate.
+- Le regole che scrivi a mano vincono su quelle dell'IA, anche se richiedi una nuova risposta.
+
+## Sicurezza
+
+- Niente parte senza una prova (dry-run) e una conferma: per l'esecuzione reale bisogna scrivere `SI`.
+- I conflitti di nome bloccano l'esecuzione finché non li risolvi. File **identici** che finiscono nello stesso posto vengono uniti da soli.
+- Su OneDrive i file eliminati vanno nel **cestino**. Lo spazio si libera solo dopo averlo svuotato, quindi controlla prima il risultato.
+- `annulla_spostamenti.sh`, nella cartella della sessione, rimette **ogni file** dov'era, anche quelli delle cartelle unite.
+- Dopo un'esecuzione serve una nuova scansione prima di un nuovo piano. Se l'inventario ha più di 3 giorni compare un avviso.
+- I doppioni sono file con lo stesso hash **e** la stessa dimensione. Foto ricompresse o con contenuto diverso non vengono considerate doppioni.
+
+## Da terminale
+
+```fish
+riordina-onedrive                        # menu interattivo
+riordina-onedrive nuova pulizia OneDrive:
+riordina-onedrive scansiona
+riordina-onedrive analizza [--profondita 4]
+riordina-onedrive ia --provider manuale  # copia negli appunti (wl-copy/xclip se presenti)
+riordina-onedrive importa risposta.txt   # oppure: importa -   e incolla
+riordina-onedrive piano                  # report in <sessione>/report/
+riordina-onedrive esegui                 # prova
+riordina-onedrive esegui --davvero [--vuote]
+riordina-onedrive gui
+```
+
+Per le scelte caso per caso, cioè su gruppi, cartelle gemelle e conflitti, conviene la finestra.
+
+## Sviluppo
+
+```fish
+python3 -B -m unittest discover -s tests -v   # dati finti, niente rete né cloud
+```
+
+Variabili utili per le prove: `RIORDINA_DATI` e `RIORDINA_CONF` (cartelle separate), `RCLONE_CONFIG`
+(un file vuoto, insieme a una cartella locale usata come remote) e `RIORDINA_GEMINI_MODEL`.
+
+I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`riordina/fonts/OFL-*.txt`).

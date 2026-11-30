@@ -1,0 +1,2074 @@
+"""Finestra grafica di Riordina OneDrive (PyQt6), stile cyberpunk.
+
+Ogni scelta viene scritta subito nella sessione (core.Sessione.salva, scrittura atomica):
+chiudere la finestra, un crash o uno spegnimento non fanno perdere nulla, e le risposte
+dell'IA restano salvate, quindi non vanno richieste di nuovo.
+"""
+
+import json
+import os
+import random
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+from PyQt6.QtCore import (QAbstractTableModel, QModelIndex, QObject, QPointF, QProcess, QRectF,
+                          QSortFilterProxyModel, Qt, QThread, QTimer, QUrl, pyqtSignal)
+from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
+                         QKeySequence, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
+from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
+                             QCompleter, QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout,
+                             QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
+                             QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
+                             QSpinBox, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView,
+                             QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+
+from . import core, stile
+from .core import Errore, Sessione, dentro, human, nome, padre, parts
+from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
+
+GUI_CONF = core.CONF / "gui.json"
+
+
+# ====================================================================== mattoncini
+
+def etichetta(testo, obj=None, wrap=False):
+    l = QLabel(testo)
+    if obj:
+        l.setObjectName(obj)
+    l.setWordWrap(wrap)
+    return l
+
+
+def sezione(testo):
+    return etichetta("▌ " + testo.upper(), "sezione")
+
+
+def bottone(testo, tipo=None, cb=None, tip=None):
+    b = QPushButton(testo)
+    if tipo:
+        b.setObjectName(tipo)
+    if cb:
+        b.clicked.connect(cb)
+    if tip:
+        b.setToolTip(tip)
+    b.setCursor(Qt.CursorShape.PointingHandCursor)
+    return b
+
+
+def riga(*widgets, stretch_fine=True):
+    h = QHBoxLayout()
+    h.setSpacing(8)
+    for w in widgets:
+        if w is None:
+            h.addStretch(1)
+        elif isinstance(w, int):
+            h.addSpacing(w)
+        else:
+            h.addWidget(w)
+    if stretch_fine and widgets and widgets[-1] is not None:
+        h.addStretch(1)
+    return h
+
+
+def pannello(layout=None, obj="pannello"):
+    f = QFrame()
+    f.setObjectName(obj)
+    if layout is not None:
+        f.setLayout(layout)
+        layout.setContentsMargins(14, 12, 14, 12)
+    return f
+
+
+def data_breve(iso):
+    return (iso or "")[:16].replace("T", " ")
+
+
+def angolo_tagliato(r, t=12):
+    """Rettangolo con l'angolo in alto a destra e in basso a sinistra tagliati."""
+    return QPolygonF([QPointF(r.left(), r.top()), QPointF(r.right() - t, r.top()), QPointF(r.right(), r.top() + t),
+                      QPointF(r.right(), r.bottom()), QPointF(r.left() + t, r.bottom()),
+                      QPointF(r.left(), r.bottom() - t)])
+
+
+class Sfondo(QWidget):
+    """Griglia leggera e strisce diagonali nell'angolo: lo sfondo dell'intera finestra."""
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.fillRect(self.rect(), QColor(BG))
+        p.setPen(QPen(colore(CYA, 10), 1))
+        for x in range(0, self.width(), 40):
+            p.drawLine(x, 0, x, self.height())
+        for y in range(0, self.height(), 40):
+            p.drawLine(0, y, self.width(), y)
+        p.setPen(QPen(colore(YEL, 22), 6))
+        w, h = self.width(), self.height()
+        for i in range(6):
+            o = i * 16
+            p.drawLine(w - 140 + o, h, w + o - 40, h - 100)
+
+
+class Intestazione(QWidget):
+    """Testata con il titolo al neon (sfarfalla all'avvio e ogni tanto ha un glitch)."""
+
+    def __init__(self):
+        super().__init__()
+        self.setFixedHeight(78)
+        self.sessione = "—"
+        self.remote = ""
+        self.salvato = ""
+        self.acceso = True
+        self.glitch = 0
+        self._t0 = time.time()
+        self.timer = QTimer(self, timeout=self._tick, interval=60)
+        self.timer.start()
+
+    def _tick(self):
+        t = time.time() - self._t0
+        if t < 1.6:
+            self.acceso = not any(a <= t < b for a, b in ((0.1, 0.18), (0.35, 0.4), (0.9, 0.97), (1.05, 1.2)))
+        else:
+            self.acceso = True
+            if self.glitch:
+                self.glitch -= 1
+            elif random.random() < 0.006:
+                self.glitch = 3
+            if t > 2 and not self.glitch:
+                self.timer.setInterval(250)
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        r = QRectF(self.rect()).adjusted(0, 0, -1, -1)
+        p.fillRect(r, QColor(PANEL))
+        # blocco giallo tagliato
+        poly = QPolygonF([QPointF(0, 0), QPointF(330, 0), QPointF(300, r.height()), QPointF(0, r.height())])
+        p.setBrush(QColor(YEL) if self.acceso else colore(YEL, 60))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawPolygon(poly)
+        # righe di scansione
+        p.setPen(QPen(colore("#000000", 30), 1))
+        for y in range(0, int(r.height()), 3):
+            p.drawLine(0, y, 330, y)
+        f = QFont(stile.TITOLO, 21, QFont.Weight.Black)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+        p.setFont(f)
+        if self.glitch:
+            p.setPen(colore(CYA, 200))
+            p.drawText(QRectF(22 + random.randint(-4, 4), 10, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
+            p.setPen(colore(MAG, 200))
+            p.drawText(QRectF(18 + random.randint(-4, 4), 12, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
+        p.setPen(QColor(BG))
+        p.drawText(QRectF(20, 11, 300, 40), Qt.AlignmentFlag.AlignLeft, "RIORDINA")
+        f2 = QFont(stile.TITOLO, 10, QFont.Weight.Bold)
+        f2.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 5)
+        p.setFont(f2)
+        p.drawText(QRectF(22, 48, 300, 20), Qt.AlignmentFlag.AlignLeft, "//ONEDRIVE  " + core.VERSIONE)
+        # linea inferiore neon
+        p.setPen(QPen(colore(CYA, 160), 2))
+        p.drawLine(QPointF(300, r.height() - 1), QPointF(r.width(), r.height() - 1))
+        # info sessione a destra
+        p.setFont(QFont(stile.UI, 11, QFont.Weight.Bold))
+        p.setPen(QColor(DIM))
+        dx = r.width() - 520
+        p.drawText(QRectF(dx, 12, 500, 20), Qt.AlignmentFlag.AlignRight, "SESSIONE  ·  REMOTE")
+        f3 = QFont(stile.TITOLO, 12, QFont.Weight.Bold)
+        p.setFont(f3)
+        p.setPen(QColor(CYA))
+        testo = QFontMetrics(f3).elidedText(f"{self.sessione}  ·  {self.remote}", Qt.TextElideMode.ElideMiddle, 500)
+        p.drawText(QRectF(dx, 30, 500, 22), Qt.AlignmentFlag.AlignRight, testo)
+        p.setFont(QFont(stile.MONO, 9))
+        p.setPen(QColor(GRN) if self.salvato else QColor(DIM))
+        p.drawText(QRectF(dx, 54, 500, 18), Qt.AlignmentFlag.AlignRight,
+                   f"● SALVATO {self.salvato}" if self.salvato else "○ NESSUNA SESSIONE")
+
+
+class Card(QWidget):
+    """Riquadro statistico con l'angolo tagliato."""
+
+    def __init__(self, titolo, accento=CYA):
+        super().__init__()
+        self.titolo, self.accento = titolo.upper(), accento
+        self.valore, self.sotto = "—", ""
+        self.setMinimumSize(150, 86)
+
+    def imposta(self, valore, sotto="", accento=None):
+        self.valore, self.sotto = str(valore), sotto
+        if accento:
+            self.accento = accento
+        self.update()
+
+    def paintEvent(self, e):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        r = QRectF(self.rect()).adjusted(1, 1, -2, -2)
+        p.setBrush(QColor(PANEL))
+        p.setPen(QPen(colore(self.accento, 150), 1))
+        p.drawPolygon(angolo_tagliato(r, 14))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(self.accento))
+        p.drawRect(QRectF(r.left(), r.top() + 14, 3, r.height() - 28))
+        p.setPen(QColor(DIM))
+        f = QFont(stile.UI, 10, QFont.Weight.Bold)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+        p.setFont(f)
+        p.drawText(QRectF(14, 8, r.width() - 20, 18), Qt.AlignmentFlag.AlignLeft, self.titolo)
+        p.setPen(QColor(self.accento))
+        p.setFont(QFont(stile.TITOLO, 17, QFont.Weight.Bold))
+        p.drawText(QRectF(14, 26, r.width() - 20, 32), Qt.AlignmentFlag.AlignLeft, self.valore)
+        p.setPen(QColor(DIM))
+        p.setFont(QFont(stile.MONO, 9))
+        p.drawText(QRectF(14, 60, r.width() - 20, 18), Qt.AlignmentFlag.AlignLeft, self.sotto)
+
+
+class DelegatoNav(QStyledItemDelegate):
+    """Voci del menu laterale: numero, nome, contatore; quella attiva è un blocco giallo tagliato."""
+
+    def sizeHint(self, opt, idx):
+        s = super().sizeHint(opt, idx)
+        s.setHeight(50)
+        return s
+
+    def paint(self, p, opt, idx):
+        p.save()
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        r = QRectF(opt.rect).adjusted(6, 4, -6, -4)
+        sel = bool(opt.state & opt.state.State_Selected)
+        hover = bool(opt.state & opt.state.State_MouseOver)
+        num, testo = idx.data(Qt.ItemDataRole.UserRole), idx.data()
+        badge, col_badge = idx.data(Qt.ItemDataRole.UserRole + 1) or "", idx.data(Qt.ItemDataRole.UserRole + 2)
+        if sel:
+            p.setBrush(QColor(YEL))
+            p.setPen(Qt.PenStyle.NoPen)
+            p.drawPolygon(angolo_tagliato(r, 10))
+        elif hover:
+            p.setBrush(colore(CYA, 18))
+            p.setPen(QPen(colore(CYA, 90), 1))
+            p.drawPolygon(angolo_tagliato(r, 10))
+        p.setFont(QFont(stile.TITOLO, 10, QFont.Weight.Bold))
+        p.setPen(QColor(BG) if sel else colore(CYA, 200))
+        p.drawText(r.adjusted(12, 0, 0, 0), Qt.AlignmentFlag.AlignVCenter, num)
+        f = QFont(stile.UI, 12, QFont.Weight.Bold)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+        p.setFont(f)
+        p.setPen(QColor(BG) if sel else QColor(TXT))
+        p.drawText(r.adjusted(46, 0, 0, 0), Qt.AlignmentFlag.AlignVCenter, testo)
+        if badge:
+            p.setFont(QFont(stile.MONO, 9, QFont.Weight.Bold))
+            p.setPen(QColor(BG) if sel else QColor(col_badge or DIM))
+            p.drawText(r.adjusted(0, 0, -12, 0), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight, badge)
+        p.restore()
+
+
+class Modello(QAbstractTableModel):
+    """Tabella semplice: righe = liste di valori; colonne opzionalmente spuntabili."""
+    spunta = pyqtSignal(int, int, bool)   # riga, colonna, stato
+
+    def __init__(self, intestazioni, spuntabili=()):
+        super().__init__()
+        self.h = intestazioni
+        self.righe, self.dati, self.colori, self.check, self.tips = [], [], [], [], []
+        self.spuntabili = set(spuntabili)
+
+    def imposta(self, righe, dati=None, colori=None, check=None, tips=None):
+        self.beginResetModel()
+        self.righe = righe
+        self.dati = dati or [None] * len(righe)
+        self.colori = colori or [None] * len(righe)
+        self.check = check or [{} for _ in righe]
+        self.tips = tips or [None] * len(righe)
+        self.endResetModel()
+
+    def rowCount(self, parent=QModelIndex()):
+        return 0 if parent.isValid() else len(self.righe)
+
+    def columnCount(self, parent=QModelIndex()):
+        return len(self.h)
+
+    def headerData(self, s, o, role=Qt.ItemDataRole.DisplayRole):
+        if o == Qt.Orientation.Horizontal and role == Qt.ItemDataRole.DisplayRole:
+            return self.h[s]
+        return None
+
+    def data(self, i, role=Qt.ItemDataRole.DisplayRole):
+        r, c = i.row(), i.column()
+        v = self.righe[r][c]
+        if role == Qt.ItemDataRole.DisplayRole:
+            if c in self.spuntabili:
+                return None
+            return human(v) if isinstance(v, Dimensione) else v
+        if role == Qt.ItemDataRole.EditRole:     # per l'ordinamento
+            return int(v) if isinstance(v, Dimensione) else v
+        if role == Qt.ItemDataRole.CheckStateRole and c in self.spuntabili:
+            return Qt.CheckState.Checked if self.check[r].get(c) else Qt.CheckState.Unchecked
+        if role == Qt.ItemDataRole.ForegroundRole and self.colori[r]:
+            col = self.colori[r]
+            return QBrush(QColor(col.get(c, col.get(-1)))) if isinstance(col, dict) and col.get(c, col.get(-1)) \
+                else (QBrush(QColor(col)) if isinstance(col, str) else None)
+        if role == Qt.ItemDataRole.ToolTipRole:
+            return self.tips[r] or (str(v) if isinstance(v, str) and len(v) > 40 else None)
+        if role == Qt.ItemDataRole.UserRole:
+            return self.dati[r]
+        if role == Qt.ItemDataRole.TextAlignmentRole and isinstance(v, (int, Dimensione)):
+            return int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        return None
+
+    def flags(self, i):
+        f = Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable
+        if i.column() in self.spuntabili:
+            f |= Qt.ItemFlag.ItemIsUserCheckable
+        return f
+
+    def setData(self, i, v, role=Qt.ItemDataRole.EditRole):
+        if role == Qt.ItemDataRole.CheckStateRole and i.column() in self.spuntabili:
+            stato = Qt.CheckState(v) == Qt.CheckState.Checked
+            self.check[i.row()][i.column()] = stato
+            self.dataChanged.emit(i, i)
+            self.spunta.emit(i.row(), i.column(), stato)
+            return True
+        return False
+
+
+class Dimensione(int):
+    """Intero mostrato come dimensione leggibile ma ordinato come numero."""
+
+
+class Tabella(QTableView):
+    def __init__(self, modello, filtrabile=True, stretch=0, ordina=None):
+        super().__init__()
+        self.modello = modello
+        self.proxy = QSortFilterProxyModel()
+        self.proxy.setSourceModel(modello)
+        self.proxy.setSortRole(Qt.ItemDataRole.EditRole)
+        self.proxy.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.proxy.setFilterKeyColumn(-1)
+        self.proxy.setSortCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.setModel(self.proxy)
+        self.setSortingEnabled(True)
+        self.setAlternatingRowColors(True)
+        self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.verticalHeader().hide()
+        self.verticalHeader().setDefaultSectionSize(26)
+        self.setShowGrid(False)
+        self.setWordWrap(False)
+        hh = self.horizontalHeader()
+        hh.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        hh.setSectionResizeMode(stretch, QHeaderView.ResizeMode.Stretch)
+        hh.setHighlightSections(False)
+        if ordina:
+            self.sortByColumn(ordina[0], Qt.SortOrder.DescendingOrder if ordina[1] else Qt.SortOrder.AscendingOrder)
+        else:
+            self.sortByColumn(-1, Qt.SortOrder.AscendingOrder)   # ordine dei dati
+
+    def riga_sorgente(self):
+        ix = self.selectionModel().selectedRows() if self.selectionModel() else []
+        return self.proxy.mapToSource(ix[0]).row() if ix else None
+
+    def dato_selezionato(self):
+        r = self.riga_sorgente()
+        return None if r is None else self.modello.dati[r]
+
+    def filtra(self, testo):
+        self.proxy.setFilterFixedString(testo)
+
+
+class Lavoratore(QThread):
+    """Esegue una funzione lenta fuori dalla finestra (IA, analisi)."""
+    finito = pyqtSignal(object)
+    fallito = pyqtSignal(str)
+
+    def __init__(self, fn, *a):
+        super().__init__()
+        self.fn, self.a = fn, a
+
+    def run(self):
+        try:
+            self.finito.emit(self.fn(*self.a))
+        except Errore as e:
+            self.fallito.emit(str(e))
+        except Exception as e:  # noqa: BLE001 - la finestra non deve chiudersi per un errore
+            self.fallito.emit(f"{type(e).__name__}: {e}")
+
+
+def chiedi_conferma(parent, titolo, testo, parola=None):
+    """Conferma; con 'parola' bisogna scriverla (per le azioni irreversibili)."""
+    d = QDialog(parent)
+    d.setWindowTitle(titolo)
+    v = QVBoxLayout(d)
+    v.addWidget(sezione(titolo))
+    v.addWidget(etichetta(testo, wrap=True))
+    campo = None
+    if parola:
+        v.addWidget(etichetta(f"Scrivi {parola} per confermare:", "avviso"))
+        campo = QLineEdit()
+        v.addWidget(campo)
+    bb = QDialogButtonBox()
+    ok = bottone("Conferma", "pericolo" if parola else "primario")
+    bb.addButton(ok, QDialogButtonBox.ButtonRole.AcceptRole)
+    bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+    bb.accepted.connect(d.accept)
+    bb.rejected.connect(d.reject)
+    v.addWidget(bb)
+    if campo:
+        ok.setEnabled(False)
+        campo.textChanged.connect(lambda t: ok.setEnabled(t.strip() == parola))
+    d.setMinimumWidth(480)
+    return d.exec() == QDialog.DialogCode.Accepted
+
+
+def messaggio(parent, testo, errore=False):
+    box = QMessageBox(parent)
+    box.setIcon(QMessageBox.Icon.Warning if errore else QMessageBox.Icon.Information)
+    box.setWindowTitle("Riordina OneDrive")
+    box.setText(testo)
+    box.exec()
+
+
+# ====================================================================== dialoghi sessione
+
+class DialogoSessioni(QDialog):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setWindowTitle("Sessioni")
+        self.scelta = None
+        self.resize(720, 460)
+        v = QVBoxLayout(self)
+        v.addWidget(sezione("Sessioni salvate"))
+        v.addWidget(etichetta("Ogni sessione contiene inventario, risposte dell'IA e tutte le tue scelte. "
+                              "Si salva da sola: puoi chiudere quando vuoi e riprendere da qui.", "nota", True))
+        self.mod = Modello(["Nome", "Remote", "Ultima modifica"])
+        self.tab = Tabella(self.mod)
+        self.tab.doubleClicked.connect(self.apri)
+        v.addWidget(self.tab, 1)
+        v.addWidget(sezione("Nuova sessione"))
+        self.nome = QLineEdit(time.strftime("pulizia-%Y-%m-%d"))
+        self.remote = QComboBox()
+        self.remote.setEditable(True)
+        self.remote.addItems(core.remote_disponibili())
+        self.sotto = QLineEdit()
+        self.sotto.setPlaceholderText("sottocartella (vuoto = tutto il remote)")
+        g = QGridLayout()
+        g.addWidget(etichetta("Nome"), 0, 0)
+        g.addWidget(self.nome, 0, 1)
+        g.addWidget(etichetta("Remote"), 1, 0)
+        g.addWidget(self.remote, 1, 1)
+        g.addWidget(etichetta("Cartella"), 2, 0)
+        g.addWidget(self.sotto, 2, 1)
+        v.addLayout(g)
+        v.addLayout(riga(bottone("Crea", "primario", self.crea), bottone("Apri selezionata", None, self.apri),
+                         None, bottone("Elimina selezionata", "pericolo", self.elimina),
+                         bottone("Chiudi", None, self.reject), stretch_fine=False))
+        self.ricarica()
+
+    def ricarica(self):
+        el = Sessione.elenco()
+        self.mod.imposta([[x["nome"], x["remote"], data_breve(x["aggiornata"])] for x in el],
+                         dati=[x["nome"] for x in el])
+        if el:
+            self.tab.selectRow(0)
+
+    def apri(self, *_):
+        n = self.tab.dato_selezionato()
+        if n:
+            self.scelta = Sessione.apri(n)
+            self.accept()
+
+    def crea(self):
+        rem = self.remote.currentText().strip()
+        if not rem:
+            return messaggio(self, "Scegli un remote rclone (es. OneDrive:) o una cartella locale.", True)
+        sub = "/".join(parts(self.sotto.text()))
+        if sub:
+            rem = core.rpath(rem, sub)
+        try:
+            self.scelta = Sessione.nuova(self.nome.text(), rem)
+        except Errore as e:
+            return messaggio(self, str(e), True)
+        self.accept()
+
+    def elimina(self):
+        n = self.tab.dato_selezionato()
+        if n and chiedi_conferma(self, "Elimina sessione",
+                                 f"Elimino la sessione «{n}» da questo PC (inventario, risposte IA, scelte). "
+                                 "Il cloud non viene toccato.", "ELIMINA"):
+            shutil.rmtree(core.SESSIONI / n, ignore_errors=True)
+            self.ricarica()
+
+
+class DialogoDestinazione(QDialog):
+    """Sceglie dove va una cartella (o più cartelle, mettendole dentro una destinazione)."""
+
+    def __init__(self, parent, sorgenti, attuale, suggerimenti, struttura):
+        super().__init__(parent)
+        self.setWindowTitle("Destinazione")
+        self.resize(760, 560)
+        self.sorgenti = sorgenti
+        multi = len(sorgenti) > 1
+        v = QVBoxLayout(self)
+        v.addWidget(sezione("Cartella da spostare" if not multi else f"{len(sorgenti)} cartelle da spostare"))
+        v.addWidget(etichetta("\n".join(sorgenti[:6]) + ("\n…" if len(sorgenti) > 6 else ""), "grande" if not multi
+                              else None, True))
+        v.addWidget(sezione("Destinazione"))
+        self.campo = QLineEdit(attuale or "")
+        self.campo.setPlaceholderText("es. Vecchi telefoni/Nexus 5")
+        comp = QCompleter(sorted(set(struttura) | set(suggerimenti)))
+        comp.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        comp.setFilterMode(Qt.MatchFlag.MatchContains)
+        self.campo.setCompleter(comp)
+        v.addWidget(self.campo)
+        self.dentro = QCheckBox("Metti DENTRO la destinazione mantenendo il nome della cartella")
+        self.dentro.setChecked(multi)
+        self.dentro.setEnabled(not multi)
+        v.addWidget(self.dentro)
+        if suggerimenti:
+            v.addWidget(etichetta("Suggerimenti:", "nota"))
+            h = QHBoxLayout()
+            for s in suggerimenti[:5]:
+                b = bottone(s, "magenta", lambda _=False, s=s: self.campo.setText(s))
+                b.setStyleSheet("text-transform:none; letter-spacing:0;")
+                h.addWidget(b)
+            h.addStretch(1)
+            v.addLayout(h)
+        v.addWidget(etichetta("Oppure scegli una cartella della nuova struttura (clic = mettila dentro):", "nota"))
+        self.albero = QTreeWidget()
+        self.albero.setHeaderHidden(True)
+        nodi = {}
+        for p in sorted(struttura, key=str.lower):
+            it = QTreeWidgetItem([nome(p)])
+            it.setData(0, Qt.ItemDataRole.UserRole, p)
+            (nodi.get(padre(p)) or self.albero.invisibleRootItem()).addChild(it)
+            nodi[p] = it
+        self.albero.itemClicked.connect(self._clic)
+        v.addWidget(self.albero, 1)
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("Applica", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        v.addWidget(bb)
+
+    def _clic(self, it):
+        self.campo.setText(it.data(0, Qt.ItemDataRole.UserRole))
+        if len(self.sorgenti) == 1:
+            self.dentro.setChecked(True)
+
+    def destinazioni(self):
+        try:
+            base = core.norm(self.campo.text())
+        except ValueError:
+            return None
+        if not base:
+            return None
+        if self.dentro.isChecked():
+            return {s: f"{base}/{nome(s)}" for s in self.sorgenti}
+        return {self.sorgenti[0]: base}
+
+
+# ====================================================================== pagine
+
+class Pagina(QWidget):
+    titolo = ""
+
+    def __init__(self, win):
+        super().__init__()
+        self.win = win
+        self.v = QVBoxLayout(self)
+        self.v.setContentsMargins(22, 16, 22, 16)
+        self.v.setSpacing(10)
+
+    @property
+    def sess(self):
+        return self.win.sess
+
+    def aggiorna(self):
+        pass
+
+
+class PaginaScansione(Pagina):
+    titolo = "SCANSIONE"
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.v.addWidget(sezione("Sessione"))
+        self.info_sess = etichetta("", wrap=True)
+        self.v.addWidget(pannello(riga(self.info_sess, None, bottone("Sessioni…", None, win.dialogo_sessioni),
+                                       stretch_fine=False)))
+        self.v.addWidget(sezione("Inventario del cloud"))
+        self.v.addWidget(etichetta(
+            "rclone elenca tutti i file con il loro hash, <b>senza scaricarli</b> e senza modificare nulla. "
+            "Su centinaia di GB può volerci parecchio: puoi lasciarlo andare e chiudere la finestra solo alla fine.",
+            "nota", True))
+        self.cards = QHBoxLayout()
+        self.c_file, self.c_spazio, self.c_quota, self.c_eta = (Card("File"), Card("Spazio", YEL),
+                                                                Card("Quota cloud", MAG), Card("Inventario"))
+        for c in (self.c_file, self.c_spazio, self.c_quota, self.c_eta):
+            self.cards.addWidget(c)
+        self.v.addLayout(self.cards)
+        self.b_avvia = bottone("▶ Avvia scansione", "primario", self.avvia)
+        self.b_ferma = bottone("■ Ferma", "pericolo", self.ferma)
+        self.b_ferma.setEnabled(False)
+        self.v.addLayout(riga(self.b_avvia, self.b_ferma))
+        self.barra = QProgressBar()
+        self.barra.setRange(0, 0)
+        self.barra.hide()
+        self.stato = etichetta("", "grande")
+        self.v.addWidget(self.barra)
+        self.v.addWidget(self.stato)
+        self.errori = QPlainTextEdit()
+        self.errori.setReadOnly(True)
+        self.errori.setMaximumHeight(140)
+        self.errori.hide()
+        self.v.addWidget(self.errori)
+        self.v.addStretch(1)
+        self.proc = None
+        self.timer = QTimer(self, timeout=self._progresso, interval=1500)
+
+    def aggiorna(self):
+        s = self.sess
+        if not s:
+            self.info_sess.setText("Nessuna sessione aperta.")
+            self.b_avvia.setEnabled(False)
+            return
+        self.b_avvia.setEnabled(self.proc is None)
+        self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
+                               f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
+                               f"<span style='color:{DIM}'>{s.dir}</span>")
+        inv = s.d.get("inventario")
+        if inv:
+            self.c_file.imposta(f"{inv['file']:,}".replace(",", "."), "file nell'inventario")
+            self.c_spazio.imposta(human(inv["byte"]), "occupati")
+            eta = s.eta_inventario_giorni()
+            self.c_eta.imposta("OGGI" if not eta else f"{eta} GG", data_breve(inv["data"]),
+                               ORG if eta and eta >= 3 else GRN)
+            self.b_avvia.setText("↻ Rifai scansione")
+        else:
+            for c in (self.c_file, self.c_spazio):
+                c.imposta("—", "")
+            self.c_eta.imposta("DA FARE", "nessun inventario", MAG)
+            self.b_avvia.setText("▶ Avvia scansione")
+        q = s.d.get("quota_dopo") or s.d.get("quota_prima")
+        if q and q.get("total"):
+            self.c_quota.imposta(f"{100 * q.get('used', 0) / q['total']:.0f}%",
+                                 f"{human(q.get('used', 0))} di {human(q['total'])}")
+        else:
+            self.c_quota.imposta("—", "rclone about")
+
+    def avvia(self):
+        s = self.sess
+        if not shutil.which("rclone"):
+            return messaggio(self, "rclone non trovato.", True)
+        if s.d.get("inventario") and not chiedi_conferma(
+                self, "Rifare la scansione?", "L'inventario attuale verrà sostituito. Le tue scelte restano "
+                "salvate; quelle su file o cartelle che non esistono più verranno ignorate."):
+            return
+        self.tmp = s.dir / "inventario.json.parziale"
+        self.proc = QProcess(self)
+        self.proc.setStandardOutputFile(str(self.tmp))
+        self.proc.readyReadStandardError.connect(
+            lambda: self.errori.appendPlainText(bytes(self.proc.readAllStandardError()).decode(errors="replace")))
+        self.proc.finished.connect(self._fine)
+        cmd = core.comando_scansione(s.remote)
+        self.t0 = time.time()
+        self.errori.clear()
+        self.errori.show()
+        self.proc.start(cmd[0], cmd[1:])
+        self.barra.show()
+        self.b_avvia.setEnabled(False)
+        self.b_ferma.setEnabled(True)
+        self.timer.start()
+        self._progresso()
+        self.win.occupato(True)
+
+    def _progresso(self):
+        n = core.conta_righe_parziali(self.tmp)
+        t = int(time.time() - self.t0)
+        self.stato.setText(f"◢◤ {n:,} file trovati · {t // 60:02d}:{t % 60:02d}".replace(",", "."))
+
+    def ferma(self):
+        if self.proc:
+            self.proc.kill()
+
+    def _fine(self, codice, stato_uscita):
+        self.timer.stop()
+        self.barra.hide()
+        self.b_ferma.setEnabled(False)
+        self.proc = None
+        self.win.occupato(False)
+        if codice != 0 or stato_uscita != QProcess.ExitStatus.NormalExit:
+            self.stato.setText("✖ scansione interrotta o fallita")
+            self.aggiorna()
+            return
+        if not self.errori.toPlainText().strip():
+            self.errori.hide()
+        self.stato.setText("✔ scansione completata · analisi in corso…")
+        try:
+            self.sess.registra_inventario(self.tmp)
+        except (Errore, json.JSONDecodeError) as e:
+            return messaggio(self, f"Inventario non leggibile: {e}", True)
+        self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota)
+        self.win.nuova_analisi()
+
+    def _quota(self, q):
+        if q:
+            self.sess.d["quota_prima"] = q
+            self.sess.salva()
+        self.aggiorna()
+
+
+class PaginaAnalisi(Pagina):
+    titolo = "ANALISI"
+
+    def __init__(self, win):
+        super().__init__(win)
+        h = QHBoxLayout()
+        self.c = {k: Card(t, col) for k, t, col in [
+            ("file", "File", CYA), ("spazio", "Spazio", CYA), ("gruppi", "Gruppi doppioni", MAG),
+            ("recup", "Recuperabile", YEL), ("omon", "Omonimi", ORG), ("spazz", "Spazzatura", DIM)]}
+        for c in self.c.values():
+            h.addWidget(c)
+        self.v.addLayout(h)
+        self.v.addWidget(sezione("Cartelle (come le vedrà l'IA)"))
+        self.prof = QSpinBox(minimum=1, maximum=8)
+        self.figli = QSpinBox(minimum=5, maximum=500)
+        self.mindim = QSpinBox(minimum=0, maximum=10_000_000)
+        self.mindim.setSuffix(" B")
+        self.v.addLayout(riga(etichetta("Profondità"), self.prof, 12, etichetta("Sottocartelle per cartella"),
+                              self.figli, 12, etichetta("Doppioni da"), self.mindim,
+                              bottone("Ricalcola", None, self.ricalcola,
+                                      "Più profondità = IA più precisa ma richiesta più lunga")))
+        self.albero = QTreeWidget()
+        self.albero.setColumnCount(6)
+        self.albero.setHeaderLabels(["Cartella", "File", "Spazio", "Anni", "Con copie", "Indizio"])
+        self.albero.setAlternatingRowColors(True)
+        self.albero.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.albero.header().setStretchLastSection(False)
+        self.v.addWidget(self.albero, 1)
+        self.token = etichetta("", "nota")
+        self.v.addWidget(self.token)
+
+    def ricalcola(self):
+        o = self.sess.d["opzioni"]
+        o.update(profondita=self.prof.value(), max_figli=self.figli.value(), min_dim=self.mindim.value())
+        self.sess.salva()
+        self.win.nuova_analisi()
+
+    def aggiorna(self):
+        s = self.sess
+        if not s:
+            return
+        o = s.d["opzioni"]
+        self.prof.setValue(o["profondita"])
+        self.figli.setValue(o["max_figli"])
+        self.mindim.setValue(o["min_dim"])
+        a = self.win.analisi
+        self.albero.clear()
+        if not a:
+            for c in self.c.values():
+                c.imposta("—")
+            self.token.setText("Fai prima la scansione.")
+            return
+        self.c["file"].imposta(f"{a.totale_file:,}".replace(",", "."))
+        self.c["spazio"].imposta(human(a.totale_byte))
+        self.c["gruppi"].imposta(len(a.gruppi), "stesso contenuto")
+        self.c["recup"].imposta(human(a.recuperabile), "eliminando i doppioni")
+        self.c["omon"].imposta(len(a.omonimi), "stesso nome, diversi")
+        self.c["spazz"].imposta(len(a.spazzatura), "Thumbs.db, ~$…")
+        nodi = {}
+        for p in sorted(a.stat_cartelle, key=str.lower):
+            st = a.stat_cartelle[p]
+            ind = f"{st['indizio'][0]}: {st['indizio'][1]}" if st["indizio"][0] else ""
+            it = QTreeWidgetItem([nome(p), str(st["n"]), human(st["s"]), st["anni"],
+                                  human(st["dup"]) if st["dup"] else "", ind])
+            for col in (1, 2, 4):
+                it.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            if st["dup"]:
+                it.setForeground(4, QBrush(QColor(MAG)))
+            if ind:
+                it.setForeground(5, QBrush(QColor(YEL if "?" not in ind else DIM)))
+            (nodi.get(padre(p)) or self.albero.invisibleRootItem()).addChild(it)
+            nodi[p] = it
+        for i in range(1, 6):
+            self.albero.resizeColumnToContents(i)
+        n = len(s.prompt())
+        self.token.setText(f"Riepilogo per l'IA: {len(a.righe)} righe, profondità {a.profondita}, "
+                           f"~{n // 4:,} token ({n:,} caratteri)".replace(",", "."))
+
+
+class PaginaIA(Pagina):
+    titolo = "IA"
+
+    def __init__(self, win):
+        super().__init__(win)
+        sp = QSplitter()
+        # --- sinistra: istruzioni e risposta incollata
+        sx = QWidget()
+        vs = QVBoxLayout(sx)
+        vs.setContentsMargins(0, 0, 8, 0)
+        vs.addWidget(sezione("Istruzioni per l'IA"))
+        self.istr = QPlainTextEdit()
+        self.istr.textChanged.connect(lambda: self.t_istr.start())
+        self.t_istr = QTimer(self, singleShot=True, interval=700, timeout=self._salva_istr)
+        vs.addWidget(self.istr, 2)
+        vs.addLayout(riga(bottone("Ripristina predefinite", None,
+                                  lambda: self.istr.setPlainText(core.ISTRUZIONI_DEFAULT)),
+                          bottone("Vedi richiesta completa", None, self.vedi_prompt)))
+        vs.addWidget(sezione("Risposta (copia manuale)"))
+        self.incolla = QPlainTextEdit()
+        self.incolla.setPlaceholderText("Incolla qui la risposta dell'IA (il JSON) e premi IMPORTA")
+        vs.addWidget(self.incolla, 2)
+        vs.addLayout(riga(bottone("⇣ Importa risposta", "primario", self.importa)))
+        sp.addWidget(sx)
+        # --- destra: motore
+        dx = QWidget()
+        vd = QVBoxLayout(dx)
+        vd.setContentsMargins(8, 0, 0, 0)
+        vd.addWidget(sezione("Motore"))
+        self.gr = QButtonGroup(self)
+        self.r_man = QRadioButton("Copia manuale  ·  gratis (claude.ai / gemini.google.com)")
+        self.r_gem = QRadioButton("Gemini API  ·  chiave gratuita, 1 richiesta")
+        self.r_cla = QRadioButton("Claude Code (Haiku)  ·  usa il limite del piano Pro")
+        for i, r in enumerate((self.r_man, self.r_gem, self.r_cla)):
+            self.gr.addButton(r, i)
+            vd.addWidget(r)
+        self.gr.idClicked.connect(self._provider)
+        self.box_gem = QWidget()
+        g = QGridLayout(self.box_gem)
+        g.setContentsMargins(24, 4, 0, 4)
+        self.chiave = QLineEdit()
+        self.chiave.setEchoMode(QLineEdit.EchoMode.Password)
+        self.chiave.setPlaceholderText("chiave API di Google AI Studio")
+        occhio = bottone("👁", None, lambda: self.chiave.setEchoMode(
+            QLineEdit.EchoMode.Normal if self.chiave.echoMode() == QLineEdit.EchoMode.Password
+            else QLineEdit.EchoMode.Password))
+        occhio.setFixedWidth(46)
+        self.modello = QLineEdit()
+        self.modello.editingFinished.connect(self._salva_modello)
+        g.addWidget(etichetta("Chiave"), 0, 0)
+        g.addWidget(self.chiave, 0, 1)
+        g.addWidget(occhio, 0, 2)
+        g.addWidget(bottone("Salva", None, self.salva_chiave), 0, 3)
+        g.addWidget(etichetta("Modello"), 1, 0)
+        g.addWidget(self.modello, 1, 1, 1, 3)
+        self.stato_chiave = etichetta("", "nota", True)
+        g.addWidget(self.stato_chiave, 2, 1, 1, 3)
+        vd.addWidget(self.box_gem)
+        vd.addWidget(sezione("Richiesta"))
+        self.info = etichetta("", wrap=True)
+        vd.addWidget(pannello(QVBoxLayout()))
+        vd.itemAt(vd.count() - 1).widget().layout().addWidget(self.info)
+        self.b_copia = bottone("⧉ Copia richiesta per l'IA", "primario", self.copia,
+                               "Copia negli appunti il testo da incollare in una chat IA")
+        self.b_invia = bottone("⚡ Invia (1 richiesta)", "primario", self.invia)
+        self.b_riapplica = bottone("↺ Riapplica risposta salvata", None, self.riapplica,
+                                   "Riapplica l'ultima risposta senza nuove richieste")
+        vd.addLayout(riga(self.b_copia, self.b_invia))
+        vd.addLayout(riga(self.b_riapplica))
+        vd.addWidget(sezione("Esito"))
+        self.esito = QPlainTextEdit()
+        self.esito.setReadOnly(True)
+        vd.addWidget(self.esito, 1)
+        sp.addWidget(dx)
+        sp.setSizes([600, 520])
+        self.v.addWidget(sp, 1)
+
+    def aggiorna(self):
+        s = self.sess
+        if not s:
+            return
+        self.istr.blockSignals(True)
+        if self.istr.toPlainText() != s.d["istruzioni"]:
+            self.istr.setPlainText(s.d["istruzioni"])
+        self.istr.blockSignals(False)
+        prov = s.d["ia"].get("provider", "manuale")
+        {"manuale": self.r_man, "gemini": self.r_gem, "claude": self.r_cla}[prov].setChecked(True)
+        self.modello.setText(s.d["ia"].get("modello_gemini") or core.MODELLO_GEMINI)
+        k = core.leggi_chiave_gemini()
+        if k and not self.chiave.text():
+            self.chiave.setText(k)
+        self.stato_chiave.setText(
+            "da variabile GEMINI_API_KEY" if os.environ.get("GEMINI_API_KEY") else
+            f"salvata in {core.CHIAVE_GEMINI} (leggibile solo da te)" if core.CHIAVE_GEMINI.exists() else
+            "nessuna chiave salvata")
+        self._provider(self.gr.checkedId())
+        a = self.win.analisi
+        if not a:
+            self.info.setText("Fai prima la scansione.")
+            for b in (self.b_copia, self.b_invia, self.b_riapplica):
+                b.setEnabled(False)
+            return
+        n = len(s.prompt())
+        salv = s.risposta_salvata()
+        testo = f"<b>{len(a.righe)}</b> cartelle · <b>~{n // 4:,}</b> token<br>".replace(",", ".")
+        if salv:
+            testo += (f"<span style='color:{GRN}'>✔ Risposta già salvata per questo riepilogo</span> "
+                      f"({salv['provider']}, {data_breve(salv['quando'])}): <b>non serve un'altra richiesta</b>.")
+        else:
+            testo += f"<span style='color:{DIM}'>Nessuna risposta salvata per questo riepilogo.</span>"
+        if n > 120_000:
+            testo += (f"<br><span style='color:{ORG}'>Richiesta lunga: con un account gratuito conviene "
+                      f"ridurre la profondità in ANALISI.</span>")
+        self.info.setText(testo)
+        self.b_copia.setEnabled(True)
+        self.b_riapplica.setEnabled(bool(salv))
+        if s.d["note_ia"] and not self.esito.toPlainText():
+            self.esito.setPlainText("Note dell'IA:\n" + s.d["note_ia"])
+
+    def _provider(self, i):
+        prov = ["manuale", "gemini", "claude"][max(i, 0)]
+        self.box_gem.setVisible(prov == "gemini")
+        self.b_invia.setVisible(prov != "manuale")
+        self.b_invia.setText("⚡ Invia a Gemini (1 richiesta)" if prov == "gemini" else "⚡ Invia a Claude Code")
+        if self.sess and self.sess.d["ia"].get("provider") != prov:
+            self.sess.d["ia"]["provider"] = prov
+            self.sess.salva()
+
+    def _salva_istr(self):
+        if self.sess and self.istr.toPlainText() != self.sess.d["istruzioni"]:
+            self.sess.d["istruzioni"] = self.istr.toPlainText()
+            self.sess.salva()
+            self.aggiorna()
+
+    def _salva_modello(self):
+        if self.sess:
+            self.sess.d["ia"]["modello_gemini"] = self.modello.text().strip() or core.MODELLO_GEMINI
+            self.sess.salva()
+
+    def salva_chiave(self):
+        core.salva_chiave_gemini(self.chiave.text())
+        self.aggiorna()
+        self.win.notifica("chiave Gemini salvata" if self.chiave.text() else "chiave Gemini rimossa")
+
+    def vedi_prompt(self):
+        if not self.win.analisi:
+            return
+        d = QDialog(self)
+        d.setWindowTitle("Richiesta completa")
+        d.resize(900, 700)
+        v = QVBoxLayout(d)
+        t = QPlainTextEdit(self.sess.prompt())
+        t.setReadOnly(True)
+        v.addWidget(t)
+        v.addWidget(bottone("Chiudi", None, d.accept))
+        d.exec()
+
+    def copia(self):
+        self._salva_istr()
+        QGuiApplication.clipboard().setText(self.sess.prompt())
+        core.scrivi_atomico(self.sess.dir / "richiesta_ia.txt", self.sess.prompt())
+        self.esito.setPlainText(
+            "Richiesta copiata negli appunti.\n\n"
+            "1. Apri claude.ai o gemini.google.com (va bene anche un account gratuito)\n"
+            "2. Incolla (Ctrl+V) e invia\n"
+            "3. Copia tutta la risposta e incollala nel riquadro RISPOSTA qui a sinistra\n"
+            "4. Premi IMPORTA RISPOSTA\n\n"
+            f"(La richiesta è anche in {self.sess.dir / 'richiesta_ia.txt'})")
+        self.win.notifica("richiesta copiata negli appunti")
+
+    def _applica(self, testo, provider):
+        try:
+            err = self.sess.applica_risposta(testo, provider)
+        except Errore as e:
+            core.scrivi_atomico(self.sess.dir / "risposta_non_valida.txt", testo)
+            return messaggio(self, f"{e}\n\nLa risposta è stata salvata in risposta_non_valida.txt", True)
+        s = self.sess
+        righe = [f"✔ {len(s.d['regole'])} regole di spostamento, {len(s.d['da_decidere'])} cartelle da decidere."]
+        if s.d["note_ia"]:
+            righe += ["", "Note dell'IA:", s.d["note_ia"]]
+        if err:
+            righe += ["", "Scartate:"] + [f"  · {e}" for e in err]
+        righe += ["", "Prosegui con DOPPIONI e STRUTTURA per controllare e correggere."]
+        self.esito.setPlainText("\n".join(righe))
+        self.win.cambiato()
+        self.aggiorna()
+
+    def importa(self):
+        t = self.incolla.toPlainText().strip()
+        if not t:
+            return messaggio(self, "Incolla prima la risposta dell'IA.", True)
+        self._applica(t, "manuale")
+        self.incolla.clear()
+
+    def riapplica(self):
+        salv = self.sess.risposta_salvata()
+        if salv:
+            self._applica(salv["testo"], salv["provider"])
+
+    def invia(self):
+        s = self.sess
+        self._salva_istr()
+        prov = s.d["ia"]["provider"]
+        if s.risposta_salvata() and not chiedi_conferma(
+                self, "Nuova richiesta?", "Esiste già una risposta per questo riepilogo. "
+                "Una nuova richiesta consuma quota: vuoi davvero rifarla?"):
+            return
+        if prov == "gemini":
+            if self.chiave.text().strip() and self.chiave.text().strip() != core.leggi_chiave_gemini():
+                core.salva_chiave_gemini(self.chiave.text())
+            prompt, mod = s.prompt(), s.d["ia"]["modello_gemini"]
+            fn = lambda: core.chiama_gemini(prompt, mod)  # noqa: E731
+        else:
+            prompt, cwd = s.prompt(), s.dir
+            fn = lambda: core.chiama_claude(prompt, cwd)  # noqa: E731
+        self.b_invia.setEnabled(False)
+        self.esito.setPlainText(f"⟳ richiesta in corso a {prov}…")
+        self.win.lavora(fn, lambda t: (self.b_invia.setEnabled(True), self._applica(t, prov)),
+                        lambda e: (self.b_invia.setEnabled(True), self.esito.setPlainText("✖ " + e)))
+
+
+class PaginaDoppioni(Pagina):
+    titolo = "DOPPIONI"
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.tabs = QTabWidget()
+        self.v.addWidget(self.tabs, 1)
+        self._crea_gruppi()
+        self._crea_gemelle()
+        self._crea_omonimi()
+        self._crea_spazzatura()
+        self.gruppi_di_coppia = {}
+
+    # ---- gruppi
+    def _crea_gruppi(self):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        self.f_gr = QLineEdit()
+        self.f_gr.setPlaceholderText("filtra per nome o cartella…")
+        self.info_gr = etichetta("", "nota")
+        v.addLayout(riga(self.f_gr, self.info_gr, None, stretch_fine=False))
+        sp = QSplitter(Qt.Orientation.Vertical)
+        self.m_gr = Modello(["File", "Copie", "Dimensione", "Spreco", "Scelta"])
+        self.t_gr = Tabella(self.m_gr, ordina=(3, True))
+        self.t_gr.selectionModel().selectionChanged.connect(self._mostra_gruppo)
+        self.f_gr.textChanged.connect(self.t_gr.filtra)
+        sp.addWidget(self.t_gr)
+        basso = QWidget()
+        vb = QVBoxLayout(basso)
+        vb.setContentsMargins(0, 6, 0, 0)
+        vb.addWidget(etichetta("Spunta le copie da TENERE (almeno una). Le altre vanno nel cestino di OneDrive.",
+                               "nota"))
+        self.m_cp = Modello(["Tieni", "Percorso attuale", "Modificato", "Finirà in"], spuntabili=[0])
+        self.m_cp.spunta.connect(self._spunta_copia)
+        self.t_cp = Tabella(self.m_cp, stretch=1)
+        self.t_cp.setSortingEnabled(False)
+        vb.addWidget(self.t_cp, 1)
+        vb.addLayout(riga(bottone("Tieni solo la selezionata", None, self._solo_sel),
+                          bottone("Tieni tutte", None, self._tutte),
+                          bottone("Automatico", None, self._auto, "Torna alla scelta automatica")))
+        sp.addWidget(basso)
+        sp.setSizes([400, 260])
+        v.addWidget(sp, 1)
+        self.tabs.addTab(w, "GRUPPI")
+
+    def _riempi_gruppi(self):
+        a, s = self.win.analisi, self.sess
+        righe, dati, colori = [], [], []
+        for g in a.gruppi:
+            tieni, manuale = core.tenuti_gruppo(g, s)
+            righe.append([nome(g.files[0].p), len(g.files), Dimensione(g.s),
+                          Dimensione(g.s * (len(g.files) - len(tieni))),
+                          ("manuale" if manuale else "auto") + (f" · tiene {len(tieni)}" if len(tieni) > 1 else "")])
+            dati.append(g)
+            colori.append({4: YEL if manuale else DIM, 3: MAG})
+        self.m_gr.imposta(righe, dati, colori)
+        self.info_gr.setText(f"{len(a.gruppi)} gruppi · {human(a.recuperabile)} recuperabili")
+        self.m_cp.imposta([])
+
+    def _mostra_gruppo(self, *_):
+        g = self.t_gr.dato_selezionato()
+        if not g:
+            return self.m_cp.imposta([])
+        tieni, _ = core.tenuti_gruppo(g, self.sess)
+        idx = core._indice_regole(self.sess.d["regole"])
+        righe, check, colori = [], [], []
+        for f in g.files:
+            k = f.p in tieni
+            righe.append([None, f.p, data_breve(f.t), core.destinazione(f.p, idx) if k else "✖ cestino"])
+            check.append({0: k})
+            colori.append({-1: TXT if k else DIM, 3: GRN if k else RED})
+        self.m_cp.imposta(righe, [f.p for f in g.files], colori, check)
+
+    def _scegli(self, g, tieni):
+        s = self.sess
+        if tieni is None:
+            s.d["doppioni"].pop(g.chiave, None)
+        else:
+            s.d["doppioni"][g.chiave] = {"tieni": tieni}
+        s.salva()
+        r = self.t_gr.riga_sorgente()
+        if r is not None:
+            t, man = core.tenuti_gruppo(g, s)
+            self.m_gr.righe[r][3] = Dimensione(g.s * (len(g.files) - len(t)))
+            self.m_gr.righe[r][4] = ("manuale" if man else "auto") + (f" · tiene {len(t)}" if len(t) > 1 else "")
+            self.m_gr.colori[r] = {4: YEL if man else DIM, 3: MAG}
+            self.m_gr.dataChanged.emit(self.m_gr.index(r, 0), self.m_gr.index(r, 4))
+        self._mostra_gruppo()
+        self.win.cambiato(ricarica_pagina=False)
+
+    def _spunta_copia(self, riga_, col, stato):
+        g = self.t_gr.dato_selezionato()
+        if not g:
+            return
+        tieni = [p for p, c in zip(self.m_cp.dati, self.m_cp.check) if c.get(0)]
+        if not tieni:
+            self.win.notifica("almeno una copia va tenuta")
+            return self._mostra_gruppo()
+        self._scegli(g, tieni)
+
+    def _solo_sel(self):
+        g, p = self.t_gr.dato_selezionato(), self.t_cp.dato_selezionato()
+        if g and p:
+            self._scegli(g, [p])
+
+    def _tutte(self):
+        g = self.t_gr.dato_selezionato()
+        if g:
+            self._scegli(g, [f.p for f in g.files])
+
+    def _auto(self):
+        g = self.t_gr.dato_selezionato()
+        if g:
+            self._scegli(g, None)
+
+    # ---- cartelle gemelle
+    def _crea_gemelle(self):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        v.addWidget(etichetta("Coppie di cartelle con molti file identici (es. un backup copiato due volte). "
+                              "Una scelta qui vale per tutti i file in comune tra le due.", "nota", True))
+        self.f_gm = QLineEdit()
+        self.f_gm.setPlaceholderText("filtra…")
+        v.addWidget(self.f_gm)
+        self.m_gm = Modello(["Cartella A", "Cartella B", "File in comune", "Spazio in comune", "Scelta"])
+        self.t_gm = Tabella(self.m_gm, stretch=0, ordina=(3, True))
+        self.t_gm.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.f_gm.textChanged.connect(self.t_gm.filtra)
+        v.addWidget(self.t_gm, 1)
+        v.addLayout(riga(bottone("◀ Tieni in A", "primario", lambda: self._gemella("A")),
+                         bottone("Tieni in B ▶", "primario", lambda: self._gemella("B")),
+                         bottone("Tieni entrambe", None, lambda: self._gemella("AB")),
+                         bottone("Automatico", None, lambda: self._gemella(None))))
+        self.tabs.addTab(w, "CARTELLE GEMELLE")
+
+    def _cartella_tr(self, p):
+        return "/".join(parts(p)[:-1][:self.win.analisi.profondita]) or "(radice)"
+
+    def _riempi_gemelle(self):
+        a = self.win.analisi
+        self.gruppi_di_coppia = {}
+        for g in a.gruppi:
+            dirs = sorted({self._cartella_tr(f.p) for f in g.files})
+            for i in range(len(dirs)):
+                for j in range(i + 1, len(dirs)):
+                    self.gruppi_di_coppia.setdefault((dirs[i], dirs[j]), []).append(g)
+        righe, dati, colori = [], [], []
+        for x, y, b, n in a.coppie:
+            righe.append([x, y, n, Dimensione(b), self._stato_coppia(x, y)])
+            dati.append((x, y))
+            colori.append({0: CYA, 1: CYA, 4: YEL})
+        self.m_gm.imposta(righe, dati, colori)
+
+    def _stato_coppia(self, x, y):
+        gs = self.gruppi_di_coppia.get((x, y), [])
+        scelte = {"manuale" if g.chiave in self.sess.d["doppioni"] else "auto" for g in gs}
+        return "/".join(sorted(scelte))
+
+    def _gemella(self, quale):
+        sel = self.t_gm.dato_selezionato()
+        if not sel:
+            return
+        x, y = sel
+        s = self.sess
+        for g in self.gruppi_di_coppia.get(sel, []):
+            in_a = [f for f in g.files if self._cartella_tr(f.p) == x]
+            in_b = [f for f in g.files if self._cartella_tr(f.p) == y]
+            best = lambda lst: min(lst, key=lambda f: core.rango_copia(f, s)).p  # noqa: E731
+            if quale is None:
+                s.d["doppioni"].pop(g.chiave, None)
+            elif quale == "A":
+                s.d["doppioni"][g.chiave] = {"tieni": [best(in_a)]}
+            elif quale == "B":
+                s.d["doppioni"][g.chiave] = {"tieni": [best(in_b)]}
+            else:
+                s.d["doppioni"][g.chiave] = {"tieni": [best(in_a), best(in_b)]}
+        s.salva()
+        r = self.t_gm.riga_sorgente()
+        self.m_gm.righe[r][4] = self._stato_coppia(x, y)
+        self.m_gm.dataChanged.emit(self.m_gm.index(r, 4), self.m_gm.index(r, 4))
+        self._riempi_gruppi()
+        self.win.cambiato(ricarica_pagina=False)
+        self.win.notifica(f"{len(self.gruppi_di_coppia.get(sel, []))} gruppi aggiornati")
+
+    # ---- omonimi
+    def _crea_omonimi(self):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        v.addWidget(etichetta("Stesso nome ma contenuto DIVERSO (es. IMG_0001.jpg di due telefoni). Di solito "
+                              "vanno tenuti tutti: spunta ELIMINA solo se una versione è davvero inutile "
+                              "(es. una copia vecchia di un documento).", "nota", True))
+        self.f_om = QLineEdit()
+        self.f_om.setPlaceholderText("filtra…")
+        v.addWidget(self.f_om)
+        sp = QSplitter(Qt.Orientation.Vertical)
+        self.m_om = Modello(["Nome", "Versioni", "Spazio totale"])
+        self.t_om = Tabella(self.m_om, ordina=(2, True))
+        self.f_om.textChanged.connect(self.t_om.filtra)
+        self.t_om.selectionModel().selectionChanged.connect(self._mostra_omonimo)
+        sp.addWidget(self.t_om)
+        self.m_ov = Modello(["Elimina", "Percorso", "Dimensione", "Modificato"], spuntabili=[0])
+        self.m_ov.spunta.connect(self._spunta_omonimo)
+        self.t_ov = Tabella(self.m_ov, stretch=1)
+        sp.addWidget(self.t_ov)
+        v.addWidget(sp, 1)
+        self.tabs.addTab(w, "OMONIMI")
+
+    def _riempi_omonimi(self):
+        a = self.win.analisi
+        self.m_om.imposta([[n, len(lst), Dimensione(sum(f.s for f in lst))] for n, lst in a.omonimi],
+                          [lst for _, lst in a.omonimi])
+        self.m_ov.imposta([])
+
+    def _mostra_omonimo(self, *_):
+        lst = self.t_om.dato_selezionato() or []
+        el = set(self.sess.d["omonimi_elimina"])
+        self.m_ov.imposta([[None, f.p, Dimensione(f.s), data_breve(f.t)] for f in lst], [f.p for f in lst],
+                          [{-1: RED if f.p in el else TXT} for f in lst], [{0: f.p in el} for f in lst])
+
+    def _spunta_omonimo(self, r, c, stato):
+        p = self.m_ov.dati[r]
+        el = self.sess.d["omonimi_elimina"]
+        if stato and p not in el:
+            el.append(p)
+        elif not stato and p in el:
+            el.remove(p)
+        self.sess.salva()
+        self._mostra_omonimo()
+        self.win.cambiato(ricarica_pagina=False)
+
+    # ---- spazzatura
+    def _crea_spazzatura(self):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        self.cb_spazz = QCheckBox("Elimina i file di sistema inutili (Thumbs.db, desktop.ini, .DS_Store, ~$…, "
+                                  ".tmp, download incompleti)")
+        self.cb_spazz.toggled.connect(self._attiva_spazz)
+        v.addWidget(self.cb_spazz)
+        v.addWidget(etichetta("Togli la spunta ai file da conservare.", "nota"))
+        self.m_sz = Modello(["Elimina", "Percorso", "Dimensione"], spuntabili=[0])
+        self.m_sz.spunta.connect(self._spunta_spazz)
+        self.t_sz = Tabella(self.m_sz, stretch=1, ordina=(1, False))
+        v.addWidget(self.t_sz, 1)
+        self.tabs.addTab(w, "SPAZZATURA")
+
+    def _riempi_spazzatura(self):
+        a, sz = self.win.analisi, self.sess.d["spazzatura"]
+        self.cb_spazz.blockSignals(True)
+        self.cb_spazz.setChecked(sz["attiva"])
+        self.cb_spazz.blockSignals(False)
+        esc = set(sz["esclusi"])
+        self.m_sz.imposta([[None, f.p, Dimensione(f.s)] for f in a.spazzatura], [f.p for f in a.spazzatura],
+                          check=[{0: f.p not in esc} for f in a.spazzatura])
+        self.t_sz.setEnabled(sz["attiva"])
+
+    def _attiva_spazz(self, on):
+        self.sess.d["spazzatura"]["attiva"] = on
+        self.sess.salva()
+        self.t_sz.setEnabled(on)
+        self.win.cambiato(ricarica_pagina=False)
+
+    def _spunta_spazz(self, r, c, stato):
+        p = self.m_sz.dati[r]
+        esc = self.sess.d["spazzatura"]["esclusi"]
+        if not stato and p not in esc:
+            esc.append(p)
+        elif stato and p in esc:
+            esc.remove(p)
+        self.sess.salva()
+        self.win.cambiato(ricarica_pagina=False)
+
+    def aggiorna(self):
+        if not self.sess or not self.win.analisi:
+            for m in (self.m_gr, self.m_cp, self.m_gm, self.m_om, self.m_ov, self.m_sz):
+                m.imposta([])
+            return
+        self._riempi_gruppi()
+        self._riempi_gemelle()
+        self._riempi_omonimi()
+        self._riempi_spazzatura()
+        a = self.win.analisi
+        self.tabs.setTabText(0, f"GRUPPI  {len(a.gruppi)}")
+        self.tabs.setTabText(1, f"CARTELLE GEMELLE  {len(a.coppie)}")
+        self.tabs.setTabText(2, f"OMONIMI  {len(a.omonimi)}")
+        self.tabs.setTabText(3, f"SPAZZATURA  {len(a.spazzatura)}")
+
+
+class PaginaStruttura(Pagina):
+    titolo = "STRUTTURA"
+
+    def __init__(self, win):
+        super().__init__(win)
+        sp = QSplitter()
+        sx = QWidget()
+        vs = QVBoxLayout(sx)
+        vs.setContentsMargins(0, 0, 8, 0)
+        vs.addWidget(sezione("Cartelle attuali → destinazione"))
+        self.filtro = QComboBox()
+        self.filtro.addItems(["Tutte", "Con regola", "Da decidere", "Senza regola"])
+        self.filtro.currentIndexChanged.connect(self._riempi)
+        self.cerca = QLineEdit()
+        self.cerca.setPlaceholderText("cerca…")
+        self.cerca.textChanged.connect(self._riempi)
+        vs.addLayout(riga(self.filtro, self.cerca, stretch_fine=False))
+        self.albero = QTreeWidget()
+        self.albero.setHeaderLabels(["Cartella", "Spazio", "Indizio", "→ Destinazione"])
+        self.albero.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.albero.setAlternatingRowColors(True)
+        self.albero.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
+        self.albero.header().setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
+        self.albero.setColumnWidth(0, 300)
+        self.albero.itemDoubleClicked.connect(lambda *_: self.scegli())
+        vs.addWidget(self.albero, 1)
+        vs.addWidget(etichetta(f"<span style='color:{CYA}'>■</span> proposta IA &nbsp; "
+                               f"<span style='color:{YEL}'>■</span> scelta tua &nbsp; "
+                               f"<span style='color:{MAG}'>■</span> da decidere (resta dov'è) · "
+                               "doppio clic per scegliere · selezione multipla con Ctrl/Shift", "nota", True))
+        vs.addLayout(riga(bottone("Scegli destinazione…", "primario", self.scegli),
+                          bottone("Resta dov'è", None, self.rimuovi),
+                          bottone("Usa suggerimento", None, self.suggerimento,
+                                  "Applica la sezione indicata dall'indizio (es. Vecchi PC/<nome>)")))
+        sp.addWidget(sx)
+        dx = QWidget()
+        vd = QVBoxLayout(dx)
+        vd.setContentsMargins(8, 0, 0, 0)
+        vd.addWidget(sezione("Nuova struttura (anteprima)"))
+        self.anteprima = QTreeWidget()
+        self.anteprima.setHeaderLabels(["Cartella", "File", "Spazio"])
+        self.anteprima.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.anteprima.header().setStretchLastSection(False)
+        vd.addWidget(self.anteprima, 1)
+        self.err = etichetta("", "errore", True)
+        vd.addWidget(self.err)
+        sp.addWidget(dx)
+        sp.setSizes([760, 420])
+        self.v.addWidget(sp, 1)
+
+    def aggiorna(self):
+        self._riempi()
+        self._anteprima()
+
+    def _riempi(self):
+        self.albero.clear()
+        a = self.win.analisi
+        if not a:
+            return
+        s = self.sess
+        regole = {r["da"]: r for r in s.d["regole"]}
+        incerte = {x["cartella"]: x.get("domanda", "") for x in s.d["da_decidere"]}
+        f = self.filtro.currentIndex()
+        q = self.cerca.text().lower()
+        nodi = {}
+        for p in sorted(a.stat_cartelle, key=str.lower):
+            st = a.stat_cartelle[p]
+            r = regole.get(p)
+            stato = "regola" if r else "incerta" if p in incerte else "nessuna"
+            mostra = (f == 0 or (f == 1 and r) or (f == 2 and p in incerte) or (f == 3 and not r and p not in incerte))
+            if q and q not in p.lower() and q not in (r or {}).get("a", "").lower():
+                mostra = False
+            if not mostra and f != 0 and not q:
+                continue
+            if not mostra:
+                continue
+            ind = f"{st['indizio'][0]}: {st['indizio'][1]}" if st["indizio"][0] else ""
+            it = QTreeWidgetItem([nome(p) if f == 0 and not q else p, human(st["s"]), ind, r["a"] if r else ""])
+            it.setData(0, Qt.ItemDataRole.UserRole, p)
+            it.setTextAlignment(1, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            if r:
+                col = YEL if r.get("origine") == "manuale" else CYA
+                it.setForeground(3, QBrush(QColor(col)))
+                it.setForeground(0, QBrush(QColor(col)))
+                it.setToolTip(3, r.get("motivo", ""))
+            elif stato == "incerta":
+                it.setForeground(0, QBrush(QColor(MAG)))
+                it.setText(3, "? " + incerte[p])
+                it.setForeground(3, QBrush(QColor(MAG)))
+                it.setToolTip(0, incerte[p])
+            if ind:
+                it.setForeground(2, QBrush(QColor(DIM if "?" in ind else ORG)))
+            genitore = nodi.get(padre(p)) if f == 0 and not q else None
+            (genitore or self.albero.invisibleRootItem()).addChild(it)
+            nodi[p] = it
+        if f == 0 and not q:
+            self.albero.expandToDepth(0)
+
+    def _anteprima(self):
+        self.anteprima.clear()
+        pl = self.win.piano()
+        if pl is None:
+            self.err.setText("")
+            return
+        alb = core.albero_finale(pl, self.sess.files())
+        nodi = {}
+        for p in sorted(alb, key=str.lower):
+            n, b = alb[p]
+            it = QTreeWidgetItem([nome(p), str(n), human(b)])
+            for c in (1, 2):
+                it.setTextAlignment(c, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            if len(parts(p)) == 1:
+                it.setForeground(0, QBrush(QColor(YEL)))
+            (nodi.get(padre(p)) or self.anteprima.invisibleRootItem()).addChild(it)
+            nodi[p] = it
+        self.anteprima.resizeColumnToContents(1)
+        self.anteprima.resizeColumnToContents(2)
+        msg = list(pl.errori)
+        if pl.conflitti:
+            msg.append(f"{len(pl.conflitti)} conflitti di nome: risolvili in CONFLITTI")
+        self.err.setText("\n".join("✖ " + m for m in msg[:8]))
+
+    def _selezionate(self):
+        return [it.data(0, Qt.ItemDataRole.UserRole) for it in self.albero.selectedItems()]
+
+    def _struttura_nota(self):
+        pl = self.win.piano()
+        st = set(core.albero_finale(pl, self.sess.files(), livelli=4)) if pl else set()
+        st |= {"Vecchi telefoni", "Vecchi PC", "Tablet"}
+        for r in self.sess.d["regole"]:
+            ps = parts(r["a"])
+            for i in range(1, len(ps) + 1):
+                st.add("/".join(ps[:i]))
+        return st
+
+    def _suggerimenti(self, p):
+        tipo, trovato = indizio_di(self.win.analisi, p)
+        sugg = []
+        sez = core.SEZIONE_INDIZIO.get(tipo)
+        if sez:
+            sugg.append(f"{sez}/{nome(p)}")
+            if trovato and trovato.lower() not in nome(p).lower()[:len(trovato)]:
+                sugg.append(f"{sez}/{trovato.title()}")
+        for r in self.sess.d["regole"]:
+            if r["da"] == p:
+                sugg.insert(0, r["a"])
+        return list(dict.fromkeys(sugg))
+
+    def scegli(self):
+        sel = self._selezionate()
+        if not sel:
+            return
+        r = self.sess.regola_di(sel[0])
+        d = DialogoDestinazione(self, sel, r["a"] if r and len(sel) == 1 else "",
+                                self._suggerimenti(sel[0]) if len(sel) == 1 else [], self._struttura_nota())
+        if d.exec() != QDialog.DialogCode.Accepted:
+            return
+        dest = d.destinazioni()
+        if not dest:
+            return
+        for da, a in dest.items():
+            self.sess.imposta_regola(da, a)
+        self.win.cambiato()
+
+    def rimuovi(self):
+        for p in self._selezionate():
+            self.sess.imposta_regola(p, "")
+        self.win.cambiato()
+
+    def suggerimento(self):
+        n = 0
+        for p in self._selezionate():
+            s = self._suggerimenti(p)
+            if s:
+                self.sess.imposta_regola(p, s[0], "suggerimento dall'indizio")
+                n += 1
+        self.win.notifica(f"{n} destinazioni applicate")
+        self.win.cambiato()
+
+
+def indizio_di(analisi, p):
+    st = analisi.stat_cartelle.get(p) if analisi else None
+    return st["indizio"] if st else core.indizio(nome(p))
+
+
+class PaginaConflitti(Pagina):
+    titolo = "CONFLITTI"
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.v.addWidget(etichetta(
+            "File DIVERSI che dopo gli spostamenti finirebbero nello stesso posto con lo stesso nome. "
+            "Senza una scelta, l'esecuzione è bloccata (rclone sovrascriverebbe un file).", "nota", True))
+        self.v.addLayout(riga(bottone("Rinomina tutti", "primario", self.rinomina_tutti,
+                                      "Aggiunge (2), (3)… e tiene tutte le versioni")))
+        sp = QSplitter(Qt.Orientation.Vertical)
+        self.m = Modello(["Percorso finale", "Versioni", "Scelta"])
+        self.t = Tabella(self.m, ordina=(0, False))
+        self.t.selectionModel().selectionChanged.connect(self._mostra)
+        sp.addWidget(self.t)
+        basso = QWidget()
+        self.vb = QVBoxLayout(basso)
+        self.vb.setContentsMargins(0, 8, 0, 0)
+        self.opzioni = QWidget()
+        self.vb.addWidget(self.opzioni)
+        self.vb.addStretch(1)
+        sp.addWidget(basso)
+        sp.setSizes([360, 260])
+        self.v.addWidget(sp, 1)
+
+    def aggiorna(self):
+        pl = self.win.piano()
+        if not pl:
+            return self.m.imposta([])
+        sc = self.sess.d["conflitti"]
+        righe, dati, colori = [], [], []
+        for fin, orig in sorted(pl.conflitti_tutti.items()):
+            v = sc.get(fin, "")
+            testo = "rinomina" if v == "rinomina" else f"tieni {v[6:]}" if v.startswith("tieni:") else "DA SCEGLIERE"
+            righe.append([fin, len(orig), testo])
+            dati.append((fin, orig))
+            colori.append({2: RED if testo == "DA SCEGLIERE" else GRN})
+        self.m.imposta(righe, dati, colori)
+        self._mostra()
+
+    def _mostra(self, *_):
+        self.vb.removeWidget(self.opzioni)
+        self.opzioni.deleteLater()
+        self.opzioni = QWidget()
+        self.vb.insertWidget(0, self.opzioni)
+        sel = self.t.dato_selezionato()
+        if not sel:
+            return
+        fin, orig = sel
+        v = QVBoxLayout(self.opzioni)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.addWidget(sezione(fin))
+        dim = {f.p: f for f in self.sess.files()}
+        attuale = self.sess.d["conflitti"].get(fin, "")
+        gr = QButtonGroup(self.opzioni)
+        r = QRadioButton("Tieni tutte le versioni, rinominando le altre con (2), (3)…")
+        r.setChecked(attuale == "rinomina")
+        r.toggled.connect(lambda on: on and self._scegli(fin, "rinomina"))
+        gr.addButton(r)
+        v.addWidget(r)
+        for p in orig:
+            f = dim.get(p)
+            r = QRadioButton(f"Tieni solo  {p}   ({human(f.s) if f else '?'}, {data_breve(f.t) if f else ''})")
+            r.setChecked(attuale == f"tieni:{p}")
+            r.toggled.connect(lambda on, p=p: on and self._scegli(fin, f"tieni:{p}"))
+            gr.addButton(r)
+            v.addWidget(r)
+
+    def _scegli(self, fin, val):
+        self.sess.d["conflitti"][fin] = val
+        self.sess.salva()
+        r = self.t.riga_sorgente()
+        if r is not None:
+            self.m.righe[r][2] = "rinomina" if val == "rinomina" else f"tieni {val[6:]}"
+            self.m.colori[r] = {2: GRN}
+            self.m.dataChanged.emit(self.m.index(r, 2), self.m.index(r, 2))
+        self.win.cambiato(ricarica_pagina=False)
+
+    def rinomina_tutti(self):
+        pl = self.win.piano()
+        if not pl:
+            return
+        for fin in pl.conflitti:
+            self.sess.d["conflitti"][fin] = "rinomina"
+        self.sess.salva()
+        self.win.cambiato()
+
+
+class PaginaEsegui(Pagina):
+    titolo = "ESEGUI"
+
+    def __init__(self, win):
+        super().__init__(win)
+        self.banner = pannello(QHBoxLayout(), "banner")
+        self.banner_txt = etichetta("", wrap=True)
+        self.banner.layout().addWidget(self.banner_txt, 1)
+        self.banner.layout().addWidget(bottone("▶ Riprendi", "primario", lambda: self.avvia(False)))
+        self.banner.layout().addWidget(bottone("Abbandona", "pericolo", self.abbandona))
+        self.v.addWidget(self.banner)
+        h = QHBoxLayout()
+        self.c_del, self.c_mv, self.c_rn, self.c_cf = (Card("Da eliminare", MAG), Card("Spostamenti", CYA),
+                                                       Card("Rinomine", YEL), Card("Conflitti", GRN))
+        for c in (self.c_del, self.c_mv, self.c_rn, self.c_cf):
+            h.addWidget(c)
+        self.v.addLayout(h)
+        self.cb_del = QCheckBox("Elimina (doppioni, spazzatura, versioni scelte)")
+        self.cb_mv = QCheckBox("Sposta e rinomina le cartelle")
+        self.cb_vuote = QCheckBox("Alla fine rimuovi le cartelle rimaste vuote")
+        self.cb_del.setChecked(True)
+        self.cb_mv.setChecked(True)
+        for cb in (self.cb_del, self.cb_mv, self.cb_vuote):
+            cb.toggled.connect(self._opzioni_cambiate)
+        self.esito_visibile = False
+        self.v.addLayout(riga(self.cb_del, 16, self.cb_mv, 16, self.cb_vuote))
+        self.b_prova = bottone("▶ Prova (dry-run)", "primario", lambda: self.avvia(True),
+                               "rclone simula tutto: nulla viene modificato")
+        self.b_vero = bottone("⚠ Esegui davvero", "pericolo", lambda: self.avvia(False))
+        self.b_stop = bottone("■ Ferma", None, self.ferma)
+        self.b_stop.setEnabled(False)
+        self.v.addLayout(riga(self.b_prova, self.b_vero, self.b_stop, None,
+                              bottone("Report…", None, self.report, "Scrive i CSV del piano e apre la cartella"),
+                              bottone("Cartella sessione", None,
+                                      lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.sess.dir)))),
+                              stretch_fine=False))
+        self.barra = QProgressBar()
+        self.v.addWidget(self.barra)
+        sp = QSplitter()
+        self.lista = QListWidget()
+        sp.addWidget(self.lista)
+        self.console = QPlainTextEdit()
+        self.console.setReadOnly(True)
+        self.console.setMaximumBlockCount(5000)
+        self.console.setStyleSheet(f"color:{GRN}; background:#05070a;")
+        sp.addWidget(self.console)
+        sp.setSizes([420, 700])
+        self.v.addWidget(sp, 1)
+        self.proc = None
+        self.coda = []
+
+    def aggiorna(self):
+        s = self.sess
+        pl = self.win.piano()
+        ex = s.d.get("esecuzione") if s else None
+        interrotta = bool(ex and not ex.get("finita"))
+        self.banner.setVisible(interrotta and self.proc is None)
+        for cb, k in ((self.cb_del, "doppioni"), (self.cb_mv, "spostamenti"), (self.cb_vuote, "vuote")):
+            cb.blockSignals(True)
+            if interrotta:
+                cb.setChecked(bool(ex.get("opzioni", {}).get(k)))
+            cb.setEnabled(not interrotta and self.proc is None)
+            cb.blockSignals(False)
+        if interrotta:
+            self.banner_txt.setText(f"<b style='color:{MAG}'>ESECUZIONE INTERROTTA</b> il "
+                                    f"{data_breve(ex['iniziata'])}: {len(ex['fatti'])}/{len(ex['ops'])} operazioni "
+                                    "fatte. Riprendi da dove eri rimasto (quelle fatte vengono saltate).")
+        if not pl:
+            for c in (self.c_del, self.c_mv, self.c_rn, self.c_cf):
+                c.imposta("—")
+            self.b_prova.setEnabled(False)
+            self.b_vero.setEnabled(False)
+            return
+        self.c_del.imposta(len(pl.elimina), human(pl.byte_liberati))
+        self.c_mv.imposta(len(pl.spostamenti), f"{pl.file_spostati} file")
+        self.c_rn.imposta(len(pl.rinomina), "per conflitti")
+        self.c_cf.imposta(len(pl.conflitti) + len(pl.errori), "da risolvere" if not pl.eseguibile else "nessuno",
+                          RED if not pl.eseguibile else GRN)
+        finita = bool(ex and ex.get("finita"))
+        libero = self.proc is None
+        self.b_prova.setEnabled(libero and pl.eseguibile)
+        self.b_vero.setEnabled(libero and pl.eseguibile and not finita and not interrotta)
+        self.b_vero.setToolTip("Sessione già eseguita: rifai la scansione" if finita else "")
+        if libero and not self.esito_visibile:
+            ops = ex["ops"] if interrotta else core.operazioni(s, pl, self._opz()) if pl.eseguibile else []
+            fatti = set(ex["fatti"]) if interrotta else set()
+            self._lista(ops, fatti)
+
+    def _opzioni_cambiate(self, *_):
+        self.esito_visibile = False
+        self.aggiorna()
+
+    def _opz(self):
+        return {"doppioni": self.cb_del.isChecked(), "spostamenti": self.cb_mv.isChecked(),
+                "vuote": self.cb_vuote.isChecked()}
+
+    def _lista(self, ops, fatti, corrente=None, fallita=None):
+        self.lista.clear()
+        for op in ops:
+            if op["id"] == fallita:
+                seg, col = "✖", RED
+            elif op["id"] in fatti:
+                seg, col = "✔", GRN
+            elif op["id"] == corrente:
+                seg, col = "◉", YEL
+            else:
+                seg, col = "○", DIM
+            it = QListWidgetItem(f"{seg}  {op['desc']}")
+            it.setForeground(QBrush(QColor(col)))
+            it.setToolTip("rclone " + " ".join(op["args"]))
+            self.lista.addItem(it)
+        self.barra.setMaximum(max(1, len(ops)))
+        self.barra.setValue(len([o for o in ops if o["id"] in fatti]))
+
+    def avvia(self, prova):
+        s = self.sess
+        try:
+            if prova:
+                self.ops = core.operazioni(s, self.win.piano(), self._opz())
+                self.fatti = set()
+            else:
+                ex = s.d.get("esecuzione")
+                ripresa = bool(ex and not ex.get("finita"))
+                if not ripresa:
+                    eta = s.eta_inventario_giorni() or 0
+                    extra = (f"\n\n⚠ L'inventario ha {eta} giorni: se nel frattempo hai cambiato file, "
+                             "rifai prima la scansione.") if eta >= 3 else ""
+                    pl = self.win.piano()
+                    if not chiedi_conferma(
+                            self, "Esecuzione reale",
+                            f"Verranno eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)}) e spostate "
+                            f"{len(pl.spostamenti)} cartelle su {s.remote}.\n\nSu OneDrive i file eliminati vanno "
+                            "nel cestino: si recuperano da lì finché non lo svuoti. Gli spostamenti si annullano "
+                            f"con lo script annulla_spostamenti.sh nella cartella della sessione.{extra}", "SI"):
+                        return
+                ex = core.inizia_esecuzione(s, self._opz())
+                self.ops, self.fatti = ex["ops"], set(ex["fatti"])
+        except Errore as e:
+            return messaggio(self, str(e), True)
+        self.prova = prova
+        self.esito_visibile = False
+        self.coda = [o for o in self.ops if o["id"] not in self.fatti]
+        self.console.clear()
+        self._log(("PROVA (dry-run): nulla verrà modificato" if prova else "ESECUZIONE REALE") +
+                  f" · {len(self.coda)} operazioni", YEL)
+        self.b_stop.setEnabled(True)
+        self.b_prova.setEnabled(False)
+        self.b_vero.setEnabled(False)
+        self.banner.hide()
+        self.win.occupato(True)
+        self._prossima()
+
+    def _log(self, t, col=None):
+        if col:
+            self.console.appendHtml(f"<span style='color:{col}'>{t}</span>")
+        else:
+            self.console.appendPlainText(t)
+
+    def _prossima(self):
+        if not self.coda:
+            return self._fine(True)
+        op = self.coda[0]
+        self._lista(self.ops, self.fatti, corrente=op["id"])
+        self._log(f"\n▶ {op['desc']}", CYA)
+        cmd = core.comando_rclone(op, self.prova, None if self.prova else self.sess.dir / "esecuzione.log")
+        self.proc = QProcess(self)
+        self.proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        self.proc.readyReadStandardOutput.connect(self._leggi_rclone)
+        self.proc.finished.connect(lambda c, st, op=op: self._finita_op(op, c, st))
+        self.proc.start(cmd[0], cmd[1:])
+
+    def _leggi_rclone(self):
+        if not self.proc:
+            return
+        testo = bytes(self.proc.readAllStandardOutput()).decode(errors="replace")
+        righe = [r for r in testo.splitlines() if r.strip() and not re.search(r"NOTICE:\s+[\d.]+ ?\w*B / ", r)]
+        if righe:
+            self._log("\n".join(r.replace(self.sess.remote, "…") if len(self.sess.remote) > 30 else r
+                                for r in righe))
+
+    def _finita_op(self, op, codice, st):
+        self.proc = None
+        if codice != 0 or st != QProcess.ExitStatus.NormalExit:
+            self._lista(self.ops, self.fatti, fallita=op["id"])
+            self._log(f"✖ rclone ha fallito (codice {codice}). Puoi riprendere: le operazioni fatte restano segnate.",
+                      RED)
+            return self._fine(False)
+        self.fatti.add(op["id"])
+        if not self.prova:
+            core.segna_fatta(self.sess, op["id"])
+            self.win.intestazione_salvata()
+        self.coda.pop(0)
+        self._prossima()
+
+    def _fine(self, ok):
+        self.b_stop.setEnabled(False)
+        self.win.occupato(False)
+        if ok and self.prova:
+            self._log("\n✔ PROVA COMPLETATA: nulla è stato modificato. Controlla qui sopra cosa succederebbe.", GRN)
+        elif ok:
+            self._log(f"\n✔ FATTO. Log: {self.sess.dir / 'esecuzione.log'}\n"
+                      f"Per annullare gli spostamenti: {self.sess.dir / 'annulla_spostamenti.sh'}\n"
+                      "Controlla OneDrive, poi svuota il cestino per liberare davvero lo spazio.", GRN)
+            self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota_dopo)
+        self._lista(self.ops, self.fatti)
+        self.esito_visibile = True
+        QTimer.singleShot(0, self.aggiorna)
+
+    def _quota_dopo(self, q):
+        if q:
+            self.sess.d["quota_dopo"] = q
+            self.sess.salva()
+            self._log(f"Quota ora: {human(q.get('used', 0))} usati di {human(q.get('total', 0))} "
+                      "(il cestino conta finché non lo svuoti)", CYA)
+
+    def ferma(self):
+        self.coda = []
+        if self.proc:
+            self.proc.kill()
+            self._log("■ fermato. Le operazioni completate restano segnate: puoi riprendere.", ORG)
+
+    def abbandona(self):
+        if chiedi_conferma(self, "Abbandona esecuzione",
+                           "Dimentico l'esecuzione interrotta. Se qualcosa era già stato fatto dovrai rifare "
+                           "la scansione prima di un nuovo piano.", "SI"):
+            core.abbandona_esecuzione(self.sess)
+            self.win.cambiato()
+
+    def report(self):
+        pl = self.win.piano()
+        if pl:
+            d = core.scrivi_report(self.sess, pl)
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(d)))
+
+
+# ====================================================================== finestra
+
+class Finestra(QMainWindow):
+    def __init__(self, nome_sessione=None):
+        super().__init__()
+        self.setWindowTitle("Riordina OneDrive")
+        self.resize(1360, 860)
+        self.sess = None
+        self.analisi = None
+        self._piano = None
+        self._lavori = []
+        self._occupato = 0
+
+        sfondo = Sfondo()
+        self.setCentralWidget(sfondo)
+        v = QVBoxLayout(sfondo)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.setSpacing(0)
+        self.testata = Intestazione()
+        v.addWidget(self.testata)
+        corpo = QHBoxLayout()
+        corpo.setContentsMargins(0, 0, 0, 0)
+        corpo.setSpacing(0)
+        v.addLayout(corpo, 1)
+
+        self.nav = QListWidget()
+        self.nav.setFixedWidth(236)
+        self.nav.setItemDelegate(DelegatoNav())
+        self.nav.setMouseTracking(True)
+        self.nav.setStyleSheet(f"QListWidget {{ background: rgba(13,16,25,0.92); border: none; "
+                               f"border-right: 1px solid {BORDO}; padding-top: 10px; }}")
+        corpo.addWidget(self.nav)
+        self.stack = QStackedWidget()
+        corpo.addWidget(self.stack, 1)
+        self.pagine = [PaginaScansione(self), PaginaAnalisi(self), PaginaIA(self), PaginaDoppioni(self),
+                       PaginaStruttura(self), PaginaConflitti(self), PaginaEsegui(self)]
+        for i, p in enumerate(self.pagine):
+            it = QListWidgetItem(p.titolo)
+            it.setData(Qt.ItemDataRole.UserRole, f"{i + 1:02d}")
+            self.nav.addItem(it)
+            self.stack.addWidget(p)
+        self.nav.currentRowChanged.connect(self._vai)
+
+        self.barra_stato = etichetta("", "nota")
+        self.barra_stato.setStyleSheet(f"padding: 4px 14px; background:{PANEL}; border-top:1px solid {BORDO};")
+        v.addWidget(self.barra_stato)
+
+        self.t_piano = QTimer(self, singleShot=True, interval=250, timeout=self._ricalcola)
+        self.t_salva = QTimer(self, timeout=self.intestazione_salvata, interval=3000)
+        self.t_salva.start()
+
+        for seq, i in (("Ctrl+1", 0), ("Ctrl+2", 1), ("Ctrl+3", 2), ("Ctrl+4", 3), ("Ctrl+5", 4),
+                       ("Ctrl+6", 5), ("Ctrl+7", 6)):
+            a = QAction(self)
+            a.setShortcut(QKeySequence(seq))
+            a.triggered.connect(lambda _=False, i=i: self.nav.setCurrentRow(i))
+            self.addAction(a)
+
+        self._carica_geometria()
+        QTimer.singleShot(50, lambda: self._avvio(nome_sessione))
+
+    # --- sessione
+    def _avvio(self, nome_sessione):
+        try:
+            s = Sessione.apri(nome_sessione) if nome_sessione else Sessione.ultima()
+        except Errore as e:
+            messaggio(self, str(e), True)
+            s = None
+        if s is None:
+            self.dialogo_sessioni()
+        else:
+            self.apri_sessione(s)
+
+    def dialogo_sessioni(self):
+        if self._occupato:
+            return messaggio(self, "Attendi la fine dell'operazione in corso.", True)
+        d = DialogoSessioni(self)
+        if d.exec() == QDialog.DialogCode.Accepted and d.scelta:
+            self.apri_sessione(d.scelta)
+        elif not self.sess:
+            self.aggiorna_tutto()
+
+    def apri_sessione(self, s):
+        self.sess = s
+        self.analisi = None
+        self._piano = None
+        self.testata.sessione, self.testata.remote = s.nome, s.remote
+        self.intestazione_salvata()
+        if s.inv.exists():
+            self.nuova_analisi(vai=None)
+        else:
+            self.aggiorna_tutto()
+            self.nav.setCurrentRow(0)
+        ex = s.d.get("esecuzione")
+        if ex and not ex.get("finita"):
+            self.nav.setCurrentRow(6)
+            self.notifica("c'è un'esecuzione interrotta: puoi riprenderla")
+
+    def nuova_analisi(self, vai=1):
+        s = self.sess
+        self.notifica("analisi in corso…")
+
+        def fatto(a):
+            self.analisi = a
+            self._piano = None
+            self.aggiorna_tutto()
+            self.notifica(f"analisi pronta · {len(a.gruppi)} gruppi di doppioni, {human(a.recuperabile)} recuperabili")
+            if vai is not None:
+                self.nav.setCurrentRow(vai)
+            elif self.nav.currentRow() < 0:
+                ultima = self._conf().get("pagina", 1)
+                self.nav.setCurrentRow(ultima if isinstance(ultima, int) else 1)
+
+        self.lavora(lambda: s.analisi(ricalcola=True), fatto)
+
+    def piano(self):
+        if not self.sess or not self.analisi:
+            return None
+        if self._piano is None:
+            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                self._piano = self.sess.piano()
+            finally:
+                QApplication.restoreOverrideCursor()
+        return self._piano
+
+    def cambiato(self, ricarica_pagina=True):
+        """Una scelta è cambiata (già salvata): ricalcola il piano dopo un attimo."""
+        self._piano = None
+        self._ricarica_pagina = ricarica_pagina
+        self.t_piano.start()
+        self.intestazione_salvata()
+
+    def _ricalcola(self):
+        self._aggiorna_nav()
+        pag = self.stack.currentWidget()
+        if getattr(self, "_ricarica_pagina", True) or isinstance(pag, (PaginaStruttura, PaginaEsegui)):
+            pag.aggiorna()
+
+    def aggiorna_tutto(self):
+        for p in self.pagine:
+            p.aggiorna()
+        self._aggiorna_nav()
+
+    def _aggiorna_nav(self):
+        s, a = self.sess, self.analisi
+        badge = [("", None)] * 7
+        if s:
+            inv = s.d.get("inventario")
+            badge[0] = (human(inv["byte"]), GRN) if inv else ("DA FARE", MAG)
+        if a:
+            badge[1] = (f"{len(a.righe)} cart.", DIM)
+            badge[2] = ("✔" if s.risposta_salvata() else "—", GRN if s.risposta_salvata() else DIM)
+            badge[3] = (human(a.recuperabile), MAG)
+            badge[4] = (f"{len(s.d['regole'])} regole", CYA)
+            pl = self.piano()
+            if pl:
+                badge[5] = (str(len(pl.conflitti)) if pl.conflitti else "✔", RED if pl.conflitti else GRN)
+                ex = s.d.get("esecuzione")
+                badge[6] = ("RIPRENDI", MAG) if ex and not ex.get("finita") else \
+                    ("FATTO", GRN) if ex else ("PRONTO", YEL) if pl.eseguibile else ("BLOCCATO", RED)
+        for i, (t, c) in enumerate(badge):
+            it = self.nav.item(i)
+            it.setData(Qt.ItemDataRole.UserRole + 1, t)
+            it.setData(Qt.ItemDataRole.UserRole + 2, c)
+
+    def _vai(self, i):
+        self.stack.setCurrentIndex(i)
+        self.pagine[i].aggiorna()
+
+    # --- servizi
+    def lavora(self, fn, ok=None, ko=None):
+        w = Lavoratore(fn)
+        self._lavori.append(w)
+        self.occupato(True)
+
+        def fine():
+            self.occupato(False)
+            self._lavori.remove(w)
+
+        w.finito.connect(lambda r: (fine(), ok and ok(r)))
+        w.fallito.connect(lambda e: (fine(), ko(e) if ko else messaggio(self, e, True)))
+        w.start()
+
+    def occupato(self, on):
+        self._occupato += 1 if on else -1
+        self._occupato = max(0, self._occupato)
+
+    def notifica(self, t):
+        self.barra_stato.setText(f"<span style='color:{CYA}'>▸</span> {t}")
+
+    def intestazione_salvata(self):
+        if self.sess and self.sess.file.exists():
+            self.testata.salvato = time.strftime("%H:%M:%S", time.localtime(self.sess.file.stat().st_mtime))
+        self.testata.update()
+
+    def _conf(self):
+        try:
+            return json.loads(GUI_CONF.read_text())
+        except (OSError, json.JSONDecodeError):
+            return {}
+
+    def _carica_geometria(self):
+        g = self._conf().get("geometria")
+        if g:
+            self.restoreGeometry(bytes.fromhex(g))
+
+    def closeEvent(self, e):
+        if self._occupato and not chiedi_conferma(
+                self, "Operazione in corso", "C'è un'operazione in corso. Chiudendo si interrompe; le scelte sono "
+                "già salvate e un'esecuzione si potrà riprendere. Chiudere?"):
+            e.ignore()
+            return
+        for p in self.pagine:
+            if getattr(p, "proc", None):
+                p.proc.kill()
+        if isinstance(self.pagine[2], PaginaIA):
+            self.pagine[2]._salva_istr()
+        try:
+            core.scrivi_atomico(GUI_CONF, json.dumps({"geometria": bytes(self.saveGeometry()).hex(),
+                                                      "pagina": self.nav.currentRow()}))
+        except OSError:
+            pass
+        e.accept()
+
+
+def icona():
+    svg = Path(__file__).resolve().parent / "icona.svg"
+    if svg.exists():
+        ic = QIcon(str(svg))
+        if not ic.isNull():
+            return ic
+    pm = QPixmap(64, 64)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.setBrush(QColor(YEL))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.drawPolygon(angolo_tagliato(QRectF(4, 4, 56, 56), 14))
+    p.setPen(QColor(BG))
+    p.setFont(QFont(stile.TITOLO, 26, QFont.Weight.Black))
+    p.drawText(QRectF(4, 4, 56, 56), Qt.AlignmentFlag.AlignCenter, "R")
+    p.end()
+    return QIcon(pm)
+
+
+def main(nome_sessione=None):
+    app = QApplication.instance() or QApplication(sys.argv[:1])
+    app.setApplicationName("riordina-onedrive")
+    app.setDesktopFileName("riordina-onedrive")
+    app.setStyle("Fusion")
+    stile.carica_caratteri()
+    app.setStyleSheet(stile.foglio())
+    app.setWindowIcon(icona())
+    w = Finestra(nome_sessione)
+    w.show()
+    return app.exec()
