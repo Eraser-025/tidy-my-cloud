@@ -573,31 +573,93 @@ class DialogoSessioni(QDialog):
         g.addWidget(self.sotto, 2, 1)
         g.addWidget(self.b_sfoglia, 2, 2)
         g.addWidget(self.b_radice, 3, 1, 1, 2, Qt.AlignmentFlag.AlignLeft)
-        cart_od = sistema.cartelle_onedrive()
-        if cart_od:
-            # Windows: la cartella del client OneDrive ufficiale, con un clic
-            h_od = QHBoxLayout()
-            for c in cart_od:
-                b = bottone(f"☁ {c.name}", "magenta", lambda _=False, c=c: self._usa_locale(str(c)),
-                            f"Cartella {c} del client OneDrive di Windows: i file «solo online» non vengono mai "
-                            "aperti né scaricati")
-                b.setStyleSheet("text-transform:none; letter-spacing:0;")
-                h_od.addWidget(b)
-            h_od.addStretch(1)
-            g.addWidget(etichetta("OneDrive del PC"), 4, 0)
-            g.addLayout(h_od, 4, 1, 1, 2)
+        # OneDrive: un clic. Si legge dal cloud con rclone (impronte di tutti i file, niente download);
+        # le modifiche fatte sul cloud le riporta sul PC il client OneDrive (Windows) o Cloud-sync (Linux)
+        self.riga_od = QHBoxLayout()
+        g.addWidget(etichetta("OneDrive"), 4, 0)
+        g.addLayout(self.riga_od, 4, 1, 1, 2)
+        self._riempi_onedrive()
         g.setColumnStretch(1, 1)
         v.addLayout(g)
         v.addWidget(etichetta("I cloud sono quelli già collegati in rclone (gli stessi nomi di Cloud-sync). "
-                              "Con una cartella del PC i file eliminati vanno nel cestino del sistema."
-                              + (" Sulla cartella OneDrive i file «solo online» non vengono mai scaricati: "
-                                 "per confrontare anche quelli usa il cloud OneDrive di rclone."
-                                 if sistema.WINDOWS else ""), "nota", True))
+                              "Con una cartella del PC i file eliminati vanno nel cestino del sistema. "
+                              "OneDrive si controlla tutto dal cloud, senza scaricare nulla: le modifiche "
+                              "arrivano poi sul PC da sole.", "nota", True))
         v.addLayout(riga(bottone("Crea", "primario", self.crea), bottone("Apri selezionata", None, self.apri),
                          None, bottone("Elimina selezionata", "pericolo", self.elimina),
                          bottone("Chiudi", None, self.reject), stretch_fine=False))
         self.ricarica()
         self._sorgente_cambiata()
+
+    def _riempi_onedrive(self):
+        while self.riga_od.count():
+            w = self.riga_od.takeAt(0).widget()
+            if w:
+                w.deleteLater()
+        for r in [x for x in self.remoti if x["tipo"] == "onedrive"]:
+            b = bottone(f"☁ {r['nome']}", "magenta", lambda _=False, r=r: self._scegli_remote(r["remote"]),
+                        "Controlla questo OneDrive dal cloud: tutti i file, niente download")
+            b.setStyleSheet("text-transform:none; letter-spacing:0;")
+            self.riga_od.addWidget(b)
+        self.riga_od.addWidget(bottone("＋ Collega OneDrive…", None, self._collega_onedrive,
+                                       "Login Microsoft nel browser: poi il tuo OneDrive compare qui"))
+        self.riga_od.addStretch(1)
+
+    def _scegli_remote(self, remote):
+        i = self.remote.findData(remote)
+        if i >= 0:
+            self.remote.setCurrentIndex(i)
+        self.sotto.clear()
+        self._sorgente_cambiata()
+
+    def _collega_onedrive(self):
+        win = self.parent()
+        if not shutil.which("rclone"):
+            if not sistema.WINDOWS:
+                return messaggio(self, "Serve rclone: installalo (es. con Cloud-sync o il gestore pacchetti).", True)
+            if not chiedi_conferma(self, "Installare rclone?",
+                                   "Per leggere OneDrive dal cloud serve rclone (gratuito, open source). "
+                                   "Lo installo adesso con winget? Ci vuole un minuto."):
+                return
+            self.setEnabled(False)
+
+            def installato(_):
+                self.setEnabled(True)
+                self._collega_onedrive()
+
+            def fallito(e):
+                self.setEnabled(True)
+                messaggio(self, str(e), True)
+            return win.lavora(lambda: self._installa_rclone(), installato, fallito)
+        if not chiedi_conferma(self, "Collega OneDrive",
+                               "Si apre il browser: accedi con il tuo account Microsoft e consenti l'accesso a "
+                               "rclone. Poi torna qui. (Hai 10 minuti.)"):
+            return
+        self.setEnabled(False)
+        link = []
+
+        def fatto(nome_r):
+            self.setEnabled(True)
+            self.remoti = core.elenco_remote()
+            self.remote.clear()
+            for r in self.remoti:
+                self.remote.addItem(QIcon(r["icona"]) if r["icona"] else QIcon(), r["etichetta"], r["remote"])
+            self._riempi_onedrive()
+            self._scegli_remote(nome_r + ":")
+            messaggio(self, f"✔ OneDrive collegato come «{nome_r}». Premi Crea per iniziare.")
+
+        def fallito(e):
+            self.setEnabled(True)
+            messaggio(self, f"Collegamento non riuscito: {e}" + (f"\n\nIndirizzo del login: {link[0]}" if link else ""),
+                      True)
+        win.lavora(lambda: core.collega_onedrive("OneDrive", link.append), fatto, fallito)
+
+    @staticmethod
+    def _installa_rclone():
+        try:
+            return sistema.installa_rclone()
+        except RuntimeError as e:
+            raise Errore(str(e))
 
     def _sorgente(self):
         """Il remote (o la cartella) scelto: dalla lista o scritto a mano."""
@@ -1088,8 +1150,8 @@ class PaginaScansione(Pagina):
             self.online.setText(
                 f"<span style='color:{CYA}'>☁ {n_online:,} file sono «solo online» (OneDrive, File su richiesta)</span>: "
                 "non vengono mai aperti, per non farli scaricare, quindi non entrano nel confronto dei doppioni. "
-                "Per confrontare anche quelli crea una sessione sul <b>cloud OneDrive</b> (con rclone): "
-                "usa le impronte che OneDrive ha già, senza scaricare niente.".replace(",", "."))
+                "Per controllare tutto OneDrive in una volta usa il pulsante <b>☁ OneDrive</b> nella nuova "
+                "sessione: legge dal cloud, senza scaricare niente.".replace(",", "."))
         self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")

@@ -462,3 +462,47 @@ class TestPercorsoSulPC(unittest.TestCase):
         s = core.Sessione.nuova("pcloc", str(radice))
         self.assertEqual(core.percorso_sul_pc(s, "a")[0], radice / "a")
         self.assertIsNone(core.percorso_sul_pc(s, "sparita")[0])
+
+
+@unittest.skipIf(core.sistema.WINDOWS, "rclone finto scritto come script sh")
+class TestCollegaOneDrive(unittest.TestCase):
+    """rclone finto: risponde alle domande di «config create/update --non-interactive» come quello vero."""
+
+    def setUp(self):
+        self.bin = Path(tempfile.mkdtemp(prefix="tmc-rclone-"))
+        self.log = self.bin / "chiamate.log"
+        script = self.bin / "rclone"
+        script.write_text(f"""#!/bin/sh
+echo "$@" >> "{self.log}"
+case "$*" in
+  "listremotes --long") exit 0 ;;
+  "config create"*) echo '{{"State":"s1","Option":{{"Name":"config_is_local","Default":true}}}}' ;;
+  *"--state s1 --result true"*) echo 'login: http://127.0.0.1:53682/auth?state=xyz' >&2
+     echo '{{"State":"s2","Option":{{"Name":"config_type","Default":"onedrive"}}}}' ;;
+  *"--state s2 --result onedrive"*) echo '{{"State":"s3","Option":{{"Name":"config_driveid","Default":"b!aaa","Examples":[{{"Value":"b!aaa"}},{{"Value":"1234abcd"}}]}}}}' ;;
+  *"--state s3 --result 1234abcd"*) echo '{{"State":"","Option":null}}' ;;
+  "config delete"*) exit 0 ;;
+  *) echo "inatteso: $*" >&2; exit 1 ;;
+esac
+""")
+        script.chmod(0o755)
+        self._path = os.environ["PATH"]
+        os.environ["PATH"] = f"{self.bin}{os.pathsep}{self._path}"
+
+    def tearDown(self):
+        os.environ["PATH"] = self._path
+
+    def test_login_e_drive_giusto(self):
+        link = []
+        self.assertEqual(core.collega_onedrive("OneDrive", link.append), "OneDrive")
+        self.assertEqual(link, ["http://127.0.0.1:53682/auth?state=xyz"])
+        chiamate = self.log.read_text()
+        self.assertIn("--result 1234abcd", chiamate)          # il drive «b!…» si prova per ultimo
+        self.assertNotIn("config delete", chiamate)
+
+    def test_errore_toglie_il_remote_a_meta(self):
+        (self.bin / "rclone").write_text((self.bin / "rclone").read_text().replace(
+            '*"--state s1 --result true"*)', '*"--state s1 --result true"*) echo "annullato" >&2; exit 1 ;;\n  NONE)'))
+        with self.assertRaises(core.Errore):
+            core.collega_onedrive("OneDrive")
+        self.assertIn("config delete OneDrive", self.log.read_text())

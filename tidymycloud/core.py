@@ -243,6 +243,85 @@ def elenco_remote():
     return out
 
 
+def _scelta_predefinita(opzione):
+    d = opzione.get("Default")
+    if isinstance(d, bool):
+        return "true" if d else "false"
+    return "" if d is None else str(d)
+
+
+def collega_onedrive(nome="OneDrive", al_link=None):
+    """Collega un account OneDrive a rclone: si apre il browser per il login Microsoft (rclone lo apre da
+    sé), poi si sceglie il drive principale. Stesso metodo di Cloud-sync: «rclone config create
+    --non-interactive» una domanda alla volta; i drive con id «b!…», che su alcuni account personali
+    rispondono 400 (rclone issue #8695), si provano per ultimi. Ritorna il nome del remote creato.
+    al_link(url): chiamata con l'indirizzo del login, da aprire a mano se il browser non parte."""
+    if not shutil.which("rclone"):
+        raise Errore("manca rclone")
+    esistenti = {r["nome"] for r in elenco_remote()}
+    base, n = nome, 2
+    while nome in esistenti:
+        nome, n = f"{base}-{n}", n + 1
+    risposte = {"config_is_local": "true", "config_type": "onedrive"}
+    rifiutati, ultimo = {}, None
+
+    def passo(args, timeout):
+        p = subprocess.Popen(["rclone", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                             **sistema.senza_console())
+        import threading
+        timer = threading.Timer(timeout, p.kill)
+        timer.start()
+        err = []
+        try:
+            for riga_ in p.stderr:
+                err.append(riga_)
+                m = re.search(r"(http://127\.0\.0\.1:\d+/auth\?state=\S+)", riga_)
+                if m and al_link:
+                    al_link(m.group(1))
+            out = p.stdout.read()
+            p.wait()
+        finally:
+            timer.cancel()
+            if p.poll() is None:
+                p.kill()
+        if p.returncode != 0:
+            raise Errore(next((x.strip() for x in reversed(err) if x.strip()), "rclone config non riuscito"))
+        return json.loads(out or "{}", strict=False)
+
+    try:
+        r = passo(["config", "create", nome, "onedrive", "--non-interactive"], 120)
+        for _ in range(30):
+            if not r.get("State"):
+                return nome
+            opz = r.get("Option") or {}
+            nome_opz = opz.get("Name", "")
+            if r.get("Error"):
+                if not ultimo:
+                    raise Errore(r["Error"])
+                rifiutati[ultimo] = r["Error"]
+            ultimo = None
+            if not opz:
+                risposta = ""
+            elif nome_opz == "config_driveid":
+                candidati = [e["Value"] for e in opz.get("Examples") or [] if e.get("Value")]
+                if _scelta_predefinita(opz) and _scelta_predefinita(opz) not in candidati:
+                    candidati.append(_scelta_predefinita(opz))
+                candidati = sorted((c for c in candidati if c not in rifiutati), key=lambda c: c.startswith("b!"))
+                if not candidati:
+                    raise Errore("OneDrive ha rifiutato tutti i drive dell'account (rclone issue #8695)")
+                risposta = ultimo = candidati[0]
+            else:
+                risposta = risposte.get(nome_opz, _scelta_predefinita(opz))
+            login = nome_opz == "config_is_local" and risposta == "true"
+            r = passo(["config", "update", nome, "--continue", "--non-interactive", "--state", r["State"],
+                       "--result", risposta], 600 if login else 120)
+        raise Errore("configurazione di rclone interrotta: troppe domande")
+    except BaseException:
+        subprocess.run(["rclone", "config", "delete", nome], capture_output=True, timeout=30,
+                       **sistema.senza_console())     # niente remote a metà
+        raise
+
+
 def e_locale(remote):
     """True se la 'sorgente' è una cartella del PC e non un remote rclone.
     Su Windows «C:\\…» e «\\\\server\\…» sono cartelle, non un remote chiamato «C»."""

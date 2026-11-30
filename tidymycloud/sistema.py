@@ -18,6 +18,34 @@ WINDOWS = sys.platform == "win32"
 CONGELATO = bool(getattr(sys, "frozen", False))      # eseguibile creato con PyInstaller
 
 
+def _percorso_winget():
+    """Windows: i programmi installati con winget (es. rclone) stanno qui; il PATH del processo già
+    avviato non lo sa ancora, quindi lo si aggiunge."""
+    if not WINDOWS:
+        return
+    links = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "Microsoft/WinGet/Links"
+    if links.is_dir() and str(links).lower() not in os.environ.get("PATH", "").lower():
+        os.environ["PATH"] = str(links) + os.pathsep + os.environ.get("PATH", "")
+
+
+_percorso_winget()
+
+
+def installa_rclone():
+    """Windows: installa rclone con winget (per l'utente, senza permessi di amministratore se possibile).
+    Ritorna l'output; solleva RuntimeError se non riesce."""
+    winget = shutil.which("winget")
+    if not winget:
+        raise RuntimeError("manca winget: installa rclone da https://rclone.org/downloads/")
+    r = subprocess.run([winget, "install", "--id", "Rclone.Rclone", "-e", "--silent",
+                        "--accept-source-agreements", "--accept-package-agreements"],
+                       capture_output=True, text=True, timeout=900, **senza_console())
+    _percorso_winget()
+    if not shutil.which("rclone"):
+        raise RuntimeError(f"installazione di rclone non riuscita:\n{(r.stdout + r.stderr).strip()[-600:]}")
+    return r.stdout
+
+
 # ---------------------------------------------------------------- cartelle
 
 def cartella_dati():
