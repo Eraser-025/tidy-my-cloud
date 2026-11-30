@@ -24,7 +24,25 @@ Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serv
 
 - **Aggiornare:** ⚙ Opzioni → *Verifica aggiornamenti* (poi *Installa e riavvia*), oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
 - **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
+- **Cartelle del PC**: scansione, spostamenti e cestino li fa Tidy My Cloud stesso (rinomine sullo stesso disco, mai copie né sovrascritture; cestino del sistema). Annullare: pulsante *Annulla spostamenti* in ESEGUI o `tidy-my-cloud annulla`.
 - **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
+
+## Windows
+
+Scarica `TidyMyCloud-Setup-X.exe` dalla pagina delle Release e avvialo: si installa solo per il tuo
+utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggiornamenti si fanno da
+⚙ Opzioni → *Verifica aggiornamenti* (finché il repository è privato serve GitHub CLI collegato:
+`winget install GitHub.cli`, poi `gh auth login`).
+
+- **Cartelle del PC**: funzionano subito, senza rclone.
+- **OneDrive del client di Windows**: due modi, entrambi senza scaricare nulla per sbaglio.
+  1. *Cloud OneDrive con rclone* (consigliato per il confronto completo): le impronte dei file le dà
+     OneDrive, niente viene scaricato; le modifiche fatte sul cloud arrivano poi al PC col client.
+     Serve rclone (`winget install Rclone.Rclone`, poi `rclone config` per collegare OneDrive).
+  2. *Cartella OneDrive del PC* (pulsante ☁ nella nuova sessione): i file «solo online» (File su
+     richiesta) vengono riconosciuti dagli attributi di Windows e **non vengono mai aperti**, quindi non
+     si scaricano; restano fuori dal confronto dei doppioni (la scansione dice quanti sono). Spostamenti
+     e cestino sono rinomine sullo stesso disco e Cestino di Windows: il client OneDrive li riporta sul cloud.
 
 ## Le 7 schermate
 

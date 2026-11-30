@@ -1,0 +1,78 @@
+# Prove su Linux e Windows e installatore per Windows.
+# - a ogni push: test su Linux e su Windows (motore, offscreen la finestra);
+# - quando si pubblica una Release: costruisce TidyMyCloud-Setup-X.exe e lo allega con SHA256SUMS.
+name: Linux e Windows
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dipendenze
+        run: python -m pip install --upgrade pip pyqt6 pyinstaller
+      - name: Test del motore
+        run: python -m unittest discover -s tests -v
+      - name: Prova della finestra (offscreen) e del Cestino di Windows
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python tests/fumo_windows.py
+      - name: Installatore
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $trovato = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 7\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe") | Where-Object { Test-Path $_ }
+          if (-not $trovato) { choco install innosetup -y --no-progress }
+          ./packaging/windows/build.ps1
+      - name: Prova dell'eseguibile
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          $out = & "build\windows\dist\TidyMyCloud\tidy-my-cloud.exe" --version
+          if ("$out".Trim() -ne $v) { throw "versione dell'eseguibile: '$out' invece di '$v'" }
+          # si aspetta solo l'installatore: -Wait aspetterebbe anche il programma che lui avvia alla fine
+          $p = Start-Process -PassThru -FilePath "build\windows\TidyMyCloud-Setup-$v.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART"
+          $p.WaitForExit()
+          Start-Sleep 10
+          $app = Get-Process TidyMyCloud -ErrorAction SilentlyContinue
+          if (-not $app) { throw "il programma non si è avviato dopo l'installazione" }
+          $app | Stop-Process -Force
+          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\Tidy My Cloud\TidyMyCloud.exe")) { throw "installazione non riuscita" }
+      - name: Allega alla Release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          $setup = "build\windows\TidyMyCloud-Setup-$v.exe"
+          $h = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
+          "$h  TidyMyCloud-Setup-$v.exe" | Out-File -Encoding ascii -NoNewline build\windows\SHA256SUMS
+          gh release upload "${{ github.event.release.tag_name }}" $setup build\windows\SHA256SUMS --clobber
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: TidyMyCloud-windows
+          path: build/windows/TidyMyCloud-Setup-*.exe

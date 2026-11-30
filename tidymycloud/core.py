@@ -23,6 +23,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+from . import sistema
+
 try:
     VERSIONE = (Path(__file__).resolve().parents[1] / "VERSION").read_text().strip()
 except OSError:
@@ -31,8 +33,8 @@ except OSError:
 
 _XDG_DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 _XDG_CONF = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-DATI = Path(os.environ.get("TMC_DATI") or _XDG_DATA / "tidy-my-cloud")
-CONF = Path(os.environ.get("TMC_CONF") or _XDG_CONF / "tidy-my-cloud")
+DATI = Path(os.environ.get("TMC_DATI") or sistema.cartella_dati())
+CONF = Path(os.environ.get("TMC_CONF") or sistema.cartella_conf())
 SESSIONI = DATI / "sessioni"
 # nome precedente del programma (fino alla 0.3.0): i dati si spostano da soli alla prima apertura
 _VECCHIO = "riordina-onedrive"
@@ -222,7 +224,8 @@ def elenco_remote():
     if not shutil.which("rclone"):
         return []
     try:
-        r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=20)
+        r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=20,
+                           **sistema.senza_console())
     except (OSError, subprocess.SubprocessError):
         return []
     cs = _cloud_sync_remote()
@@ -241,9 +244,14 @@ def elenco_remote():
 
 
 def e_locale(remote):
-    """True se la 'sorgente' è una cartella del PC e non un remote rclone."""
+    """True se la 'sorgente' è una cartella del PC e non un remote rclone.
+    Su Windows «C:\\…» e «\\\\server\\…» sono cartelle, non un remote chiamato «C»."""
     remote = (remote or "").strip()
-    return remote.startswith(("/", "~")) or not re.match(r"^[^/\\:]+:", remote)
+    if remote.startswith(("/", "~")):
+        return True
+    if sistema.WINDOWS and (remote.startswith("\\\\") or re.match(r"^[A-Za-z]:([\\/]|$)", remote)):
+        return True
+    return not re.match(r"^[^/\\:]+:", remote)
 
 
 def tipo_remote(remote):
@@ -262,7 +270,7 @@ def cartelle_remote(remote, timeout=90):
         except OSError as e:
             raise Errore(f"non riesco a leggere {p}: {e}")
     try:
-        r = subprocess.run(["rclone", "lsf", "--dirs-only", remote], capture_output=True, text=True,
+        r = subprocess.run(["rclone", "lsf", "--dirs-only", remote], capture_output=True, text=True, **sistema.senza_console(),
                            timeout=timeout)
     except subprocess.TimeoutExpired:
         raise Errore("rclone non ha risposto in tempo")
@@ -277,32 +285,76 @@ def spazio_remote(remote):
     """Quota del remote (rclone about), oppure None."""
     try:
         base = remote.split(":", 1)[0] + ":" if ":" in remote else remote
-        r = subprocess.run(["rclone", "about", "--json", base], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["rclone", "about", "--json", base], capture_output=True, text=True, timeout=60,
+                           **sistema.senza_console())
         return json.loads(r.stdout) if r.returncode == 0 else None
     except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
         return None
 
 
 def comando_scansione(remote):
+    """Solo per i cloud (rclone lsjson con gli hash). Le cartelle del PC: scansiona_locale."""
     if e_locale(remote):
-        # Sul disco l'hash va calcolato leggendo ogni file: lo si fa dopo, solo per i file che hanno
-        # la stessa dimensione di un altro (completa_hash_locali). Il cestino del disco si salta.
-        return ["rclone", "lsjson", "-R", "--files-only", "--no-mimetype", "--skip-links",
-                "--exclude", "/.Trash-*/**", "--exclude", "/.Trash/**", os.path.expanduser(remote)]
+        raise Errore("le cartelle del PC si scansionano con scansiona_locale, non con rclone")
     return ["rclone", "lsjson", "-R", "--hash", "--files-only", "--fast-list", "--no-mimetype", remote]
 
 
+# cartelle di sistema che non si guardano mai (cestini, dati di sistema di Windows)
+_SALTA = re.compile(r"^(\.Trash(-\d+)?|\$RECYCLE\.BIN|System Volume Information|\.Trash-.*)$", re.I)
+
+
+def scansiona_locale(radice, uscita, fermati=None):
+    """Elenca i file di una cartella del PC nello stesso formato di rclone lsjson (una voce per riga).
+    Legge solo i metadati (os.scandir: niente file aperti). Su Windows i file «solo online» di OneDrive
+    vengono segnati con "Online": true e non saranno mai letti. Collegamenti simbolici e junction
+    saltati. Ritorna gli avvisi (cartelle illeggibili). Solleva Errore se la radice non c'è."""
+    radice = Path(os.path.expanduser(str(radice)))
+    if not radice.is_dir():
+        raise Errore(f"la cartella {radice} non esiste")
+    avvisi = []
+    n = 0
+    with open(uscita, "w", encoding="utf-8") as out:
+        out.write("[\n")
+        pila = [(radice, "")]
+        while pila:
+            if fermati and fermati():
+                raise Errore("scansione fermata")
+            cartella, rel = pila.pop()
+            try:
+                voci = list(os.scandir(cartella))
+            except OSError as e:
+                avvisi.append(f"ERROR : {rel or '.'}: {e.strerror or e}")
+                continue
+            for e in voci:
+                try:
+                    if e.is_symlink() or (hasattr(e, "is_junction") and e.is_junction()):
+                        continue
+                    p_rel = f"{rel}/{e.name}" if rel else e.name
+                    if e.is_dir(follow_symlinks=False):
+                        if not _SALTA.match(e.name):
+                            pila.append((Path(e.path), p_rel))
+                        continue
+                    st = e.stat(follow_symlinks=False)
+                except OSError as err:
+                    avvisi.append(f"ERROR : {e.name}: {err.strerror or err}")
+                    continue
+                voce = {"Path": p_rel, "Name": e.name, "Size": st.st_size,
+                        "ModTime": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(), "IsDir": False}
+                if sistema.attributi_online(st):
+                    voce["Online"] = True
+                out.write(("," if n else "") + json.dumps(voce, ensure_ascii=False) + "\n")
+                n += 1
+                if n % 2000 == 0:
+                    out.flush()
+        out.write("]\n")
+    return avvisi
+
+
 CARTELLA_NON_TROVATA = 3   # codice di uscita di rclone per "directory not found"
-CESTINO_PY = Path(__file__).resolve().with_name("cestino.py")
 
 
-def comando_elimina(sess, elenco, prova=False):
-    """Elimina i file elencati (uno per riga, relativi alla radice). Cloud: rclone delete (sui servizi
-    con cestino, come OneDrive, ci finiscono). Cartella del PC: nel cestino del sistema (gio trash)."""
-    if sess.locale:
-        import sys
-        return [sys.executable, "-I", str(CESTINO_PY), os.path.expanduser(sess.remote), str(elenco)] + \
-            (["--prova"] if prova else [])
+def comando_elimina(sess, elenco):
+    """Cloud: rclone delete dei file elencati (sui servizi con cestino, come OneDrive, ci finiscono)."""
     return ["rclone", "-v", "delete", sess.remote, "--files-from-raw", str(elenco)]
 
 
@@ -559,7 +611,7 @@ class Sessione:
         """Cartella del PC: quanti file con dimensione uguale a un altro non hanno ancora l'hash."""
         if not self.locale or not self.inv.exists():
             return 0
-        voci = [v for v in self._voci_inventario() if not v.get("IsDir")]
+        voci = [v for v in self._voci_inventario() if not v.get("IsDir") and not v.get("Online")]
         per_dim = Counter(int(v.get("Size") or 0) for v in voci)
         return sum(1 for v in voci if per_dim[int(v.get("Size") or 0)] > 1 and int(v.get("Size") or 0) > 0
                    and not (v.get("Hashes") or {}).get("md5"))
@@ -579,7 +631,9 @@ class Sessione:
             s = int(v.get("Size") or 0)
             if s > 0:
                 per_dim[s].append(v)
-        candidati = [lst for lst in per_dim.values() if len(lst) > 1
+        # i file solo online (OneDrive su Windows) non si leggono mai: leggerli li scaricherebbe
+        candidati = [[v for v in lst if not v.get("Online")] for lst in per_dim.values()]
+        candidati = [lst for lst in candidati if len(lst) > 1
                      and any(not (v.get("Hashes") or {}).get("md5") for v in lst)]
         totale = sum(len(lst) for lst in candidati)
         fatti = letti = calcolati = 0
@@ -588,7 +642,11 @@ class Sessione:
         def leggi(v, intero):
             nonlocal letti
             h = hashlib.md5()
-            with open(radice / v["Path"], "rb") as f:
+            percorso = radice / v["Path"]
+            if sistema.solo_online(percorso):       # ricontrollo appena prima di aprire
+                v["Online"] = True
+                raise OSError("file solo online: non lo leggo")
+            with open(percorso, "rb") as f:
                 if intero:
                     for b in iter(lambda: f.read(1 << 20), b""):
                         h.update(b)
@@ -634,6 +692,7 @@ class Sessione:
         if calcolati:
             self._riscrivi_inventario(voci)
         self.d["inventario"]["hash_completi"] = not interrotto
+        self.d["inventario"]["solo_online"] = sum(1 for v in file_v if v.get("Online"))
         self.salva()
         return calcolati
 
@@ -1017,7 +1076,7 @@ def chiama_claude(prompt, cwd, modello="haiku"):
         raise Errore("comando 'claude' (Claude Code) non trovato")
     # Eseguito nella cartella della sessione: non carica CLAUDE.md di altri progetti.
     r = subprocess.run(["claude", "-p", "--model", modello], input=prompt, capture_output=True, text=True,
-                       cwd=cwd, timeout=600)
+                       cwd=cwd, timeout=600, **sistema.senza_console())
     if r.returncode != 0:
         raise Errore(f"Claude Code ha fallito: {(r.stderr or r.stdout)[:400]}")
     return r.stdout
@@ -1245,23 +1304,159 @@ def operazioni(sess, pl, opz):
         lista = sess.dir / "da_eliminare.txt"
         scrivi_atomico(lista, "".join(p + "\n" for p, *_ in pl.elimina))
         if sess.locale:
-            ops.append({"id": "elimina", "programma": "cestino",
+            ops.append({"id": "elimina", "programma": "locale", "azione": "cestino",
                         "desc": f"Nel cestino del PC {len(pl.elimina)} file ({human(pl.byte_liberati)})",
-                        "args": [os.path.expanduser(root), str(lista)]})
+                        "args": [str(lista)]})
         else:
             ops.append({"id": "elimina", "desc": f"Elimina {len(pl.elimina)} file ({human(pl.byte_liberati)})",
                         "args": ["delete", root, "--files-from-raw", str(lista)]})
     if opz.get("spostamenti", True):
         for i, (da, a) in enumerate(pl.rinomina):
-            ops.append({"id": f"rinomina-{i}", "desc": f"Rinomina {da} → {nome(a)}",
-                        "args": ["moveto", rpath(root, da), rpath(root, a)]})
+            if sess.locale:
+                ops.append({"id": f"rinomina-{i}", "programma": "locale", "azione": "rinomina",
+                            "desc": f"Rinomina {da} → {nome(a)}", "args": [da, a]})
+            else:
+                ops.append({"id": f"rinomina-{i}", "desc": f"Rinomina {da} → {nome(a)}",
+                            "args": ["moveto", rpath(root, da), rpath(root, a)]})
         for i, r in enumerate(pl.spostamenti):
-            ops.append({"id": f"sposta-{i}", "desc": f"Sposta {r['da']} → {r['a']}",
-                        "args": ["move", rpath(root, r["da"]), rpath(root, r["a"]), "--delete-empty-src-dirs"]})
+            if sess.locale:
+                ops.append({"id": f"sposta-{i}", "programma": "locale", "azione": "sposta",
+                            "desc": f"Sposta {r['da']} → {r['a']}", "args": [r["da"], r["a"]]})
+            else:
+                ops.append({"id": f"sposta-{i}", "desc": f"Sposta {r['da']} → {r['a']}",
+                            "args": ["move", rpath(root, r["da"]), rpath(root, r["a"]), "--delete-empty-src-dirs"]})
     if opz.get("vuote"):
-        ops.append({"id": "vuote", "desc": "Rimuovi le cartelle rimaste vuote",
-                    "args": ["rmdirs", root, "--leave-root"]})
+        if sess.locale:
+            ops.append({"id": "vuote", "programma": "locale", "azione": "vuote",
+                        "desc": "Rimuovi le cartelle rimaste vuote", "args": []})
+        else:
+            ops.append({"id": "vuote", "desc": "Rimuovi le cartelle rimaste vuote",
+                        "args": ["rmdirs", root, "--leave-root"]})
     return ops
+
+
+# ================================================================ operazioni su una cartella del PC
+# Fatte qui, senza rclone: solo rinomine sullo stesso disco (os.rename non copia mai, quindi su
+# OneDrive per Windows non fa scaricare nulla) e cestino del sistema. Mai sovrascritture.
+
+def _dentro_radice(radice, rel):
+    """Percorso assoluto di rel, rifiutato se esce dalla radice (es. «../»)."""
+    p = (radice / rel).resolve() if rel else radice
+    r = radice.resolve()
+    if p != r and r not in p.parents:
+        raise Errore(f"percorso fuori dalla cartella: {rel}")
+    return radice / rel if rel else radice
+
+
+def esegui_locale(sess, op, prova=False, scrivi=print):
+    """Esegue un'operazione «locale» (vedi operazioni). prova=True descrive soltanto.
+    Ritorna il numero di problemi (0 = tutto fatto). Ogni riga di resoconto va a scrivi()."""
+    radice = Path(os.path.expanduser(sess.remote))
+    azione, args = op["azione"], op["args"]
+    problemi = 0
+    if azione == "cestino":
+        rel = [x for x in Path(args[0]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        percorsi = []
+        for r in rel:
+            try:
+                percorsi.append(_dentro_radice(radice, r))
+            except Errore as e:
+                scrivi(f"ERROR : {e}")
+                problemi += 1
+        presenti = [p for p in percorsi if os.path.lexists(p)]
+        if len(presenti) < len(percorsi):
+            scrivi(f"NOTICE: {len(percorsi) - len(presenti)} file non c'erano più (già eliminati?)")
+        if prova:
+            for p in presenti[:200]:
+                scrivi(f"NOTICE: {p.relative_to(radice).as_posix()}: andrebbe nel cestino (prova)")
+            scrivi(f"INFO  : prova: {len(presenti)} file andrebbero nel {cestino_di(sess)}")
+            return problemi
+        try:
+            fatti, errori = sistema.nel_cestino(presenti)
+        except sistema.CestinoNonDisponibile as e:
+            scrivi(f"ERROR : {e}")
+            return problemi + 1
+        for e in errori:
+            scrivi(f"ERROR : {e}")
+        scrivi(f"INFO  : nel {cestino_di(sess)} {fatti}/{len(presenti)} file")
+        return problemi + len(errori)
+    if azione == "rinomina":
+        da, a = _dentro_radice(radice, args[0]), _dentro_radice(radice, args[1])
+        if prova:
+            scrivi(f"NOTICE: {args[0]} → {args[1]} (prova)")
+            return 0
+        if os.path.lexists(a):
+            scrivi(f"ERROR : {args[1]} esiste già: non sovrascrivo")
+            return 1
+        a.parent.mkdir(parents=True, exist_ok=True)
+        os.rename(da, a)
+        scrivi(f"INFO  : rinominato {args[0]} → {args[1]}")
+        return 0
+    if azione == "sposta":
+        da, a = _dentro_radice(radice, args[0]), _dentro_radice(radice, args[1])
+        if not da.exists():
+            scrivi(f"NOTICE: {args[0]} non c'è più: niente da spostare")
+            return 0
+        if not os.path.lexists(a):
+            # destinazione nuova: basta rinominare la cartella intera (istantaneo)
+            if prova:
+                scrivi(f"NOTICE: {args[0]} → {args[1]} (prova)")
+                return 0
+            a.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                os.rename(da, a)
+            except OSError as e:
+                scrivi(f"ERROR : {args[0]} → {args[1]}: {e} (dischi diversi? non copio)")
+                return 1
+            scrivi(f"INFO  : spostata {args[0]} → {args[1]}")
+            return 0
+        # destinazione già esistente: si uniscono le cartelle, file per file, senza sovrascrivere
+        n = 0
+        for cart, _sotto, files in os.walk(da):
+            for f in files:
+                sorg = Path(cart) / f
+                rel = sorg.relative_to(da)
+                dest = a / rel
+                if prova:
+                    n += 1
+                    continue
+                if os.path.lexists(dest):
+                    scrivi(f"ERROR : {(Path(args[1]) / rel).as_posix()} esiste già: non sovrascrivo")
+                    problemi += 1
+                    continue
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    os.rename(sorg, dest)
+                    n += 1
+                except OSError as e:
+                    scrivi(f"ERROR : {rel.as_posix()}: {e}")
+                    problemi += 1
+        if not prova:
+            _togli_vuote(da, compresa=True)
+        scrivi(f"INFO  : {args[0]} unita a {args[1]}: {n} file" + (" (prova)" if prova else ""))
+        return problemi
+    if azione == "vuote":
+        if prova:
+            scrivi("NOTICE: rimuoverei le cartelle vuote (prova)")
+            return 0
+        scrivi(f"INFO  : tolte {_togli_vuote(radice, compresa=False)} cartelle vuote")
+        return 0
+    raise Errore(f"operazione sconosciuta: {azione}")
+
+
+def _togli_vuote(cartella, compresa):
+    tolte = 0
+    for cart, sotto, files in os.walk(cartella, topdown=False):
+        p = Path(cart)
+        if (p == Path(cartella) and not compresa) or _SALTA.match(p.name):
+            continue
+        try:
+            if not any(p.iterdir()):
+                p.rmdir()
+                tolte += 1
+        except OSError:
+            pass
+    return tolte
 
 
 def regola_per(p, idx):
@@ -1275,8 +1470,19 @@ def regola_per(p, idx):
 
 def script_annulla(sess, ops, pl):
     """Script che rimette ogni file spostato esattamente dov'era (anche dalle cartelle unite).
-    Le eliminazioni si recuperano dal cestino (del cloud o del PC), non da qui."""
-    q = lambda s: "'" + s.replace("'", "'\\''") + "'"  # noqa: E731
+    Le eliminazioni si recuperano dal cestino (del cloud o del PC), non da qui.
+    Cartella del PC: annulla.json (usato da annulla_spostamenti / «tidy-my-cloud annulla»).
+    Cloud: annulla_spostamenti.sh (Linux) o .cmd (Windows) con i comandi rclone."""
+    if sess.locale:
+        mossi = any(op["id"].startswith(("sposta", "rinomina")) for op in ops)
+        coppie = [[fin, orig] for orig, fin in pl.finale.items() if fin != orig] if mossi else []
+        p = sess.dir / "annulla.json"
+        scrivi_atomico(p, json.dumps(coppie, ensure_ascii=False, indent=0))
+        return p
+    if sistema.WINDOWS:
+        q = lambda s: '"' + s + '"'  # noqa: E731
+    else:
+        q = lambda s: "'" + s.replace("'", "'\\''") + "'"  # noqa: E731
     root = sess.remote
     cart = sess.dir / "annulla"
     shutil.rmtree(cart, ignore_errors=True)
@@ -1305,16 +1511,55 @@ def script_annulla(sess, ops, pl):
     if any(op["id"].startswith("rinomina") for op in ops):
         for da, a in reversed(pl.rinomina):
             righe.append(f"rclone -v moveto {q(rpath(root, a))} {q(rpath(root, da))}")
+    if sistema.WINDOWS:
+        righe = ["@echo off", "rem Annulla gli spostamenti fatti da Tidy My Cloud: ogni file torna dov'era.",
+                 f"rem I file eliminati si recuperano dal {cestino_di(sess)}, non da qui.", 'cd /d "%~dp0"'] + \
+                [r + " || exit /b 1" for r in righe if r.startswith("rclone")]
+        p = sess.dir / "annulla_spostamenti.cmd"
+        scrivi_atomico(p, "\r\n".join(righe) + "\r\n")
+        return p
     p = sess.dir / "annulla_spostamenti.sh"
     scrivi_atomico(p, "\n".join(righe) + "\n")
     os.chmod(p, 0o755)
     return p
 
 
+def annulla_spostamenti(sess, scrivi=print):
+    """Cartella del PC: rimette ogni file spostato dov'era (da annulla.json). Mai sovrascritture.
+    Ritorna (rimessi, problemi)."""
+    f = sess.dir / "annulla.json"
+    if not f.exists():
+        raise Errore("non c'è niente da annullare (nessuno spostamento eseguito in questa sessione)")
+    radice = Path(os.path.expanduser(sess.remote))
+    rimessi = problemi = 0
+    for fin, orig in json.loads(f.read_text(encoding="utf-8")):
+        a, o = _dentro_radice(radice, fin), _dentro_radice(radice, orig)
+        if not os.path.lexists(a):
+            continue
+        if os.path.lexists(o):
+            scrivi(f"ERROR : {orig} esiste già: lascio {fin} dov'è")
+            problemi += 1
+            continue
+        o.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.rename(a, o)
+            rimessi += 1
+        except OSError as e:
+            scrivi(f"ERROR : {fin}: {e}")
+            problemi += 1
+    _togli_vuote(radice, compresa=False)
+    return rimessi, problemi
+
+
+def nome_script_annulla(sess):
+    if sess.locale:
+        return "«tidy-my-cloud annulla» (o il pulsante Annulla spostamenti)"
+    return str(sess.dir / ("annulla_spostamenti.cmd" if sistema.WINDOWS else "annulla_spostamenti.sh"))
+
+
 def comando_rclone(op, prova, log=None):
-    if op.get("programma") == "cestino":       # cartella del PC: cestino del sistema, mai definitivo
-        import sys
-        return [sys.executable, "-I", str(CESTINO_PY)] + op["args"] + (["--prova"] if prova else [])
+    if op.get("programma") == "locale":
+        raise Errore("operazione su cartella del PC: si esegue con esegui_locale")
     cmd = ["rclone", "-v", "--stats-one-line", "--stats", "15s"]
     if prova:
         cmd.append("--dry-run")
@@ -1412,7 +1657,19 @@ def elimina_subito(sess, percorsi):
         raise Errore("nessun file scelto")
     elenco = sess.dir / "elimina_ora.txt"
     scrivi_atomico(elenco, "".join(p + "\n" for p in percorsi))
-    r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, text=True, timeout=3600)
+    if sess.locale:
+        righe = []
+        problemi = esegui_locale(sess, {"azione": "cestino", "args": [str(elenco)]}, scrivi=righe.append)
+        uscita = "\n".join(righe)
+        if problemi:
+            sess.registra_eliminazione(percorsi, f"PROBLEMI ({problemi})")
+            raise Errore(f"non tutti i file sono andati nel cestino:\n{uscita[-1500:]}\n\n"
+                         "Riscansiona la cartella per aggiornare l'inventario.")
+        sess.registra_eliminazione(percorsi, "nel cestino")
+        sess.togli_dall_inventario(percorsi)
+        return uscita
+    r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, text=True, timeout=3600,
+                       **sistema.senza_console())
     uscita = (r.stdout + r.stderr).strip()
     if r.returncode != 0:
         sess.registra_eliminazione(percorsi, f"FALLITA (codice {r.returncode})")
@@ -1458,6 +1715,10 @@ def percorso_sul_pc(sess, rel, mounts=None):
         return (p, "") if p.exists() else (None, f"{p} non esiste più (rifai la scansione di quella cartella)")
     nome_r, base = _dividi_remote(sess.remote)
     completo = "/".join(x for x in (base, rel) if x)
+    if sistema.WINDOWS and sess.tipo == "onedrive" and sistema.cartelle_onedrive():
+        # OneDrive su Windows: lo stesso percorso nella cartella del client ufficiale
+        p = sistema.cartelle_onedrive()[0] / completo
+        return (p, "") if p.exists() or p.parent.exists() else (None, f"{p} non è nella cartella OneDrive del PC")
     for sorgente, cartella in (mount_rclone() if mounts is None else mounts):
         m_nome, m_base = _dividi_remote(sorgente)
         if m_nome != nome_r or not (not m_base or completo == m_base or completo.startswith(m_base + "/")):
@@ -1478,13 +1739,92 @@ SORGENTE = Path(__file__).resolve().parents[1]     # la copia che sta girando (~
 
 
 def _git(*args, timeout=60):
-    return subprocess.run(["git", "-C", str(SORGENTE), *args], capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(["git", "-C", str(SORGENTE), *args], capture_output=True, text=True, timeout=timeout,
+                          **sistema.senza_console())
+
+
+REPO_GITHUB = "Eraser-025/tidy-my-cloud"
+
+
+def _versione_tupla(v):
+    return tuple(int(x) if x.isdigit() else 0 for x in re.sub(r"[^0-9.]", "", v).split(".") if x != "")
+
+
+def _ultima_release():
+    """{"versione", "note", "file": {nome: url}} dall'API pubblica di GitHub; con il repository privato
+    (404) da «gh», se è installato e collegato."""
+    req = urllib.request.Request(f"https://api.github.com/repos/{REPO_GITHUB}/releases/latest",
+                                 headers={"Accept": "application/vnd.github+json", "User-Agent": "tidy-my-cloud"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            d = json.load(r)
+        return {"versione": d["tag_name"].lstrip("v"), "note": d.get("body") or "",
+                "file": {a["name"]: a["browser_download_url"] for a in d.get("assets", [])}, "gh": False}
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 404):
+            raise Errore(f"GitHub ha risposto con l'errore {e.code}")
+    except (urllib.error.URLError, OSError) as e:
+        raise Errore(f"GitHub non raggiungibile: {e}")
+    gh = shutil.which("gh")
+    if not gh:
+        raise Errore("il repository è privato: installa GitHub CLI (winget install GitHub.cli) e fai «gh auth login»")
+    r = subprocess.run([gh, "release", "view", "--repo", REPO_GITHUB, "--json", "tagName,body,assets"],
+                       capture_output=True, text=True, timeout=60, **sistema.senza_console())
+    if r.returncode != 0:
+        raise Errore(f"gh non riesce a leggere la release: {r.stderr.strip()[-300:]}")
+    d = json.loads(r.stdout)
+    return {"versione": d["tagName"].lstrip("v"), "note": d.get("body") or "",
+            "file": {a["name"]: "" for a in d.get("assets", [])}, "gh": True}
+
+
+NOME_SETUP = "TidyMyCloud-Setup-{v}.exe"
+
+
+def _controlla_release():
+    rel = _ultima_release()
+    nuova = _versione_tupla(rel["versione"]) > _versione_tupla(VERSIONE)
+    righe = [x.strip("-* ").strip() for x in rel["note"].splitlines() if x.strip().startswith(("-", "*"))]
+    return {"installata": VERSIONE, "ultima": rel["versione"], "disponibile": nuova,
+            "novita": [f"· {x}" for x in righe][:30],
+            "aggiornabile": NOME_SETUP.format(v=rel["versione"]) in rel["file"]}
+
+
+def scarica_installatore():
+    """Windows: scarica l'installatore dell'ultima versione e lo controlla con SHA256SUMS. Ritorna il percorso."""
+    rel = _ultima_release()
+    nome_f = NOME_SETUP.format(v=rel["versione"])
+    if nome_f not in rel["file"]:
+        raise Errore(f"nella release {rel['versione']} manca {nome_f}")
+    dest = DATI / "aggiornamento"
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    if rel["gh"]:
+        r = subprocess.run([shutil.which("gh"), "release", "download", f"v{rel['versione']}", "--repo", REPO_GITHUB,
+                            "--pattern", nome_f, "--pattern", "SHA256SUMS", "--dir", str(dest)],
+                           capture_output=True, text=True, timeout=900, **sistema.senza_console())
+        if r.returncode != 0:
+            raise Errore(f"download non riuscito: {r.stderr.strip()[-300:]}")
+    else:
+        for n in (nome_f, "SHA256SUMS"):
+            if n not in rel["file"]:
+                raise Errore(f"nella release manca {n}")
+            with urllib.request.urlopen(rel["file"][n], timeout=60) as r, open(dest / n, "wb") as f:
+                shutil.copyfileobj(r, f)
+    atteso = next((x.split()[0] for x in (dest / "SHA256SUMS").read_text().splitlines()
+                   if len(x.split()) == 2 and x.split()[1].lstrip("*") == nome_f), None)
+    h = hashlib.sha256((dest / nome_f).read_bytes()).hexdigest()
+    if atteso is None or h != atteso.lower():
+        raise Errore("l'impronta dell'installatore non corrisponde: aggiornamento annullato")
+    return dest / nome_f
 
 
 def controlla_aggiornamenti():
     """Scarica solo le informazioni dei commit nuovi (git fetch, nessuna modifica ai file) e dice se c'è
     una versione più recente: {"installata", "ultima", "disponibile", "novita": [righe], "aggiornabile"}.
-    Il repository è privato: git usa il login di gh, come tidy-my-cloud-update. Nessuna IA coinvolta."""
+    Il repository è privato: git usa il login di gh, come tidy-my-cloud-update. Nessuna IA coinvolta.
+    Versione per Windows (eseguibile): confronta con l'ultima Release di GitHub."""
+    if sistema.CONGELATO:
+        return _controlla_release()
     if not (SORGENTE / ".git").exists() or not shutil.which("git"):
         raise Errore(f"questa copia ({SORGENTE}) non è una copia git: aggiorna con tidy-my-cloud-update")
     try:
@@ -1505,6 +1845,14 @@ def controlla_aggiornamenti():
 def installa_aggiornamento():
     """Lancia tidy-my-cloud-update della copia installata (git pull + install.sh, senza sudo).
     Sessioni e chiave Gemini non vengono toccate. Ritorna l'output; solleva Errore se fallisce."""
+    if sistema.CONGELATO:
+        raise Errore("versione per Windows: si aggiorna con l'installatore (scarica_installatore)")
+    if sistema.WINDOWS:
+        # copia dei sorgenti su Windows: niente sh, basta portare avanti il clone
+        r = _git("pull", "--ff-only", timeout=300)
+        if r.returncode != 0:
+            raise Errore(f"git pull non riuscito:\n{r.stderr.strip()[-800:]}")
+        return r.stdout
     script = SORGENTE / "tidy-my-cloud-update"
     if not script.exists():
         raise Errore("manca tidy-my-cloud-update nella copia installata")
@@ -1560,7 +1908,10 @@ def file_icona(nome=None):
 
 
 def installa_icona_menu(nome):
-    """Aggiorna l'icona della voce di menu (stessa variante scelta nell'app)."""
+    """Aggiorna l'icona della voce di menu (stessa variante scelta nell'app). Su Windows la voce del
+    menu Start la crea l'installatore, con la sua icona."""
+    if sistema.WINDOWS:
+        return
     try:
         ICONA_MENU.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(file_icona(nome), ICONA_MENU)
@@ -1569,11 +1920,15 @@ def installa_icona_menu(nome):
 
 
 def avvio_automatico_attivo():
+    if sistema.WINDOWS:
+        return sistema.avvio_windows_attivo()
     return AUTOSTART.exists()
 
 
 def imposta_avvio_automatico(attivo):
     """Avvio all'accesso: parte nascosta nella tray. Percorso con $HOME: vale su ogni PC (restore)."""
+    if sistema.WINDOWS:
+        return sistema.imposta_avvio_windows(attivo)
     if not attivo:
         AUTOSTART.unlink(missing_ok=True)
         return

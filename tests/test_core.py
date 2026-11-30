@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 TMP = tempfile.mkdtemp(prefix="tidymycloud-test-")
 os.environ["TMC_DATI"] = os.path.join(TMP, "dati")
@@ -114,7 +115,8 @@ class TestMotore(unittest.TestCase):
             core.segna_fatta(s2, op["id"])
         with self.assertRaises(core.Errore):   # già eseguita: serve una nuova scansione
             core.inizia_esecuzione(s2, {})
-        self.assertTrue((s2.dir / "annulla_spostamenti.sh").exists())
+        self.assertTrue((s2.dir / ("annulla_spostamenti.cmd" if core.sistema.WINDOWS
+                                   else "annulla_spostamenti.sh")).exists())
 
     def test_sessione_danneggiata_usa_copia(self):
         self.s.d["note_ia"] = "prima"
@@ -240,18 +242,21 @@ class TestCartellaLocale(unittest.TestCase):
         for rel, dati in {"a/uno.bin": grande, "b/copia.bin": grande,
                           "b/diverso.bin": grande[:-1] + b"x",          # stessa dimensione, contenuto diverso
                           "c/piccolo.txt": b"ciao", "c/piccolo2.txt": b"ciao",
-                          "c/unico.txt": b"solo io"}.items():
+                          "c/unico.txt": b"solo io", ".Trash-1000/files/vecchio.txt": b"ciao"}.items():
             f = self.radice / rel
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(dati)
+        try:
+            (self.radice / "collegamento").symlink_to(self.radice / "a")     # da saltare
+        except OSError:
+            pass          # Windows senza permesso per i collegamenti simbolici
         self.s = core.Sessione.nuova(f"loc{self.id().rsplit('.', 1)[-1]}", str(self.radice))
-        # inventario come lo darebbe rclone lsjson senza --hash
-        voci = [{"Path": str(f.relative_to(self.radice)), "Name": f.name, "Size": f.stat().st_size,
-                 "ModTime": "2020-01-01T00:00:00Z", "IsDir": False}
-                for f in self.radice.rglob("*") if f.is_file()]
+        self.scansiona()
+
+    def scansiona(self):
         tmp = self.s.dir / "inv.tmp"
-        tmp.write_text(json.dumps(voci))
-        self.s.registra_inventario(tmp)
+        self.avvisi = core.scansiona_locale(self.s.remote, tmp)
+        self.s.registra_inventario(tmp, self.avvisi)
 
     def test_riconosciuta_come_locale(self):
         self.assertTrue(self.s.locale)
@@ -259,18 +264,57 @@ class TestCartellaLocale(unittest.TestCase):
         self.assertTrue(core.e_locale("/home/x"))
         self.assertTrue(core.e_locale("~/Documenti"))
         self.assertFalse(core.e_locale("Marco-Live:Cartella/sotto"))
-        self.assertNotIn("--hash", core.comando_scansione(str(self.radice)))
         self.assertEqual(core.cestino_di(self.s), "cestino del PC")
+        with self.assertRaises(core.Errore):
+            core.comando_scansione(str(self.radice))      # niente rclone per le cartelle del PC
+
+    def test_percorsi_windows(self):
+        with mock.patch.object(core.sistema, "WINDOWS", True):
+            self.assertTrue(core.e_locale(r"C:\Users\io\OneDrive"))
+            self.assertTrue(core.e_locale("D:/Foto"))
+            self.assertTrue(core.e_locale(r"\\nas\condivisa"))
+            self.assertFalse(core.e_locale("OneDrive:Foto"))
+        with mock.patch.object(core.sistema, "WINDOWS", False):
+            self.assertFalse(core.e_locale("C:"))  # su Linux «C:» è un remote rclone chiamato C
+
+    def test_scansione_salta_cestino_e_collegamenti(self):
+        percorsi = sorted(f.p for f in self.s.files())
+        self.assertEqual(percorsi, ["a/uno.bin", "b/copia.bin", "b/diverso.bin", "c/piccolo.txt",
+                                    "c/piccolo2.txt", "c/unico.txt"])
 
     def test_hash_solo_dove_serve(self):
         self.assertEqual(self.s.hash_mancanti(), 5)
         n = self.s.completa_hash_locali()
-        self.assertEqual(n, 4)                      # diverso.bin non coincide nemmeno nell'impronta? sì: ultimi KB
+        self.assertEqual(n, 4)          # diverso.bin non coincide nemmeno nell'impronta veloce
         a = self.s.analisi(ricalcola=True)
         gruppi = sorted(sorted(f.p for f in g.files) for g in a.gruppi)
         self.assertEqual(gruppi, [["a/uno.bin", "b/copia.bin"], ["c/piccolo.txt", "c/piccolo2.txt"]])
-        self.assertEqual(self.s.hash_mancanti(), 1)  # resta solo diverso.bin, che non serve
+        self.assertEqual(self.s.hash_mancanti(), 1)
         self.assertTrue(self.s.d["inventario"]["hash_completi"])
+
+    def test_file_solo_online_mai_aperti(self):
+        # OneDrive su Windows: un file «solo online» viene segnato in scansione e non viene mai aperto
+        online = lambda st: st.st_size == 300_000       # noqa: E731 - i tre file grandi sono «online»
+        with mock.patch.object(core.sistema, "attributi_online", online):
+            self.scansiona()
+        aperti = []
+        vero_open = open
+
+        def spia(f, *a, **k):
+            aperti.append(str(f))
+            return vero_open(f, *a, **k)
+        with mock.patch("builtins.open", spia):
+            self.s.completa_hash_locali()
+        self.assertFalse([x for x in aperti if x.endswith(".bin")])
+        self.assertEqual(self.s.d["inventario"]["solo_online"], 3)
+        gruppi = [sorted(f.p for f in g.files) for g in self.s.analisi(ricalcola=True).gruppi]
+        self.assertEqual(gruppi, [["c/piccolo.txt", "c/piccolo2.txt"]])
+
+    def test_ricontrollo_prima_di_aprire(self):
+        with mock.patch.object(core.sistema, "solo_online", lambda p: str(p).endswith(".bin")):
+            self.s.completa_hash_locali()
+        gruppi = [sorted(f.p for f in g.files) for g in self.s.analisi(ricalcola=True).gruppi]
+        self.assertEqual(gruppi, [["c/piccolo.txt", "c/piccolo2.txt"]])
 
     def test_fermato_e_ripreso(self):
         self.s.completa_hash_locali(fermati=lambda: True)
@@ -278,29 +322,65 @@ class TestCartellaLocale(unittest.TestCase):
         self.s.completa_hash_locali()
         self.assertEqual(len(self.s.analisi(ricalcola=True).gruppi), 2)
 
-    def test_eliminazione_va_nel_cestino_del_sistema(self):
+    def test_esecuzione_completa_e_annulla(self):
         self.s.completa_hash_locali()
-        pl = self.s.piano()
-        ops = core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": False})
-        self.assertEqual(ops[0]["programma"], "cestino")
-        cmd = core.comando_rclone(ops[0], prova=True)
-        self.assertIn("--prova", cmd)
-        import subprocess
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("andrebbero nel cestino", r.stdout)
-        self.assertTrue(all((self.radice / p).exists() for p, *_ in pl.elimina))   # prova: nulla toccato
+        self.s.imposta_regola("b", "Archivio/b")
+        self.s.imposta_regola("c", "a")               # unione con una cartella che esiste già
+        cestino = self.radice.parent / (self.radice.name + "-cestino")
+        cestino.mkdir()
 
-    def test_cestino_rifiuta_percorsi_fuori(self):
-        import subprocess
+        def finto_cestino(percorsi):
+            for p in percorsi:
+                os.rename(p, cestino / Path(p).name)
+            return len(percorsi), []
+        pl = self.s.piano()
+        self.assertTrue(pl.eseguibile, pl.conflitti)
+        ex = core.inizia_esecuzione(self.s, {"doppioni": True, "spostamenti": True, "vuote": True})
+        righe = []
+        with mock.patch.object(core.sistema, "nel_cestino", finto_cestino):
+            for op in ex["ops"]:
+                self.assertEqual(op["programma"], "locale")
+                self.assertEqual(core.esegui_locale(self.s, op, False, righe.append), 0, righe)
+                core.segna_fatta(self.s, op["id"])
+        resta = sorted(f.relative_to(self.radice).as_posix() for f in self.radice.rglob("*")
+                       if f.is_file() and ".Trash" not in str(f) and not f.is_symlink())
+        self.assertEqual(len(resta) + len(list(cestino.iterdir())), 6)
+        self.assertIn("Archivio/b/diverso.bin", resta)
+        self.assertFalse((self.radice / "c").exists())           # unita e poi tolta perché vuota
+        rimessi, problemi = core.annulla_spostamenti(self.s, righe.append)
+        self.assertEqual(problemi, 0)
+        self.assertTrue((self.radice / "b/diverso.bin").exists())
+        self.assertFalse((self.radice / "Archivio").exists())
+
+    def test_unione_non_sovrascrive(self):
+        (self.radice / "d").mkdir()
+        (self.radice / "d/unico.txt").write_text("io sono diverso")
+        righe = []
+        n = core.esegui_locale(self.s, {"azione": "sposta", "args": ["d", "c"]}, False, righe.append)
+        self.assertEqual(n, 1)
+        self.assertEqual((self.radice / "c/unico.txt").read_bytes(), b"solo io")
+        self.assertTrue((self.radice / "d/unico.txt").exists())
+
+    def test_percorsi_fuori_rifiutati(self):
         lista = self.s.dir / "fuori.txt"
         lista.write_text("../../etc/passwd\n")
-        r = subprocess.run([sys.executable, str(core.CESTINO_PY), str(self.radice), str(lista), "--prova"],
-                           capture_output=True, text=True)
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn("fuori dalla cartella", r.stderr)
+        righe = []
+        n = core.esegui_locale(self.s, {"azione": "cestino", "args": [str(lista)]}, True, righe.append)
+        self.assertEqual(n, 1)
+        self.assertIn("fuori dalla cartella", righe[0])
+        with self.assertRaises(core.Errore):
+            core.esegui_locale(self.s, {"azione": "rinomina", "args": ["c/unico.txt", "../fuori.txt"]})
+
+    def test_prova_non_tocca_nulla(self):
+        self.s.completa_hash_locali()
+        pl = self.s.piano()
+        prima = sorted(self.radice.rglob("*"))
+        for op in core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": True, "vuote": True}):
+            core.esegui_locale(self.s, op, True, lambda r: None)
+        self.assertEqual(sorted(self.radice.rglob("*")), prima)
 
 
+@unittest.skipUnless(__import__("shutil").which("git"), "serve git")
 class TestAggiornamenti(unittest.TestCase):
     """Repository finti in locale: 'origin' è una cartella bare, nessuna rete."""
 
@@ -353,6 +433,7 @@ class TestPercorsoSulPC(unittest.TestCase):
         class S:
             locale = False
             remote = "Live:"
+            tipo = ""
         mounts = [("Live:Sandbox", "/home/io/Cloud/Live"), ("Altro Cloud:", "/home/io/Cloud/Altro Cloud")]
         self.assertEqual(core.percorso_sul_pc(S(), "Sandbox/a b/x.jpg", mounts)[0],
                          Path("/home/io/Cloud/Live/a b/x.jpg"))
