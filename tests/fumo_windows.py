@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import QApplication  # noqa: E402
 from tidymycloud import core, gui, sistema, stile  # noqa: E402
 
 SCHERMATE = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+sistema.output_sicuro()
 app = QApplication(sys.argv[:1])
 stile.carica_caratteri()
 app.setStyleSheet(stile.foglio())
