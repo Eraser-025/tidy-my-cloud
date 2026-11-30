@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.5.0 — 2026-11-30
+- **Tutti i cloud di rclone**: nella nuova sessione compare l'elenco dei cloud già collegati, col nome
+  di rclone (lo stesso di Cloud-sync), il tipo di servizio e l'icona scelta in Cloud-sync; pulsante
+  per usare la cartella radice impostata in Cloud-sync e **Sfoglia…** per scegliere la sottocartella.
+  Da terminale: `tidy-my-cloud cloud`.
+- **Cartelle del PC**: si può riordinare anche una cartella locale (📁 Cartella del PC…). L'hash si
+  calcola solo per i file che hanno la stessa dimensione di un altro (prima un'impronta veloce, il
+  file intero solo se serve), con avanzamento, Ferma e ripresa. I file eliminati vanno nel **cestino
+  del sistema** (`gio trash`), mai cancellati in modo definitivo; sulle cartelle senza cestino (es.
+  `/tmp`) l'operazione si ferma senza toccare nulla.
+- **Doppioni di una sola cartella**: in DOPPIONI il campo *Percorso* (o *Scegli…*) mostra solo i
+  doppioni di quella cartella, con tre modi (almeno una copia qui / tutte le copie qui dentro / copie
+  qui E fuori) e i pulsanti *Tieni le copie QUI* / *Tieni le copie FUORI* per decidere tutti i gruppi
+  in una volta. Dal tasto destro sulle cartelle (ANALISI, STRUTTURA) «Vedi i doppioni di questa
+  cartella»; in STRUTTURA nuova colonna *Doppioni* e pulsante *Doppioni qui*.
+- **DOPPIONI si apre subito**: la scheda si ricostruisce solo se analisi o scelte sono cambiate
+  (prima ~2,5 s a ogni apertura con 31.000 gruppi), e la scelta automatica della copia è più veloce.
+- **Risposta dell'IA più robusta**: se si incolla la richiesta al posto della risposta, viene
+  rifiutata con un messaggio chiaro (prima dava «0 regole»); richiesta + risposta incollate insieme
+  funzionano; una risposta senza regole valide non cancella più le regole esistenti.
+- Le cartelle che l'IA «sposta» in `da_decidere/…` non vengono spostate: restano dove sono e passano
+  tra quelle da decidere (la pagina IA avvisa di premere *Riapplica* nelle sessioni già fatte).
+- Testi adattati alla sorgente: «cestino di OneDrive/MEGA/…», «cestino del PC», intestazione col tipo.
+
 ## 0.4.0 — 2026-11-30
 - **Nuovo nome: Tidy My Cloud** (prima «Riordina OneDrive»). Comandi `tidy-my-cloud`,
   `tidy-my-cloud-gui`, `tidy-my-cloud-update`; repository `Eraser-025/tidy-my-cloud`. Sessioni,

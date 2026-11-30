@@ -12,6 +12,8 @@ from pathlib import Path
 TMP = tempfile.mkdtemp(prefix="tidymycloud-test-")
 os.environ["TMC_DATI"] = os.path.join(TMP, "dati")
 os.environ["TMC_CONF"] = os.path.join(TMP, "conf")
+os.environ["RCLONE_CONFIG"] = os.path.join(TMP, "rclone-vuoto.conf")   # mai i cloud veri
+Path(os.environ["RCLONE_CONFIG"]).write_text("")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tidymycloud import core  # noqa: E402
@@ -192,3 +194,108 @@ class TestMotore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRispostaIA(unittest.TestCase):
+    def setUp(self):
+        self.s = core.Sessione.nuova(f"ia{self.id().rsplit('.', 1)[-1]}", "Finto:")
+        tmp = self.s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(INVENTARIO))
+        self.s.registra_inventario(tmp)
+
+    def test_richiesta_incollata_per_sbaglio(self):
+        prompt = self.s.prompt()
+        with self.assertRaisesRegex(core.Errore, "RICHIESTA"):
+            core.estrai_json(prompt)
+        self.assertTrue(core.e_la_richiesta(prompt))
+
+    def test_richiesta_piu_risposta(self):
+        risposta = json.dumps({"spostamenti": [{"da": "PC Dell", "a": "Vecchi PC/Dell"}]})
+        dec = core.estrai_json(self.s.prompt() + "\n\nRisposta:\n" + risposta + "\nfine")
+        self.assertEqual(dec["spostamenti"][0]["da"], "PC Dell")
+
+    def test_risposta_vuota_non_cancella_le_regole(self):
+        self.s.applica_risposta(json.dumps({"spostamenti": [{"da": "PC Dell", "a": "Vecchi PC/Dell"}]}), "m")
+        with self.assertRaises(core.Errore):
+            self.s.applica_risposta(json.dumps({"spostamenti": [{"da": "Inventata", "a": "X"}]}), "m")
+        self.assertEqual([r["da"] for r in self.s.d["regole"]], ["PC Dell"])
+
+    def test_destinazione_da_decidere_non_e_uno_spostamento(self):
+        err = self.s.applica_risposta(json.dumps({"spostamenti": [
+            {"da": "PC Dell", "a": "Vecchi PC/Dell"},
+            {"da": "Roba", "a": "da_decidere/Roba", "motivo": "non so"}]}), "m")
+        self.assertEqual([r["da"] for r in self.s.d["regole"]], ["PC Dell"])
+        self.assertEqual(self.s.d["da_decidere"], [{"cartella": "Roba", "domanda": "non so"}])
+        self.assertTrue(any("da_decidere" in e for e in err))
+
+    def test_risposta_salvata_ignora_la_richiesta(self):
+        self.s.d["ia"]["risposte"][self.s.chiave_prompt()] = {"testo": self.s.prompt(), "provider": "manuale"}
+        self.assertIsNone(self.s.risposta_salvata())
+
+
+class TestCartellaLocale(unittest.TestCase):
+    def setUp(self):
+        self.radice = Path(tempfile.mkdtemp(prefix="tmc-locale-"))
+        grande = os.urandom(300_000)
+        for rel, dati in {"a/uno.bin": grande, "b/copia.bin": grande,
+                          "b/diverso.bin": grande[:-1] + b"x",          # stessa dimensione, contenuto diverso
+                          "c/piccolo.txt": b"ciao", "c/piccolo2.txt": b"ciao",
+                          "c/unico.txt": b"solo io"}.items():
+            f = self.radice / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(dati)
+        self.s = core.Sessione.nuova(f"loc{self.id().rsplit('.', 1)[-1]}", str(self.radice))
+        # inventario come lo darebbe rclone lsjson senza --hash
+        voci = [{"Path": str(f.relative_to(self.radice)), "Name": f.name, "Size": f.stat().st_size,
+                 "ModTime": "2020-01-01T00:00:00Z", "IsDir": False}
+                for f in self.radice.rglob("*") if f.is_file()]
+        tmp = self.s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(voci))
+        self.s.registra_inventario(tmp)
+
+    def test_riconosciuta_come_locale(self):
+        self.assertTrue(self.s.locale)
+        self.assertEqual(self.s.tipo, "locale")
+        self.assertTrue(core.e_locale("/home/x"))
+        self.assertTrue(core.e_locale("~/Documenti"))
+        self.assertFalse(core.e_locale("Marco-Live:Cartella/sotto"))
+        self.assertNotIn("--hash", core.comando_scansione(str(self.radice)))
+        self.assertEqual(core.cestino_di(self.s), "cestino del PC")
+
+    def test_hash_solo_dove_serve(self):
+        self.assertEqual(self.s.hash_mancanti(), 5)
+        n = self.s.completa_hash_locali()
+        self.assertEqual(n, 4)                      # diverso.bin non coincide nemmeno nell'impronta? sì: ultimi KB
+        a = self.s.analisi(ricalcola=True)
+        gruppi = sorted(sorted(f.p for f in g.files) for g in a.gruppi)
+        self.assertEqual(gruppi, [["a/uno.bin", "b/copia.bin"], ["c/piccolo.txt", "c/piccolo2.txt"]])
+        self.assertEqual(self.s.hash_mancanti(), 1)  # resta solo diverso.bin, che non serve
+        self.assertTrue(self.s.d["inventario"]["hash_completi"])
+
+    def test_fermato_e_ripreso(self):
+        self.s.completa_hash_locali(fermati=lambda: True)
+        self.assertFalse(self.s.d["inventario"]["hash_completi"])
+        self.s.completa_hash_locali()
+        self.assertEqual(len(self.s.analisi(ricalcola=True).gruppi), 2)
+
+    def test_eliminazione_va_nel_cestino_del_sistema(self):
+        self.s.completa_hash_locali()
+        pl = self.s.piano()
+        ops = core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": False})
+        self.assertEqual(ops[0]["programma"], "cestino")
+        cmd = core.comando_rclone(ops[0], prova=True)
+        self.assertIn("--prova", cmd)
+        import subprocess
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("andrebbero nel cestino", r.stdout)
+        self.assertTrue(all((self.radice / p).exists() for p, *_ in pl.elimina))   # prova: nulla toccato
+
+    def test_cestino_rifiuta_percorsi_fuori(self):
+        import subprocess
+        lista = self.s.dir / "fuori.txt"
+        lista.write_text("../../etc/passwd\n")
+        r = subprocess.run([sys.executable, str(core.CESTINO_PY), str(self.radice), str(lista), "--prova"],
+                           capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("fuori dalla cartella", r.stderr)

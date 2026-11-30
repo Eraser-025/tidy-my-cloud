@@ -78,7 +78,7 @@ SPAZZATURA_RE = re.compile(
     r".+\.(tmp|crdownload|part|partial))$", re.I)
 
 ISTRUZIONI_DEFAULT = """\
-Voglio un OneDrive ordinato, mantenendo queste sezioni:
+Voglio un archivio ordinato, mantenendo queste sezioni:
 - "Vecchi telefoni/<Modello>"  (es. Vecchi telefoni/Nexus 5, Vecchi telefoni/Sony Ericsson K750i)
 - "Vecchi PC/<Marca Modello>"  (es. Vecchi PC/Dell Inspiron, Vecchi PC/Toshiba Satellite)
 - "Tablet/<Modello>"
@@ -87,8 +87,10 @@ Non spezzare i backup di un dispositivo: restano interi sotto il suo modello.
 Se non è chiaro a quale dispositivo appartiene una cartella, mettila in "da_decidere".
 """
 
+ISTRUZIONI_LOCALE = ISTRUZIONI_DEFAULT
+
 PROMPT = """\
-Sei un assistente che riorganizza un archivio cloud (OneDrive) pieno di vecchi file.
+Sei un assistente che riorganizza {archivio} pieno di vecchi file.
 Ricevi SOLO un riepilogo delle cartelle (non i file). Devi proporre regole di spostamento
 a livello di cartella. Il calcolo dei doppioni e l'esecuzione li fa uno script locale.
 
@@ -192,13 +194,83 @@ def indizio(nome_cartella):
 
 
 def remote_disponibili():
+    return [r["remote"] for r in elenco_remote()]
+
+
+CLOUD_SYNC_CONF = _XDG_CONF / "cloud-sync" / "config.toml"
+NOMI_TIPO = {"onedrive": "OneDrive", "drive": "Google Drive", "dropbox": "Dropbox", "mega": "MEGA",
+             "box": "Box", "pcloud": "pCloud", "s3": "S3", "webdav": "WebDAV", "sftp": "SFTP",
+             "ftp": "FTP", "smb": "SMB", "protondrive": "Proton Drive", "koofr": "Koofr",
+             "jottacloud": "Jottacloud", "yandex": "Yandex Disk", "local": "disco locale",
+             "crypt": "cifrato", "alias": "alias", "union": "unione", "combine": "unione"}
+
+
+def _cloud_sync_remote():
+    """Impostazioni dei remote in Cloud-sync (icona, cartella radice), se è installato."""
+    try:
+        import tomllib
+        with open(CLOUD_SYNC_CONF, "rb") as f:
+            return tomllib.load(f).get("remotes", {}) or {}
+    except (OSError, ValueError, ImportError):
+        return {}
+
+
+def elenco_remote():
+    """I cloud già configurati in rclone: [{"remote", "nome", "tipo", "etichetta", "icona", "radice"}].
+    Il nome è quello di rclone, lo stesso che mostra Cloud-sync; da Cloud-sync si prendono icona e
+    cartella radice (se impostate)."""
     if not shutil.which("rclone"):
         return []
     try:
-        r = subprocess.run(["rclone", "listremotes"], capture_output=True, text=True, timeout=20)
-        return [x.strip() for x in r.stdout.splitlines() if x.strip()]
+        r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.SubprocessError):
         return []
+    cs = _cloud_sync_remote()
+    out = []
+    for riga_ in r.stdout.splitlines():
+        if ":" not in riga_:
+            continue
+        nome_r, tipo = riga_.rsplit(":", 1)
+        nome_r, tipo = nome_r.strip(), tipo.strip()
+        conf = cs.get(nome_r) or {}
+        icona_cs = conf.get("icon") if isinstance(conf.get("icon"), str) and Path(conf["icon"]).exists() else ""
+        out.append({"remote": nome_r + ":", "nome": nome_r, "tipo": tipo,
+                    "etichetta": f"{nome_r}  ·  {NOMI_TIPO.get(tipo, tipo)}",
+                    "icona": icona_cs, "radice": str(conf.get("root", "") or "")})
+    return out
+
+
+def e_locale(remote):
+    """True se la 'sorgente' è una cartella del PC e non un remote rclone."""
+    remote = (remote or "").strip()
+    return remote.startswith(("/", "~")) or not re.match(r"^[^/\\:]+:", remote)
+
+
+def tipo_remote(remote):
+    if e_locale(remote):
+        return "locale"
+    base = remote.split(":", 1)[0]
+    return next((r["tipo"] for r in elenco_remote() if r["nome"] == base), "")
+
+
+def cartelle_remote(remote, timeout=90):
+    """Sottocartelle dirette di un remote o di una cartella (per sfogliare). Solleva Errore."""
+    if e_locale(remote):
+        p = Path(os.path.expanduser(remote))
+        try:
+            return sorted((x.name for x in p.iterdir() if x.is_dir() and not x.is_symlink()), key=str.lower)
+        except OSError as e:
+            raise Errore(f"non riesco a leggere {p}: {e}")
+    try:
+        r = subprocess.run(["rclone", "lsf", "--dirs-only", remote], capture_output=True, text=True,
+                           timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise Errore("rclone non ha risposto in tempo")
+    except OSError as e:
+        raise Errore(str(e))
+    if r.returncode != 0:
+        raise Errore(f"rclone non riesce a elencare {remote}:\n{r.stderr.strip()[-600:]}")
+    return sorted((x.rstrip("/") for x in r.stdout.splitlines() if x.strip()), key=str.lower)
 
 
 def spazio_remote(remote):
@@ -212,15 +284,38 @@ def spazio_remote(remote):
 
 
 def comando_scansione(remote):
+    if e_locale(remote):
+        # Sul disco l'hash va calcolato leggendo ogni file: lo si fa dopo, solo per i file che hanno
+        # la stessa dimensione di un altro (completa_hash_locali). Il cestino del disco si salta.
+        return ["rclone", "lsjson", "-R", "--files-only", "--no-mimetype", "--skip-links",
+                "--exclude", "/.Trash-*/**", "--exclude", "/.Trash/**", os.path.expanduser(remote)]
     return ["rclone", "lsjson", "-R", "--hash", "--files-only", "--fast-list", "--no-mimetype", remote]
 
 
 CARTELLA_NON_TROVATA = 3   # codice di uscita di rclone per "directory not found"
+CESTINO_PY = Path(__file__).resolve().with_name("cestino.py")
 
 
-def comando_elimina(sess, elenco):
-    """rclone delete dei file elencati (uno per riga, relativi al remote). Su OneDrive vanno nel cestino."""
+def comando_elimina(sess, elenco, prova=False):
+    """Elimina i file elencati (uno per riga, relativi alla radice). Cloud: rclone delete (sui servizi
+    con cestino, come OneDrive, ci finiscono). Cartella del PC: nel cestino del sistema (gio trash)."""
+    if sess.locale:
+        import sys
+        return [sys.executable, "-I", str(CESTINO_PY), os.path.expanduser(sess.remote), str(elenco)] + \
+            (["--prova"] if prova else [])
     return ["rclone", "-v", "delete", sess.remote, "--files-from-raw", str(elenco)]
+
+
+def cestino_di(sess):
+    """Dove finiscono i file eliminati, detto in parole."""
+    if sess.locale:
+        return "cestino del PC"
+    t = sess.tipo
+    return f"cestino di {NOMI_TIPO.get(t, t)}" if t else "cestino del cloud"
+
+
+def dove(sess):
+    return "dal PC" if sess.locale else "dal cloud"
 
 
 # ================================================================ sessione
@@ -285,11 +380,22 @@ class Sessione:
     @classmethod
     def nuova(cls, nome_s, remote):
         nome_s = cls.nome_valido(nome_s)
+        remote = (remote or "").strip()
+        if not remote:
+            raise Errore("scegli un cloud o una cartella del PC")
+        if e_locale(remote):
+            remote = os.path.abspath(os.path.expanduser(remote))
+            if not os.path.isdir(remote):
+                raise Errore(f"la cartella {remote} non esiste")
         d = SESSIONI / nome_s
         if (d / "sessione.json").exists():
             raise Errore(f"esiste già una sessione '{nome_s}'")
         d.mkdir(parents=True, exist_ok=True)
-        scrivi_atomico(d / "sessione.json", json.dumps(_sessione_vuota(nome_s, remote), ensure_ascii=False, indent=1))
+        vuota = _sessione_vuota(nome_s, remote)
+        vuota["tipo"] = tipo_remote(remote)
+        if vuota["tipo"] == "locale":
+            vuota["istruzioni"] = ISTRUZIONI_LOCALE
+        scrivi_atomico(d / "sessione.json", json.dumps(vuota, ensure_ascii=False, indent=1))
         s = cls(d)
         s.segna_ultima()
         return s
@@ -339,6 +445,27 @@ class Sessione:
     def remote(self):
         return self.d["remote"]
 
+    @property
+    def locale(self):
+        return e_locale(self.remote)
+
+    @property
+    def tipo(self):
+        """'locale' o il tipo rclone (onedrive, drive, mega…); chiesto a rclone una volta sola."""
+        if "tipo" not in self.d:
+            t = tipo_remote(self.remote)
+            if not t:
+                return ""        # rclone non disponibile ora: si riprova la prossima volta
+            self.d["tipo"] = t
+        return self.d["tipo"]
+
+    def descrizione_archivio(self):
+        if self.locale:
+            return "una cartella del disco del PC"
+        t = self.tipo
+        # per OneDrive il testo resta quello delle versioni precedenti (le risposte salvate restano valide)
+        return f"un archivio cloud ({NOMI_TIPO.get(t, t) if t else 'cloud'})"
+
     # -- inventario
     @property
     def scansione_parziale(self):
@@ -376,6 +503,8 @@ class Sessione:
         files = self.files()
         self.d["inventario"] = {"data": adesso(), "file": len(files), "byte": sum(f.s for f in files),
                                 "avvisi": [a.strip()[:300] for a in avvisi][:30]}
+        if self.locale:
+            self.d["inventario"]["hash_completi"] = False   # diventa True con completa_hash_locali
         if self.d.get("esecuzione") and self.d["esecuzione"].get("finita"):
             self.d["esecuzione"] = None     # nuova scansione dopo un'esecuzione completata
         self.salva()
@@ -418,11 +547,95 @@ class Sessione:
         for v in nuovi:
             v["Path"] = cartella + "/" + norm(v["Path"])
         self._riscrivi_inventario(resto + nuovi)
+        if self.locale and nuovi:
+            self.d["inventario"]["hash_completi"] = False
         self.d["inventario"].setdefault("aggiornamenti", []).append(
             {"cartella": cartella, "data": adesso(), "prima": prima, "dopo": len(nuovi)})
         self.d["inventario"]["aggiornamenti"] = self.d["inventario"]["aggiornamenti"][-50:]
         self.salva()
         return prima, len(nuovi)
+
+    def hash_mancanti(self):
+        """Cartella del PC: quanti file con dimensione uguale a un altro non hanno ancora l'hash."""
+        if not self.locale or not self.inv.exists():
+            return 0
+        voci = [v for v in self._voci_inventario() if not v.get("IsDir")]
+        per_dim = Counter(int(v.get("Size") or 0) for v in voci)
+        return sum(1 for v in voci if per_dim[int(v.get("Size") or 0)] > 1 and int(v.get("Size") or 0) > 0
+                   and not (v.get("Hashes") or {}).get("md5"))
+
+    def completa_hash_locali(self, avanzamento=None, fermati=None):
+        """Cartella del PC: calcola l'MD5 solo dei file che hanno la stessa dimensione di un altro (gli
+        unici candidati a essere doppioni). Prima un'impronta veloce (primi e ultimi 64 KB), poi il
+        file intero solo se anche l'impronta coincide. avanzamento(fatti, totale, byte_letti).
+        fermati(): True per interrompere (il lavoro fatto si salva). Ritorna i file calcolati."""
+        if not self.locale:
+            return 0
+        radice = Path(os.path.expanduser(self.remote))
+        voci = self._voci_inventario()
+        file_v = [v for v in voci if not v.get("IsDir")]
+        per_dim = defaultdict(list)
+        for v in file_v:
+            s = int(v.get("Size") or 0)
+            if s > 0:
+                per_dim[s].append(v)
+        candidati = [lst for lst in per_dim.values() if len(lst) > 1
+                     and any(not (v.get("Hashes") or {}).get("md5") for v in lst)]
+        totale = sum(len(lst) for lst in candidati)
+        fatti = letti = calcolati = 0
+        BLOCCO = 1 << 16
+
+        def leggi(v, intero):
+            nonlocal letti
+            h = hashlib.md5()
+            with open(radice / v["Path"], "rb") as f:
+                if intero:
+                    for b in iter(lambda: f.read(1 << 20), b""):
+                        h.update(b)
+                        letti += len(b)
+                else:
+                    h.update(f.read(BLOCCO))
+                    s = int(v["Size"])
+                    if s > 2 * BLOCCO:
+                        f.seek(s - BLOCCO)
+                        h.update(f.read(BLOCCO))
+                    letti += min(s, 2 * BLOCCO)
+            return h.hexdigest()
+
+        interrotto = False
+        for lst in candidati:
+            if fermati and fermati():
+                interrotto = True
+                break
+            s = lst[0]["Size"]
+            impronte = defaultdict(list)
+            for v in lst:
+                if (v.get("Hashes") or {}).get("md5"):
+                    impronte["noto"].append(v)    # già calcolato: si confronta comunque
+                    continue
+                try:
+                    impronte[leggi(v, int(s) <= 2 * BLOCCO)].append(v)
+                except OSError:
+                    pass                           # file sparito o illeggibile: niente hash
+            noti = impronte.pop("noto", [])
+            for imp, gruppo in impronte.items():
+                if len(gruppo) + len(noti) < 2:
+                    continue
+                for v in gruppo:
+                    try:
+                        md5 = imp if int(s) <= 2 * BLOCCO else leggi(v, True)
+                    except OSError:
+                        continue
+                    v.setdefault("Hashes", {})["md5"] = md5
+                    calcolati += 1
+            fatti += len(lst)
+            if avanzamento:
+                avanzamento(fatti, totale, letti)
+        if calcolati:
+            self._riscrivi_inventario(voci)
+        self.d["inventario"]["hash_completi"] = not interrotto
+        self.salva()
+        return calcolati
 
     def togli_dall_inventario(self, percorsi):
         """Dopo un'eliminazione riuscita: toglie i file dall'inventario (e dalle scelte che li citano)."""
@@ -460,21 +673,34 @@ class Sessione:
 
     # -- IA
     def prompt(self):
-        return PROMPT.format(istruzioni=self.d["istruzioni"].strip(), riepilogo=self.analisi().testo)
+        return PROMPT.format(archivio=self.descrizione_archivio(), istruzioni=self.d["istruzioni"].strip(),
+                             riepilogo=self.analisi().testo)
 
     def chiave_prompt(self, prompt=None):
         return hashlib.sha256((prompt or self.prompt()).encode()).hexdigest()[:16]
 
     def risposta_salvata(self):
-        return self.d["ia"]["risposte"].get(self.chiave_prompt())
+        r = self.d["ia"]["risposte"].get(self.chiave_prompt())
+        return r if r and not e_la_richiesta(r.get("testo", "")) else None
 
     def applica_risposta(self, testo, provider, sostituisci_manuali=False):
         """Interpreta la risposta, la salva in sessione e ne applica le regole.
         Le regole scritte a mano restano (vincono su quelle dell'IA). Ritorna gli errori."""
         dec = estrai_json(testo)
-        self.d["ia"]["risposte"][self.chiave_prompt()] = {"testo": testo, "provider": provider, "quando": adesso()}
         cartelle = self.analisi().cartelle
-        valide, errori = valida_regole(dec.get("spostamenti", []), cartelle)
+        spost, incerte_extra = separa_da_decidere(dec.get("spostamenti", []))
+        if incerte_extra:
+            dec["da_decidere"] = list(dec.get("da_decidere") or []) + [
+                x for x in incerte_extra
+                if not any(isinstance(y, dict) and y.get("cartella") == x["cartella"]
+                           for y in dec.get("da_decidere") or [])]
+        valide, errori = valida_regole(spost, cartelle)
+        errori += [f"«{x['cartella']}»: l'IA voleva metterla in una cartella «da_decidere»; resta dov'è ed è "
+                   "tra quelle da decidere" for x in incerte_extra]
+        if not valide and not dec.get("da_decidere") and any(r.get("origine") == "ia" for r in self.d["regole"]):
+            raise Errore("nella risposta non c'è nessuna regola valida: le regole attuali restano come sono."
+                         + ("\n\n" + "\n".join(errori[:8]) if errori else ""))
+        self.d["ia"]["risposte"][self.chiave_prompt()] = {"testo": testo, "provider": provider, "quando": adesso()}
         manuali = [] if sostituisci_manuali else [r for r in self.d["regole"] if r.get("origine") == "manuale"]
         da_man = {r["da"] for r in manuali}
         self.d["regole"] = manuali + [dict(r, origine="ia") for r in valide if r["da"] not in da_man]
@@ -692,15 +918,51 @@ def _coppie(gruppi, prof):
 
 # ================================================================ IA
 
-def estrai_json(testo):
-    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", testo.strip())
-    i, j = t.find("{"), t.rfind("}")
-    if i < 0 or j < 0:
-        raise Errore("la risposta dell'IA non contiene JSON")
+def _e_modello(dec):
+    """True se è lo schema d'esempio contenuto nella richiesta ("da": "...")."""
+    sp = dec.get("spostamenti")
+    return isinstance(sp, list) and bool(sp) and all(
+        isinstance(r, dict) and str(r.get("da", "")).strip(". ") == "" for r in sp)
+
+
+def e_la_richiesta(testo):
+    """La "risposta" è in realtà la richiesta incollata per sbaglio (senza la risposta vera)?"""
+    if "REGOLE PER LA RISPOSTA" not in testo:
+        return False
     try:
-        return json.loads(t[i:j + 1])
-    except json.JSONDecodeError as e:
-        raise Errore(f"JSON della risposta non valido: {e}")
+        estrai_json(testo)
+        return False
+    except Errore:
+        return True
+
+
+def estrai_json(testo):
+    """Trova il JSON della risposta. Accetta anche testo attorno (es. richiesta + risposta incollate
+    insieme): si usa l'ultimo oggetto con "spostamenti" che non sia lo schema d'esempio."""
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", testo.strip())
+    dec = json.JSONDecoder()
+    trovati, primo_errore = [], None
+    i = t.find("{")
+    while i >= 0:
+        try:
+            obj, fine = dec.raw_decode(t, i)
+        except json.JSONDecodeError as e:
+            primo_errore = primo_errore or e
+            i = t.find("{", i + 1)
+            continue
+        if isinstance(obj, dict):
+            trovati.append(obj)
+        i = t.find("{", fine)
+    buoni = [o for o in trovati if any(k in o for k in ("spostamenti", "da_decidere", "preferisci_tenere"))]
+    veri = [o for o in buoni if not _e_modello(o)]
+    if veri:
+        return veri[-1]
+    if buoni:
+        raise Errore("hai incollato la RICHIESTA, non la risposta dell'IA: c'è solo lo schema d'esempio "
+                     "(\"da\": \"...\"). Incolla il JSON che l'IA ha risposto.")
+    if not trovati and primo_errore is None:
+        raise Errore("la risposta dell'IA non contiene JSON")
+    raise Errore(f"JSON della risposta non valido{f': {primo_errore}' if primo_errore else ''}")
 
 
 def leggi_chiave_gemini():
@@ -759,6 +1021,22 @@ def chiama_claude(prompt, cwd, modello="haiku"):
     if r.returncode != 0:
         raise Errore(f"Claude Code ha fallito: {(r.stderr or r.stdout)[:400]}")
     return r.stdout
+
+
+_DA_DECIDERE_RE = re.compile(r"^(da[ _-]?decidere|to[ _-]?decide|undecided)$", re.I)
+
+
+def separa_da_decidere(regole):
+    """L'IA a volte "sposta" le cartelle incerte in una cartella chiamata da_decidere/…: non è uno
+    spostamento, è un dubbio. Ritorna (regole vere, [{"cartella", "domanda"}])."""
+    vere, incerte = [], []
+    for r in regole:
+        a = str(r.get("a", "")) if isinstance(r, dict) else ""
+        if a and _DA_DECIDERE_RE.match(parts(a.replace("\\", "/"))[0] if parts(a.replace("\\", "/")) else ""):
+            incerte.append({"cartella": str(r.get("da", "")), "domanda": str(r.get("motivo", ""))[:200]})
+        else:
+            vere.append(r)
+    return vere, incerte
 
 
 def valida_regole(regole, cartelle):
@@ -828,24 +1106,35 @@ def destinazione(p, idx):
     return p
 
 
-def rango_copia(f, sess, finale=None):
-    pref = sess.d["preferisci_tenere"]
-    incerte = [x["cartella"] for x in sess.d["da_decidere"]]
-    idx = next((i for i, x in enumerate(pref) if dentro(f.p, x)), len(pref))
-    incerto = any(dentro(f.p, x) for x in incerte if x)
-    return (idx, incerto, len(parts(f.p)), f.t or "9999", f.p.lower())
+def criterio_copia(sess):
+    """Funzione File -> rango (più basso = copia da tenere), con le preferenze lette una volta sola."""
+    pref = list(sess.d["preferisci_tenere"])
+    incerte = [x["cartella"] for x in sess.d["da_decidere"] if x.get("cartella")]
+
+    def rango(f):
+        p = f.p
+        idx = next((i for i, x in enumerate(pref) if p == x or p.startswith(x + "/")), len(pref))
+        incerto = any(p == x or p.startswith(x + "/") for x in incerte)
+        return (idx, incerto, p.count("/"), f.t or "9999", p.lower())
+    return rango
 
 
-def tenuti_gruppo(g, sess):
-    """Copie da tenere e se la scelta è manuale. Lista vuota = l'utente ha scelto di eliminarle TUTTE."""
+def rango_copia(f, sess, finale=None):   # noqa: ARG001
+    return criterio_copia(sess)(f)
+
+
+def tenuti_gruppo(g, sess, rango=None):
+    """Copie da tenere e se la scelta è manuale. Lista vuota = l'utente ha scelto di eliminarle TUTTE.
+    rango: criterio_copia(sess) già pronto, per i cicli su migliaia di gruppi."""
     scelta = sess.d["doppioni"].get(g.chiave)
     if scelta and scelta.get("nessuna"):
         return [], True
     if scelta:
-        tieni = [p for p in scelta.get("tieni", []) if any(f.p == p for f in g.files)]
+        presenti = {f.p for f in g.files}
+        tieni = [p for p in scelta.get("tieni", []) if p in presenti]
         if tieni:
             return tieni, True
-    return [min(g.files, key=lambda f: rango_copia(f, sess)).p], False
+    return [min(g.files, key=rango or criterio_copia(sess)).p], False
 
 
 def calcola_piano(sess):
@@ -857,8 +1146,9 @@ def calcola_piano(sess):
     idx = _indice_regole(regole)
 
     via = {}
+    rango = criterio_copia(sess)
     for g in a.gruppi:
-        tieni, _ = tenuti_gruppo(g, sess)
+        tieni, _ = tenuti_gruppo(g, sess, rango)
         pl.tieni_auto[g.chiave] = tieni
         for f in g.files:
             if f.p not in tieni:
@@ -884,7 +1174,7 @@ def calcola_piano(sess):
     for fin, orig in per_finale.items():
         if len(orig) > 1:
             visti, restano = {}, []
-            for p in sorted(orig, key=lambda p: rango_copia(per_p[p], sess)):
+            for p in sorted(orig, key=lambda p: rango(per_p[p])):
                 k = (per_p[p].h, per_p[p].s) if per_p[p].h else ("", p)
                 if k in visti:
                     via[p] = ("identico, unito nella stessa cartella", visti[k], per_p[p].s)
@@ -954,8 +1244,13 @@ def operazioni(sess, pl, opz):
     if opz.get("doppioni", True) and pl.elimina:
         lista = sess.dir / "da_eliminare.txt"
         scrivi_atomico(lista, "".join(p + "\n" for p, *_ in pl.elimina))
-        ops.append({"id": "elimina", "desc": f"Elimina {len(pl.elimina)} file ({human(pl.byte_liberati)})",
-                    "args": ["delete", root, "--files-from-raw", str(lista)]})
+        if sess.locale:
+            ops.append({"id": "elimina", "programma": "cestino",
+                        "desc": f"Nel cestino del PC {len(pl.elimina)} file ({human(pl.byte_liberati)})",
+                        "args": [os.path.expanduser(root), str(lista)]})
+        else:
+            ops.append({"id": "elimina", "desc": f"Elimina {len(pl.elimina)} file ({human(pl.byte_liberati)})",
+                        "args": ["delete", root, "--files-from-raw", str(lista)]})
     if opz.get("spostamenti", True):
         for i, (da, a) in enumerate(pl.rinomina):
             ops.append({"id": f"rinomina-{i}", "desc": f"Rinomina {da} → {nome(a)}",
@@ -980,7 +1275,7 @@ def regola_per(p, idx):
 
 def script_annulla(sess, ops, pl):
     """Script che rimette ogni file spostato esattamente dov'era (anche dalle cartelle unite).
-    Le eliminazioni si recuperano dal cestino di OneDrive, non da qui."""
+    Le eliminazioni si recuperano dal cestino (del cloud o del PC), non da qui."""
     q = lambda s: "'" + s.replace("'", "'\\''") + "'"  # noqa: E731
     root = sess.remote
     cart = sess.dir / "annulla"
@@ -995,7 +1290,7 @@ def script_annulla(sess, ops, pl):
         if r:
             per_regola[r["da"]].append(nome_reale[len(r["da"]) + 1:])
     righe = ["#!/bin/sh", "# Annulla gli spostamenti fatti da Tidy My Cloud: ogni file torna dov'era.",
-             "# I file eliminati si recuperano dal cestino di OneDrive, non da qui.", "set -e",
+             f"# I file eliminati si recuperano dal {cestino_di(sess)}, non da qui.", "set -e",
              'cd "$(dirname "$0")"']
     fatti_spost = any(op["id"].startswith("sposta") for op in ops)
     if fatti_spost:
@@ -1017,6 +1312,9 @@ def script_annulla(sess, ops, pl):
 
 
 def comando_rclone(op, prova, log=None):
+    if op.get("programma") == "cestino":       # cartella del PC: cestino del sistema, mai definitivo
+        import sys
+        return [sys.executable, "-I", str(CESTINO_PY)] + op["args"] + (["--prova"] if prova else [])
     cmd = ["rclone", "-v", "--stats-one-line", "--stats", "15s"]
     if prova:
         cmd.append("--dry-run")

@@ -1,7 +1,7 @@
 # CLAUDE.md — Tidy My Cloud (ex Riordina OneDrive)
 
 Programma Python (libreria standard + PyQt6 per la finestra) per eliminare doppioni e riorganizzare
-le cartelle di OneDrive o di un altro remote rclone. Repository **privato** `Eraser-025/tidy-my-cloud`.
+le cartelle di OneDrive, di un altro remote rclone o di una cartella del PC. Repository **privato** `Eraser-025/tidy-my-cloud`.
 Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere README.md.
 
 ## Regole
@@ -17,7 +17,9 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 - Il restore lo installa nella sezione 6 (`BACKUP CONFIG/repo/restore/app-personali.txt`, `restore-ready(-v2).fish`). `sys-update` e `sys-update-apt` lo aggiornano. `config-backup` salva l'updater in `repo/extra`.
 
 ## Stato (30/11/2026)
-- 0.4.0 pubblicata e installata da GitHub; sessione reale `pulizia-2026-11-30` (232.914 file, 504,6 GB) pronta per la richiesta all'IA.
-- Aperto: in sessione 1 risposta IA ma 0 regole applicate (verificare); tray/finestra su schermo vero, Gemini, Claude Code ed esecuzione su OneDrive non ancora provati (prima su `Marco-Live:Cloud-sync-Test`).
+- 0.5.0: elenco cloud di rclone (nomi/icone/radice di Cloud-sync), cartelle del PC (hash solo sui file di uguale dimensione, eliminazioni con `tidymycloud/cestino.py` → `gio trash`), filtro per percorso in DOPPIONI, cache delle pagine pesanti (`Pagina.in_cache` + `Finestra.gen`).
+- Sessione reale `pulizia-2026-11-30`: risposta IA vera salvata (44 regole); 5 regole verso `da_decidere/…` → Marco deve premere *Riapplica* in IA (diventano 39 regole + 8 da decidere, 0 conflitti, 30,5 GB).
+- Aperto: tray/finestra su schermo vero, Gemini, Claude Code, esecuzione su OneDrive (prima su `Marco-Live:Cloud-sync-Test`).
+- La chiave della risposta IA è l'hash della richiesta: non cambiare il testo di `PROMPT` per OneDrive (`descrizione_archivio`), o le risposte salvate non vengono più riconosciute.
 
 Storico dettagliato: ~/.claude/storico/Tidy My Cloud.md. Non leggerlo tutto: cercare con grep -n -i "parola" "~/.claude/storico/Tidy My Cloud.md" e leggere solo la voce trovata.
