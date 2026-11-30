@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <polygon points="4,4 46,4 60,18 60,60 18,60 4,46" fill="#fcee09"/>
+  <polygon points="4,4 46,4 60,18 60,60 18,60 4,46" fill="none" stroke="#00f0ff" stroke-width="1.5" transform="translate(2 2)" opacity=".7"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="34" fill="#07080d">R</text>
+</svg>
