@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+- Riscansione solo di alcune cartelle (schermata 01, tasto destro in ANALISI/STRUTTURA, o
+  `scansiona --cartella X`): l'inventario si aggiorna senza rifare tutto; cartelle sparite tolte.
+- Eliminazione immediata dal cloud dei file scelti (copie dei doppioni, omonimi, spazzatura, nuova
+  scheda CERCA FILE, tasto destro; `elimina` da terminale): vanno nel cestino di OneDrive, escono
+  dall'inventario e finiscono in `eliminazioni.log`. Avviso se un file resta senza altre copie.
+- «Nessuna copia»: si possono eliminare TUTTE le copie di un doppione, con conferma.
+- Colonne di tabelle e alberi allargabili/stringibili col mouse; le larghezze restano tra un avvio e
+  l'altro.
+
 ## 0.2.2 — 2026-11-30
 - Quando rclone termina con errori (es. Vault personale) non scrive la "]" finale dell'elenco: ora
   l'elenco viene chiuso automaticamente se l'ultima voce è intera, invece di scartare la scansione.

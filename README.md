@@ -33,6 +33,7 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 | 04 | **Doppioni** | gruppi (spunti le copie da tenere), cartelle gemelle (una scelta per due cartelle intere), omonimi, spazzatura |
 | 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
 | 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |
+| — | **Altro** | tasto destro su file e cartelle: elimina subito dal cloud, riscansiona la cartella, copia il percorso. Colonne allargabili col mouse |
 | 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
 
 ## Sessioni, salvataggi, ripresa
@@ -56,7 +57,8 @@ Servono `rclone` e, per la finestra, `python-pyqt6`.
 ```fish
 riordina-onedrive                        # menu interattivo
 riordina-onedrive nuova pulizia OneDrive:
-riordina-onedrive scansiona
+riordina-onedrive scansiona [--cartella "Foto/2014"]   # solo alcune cartelle
+riordina-onedrive elimina "Copia/IMG_1.jpg"          # subito, nel cestino di OneDrive
 riordina-onedrive analizza [--profondita 4]
 riordina-onedrive ia --provider manuale  # copia negli appunti (wl-copy/xclip se presenti)
 riordina-onedrive importa risposta.txt   # oppure: importa -   e incolla
