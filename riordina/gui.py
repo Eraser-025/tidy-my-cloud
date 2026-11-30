@@ -14,13 +14,13 @@ import sys
 import time
 from pathlib import Path
 
-from PyQt6.QtCore import (QAbstractTableModel, QModelIndex, QObject, QPointF, QProcess, QRectF,
+from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QObject, QPointF, QProcess, QRectF,
                           QSortFilterProxyModel, Qt, QThread, QTimer, QUrl, pyqtSignal)
 from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
                          QKeySequence, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
                              QCompleter, QDialog, QDialogButtonBox, QFrame, QGridLayout, QHBoxLayout,
-                             QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow,
+                             QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu,
                              QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
                              QSpinBox, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView,
                              QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
@@ -342,8 +342,48 @@ class Dimensione(int):
     """Intero mostrato come dimensione leggibile ma ordinato come numero."""
 
 
+COLONNE = {}   # nome -> QHeaderView (larghezze salvate alla chiusura)
+STATI_COLONNE = {}   # nome -> stato salvato (esadecimale), caricato all'avvio
+
+
+def regolabili(vista, nome_v, larghezze=None):
+    """Colonne allargabili/stringibili col mouse; larghezze ricordate tra un avvio e l'altro."""
+    hh = vista.header() if isinstance(vista, QTreeWidget) else vista.horizontalHeader()
+    hh.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+    hh.setStretchLastSection(True)
+    hh.setMinimumSectionSize(40)
+    COLONNE[nome_v] = hh
+    vista._larghezze_ok = False
+    st = STATI_COLONNE.get(nome_v)
+    if st and hh.restoreState(QByteArray.fromHex(st.encode())):
+        hh.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        vista._larghezze_ok = True
+    elif larghezze:
+        for i, w in enumerate(larghezze):
+            hh.resizeSection(i, w)
+        vista._larghezze_ok = True
+
+
+def menu_contestuale(vista, voci):
+    """voci: funzione che ritorna [(testo, callback), ...] (None = separatore)."""
+    vista.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+
+    def apri(pos):
+        el = voci()
+        if not el:
+            return
+        m = QMenu(vista)
+        for v in el:
+            if v is None:
+                m.addSeparator()
+            else:
+                m.addAction(v[0], v[1])
+        m.exec(vista.viewport().mapToGlobal(pos))
+    vista.customContextMenuRequested.connect(apri)
+
+
 class Tabella(QTableView):
-    def __init__(self, modello, filtrabile=True, stretch=0, ordina=None):
+    def __init__(self, modello, filtrabile=True, stretch=0, ordina=None, nome_v=None, multipla=False):
         super().__init__()
         self.modello = modello
         self.proxy = QSortFilterProxyModel()
@@ -356,19 +396,34 @@ class Tabella(QTableView):
         self.setSortingEnabled(True)
         self.setAlternatingRowColors(True)
         self.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
-        self.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection if multipla
+                              else QAbstractItemView.SelectionMode.SingleSelection)
         self.verticalHeader().hide()
         self.verticalHeader().setDefaultSectionSize(26)
         self.setShowGrid(False)
         self.setWordWrap(False)
         hh = self.horizontalHeader()
-        hh.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
-        hh.setSectionResizeMode(stretch, QHeaderView.ResizeMode.Stretch)
         hh.setHighlightSections(False)
+        regolabili(self, nome_v or f"tabella-{id(self)}")
+        modello.modelReset.connect(self._adatta)
         if ordina:
             self.sortByColumn(ordina[0], Qt.SortOrder.DescendingOrder if ordina[1] else Qt.SortOrder.AscendingOrder)
         else:
             self.sortByColumn(-1, Qt.SortOrder.AscendingOrder)   # ordine dei dati
+
+    def _adatta(self):
+        """Prima volta con dei dati: colonne larghe quanto il contenuto (massimo 520 px)."""
+        if self._larghezze_ok or not self.modello.righe:
+            return
+        self.resizeColumnsToContents()
+        hh = self.horizontalHeader()
+        for i in range(hh.count()):
+            hh.resizeSection(i, min(max(hh.sectionSize(i), 60), 520))
+        self._larghezze_ok = True
+
+    def dati_selezionati(self):
+        ix = self.selectionModel().selectedRows() if self.selectionModel() else []
+        return [self.modello.dati[self.proxy.mapToSource(i).row()] for i in ix]
 
     def riga_sorgente(self):
         ix = self.selectionModel().selectedRows() if self.selectionModel() else []
@@ -447,7 +502,7 @@ class DialogoSessioni(QDialog):
         v.addWidget(etichetta("Ogni sessione contiene inventario, risposte dell'IA e tutte le tue scelte. "
                               "Si salva da sola: puoi chiudere quando vuoi e riprendere da qui.", "nota", True))
         self.mod = Modello(["Nome", "Remote", "Ultima modifica"])
-        self.tab = Tabella(self.mod)
+        self.tab = Tabella(self.mod, nome_v="sessioni")
         self.tab.doubleClicked.connect(self.apri)
         v.addWidget(self.tab, 1)
         v.addWidget(sezione("Nuova sessione"))
@@ -635,7 +690,22 @@ class PaginaScansione(Pagina):
         self.errori.setMaximumHeight(140)
         self.errori.hide()
         self.v.addWidget(self.errori)
+        self.v.addWidget(sezione("Aggiorna solo alcune cartelle"))
+        self.v.addWidget(etichetta(
+            "Hai cambiato qualcosa a mano sul cloud? Riscansiona solo quelle cartelle: il loro contenuto "
+            "nell'inventario viene sostituito, il resto e le tue scelte restano. Anche col tasto destro "
+            "sulle cartelle in ANALISI e STRUTTURA.", "nota", True))
+        self.campo_c = QLineEdit()
+        self.campo_c.setPlaceholderText("cartelle separate da ;   es.  Foto/2014; Backup telefono/Nexus 5")
+        self.b_scegli_c = bottone("Scegli…", None, self._scegli_cartelle)
+        self.b_rc = bottone("↻ Riscansiona cartelle", "primario",
+                            lambda: self.riscansiona(self.campo_c.text().split(";")))
+        self.v.addLayout(riga(self.campo_c, self.b_scegli_c, self.b_rc, stretch_fine=False))
+        self.ultimi = etichetta("", "nota", True)
+        self.v.addWidget(self.ultimi)
         self.v.addStretch(1)
+        self.proc_c = None
+        self.coda_c = []
         self.proc = None
         self.timer = QTimer(self, timeout=self._progresso, interval=1500)
 
@@ -645,7 +715,14 @@ class PaginaScansione(Pagina):
             self.info_sess.setText("Nessuna sessione aperta.")
             self.b_avvia.setEnabled(False)
             return
-        self.b_avvia.setEnabled(self.proc is None)
+        libero = self.proc is None and self.proc_c is None
+        self.b_avvia.setEnabled(libero)
+        self.b_rc.setEnabled(libero and s.inv.exists())
+        self.b_scegli_c.setEnabled(libero and self.win.analisi is not None)
+        agg = (s.d.get("inventario") or {}).get("aggiornamenti") or []
+        self.ultimi.setText("Ultime cartelle aggiornate: " + "; ".join(
+            f"{x['cartella']} ({x['prima']}→{x['dopo']} file, {data_breve(x['data'])})" for x in agg[-3:][::-1])
+            if agg else "")
         self.b_recupera.setVisible(self.proc is None and s.scansione_recuperabile())
         av = (s.d.get("inventario") or {}).get("avvisi") or []
         self.avvisi.setVisible(bool(av))
@@ -700,10 +777,108 @@ class PaginaScansione(Pagina):
         self.proc.start(cmd[0], cmd[1:])
         self.barra.show()
         self.b_avvia.setEnabled(False)
+        self.b_rc.setEnabled(False)
         self.b_ferma.setEnabled(True)
         self.timer.start()
         self._progresso()
         self.win.occupato(True)
+
+    def riscansiona(self, cartelle):
+        cart = list(dict.fromkeys(c for c in (core.norm(x) for x in cartelle if x and x.strip()) if c))
+        if not cart:
+            return self.win.notifica("scrivi o scegli almeno una cartella")
+        if self.proc or self.proc_c:
+            return messaggio(self, "C'è già una scansione in corso.", True)
+        s = self.sess
+        if not s.inv.exists():
+            return messaggio(self, "Serve prima una scansione completa.", True)
+        ex = s.d.get("esecuzione")
+        if ex and not ex.get("finita"):
+            return messaggio(self, "C'è un'esecuzione interrotta: riprendila o abbandonala prima.", True)
+        self.campo_c.setText("; ".join(cart))
+        self.coda_c, self.fatte_c = cart, []
+        self.errori.clear()
+        self.errori.show()
+        self.win.occupato(True)
+        self.aggiorna()
+        self._prossima_c()
+
+    def _prossima_c(self):
+        if not self.coda_c:
+            return self._fine_cartelle(True)
+        c = self.coda_c[0]
+        self.stato.setText(f"◢◤ riscansiono «{c}»…")
+        self.barra.show()
+        self.tmp_c = self.sess.dir / "cartella.json.parziale"
+        self.proc_c = QProcess(self)
+        self.proc_c.setStandardOutputFile(str(self.tmp_c))
+        self.proc_c.readyReadStandardError.connect(
+            lambda: self.errori.appendPlainText(bytes(self.proc_c.readAllStandardError()).decode(errors="replace")))
+        self.proc_c.finished.connect(lambda codice, st, c=c: self._fine_c(c, codice, st))
+        cmd = core.comando_scansione(core.rpath(self.sess.remote, c))
+        self.proc_c.start(cmd[0], cmd[1:])
+
+    def _fine_c(self, c, codice, st):
+        self.proc_c = None
+        self.barra.hide()
+        if st != QProcess.ExitStatus.NormalExit:
+            self.errori.appendPlainText(f"scansione di «{c}» interrotta")
+            return self._fine_cartelle(False)
+        sparita = codice == core.CARTELLA_NON_TROVATA
+        try:
+            prima, dopo = self.sess.unisci_scansione_cartella(c, self.tmp_c, non_trovata=sparita)
+        except Errore as e:
+            messaggio(self, str(e), True)
+            return self._fine_cartelle(False)
+        self.fatte_c.append(f"{c}: {prima} → {dopo} file" + (" (cartella non più presente)" if sparita else ""))
+        self.coda_c.pop(0)
+        self._prossima_c()
+
+    def _fine_cartelle(self, ok):
+        self.coda_c = []
+        self.win.occupato(False)
+        try:
+            self.tmp_c.unlink(missing_ok=True)
+        except AttributeError:
+            pass
+        if not self.errori.toPlainText().strip():
+            self.errori.hide()
+        self.stato.setText(("✔ " if ok else "✖ ") + " · ".join(self.fatte_c or ["nessuna cartella aggiornata"]))
+        if self.fatte_c:
+            self.win.nuova_analisi(vai=None)
+        self.aggiorna()
+
+    def _scegli_cartelle(self):
+        a = self.win.analisi
+        if not a:
+            return
+        d = QDialog(self)
+        d.setWindowTitle("Scegli le cartelle")
+        d.resize(760, 560)
+        v = QVBoxLayout(d)
+        filtro = QLineEdit()
+        filtro.setPlaceholderText("filtra…")
+        lista = QListWidget()
+        lista.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        tutte = sorted(a.cartelle, key=str.lower)
+
+        def riempi():
+            q = filtro.text().lower()
+            lista.clear()
+            lista.addItems([c for c in tutte if q in c.lower()][:3000])
+        filtro.textChanged.connect(riempi)
+        riempi()
+        v.addWidget(etichetta("Seleziona una o più cartelle (Ctrl/Shift per più di una):", "nota"))
+        v.addWidget(filtro)
+        v.addWidget(lista, 1)
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("Usa queste", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(d.accept)
+        bb.rejected.connect(d.reject)
+        v.addWidget(bb)
+        if d.exec() == QDialog.DialogCode.Accepted and lista.selectedItems():
+            self.campo_c.setText("; ".join(i.text() for i in lista.selectedItems()))
 
     def _progresso(self):
         n = core.conta_righe_parziali(self.tmp)
@@ -713,6 +888,9 @@ class PaginaScansione(Pagina):
     def ferma(self):
         if self.proc:
             self.proc.kill()
+        if self.proc_c:
+            self.coda_c = []
+            self.proc_c.kill()
 
     def _fine(self, codice, stato_uscita):
         self.timer.stop()
@@ -778,8 +956,10 @@ class PaginaAnalisi(Pagina):
         self.albero.setColumnCount(6)
         self.albero.setHeaderLabels(["Cartella", "File", "Spazio", "Anni", "Con copie", "Indizio"])
         self.albero.setAlternatingRowColors(True)
-        self.albero.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.albero.header().setStretchLastSection(False)
+        regolabili(self.albero, "analisi", [420, 80, 95, 95, 100, 170])
+        self.albero.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        menu_contestuale(self.albero, lambda: self.win.voci_cartelle(
+            [i.data(0, Qt.ItemDataRole.UserRole) for i in self.albero.selectedItems()]))
         self.v.addWidget(self.albero, 1)
         self.token = etichetta("", "nota")
         self.v.addWidget(self.token)
@@ -817,6 +997,7 @@ class PaginaAnalisi(Pagina):
             ind = f"{st['indizio'][0]}: {st['indizio'][1]}" if st["indizio"][0] else ""
             it = QTreeWidgetItem([nome(p), str(st["n"]), human(st["s"]), st["anni"],
                                   human(st["dup"]) if st["dup"] else "", ind])
+            it.setData(0, Qt.ItemDataRole.UserRole, p)
             for col in (1, 2, 4):
                 it.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             if st["dup"]:
@@ -825,8 +1006,6 @@ class PaginaAnalisi(Pagina):
                 it.setForeground(5, QBrush(QColor(YEL if "?" not in ind else DIM)))
             (nodi.get(padre(p)) or self.albero.invisibleRootItem()).addChild(it)
             nodi[p] = it
-        for i in range(1, 6):
-            self.albero.resizeColumnToContents(i)
         n = len(s.prompt())
         self.token.setText(f"Riepilogo per l'IA: {len(a.righe)} righe, profondità {a.profondita}, "
                            f"~{n // 4:,} token ({n:,} caratteri)".replace(",", "."))
@@ -1064,6 +1243,7 @@ class PaginaDoppioni(Pagina):
         self._crea_gemelle()
         self._crea_omonimi()
         self._crea_spazzatura()
+        self._crea_cerca()
         self.gruppi_di_coppia = {}
 
     # ---- gruppi
@@ -1076,23 +1256,33 @@ class PaginaDoppioni(Pagina):
         v.addLayout(riga(self.f_gr, self.info_gr, None, stretch_fine=False))
         sp = QSplitter(Qt.Orientation.Vertical)
         self.m_gr = Modello(["File", "Copie", "Dimensione", "Spreco", "Scelta"])
-        self.t_gr = Tabella(self.m_gr, ordina=(3, True))
+        self.t_gr = Tabella(self.m_gr, ordina=(3, True), nome_v="gruppi")
         self.t_gr.selectionModel().selectionChanged.connect(self._mostra_gruppo)
         self.f_gr.textChanged.connect(self.t_gr.filtra)
         sp.addWidget(self.t_gr)
         basso = QWidget()
         vb = QVBoxLayout(basso)
         vb.setContentsMargins(0, 6, 0, 0)
-        vb.addWidget(etichetta("Spunta le copie da TENERE (almeno una). Le altre vanno nel cestino di OneDrive.",
+        vb.addWidget(etichetta("Spunta le copie da TENERE; le altre vanno nel cestino quando esegui il piano. Togliendo tutte le spunte "
+                               "(o NESSUNA COPIA) si eliminano tutte, dopo conferma. Selezione multipla e tasto destro "
+                               "per eliminarle subito.",
                                "nota"))
         self.m_cp = Modello(["Tieni", "Percorso attuale", "Modificato", "Finirà in"], spuntabili=[0])
         self.m_cp.spunta.connect(self._spunta_copia)
-        self.t_cp = Tabella(self.m_cp, stretch=1)
+        self.t_cp = Tabella(self.m_cp, nome_v="copie", multipla=True)
         self.t_cp.setSortingEnabled(False)
         vb.addWidget(self.t_cp, 1)
         vb.addLayout(riga(bottone("Tieni solo la selezionata", None, self._solo_sel),
                           bottone("Tieni tutte", None, self._tutte),
-                          bottone("Automatico", None, self._auto, "Torna alla scelta automatica")))
+                          bottone("Automatico", None, self._auto, "Torna alla scelta automatica"),
+                          bottone("Nessuna copia", "magenta", self._nessuna,
+                                  "Elimina tutte le copie quando esegui il piano (chiede conferma)"),
+                          None,
+                          bottone("🗑 Elimina ora dal cloud", "pericolo",
+                                  lambda: self.win.elimina_subito(self.t_cp.dati_selezionati()),
+                                  "Elimina subito le copie selezionate (vanno nel cestino di OneDrive)"),
+                          stretch_fine=False))
+        menu_contestuale(self.t_cp, lambda: self.win.voci_file(self.t_cp.dati_selezionati()))
         sp.addWidget(basso)
         sp.setSizes([400, 260])
         v.addWidget(sp, 1)
@@ -1103,11 +1293,11 @@ class PaginaDoppioni(Pagina):
         righe, dati, colori = [], [], []
         for g in a.gruppi:
             tieni, manuale = core.tenuti_gruppo(g, s)
+            testo, col = stato_gruppo(tieni, manuale)
             righe.append([nome(g.files[0].p), len(g.files), Dimensione(g.s),
-                          Dimensione(g.s * (len(g.files) - len(tieni))),
-                          ("manuale" if manuale else "auto") + (f" · tiene {len(tieni)}" if len(tieni) > 1 else "")])
+                          Dimensione(g.s * (len(g.files) - len(tieni))), testo])
             dati.append(g)
-            colori.append({4: YEL if manuale else DIM, 3: MAG})
+            colori.append({4: col, 3: MAG})
         self.m_gr.imposta(righe, dati, colori)
         self.info_gr.setText(f"{len(a.gruppi)} gruppi · {human(a.recuperabile)} recuperabili")
         self.m_cp.imposta([])
@@ -1130,6 +1320,8 @@ class PaginaDoppioni(Pagina):
         s = self.sess
         if tieni is None:
             s.d["doppioni"].pop(g.chiave, None)
+        elif tieni == []:
+            s.d["doppioni"][g.chiave] = {"tieni": [], "nessuna": True}
         else:
             s.d["doppioni"][g.chiave] = {"tieni": tieni}
         s.salva()
@@ -1137,8 +1329,8 @@ class PaginaDoppioni(Pagina):
         if r is not None:
             t, man = core.tenuti_gruppo(g, s)
             self.m_gr.righe[r][3] = Dimensione(g.s * (len(g.files) - len(t)))
-            self.m_gr.righe[r][4] = ("manuale" if man else "auto") + (f" · tiene {len(t)}" if len(t) > 1 else "")
-            self.m_gr.colori[r] = {4: YEL if man else DIM, 3: MAG}
+            self.m_gr.righe[r][4], col = stato_gruppo(t, man)
+            self.m_gr.colori[r] = {4: col, 3: MAG}
             self.m_gr.dataChanged.emit(self.m_gr.index(r, 0), self.m_gr.index(r, 4))
         self._mostra_gruppo()
         self.win.cambiato(ricarica_pagina=False)
@@ -1149,9 +1341,21 @@ class PaginaDoppioni(Pagina):
             return
         tieni = [p for p, c in zip(self.m_cp.dati, self.m_cp.check) if c.get(0)]
         if not tieni:
-            self.win.notifica("almeno una copia va tenuta")
-            return self._mostra_gruppo()
+            return self._nessuna()
         self._scegli(g, tieni)
+
+    def _nessuna(self):
+        """Nessuna copia da tenere: tutte nel cestino, dopo una conferma esplicita."""
+        g = self.t_gr.dato_selezionato()
+        if not g:
+            return
+        if chiedi_conferma(self, "Eliminare TUTTE le copie?",
+                           f"Non resterà NESSUNA copia di «{nome(g.files[0].p)}» ({len(g.files)} copie, "
+                           f"{human(g.s * len(g.files))}).\n\nAvverrà solo quando esegui il piano; su OneDrive "
+                           "finiscono nel cestino, recuperabili finché non lo svuoti."):
+            self._scegli(g, [])
+        else:
+            self._mostra_gruppo()
 
     def _solo_sel(self):
         g, p = self.t_gr.dato_selezionato(), self.t_cp.dato_selezionato()
@@ -1178,8 +1382,7 @@ class PaginaDoppioni(Pagina):
         self.f_gm.setPlaceholderText("filtra…")
         v.addWidget(self.f_gm)
         self.m_gm = Modello(["Cartella A", "Cartella B", "File in comune", "Spazio in comune", "Scelta"])
-        self.t_gm = Tabella(self.m_gm, stretch=0, ordina=(3, True))
-        self.t_gm.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.t_gm = Tabella(self.m_gm, ordina=(3, True), nome_v="gemelle")
         self.f_gm.textChanged.connect(self.t_gm.filtra)
         v.addWidget(self.t_gm, 1)
         v.addLayout(riga(bottone("◀ Tieni in A", "primario", lambda: self._gemella("A")),
@@ -1249,13 +1452,14 @@ class PaginaDoppioni(Pagina):
         v.addWidget(self.f_om)
         sp = QSplitter(Qt.Orientation.Vertical)
         self.m_om = Modello(["Nome", "Versioni", "Spazio totale"])
-        self.t_om = Tabella(self.m_om, ordina=(2, True))
+        self.t_om = Tabella(self.m_om, ordina=(2, True), nome_v="omonimi")
         self.f_om.textChanged.connect(self.t_om.filtra)
         self.t_om.selectionModel().selectionChanged.connect(self._mostra_omonimo)
         sp.addWidget(self.t_om)
         self.m_ov = Modello(["Elimina", "Percorso", "Dimensione", "Modificato"], spuntabili=[0])
         self.m_ov.spunta.connect(self._spunta_omonimo)
-        self.t_ov = Tabella(self.m_ov, stretch=1)
+        self.t_ov = Tabella(self.m_ov, nome_v="versioni", multipla=True)
+        menu_contestuale(self.t_ov, lambda: self.win.voci_file(self.t_ov.dati_selezionati()))
         sp.addWidget(self.t_ov)
         v.addWidget(sp, 1)
         self.tabs.addTab(w, "OMONIMI")
@@ -1294,7 +1498,8 @@ class PaginaDoppioni(Pagina):
         v.addWidget(etichetta("Togli la spunta ai file da conservare.", "nota"))
         self.m_sz = Modello(["Elimina", "Percorso", "Dimensione"], spuntabili=[0])
         self.m_sz.spunta.connect(self._spunta_spazz)
-        self.t_sz = Tabella(self.m_sz, stretch=1, ordina=(1, False))
+        self.t_sz = Tabella(self.m_sz, ordina=(1, False), nome_v="spazzatura", multipla=True)
+        menu_contestuale(self.t_sz, lambda: self.win.voci_file(self.t_sz.dati_selezionati()))
         v.addWidget(self.t_sz, 1)
         self.tabs.addTab(w, "SPAZZATURA")
 
@@ -1324,15 +1529,55 @@ class PaginaDoppioni(Pagina):
         self.sess.salva()
         self.win.cambiato(ricarica_pagina=False)
 
+    # ---- cerca file
+    def _crea_cerca(self):
+        w = QWidget()
+        v = QVBoxLayout(w)
+        v.addWidget(etichetta("Cerca qualunque file dell'inventario (nome o percorso). Puoi eliminarlo subito "
+                              "dal cloud o riscansionare la sua cartella. Tasto destro per le azioni.", "nota", True))
+        self.f_ce = QLineEdit()
+        self.f_ce.setPlaceholderText("parole da cercare (tutte), es.  nexus dcim 2014  — Invio per cercare")
+        self.f_ce.returnPressed.connect(self._cerca)
+        self.info_ce = etichetta("", "nota")
+        v.addLayout(riga(self.f_ce, bottone("Cerca", "primario", self._cerca), self.info_ce, stretch_fine=False))
+        self.m_ce = Modello(["Percorso", "Dimensione", "Modificato", "Copie"])
+        self.t_ce = Tabella(self.m_ce, ordina=(0, False), nome_v="cerca", multipla=True)
+        menu_contestuale(self.t_ce, lambda: self.win.voci_file(self.t_ce.dati_selezionati()))
+        v.addWidget(self.t_ce, 1)
+        v.addLayout(riga(bottone("🗑 Elimina ora dal cloud", "pericolo",
+                                 lambda: self.win.elimina_subito(self.t_ce.dati_selezionati())),
+                         bottone("↻ Riscansiona la cartella", None,
+                                 lambda: self.win.riscansiona(sorted({padre(p) for p in self.t_ce.dati_selezionati()
+                                                                      if padre(p)})))))
+        self.tabs.addTab(w, "CERCA FILE")
+
+    def _cerca(self):
+        a = self.win.analisi
+        if not a:
+            return
+        parole = self.f_ce.text().lower().split()
+        if not parole:
+            return self.m_ce.imposta([])
+        gruppi = {g.chiave: len(g.files) for g in a.gruppi}
+        trovati = [f for f in self.sess.files() if all(x in f.p.lower() for x in parole)]
+        mostrati = trovati[:5000]
+        self.m_ce.imposta([[f.p, Dimensione(f.s), data_breve(f.t),
+                            gruppi.get(a.gruppo_di.get(f.p), "") or ""] for f in mostrati],
+                          [f.p for f in mostrati],
+                          [{3: MAG} for _ in mostrati])
+        self.info_ce.setText(f"{len(trovati)} trovati" + (" (mostrati i primi 5000)" if len(trovati) > 5000 else ""))
+
     def aggiorna(self):
         if not self.sess or not self.win.analisi:
-            for m in (self.m_gr, self.m_cp, self.m_gm, self.m_om, self.m_ov, self.m_sz):
+            for m in (self.m_gr, self.m_cp, self.m_gm, self.m_om, self.m_ov, self.m_sz, self.m_ce):
                 m.imposta([])
             return
         self._riempi_gruppi()
         self._riempi_gemelle()
         self._riempi_omonimi()
         self._riempi_spazzatura()
+        if self.f_ce.text().strip():
+            self._cerca()
         a = self.win.analisi
         self.tabs.setTabText(0, f"GRUPPI  {len(a.gruppi)}")
         self.tabs.setTabText(1, f"CARTELLE GEMELLE  {len(a.coppie)}")
@@ -1361,9 +1606,10 @@ class PaginaStruttura(Pagina):
         self.albero.setHeaderLabels(["Cartella", "Spazio", "Indizio", "→ Destinazione"])
         self.albero.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.albero.setAlternatingRowColors(True)
-        self.albero.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
-        self.albero.header().setSectionResizeMode(3, QHeaderView.ResizeMode.Stretch)
-        self.albero.setColumnWidth(0, 300)
+        regolabili(self.albero, "struttura", [320, 90, 150, 300])
+        menu_contestuale(self.albero, lambda: [("Scegli destinazione…", self.scegli),
+                                               ("Resta dov'è", self.rimuovi), None]
+                         + self.win.voci_cartelle(self._selezionate()))
         self.albero.itemDoubleClicked.connect(lambda *_: self.scegli())
         vs.addWidget(self.albero, 1)
         vs.addWidget(etichetta(f"<span style='color:{CYA}'>■</span> proposta IA &nbsp; "
@@ -1381,8 +1627,7 @@ class PaginaStruttura(Pagina):
         vd.addWidget(sezione("Nuova struttura (anteprima)"))
         self.anteprima = QTreeWidget()
         self.anteprima.setHeaderLabels(["Cartella", "File", "Spazio"])
-        self.anteprima.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        self.anteprima.header().setStretchLastSection(False)
+        regolabili(self.anteprima, "anteprima", [260, 70, 90])
         vd.addWidget(self.anteprima, 1)
         self.err = etichetta("", "errore", True)
         vd.addWidget(self.err)
@@ -1455,8 +1700,6 @@ class PaginaStruttura(Pagina):
                 it.setForeground(0, QBrush(QColor(YEL)))
             (nodi.get(padre(p)) or self.anteprima.invisibleRootItem()).addChild(it)
             nodi[p] = it
-        self.anteprima.resizeColumnToContents(1)
-        self.anteprima.resizeColumnToContents(2)
         msg = list(pl.errori)
         if pl.conflitti:
             msg.append(f"{len(pl.conflitti)} conflitti di nome: risolvili in CONFLITTI")
@@ -1520,6 +1763,13 @@ class PaginaStruttura(Pagina):
         self.win.cambiato()
 
 
+def stato_gruppo(tieni, manuale):
+    if manuale and not tieni:
+        return "TUTTE ELIMINATE", RED
+    t = ("manuale" if manuale else "auto") + (f" · tiene {len(tieni)}" if len(tieni) > 1 else "")
+    return t, YEL if manuale else DIM
+
+
 def indizio_di(analisi, p):
     st = analisi.stat_cartelle.get(p) if analisi else None
     return st["indizio"] if st else core.indizio(nome(p))
@@ -1537,7 +1787,7 @@ class PaginaConflitti(Pagina):
                                       "Aggiunge (2), (3)… e tiene tutte le versioni")))
         sp = QSplitter(Qt.Orientation.Vertical)
         self.m = Modello(["Percorso finale", "Versioni", "Scelta"])
-        self.t = Tabella(self.m, ordina=(0, False))
+        self.t = Tabella(self.m, ordina=(0, False), nome_v="conflitti")
         self.t.selectionModel().selectionChanged.connect(self._mostra)
         sp.addWidget(self.t)
         basso = QWidget()
@@ -1741,6 +1991,10 @@ class PaginaEsegui(Pagina):
                     extra = (f"\n\n⚠ L'inventario ha {eta} giorni: se nel frattempo hai cambiato file, "
                              "rifai prima la scansione.") if eta >= 3 else ""
                     pl = self.win.piano()
+                    tutte = [x for x in pl.elimina if "TUTTE" in x[1]]
+                    if tutte:
+                        extra += (f"\n\n⚠ {len(tutte)} file sono doppioni di cui hai scelto di NON tenere nessuna "
+                                  "copia: non ne resterà nessuna sul cloud.")
                     if not chiedi_conferma(
                             self, "Esecuzione reale",
                             f"Verranno eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)}) e spostate "
@@ -1861,6 +2115,7 @@ class Finestra(QMainWindow):
         self._lavori = []
         self._occupato = 0
 
+        STATI_COLONNE.update(self._conf().get("colonne", {}))
         sfondo = Sfondo()
         self.setCentralWidget(sfondo)
         v = QVBoxLayout(sfondo)
@@ -2014,6 +2269,57 @@ class Finestra(QMainWindow):
             it.setData(Qt.ItemDataRole.UserRole + 1, t)
             it.setData(Qt.ItemDataRole.UserRole + 2, c)
 
+    def voci_cartelle(self, cartelle):
+        cartelle = [c for c in cartelle if c]
+        if not cartelle:
+            return []
+        return [(f"↻ Riscansiona {'questa cartella' if len(cartelle) == 1 else f'{len(cartelle)} cartelle'}",
+                 lambda: self.riscansiona(cartelle)),
+                ("⧉ Copia percorso", lambda: QGuiApplication.clipboard().setText("\n".join(cartelle)))]
+
+    def voci_file(self, percorsi):
+        percorsi = [p for p in percorsi if p]
+        if not percorsi:
+            return []
+        cartelle = sorted({padre(p) for p in percorsi if padre(p)})
+        voci = [(f"🗑 Elimina ora dal cloud ({len(percorsi)} file)", lambda: self.elimina_subito(percorsi))]
+        if cartelle:
+            voci.append(("↻ Riscansiona la cartella", lambda: self.riscansiona(cartelle)))
+        voci.append(("⧉ Copia percorso", lambda: QGuiApplication.clipboard().setText("\n".join(percorsi))))
+        return voci
+
+    def riscansiona(self, cartelle):
+        self.nav.setCurrentRow(0)
+        self.pagine[0].riscansiona(cartelle)
+
+    def elimina_subito(self, percorsi):
+        percorsi = sorted({p for p in percorsi if p})
+        if not percorsi:
+            return self.notifica("seleziona prima uno o più file (Ctrl/Shift per più di uno)")
+        if self._occupato:
+            return messaggio(self, "Attendi la fine dell'operazione in corso.", True)
+        s = self.sess
+        unici, gruppi = core.senza_altre_copie(s, percorsi)
+        dim = {f.p: f.s for f in s.files()}
+        elenco = "\n".join("  " + p for p in percorsi[:12]) + (f"\n  … e altri {len(percorsi) - 12}"
+                                                               if len(percorsi) > 12 else "")
+        extra = ""
+        if unici or gruppi:
+            extra = (f"\n\n⚠ ATTENZIONE: {unici + gruppi} file non avranno più NESSUNA copia sul cloud "
+                     "(restano solo nel cestino di OneDrive finché non lo svuoti).")
+        if not chiedi_conferma(
+                self, "Eliminare ora dal cloud?",
+                f"{len(percorsi)} file ({human(sum(dim.get(p, 0) for p in percorsi))}) verranno eliminati SUBITO "
+                f"da {s.remote} e tolti dall'inventario:\n\n{elenco}{extra}", "ELIMINA"):
+            return
+        self.notifica(f"eliminazione di {len(percorsi)} file in corso…")
+
+        def fatto(_):
+            self.notifica(f"✔ {len(percorsi)} file eliminati (nel cestino di OneDrive) · ricalcolo l'analisi…")
+            self.nuova_analisi(vai=None)
+
+        self.lavora(lambda: core.elimina_subito(s, percorsi), fatto)
+
     def _vai(self, i):
         self.stack.setCurrentIndex(i)
         self.pagine[i].aggiorna()
@@ -2067,8 +2373,15 @@ class Finestra(QMainWindow):
         if isinstance(self.pagine[2], PaginaIA):
             self.pagine[2]._salva_istr()
         try:
+            colonne = dict(STATI_COLONNE)
+            for k, hh in COLONNE.items():
+                if not k.startswith("tabella-"):
+                    try:
+                        colonne[k] = bytes(hh.saveState()).hex()
+                    except RuntimeError:     # tabella di un dialogo già chiuso
+                        pass
             core.scrivi_atomico(GUI_CONF, json.dumps({"geometria": bytes(self.saveGeometry()).hex(),
-                                                      "pagina": self.nav.currentRow()}))
+                                                      "pagina": self.nav.currentRow(), "colonne": colonne}))
         except OSError:
             pass
         e.accept()

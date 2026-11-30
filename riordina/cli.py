@@ -123,6 +123,8 @@ def cmd_usa(a):
 
 def cmd_scansiona(a):
     s = sessione_corrente(a)
+    if getattr(a, "cartella", None):
+        return scansiona_cartelle(s, a.cartella)
     if getattr(a, "recupera", False) or (s.scansione_recuperabile() and not a.rifai and not s.inv.exists()):
         try:
             s.registra_inventario(s.scansione_parziale, _avvisi_scansione(s))
@@ -170,6 +172,66 @@ def cmd_scansiona(a):
         s.d["quota_prima"] = q
         s.salva()
     ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+
+
+def scansiona_cartelle(s, cartelle):
+    """Riscansiona solo alcune cartelle e le sostituisce nell'inventario."""
+    if not s.inv.exists():
+        errore("serve prima una scansione completa")
+        sys.exit(1)
+    titolo("scansione di cartelle")
+    for cart in cartelle:
+        cart = core.norm(cart)
+        tmp = s.dir / "cartella.json.parziale"
+        print(c(CYA, "◢◤ ") + cart)
+        with open(tmp, "w", encoding="utf-8") as out:
+            r = subprocess.run(core.comando_scansione(core.rpath(s.remote, cart)), stdout=out,
+                               stderr=subprocess.PIPE, text=True)
+        for riga_err in r.stderr.splitlines():
+            if "ERROR" in riga_err:
+                avviso(riga_err)
+        try:
+            prima, dopo = s.unisci_scansione_cartella(cart, tmp, non_trovata=r.returncode == core.CARTELLA_NON_TROVATA)
+        except Errore as e:
+            errore(str(e))
+            sys.exit(1)
+        ok(f"{cart}: {prima} → {dopo} file" + ("  (cartella non più presente)" if r.returncode == core.CARTELLA_NON_TROVATA else ""))
+    tmp.unlink(missing_ok=True)
+    an = s.analisi(ricalcola=True)
+    print(f"inventario: {s.d['inventario']['file']} file · doppioni {len(an.gruppi)} gruppi, "
+          f"{human(an.recuperabile)} recuperabili")
+
+
+def cmd_elimina(a):
+    s = sessione_corrente(a)
+    percorsi = [core.norm(p) for p in a.percorsi]
+    if a.da_file:
+        percorsi += [core.norm(x) for x in Path(a.da_file).read_text(encoding="utf-8").splitlines() if x.strip()]
+    esistenti = {f.p for f in s.files()}
+    mancanti = [p for p in percorsi if p not in esistenti]
+    for p in mancanti:
+        avviso(f"non è nell'inventario: {p}")
+    percorsi = [p for p in percorsi if p in esistenti]
+    if not percorsi:
+        errore("nessun file da eliminare")
+        sys.exit(1)
+    unici, gruppi = core.senza_altre_copie(s, percorsi)
+    titolo("eliminazione immediata")
+    for p in percorsi[:20]:
+        print("  " + p)
+    if len(percorsi) > 20:
+        print(f"  … e altri {len(percorsi) - 20}")
+    if unici or gruppi:
+        avviso(f"{unici + gruppi} file non avranno più NESSUNA copia (restano solo nel cestino di OneDrive)")
+    if input(f"Eliminare ora {len(percorsi)} file da {s.remote}? Scrivi SI: ").strip() != "SI":
+        errore("annullato")
+        return
+    try:
+        core.elimina_subito(s, percorsi)
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
+    ok(f"{len(percorsi)} file eliminati (nel cestino di OneDrive) e tolti dall'inventario")
 
 
 def _avvisi_scansione(s):
@@ -438,6 +500,8 @@ def main(argv=None):
     p.set_defaults(f=cmd_usa)
     p = sub.add_parser("scansiona", help="inventario con rclone (sola lettura)")
     p.add_argument("--rifai", action="store_true")
+    p.add_argument("--cartella", action="append", metavar="PERCORSO",
+                   help="riscansiona solo questa cartella (ripetibile) e aggiorna l'inventario")
     p.add_argument("--recupera", action="store_true",
                    help="usa una scansione finita con avvisi (es. Vault personale) senza rifarla")
     p.set_defaults(f=cmd_scansiona)
@@ -455,6 +519,10 @@ def main(argv=None):
     p = sub.add_parser("importa", help="importa la risposta dell'IA (file o - per incollare)")
     p.add_argument("file")
     p.set_defaults(f=cmd_importa)
+    p = sub.add_parser("elimina", help="elimina subito dal cloud alcuni file dell'inventario (vanno nel cestino)")
+    p.add_argument("percorsi", nargs="*")
+    p.add_argument("--da-file", help="file con un percorso per riga")
+    p.set_defaults(f=cmd_elimina)
     sub.add_parser("piano", help="calcola il piano (nessuna modifica)").set_defaults(f=cmd_piano)
     p = sub.add_parser("esegui", help="applica il piano (prova finché non metti --davvero)")
     p.add_argument("--davvero", action="store_true")

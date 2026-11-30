@@ -197,6 +197,14 @@ def comando_scansione(remote):
     return ["rclone", "lsjson", "-R", "--hash", "--files-only", "--fast-list", "--no-mimetype", remote]
 
 
+CARTELLA_NON_TROVATA = 3   # codice di uscita di rclone per "directory not found"
+
+
+def comando_elimina(sess, elenco):
+    """rclone delete dei file elencati (uno per riga, relativi al remote). Su OneDrive vanno nel cestino."""
+    return ["rclone", "-v", "delete", sess.remote, "--files-from-raw", str(elenco)]
+
+
 # ================================================================ sessione
 
 def _sessione_vuota(nome_s, remote):
@@ -353,6 +361,63 @@ class Sessione:
         if self.d.get("esecuzione") and self.d["esecuzione"].get("finita"):
             self.d["esecuzione"] = None     # nuova scansione dopo un'esecuzione completata
         self.salva()
+
+    # -- aggiornamenti dell'inventario senza rifare tutta la scansione
+    def _riscrivi_inventario(self, voci):
+        scrivi_atomico(self.inv, "[\n" + ",\n".join(json.dumps(v, ensure_ascii=False) for v in voci) + "\n]\n")
+        self._files = None
+        self._analisi = None
+        files = self.files()
+        inv = self.d["inventario"] or {"data": adesso()}
+        inv.update(file=len(files), byte=sum(f.s for f in files))
+        self.d["inventario"] = inv
+
+    def _voci_inventario(self):
+        if self.d.get("esecuzione") and not self.d["esecuzione"].get("finita"):
+            raise Errore("c'è un'esecuzione interrotta: riprendila o abbandonala prima di cambiare l'inventario")
+        with open(self.inv, encoding="utf-8") as f:
+            return json.load(f)
+
+    def unisci_scansione_cartella(self, cartella, tmp_path=None, non_trovata=False):
+        """Sostituisce nell'inventario il contenuto di 'cartella' con una nuova scansione solo di lei.
+        non_trovata=True: la cartella non esiste più, i suoi file vengono tolti. Ritorna (prima, dopo)."""
+        cartella = norm(cartella)
+        if not cartella:
+            raise Errore("per tutta la radice usa la scansione completa")
+        nuovi = []
+        if not non_trovata:
+            try:
+                with open(tmp_path, encoding="utf-8") as f:
+                    nuovi = json.load(f)
+            except json.JSONDecodeError:
+                if not ripara_elenco(tmp_path):
+                    raise Errore(f"la scansione di «{cartella}» non è completa: riprova")
+                with open(tmp_path, encoding="utf-8") as f:
+                    nuovi = json.load(f)
+        voci = self._voci_inventario()
+        resto = [v for v in voci if not dentro(norm(v["Path"]), cartella)]
+        prima = len(voci) - len(resto)
+        for v in nuovi:
+            v["Path"] = cartella + "/" + norm(v["Path"])
+        self._riscrivi_inventario(resto + nuovi)
+        self.d["inventario"].setdefault("aggiornamenti", []).append(
+            {"cartella": cartella, "data": adesso(), "prima": prima, "dopo": len(nuovi)})
+        self.d["inventario"]["aggiornamenti"] = self.d["inventario"]["aggiornamenti"][-50:]
+        self.salva()
+        return prima, len(nuovi)
+
+    def togli_dall_inventario(self, percorsi):
+        """Dopo un'eliminazione riuscita: toglie i file dall'inventario (e dalle scelte che li citano)."""
+        via = {norm(p) for p in percorsi}
+        voci = self._voci_inventario()
+        self._riscrivi_inventario([v for v in voci if norm(v["Path"]) not in via])
+        self.d["omonimi_elimina"] = [p for p in self.d["omonimi_elimina"] if p not in via]
+        self.d["spazzatura"]["esclusi"] = [p for p in self.d["spazzatura"]["esclusi"] if p not in via]
+        self.salva()
+
+    def registra_eliminazione(self, percorsi, esito):
+        with open(self.dir / "eliminazioni.log", "a", encoding="utf-8") as f:
+            f.write(f"# {adesso()} {esito}: {len(percorsi)} file\n" + "".join(p + "\n" for p in percorsi))
 
     def eta_inventario_giorni(self):
         inv = self.d.get("inventario")
@@ -754,7 +819,10 @@ def rango_copia(f, sess, finale=None):
 
 
 def tenuti_gruppo(g, sess):
+    """Copie da tenere e se la scelta è manuale. Lista vuota = l'utente ha scelto di eliminarle TUTTE."""
     scelta = sess.d["doppioni"].get(g.chiave)
+    if scelta and scelta.get("nessuna"):
+        return [], True
     if scelta:
         tieni = [p for p in scelta.get("tieni", []) if any(f.p == p for f in g.files)]
         if tieni:
@@ -776,7 +844,8 @@ def calcola_piano(sess):
         pl.tieni_auto[g.chiave] = tieni
         for f in g.files:
             if f.p not in tieni:
-                via[f.p] = ("doppione", tieni[0], f.s)
+                via[f.p] = ("doppione", tieni[0], f.s) if tieni else \
+                    ("doppione: eliminate TUTTE le copie (scelta tua)", None, f.s)
     if sess.d["spazzatura"]["attiva"]:
         esclusi = set(sess.d["spazzatura"]["esclusi"])
         for f in a.spazzatura:
@@ -1000,3 +1069,39 @@ def scrivi_report(sess, pl):
         f"{'    ' * (len(parts(p)) - 1)}{nome(p)}/  ({n} file, {human(b)})\n"
         for p, (n, b) in sorted(alb.items(), key=lambda x: x[0].lower())))
     return d
+
+
+# ================================================================ eliminazione immediata
+
+def senza_altre_copie(sess, percorsi):
+    """Quanti dei file scelti NON hanno un'altra copia che resta: (file unici, gruppi eliminati del tutto)."""
+    a = sess.analisi()
+    scelti = set(percorsi)
+    per_chiave = {g.chiave: g for g in a.gruppi}
+    unici, gruppi = 0, set()
+    for p in scelti:
+        k = a.gruppo_di.get(p)
+        if k is None:
+            unici += 1
+        elif all(f.p in scelti for f in per_chiave[k].files):
+            gruppi.add(k)
+    return unici, len(gruppi)
+
+
+def elimina_subito(sess, percorsi):
+    """Elimina ora dal cloud (rclone delete: su OneDrive finiscono nel cestino) e aggiorna l'inventario.
+    Ritorna l'output di rclone; solleva Errore se rclone fallisce (l'inventario resta com'era)."""
+    percorsi = sorted({norm(p) for p in percorsi if p})
+    if not percorsi:
+        raise Errore("nessun file scelto")
+    elenco = sess.dir / "elimina_ora.txt"
+    scrivi_atomico(elenco, "".join(p + "\n" for p in percorsi))
+    r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, text=True, timeout=3600)
+    uscita = (r.stdout + r.stderr).strip()
+    if r.returncode != 0:
+        sess.registra_eliminazione(percorsi, f"FALLITA (codice {r.returncode})")
+        raise Errore(f"rclone non è riuscito a eliminare (codice {r.returncode}):\n{uscita[-1500:]}\n\n"
+                     "Se alcuni file sono stati eliminati lo stesso, riscansiona la cartella.")
+    sess.registra_eliminazione(percorsi, "eliminati")
+    sess.togli_dall_inventario(percorsi)
+    return uscita

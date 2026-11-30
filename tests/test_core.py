@@ -149,6 +149,46 @@ class TestMotore(unittest.TestCase):
             s.registra_inventario(s.scansione_parziale)
         self.assertEqual(s.d["inventario"]["file"], 3)   # l'inventario buono resta
 
+    def test_nessuna_copia(self):
+        g = next(g for g in self.s.analisi().gruppi if g.s == 100)
+        self.s.d["doppioni"][g.chiave] = {"tieni": [], "nessuna": True}
+        pl = self.s.piano()
+        eliminati = {x[0]: x[1] for x in pl.elimina}
+        for f in g.files:
+            self.assertIn("TUTTE", eliminati[f.p])
+
+    def test_riscansione_cartella(self):
+        nuova = self.s.dir / "c.json"
+        nuova.write_text(json.dumps([voce("Documenti/nuovo.doc", 7, "hn")]))   # tesi.doc cancellata a mano
+        prima, dopo = self.s.unisci_scansione_cartella("PC Dell", nuova)
+        self.assertEqual((prima, dopo), (1, 1))
+        percorsi = {f.p for f in self.s.files()}
+        self.assertIn("PC Dell/Documenti/nuovo.doc", percorsi)
+        self.assertNotIn("PC Dell/tesi.doc", percorsi)
+        self.assertEqual(len(self.s.analisi(ricalcola=True).gruppi), 1)   # tesi.doc non è più doppia
+        # cartella sparita del tutto
+        self.s.unisci_scansione_cartella("Roba", non_trovata=True)
+        self.assertFalse(any(p.startswith("Roba/") for p in (f.p for f in self.s.files())))
+        self.assertEqual(len(self.s.d["inventario"]["aggiornamenti"]), 2)
+
+    def test_togli_dall_inventario(self):
+        self.s.d["omonimi_elimina"] = ["A/foto.jpg"]
+        self.s.togli_dall_inventario(["A/foto.jpg", "Roba/Thumbs.db"])
+        percorsi = {f.p for f in self.s.files()}
+        self.assertNotIn("A/foto.jpg", percorsi)
+        self.assertEqual(self.s.d["inventario"]["file"], len(INVENTARIO) - 2)
+        self.assertEqual(self.s.d["omonimi_elimina"], [])
+
+    def test_senza_altre_copie(self):
+        self.assertEqual(core.senza_altre_copie(self.s, ["Roba/tesi.doc"]), (0, 0))
+        self.assertEqual(core.senza_altre_copie(self.s, ["Roba/tesi.doc", "PC Dell/tesi.doc"]), (0, 1))
+        self.assertEqual(core.senza_altre_copie(self.s, ["A/foto.jpg"]), (1, 0))
+
+    def test_inventario_bloccato_durante_esecuzione(self):
+        core.inizia_esecuzione(self.s, {"doppioni": True})
+        with self.assertRaises(core.Errore):
+            self.s.togli_dall_inventario(["A/foto.jpg"])
+
 
 if __name__ == "__main__":
     unittest.main()
