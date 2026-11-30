@@ -83,7 +83,12 @@ def pannello(layout=None, obj="pannello"):
 
 
 def data_breve(iso):
-    return (iso or "")[:16].replace("T", " ")
+    """Data ISO (salvata in UTC) mostrata nell'ora locale."""
+    try:
+        from datetime import datetime
+        return datetime.fromisoformat(iso).astimezone().strftime("%Y-%m-%d %H:%M")
+    except (TypeError, ValueError):
+        return (iso or "")[:16].replace("T", " ")
 
 
 def angolo_tagliato(r, t=12):
@@ -612,7 +617,13 @@ class PaginaScansione(Pagina):
         self.b_avvia = bottone("▶ Avvia scansione", "primario", self.avvia)
         self.b_ferma = bottone("■ Ferma", "pericolo", self.ferma)
         self.b_ferma.setEnabled(False)
-        self.v.addLayout(riga(self.b_avvia, self.b_ferma))
+        self.b_recupera = bottone("⇪ Usa la scansione completata", "magenta", self.recupera,
+                                  "rclone ha finito ma ha segnalato cartelle illeggibili: usa comunque i risultati")
+        self.b_recupera.hide()
+        self.v.addLayout(riga(self.b_avvia, self.b_ferma, self.b_recupera))
+        self.avvisi = etichetta("", "avviso", True)
+        self.avvisi.hide()
+        self.v.addWidget(self.avvisi)
         self.barra = QProgressBar()
         self.barra.setRange(0, 0)
         self.barra.hide()
@@ -635,6 +646,16 @@ class PaginaScansione(Pagina):
             self.b_avvia.setEnabled(False)
             return
         self.b_avvia.setEnabled(self.proc is None)
+        self.b_recupera.setVisible(self.proc is None and s.scansione_recuperabile())
+        av = (s.d.get("inventario") or {}).get("avvisi") or []
+        self.avvisi.setVisible(bool(av))
+        if av:
+            esempi = "; ".join(sorted({a.split("ERROR :", 1)[-1].split(":", 1)[0].strip() for a in av})[:4])
+            n = f"1 cartella non leggibile è stata saltata" if len(av) == 1 else \
+                f"{len(av)} cartelle non leggibili sono state saltate"
+            self.avvisi.setText(f"▲ {n} ({esempi}). "
+                                "Il loro contenuto non viene analizzato né toccato. Il «Vault personale» di "
+                                "OneDrive è sempre chiuso per rclone: è normale.")
         self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")
@@ -699,19 +720,31 @@ class PaginaScansione(Pagina):
         self.b_ferma.setEnabled(False)
         self.proc = None
         self.win.occupato(False)
-        if codice != 0 or stato_uscita != QProcess.ExitStatus.NormalExit:
-            self.stato.setText("✖ scansione interrotta o fallita")
+        if stato_uscita != QProcess.ExitStatus.NormalExit:
+            self.stato.setText("✖ scansione interrotta")
             self.aggiorna()
             return
+        avvisi = [r for r in self.errori.toPlainText().splitlines() if "ERROR" in r]
+        self._registra(avvisi, codice)
+
+    def recupera(self):
+        self._registra([r for r in self.errori.toPlainText().splitlines() if "ERROR" in r], 0)
+
+    def _registra(self, avvisi, codice):
+        try:
+            self.sess.registra_inventario(self.sess.scansione_parziale, avvisi)
+        except Errore as e:
+            self.stato.setText(f"✖ scansione fallita (codice {codice})")
+            self.aggiorna()
+            return messaggio(self, str(e), True)
         if not self.errori.toPlainText().strip():
             self.errori.hide()
-        self.stato.setText("✔ scansione completata · analisi in corso…")
-        try:
-            self.sess.registra_inventario(self.tmp)
-        except (Errore, json.JSONDecodeError) as e:
-            return messaggio(self, f"Inventario non leggibile: {e}", True)
+        self.stato.setText("✔ scansione completata" + (f" ({len(avvisi)} cartell{'a' if len(avvisi) == 1 else 'e'}"
+                                                       " non leggibil" + ("e" if len(avvisi) == 1 else "i") +
+                                                       ")" if avvisi else ""))
         self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota)
-        self.win.nuova_analisi()
+        self.win.nuova_analisi(vai=None)
+        self.aggiorna()
 
     def _quota(self, q):
         if q:

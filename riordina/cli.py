@@ -123,6 +123,14 @@ def cmd_usa(a):
 
 def cmd_scansiona(a):
     s = sessione_corrente(a)
+    if getattr(a, "recupera", False) or (s.scansione_recuperabile() and not a.rifai and not s.inv.exists()):
+        try:
+            s.registra_inventario(s.scansione_parziale, _avvisi_scansione(s))
+        except Errore as e:
+            errore(str(e))
+            sys.exit(1)
+        ok(f"usata la scansione già completata: {s.d['inventario']['file']} file")
+        return
     if s.inv.exists() and not a.rifai:
         avviso("inventario già presente: uso quello (--rifai per rifarlo)")
         return
@@ -133,8 +141,9 @@ def cmd_scansiona(a):
     print(c(GREY, "sola lettura: rclone elenca i file con il loro hash, senza scaricarli"))
     tmp = s.dir / "inventario.json.parziale"
     t0 = time.time()
-    with open(tmp, "w", encoding="utf-8") as out:
-        p = subprocess.Popen(core.comando_scansione(s.remote), stdout=out)
+    log_err = s.dir / "scansione-errori.log"
+    with open(tmp, "w", encoding="utf-8") as out, open(log_err, "w", encoding="utf-8") as err:
+        p = subprocess.Popen(core.comando_scansione(s.remote), stdout=out, stderr=err)
         try:
             while p.poll() is None:
                 time.sleep(2)
@@ -146,15 +155,28 @@ def cmd_scansiona(a):
             errore("scansione interrotta")
             sys.exit(1)
     print()
-    if p.returncode != 0:
-        errore(f"rclone è uscito con codice {p.returncode}")
+    avvisi = _avvisi_scansione(s)
+    for r in avvisi[:10]:
+        avviso(r)
+    try:
+        s.registra_inventario(tmp, avvisi)
+    except Errore as e:
+        errore(f"rclone è uscito con codice {p.returncode}: {e}")
         sys.exit(1)
-    s.registra_inventario(tmp)
+    if avvisi:
+        avviso(f"{len(avvisi)} cartelle non leggibili saltate (il Vault personale di OneDrive è normale)")
     q = core.spazio_remote(s.remote)
     if q:
         s.d["quota_prima"] = q
         s.salva()
     ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+
+
+def _avvisi_scansione(s):
+    try:
+        return [r for r in (s.dir / "scansione-errori.log").read_text(errors="replace").splitlines() if "ERROR" in r]
+    except OSError:
+        return []
 
 
 def cmd_analizza(a):
@@ -416,6 +438,8 @@ def main(argv=None):
     p.set_defaults(f=cmd_usa)
     p = sub.add_parser("scansiona", help="inventario con rclone (sola lettura)")
     p.add_argument("--rifai", action="store_true")
+    p.add_argument("--recupera", action="store_true",
+                   help="usa una scansione finita con avvisi (es. Vault personale) senza rifarla")
     p.set_defaults(f=cmd_scansiona)
     p = sub.add_parser("analizza", help="doppioni e riepilogo per l'IA (locale)")
     p.add_argument("--profondita", type=int)

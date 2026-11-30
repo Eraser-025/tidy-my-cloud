@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-11-30
+- La scansione non viene più scartata quando rclone segnala cartelle illeggibili (es. il «Vault
+  personale» di OneDrive, sempre chiuso per rclone): se l'elenco è completo si usa, con un avviso.
+- Pulsante «Usa la scansione completata» (e `scansiona --recupera` da terminale) per recuperare una
+  scansione già finita senza rifarla.
+- Orari mostrati nell'ora locale.
+
 ## 0.2.0 — 2026-11-30
 - Prima versione pubblicata su GitHub (repository privato `Eraser-025/riordina-onedrive`).
 - Finestra grafica PyQt6 in stile cyberpunk con 7 schermate: scansione, analisi, IA, doppioni,
