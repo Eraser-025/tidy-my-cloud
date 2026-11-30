@@ -464,7 +464,6 @@ class TestPercorsoSulPC(unittest.TestCase):
         self.assertIsNone(core.percorso_sul_pc(s, "sparita")[0])
 
 
-@unittest.skipIf(core.sistema.WINDOWS, "rclone finto scritto come script sh")
 class TestTrovaRclone(unittest.TestCase):
     """Windows: rclone installato da winget nella cartella del pacchetto (senza il collegamento in
     WinGet\\Links, che senza Modalità sviluppatore manca) va trovato lo stesso, senza riavviare."""
@@ -484,6 +483,7 @@ class TestTrovaRclone(unittest.TestCase):
                 self.assertTrue(os.environ["PATH"].startswith(str(exe.parent)))
 
 
+@unittest.skipIf(core.sistema.WINDOWS, "rclone finto scritto come script sh")
 class TestCollegaOneDrive(unittest.TestCase):
     """rclone finto: risponde alle domande di «config create/update --non-interactive» come quello vero."""
 
