@@ -314,12 +314,37 @@ class Sessione:
         return self.d["remote"]
 
     # -- inventario
-    def registra_inventario(self, tmp_path):
+    @property
+    def scansione_parziale(self):
+        return self.dir / "inventario.json.parziale"
+
+    def scansione_recuperabile(self):
+        """C'è una scansione terminata ma non registrata (es. rclone ha segnalato cartelle illeggibili)?
+        Controllo veloce: il file JSON è chiuso ed è più recente dell'inventario registrato."""
+        p = self.scansione_parziale
+        if not p.exists() or (self.inv.exists() and self.inv.stat().st_mtime >= p.stat().st_mtime):
+            return False
+        try:
+            with open(p, "rb") as f:
+                f.seek(max(0, p.stat().st_size - 64))
+                return f.read().rstrip().endswith(b"]")
+        except OSError:
+            return False
+
+    def registra_inventario(self, tmp_path, avvisi=()):
+        """Registra una scansione. Accetta anche quelle con avvisi di rclone (cartelle illeggibili,
+        come il Vault personale di OneDrive) purché il JSON sia completo."""
+        try:
+            with open(tmp_path, encoding="utf-8") as f:
+                json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            raise Errore(f"la scansione non è completa ({e}): rifalla")
         Path(tmp_path).replace(self.inv)
         self._files = None
         self._analisi = None
         files = self.files()
-        self.d["inventario"] = {"data": adesso(), "file": len(files), "byte": sum(f.s for f in files)}
+        self.d["inventario"] = {"data": adesso(), "file": len(files), "byte": sum(f.s for f in files),
+                                "avvisi": [a.strip()[:300] for a in avvisi][:30]}
         if self.d.get("esecuzione") and self.d["esecuzione"].get("finita"):
             self.d["esecuzione"] = None     # nuova scansione dopo un'esecuzione completata
         self.salva()

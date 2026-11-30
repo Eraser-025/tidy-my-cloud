@@ -131,6 +131,19 @@ class TestMotore(unittest.TestCase):
         righe = (self.s.dir / "da_eliminare.txt").read_text().splitlines()
         self.assertIn("Roba/Thumbs.db", righe)
 
+    def test_scansione_con_avvisi_e_incompleta(self):
+        s = core.Sessione.nuova("tscan", "Finto:")
+        s.scansione_parziale.write_text(json.dumps(INVENTARIO))
+        self.assertTrue(s.scansione_recuperabile())
+        s.registra_inventario(s.scansione_parziale, ["ERROR : Vault personale: error listing"])
+        self.assertEqual(s.d["inventario"]["file"], len(INVENTARIO))
+        self.assertEqual(len(s.d["inventario"]["avvisi"]), 1)
+        self.assertFalse(s.scansione_recuperabile())
+        s.scansione_parziale.write_text('[{"Path": "a"')       # interrotta a metà
+        with self.assertRaises(core.Errore):
+            s.registra_inventario(s.scansione_parziale)
+        self.assertEqual(s.d["inventario"]["file"], len(INVENTARIO))   # l'inventario buono resta
+
 
 if __name__ == "__main__":
     unittest.main()
