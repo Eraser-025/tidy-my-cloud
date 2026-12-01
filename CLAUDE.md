@@ -1,7 +1,7 @@
 # CLAUDE.md — Tidy My Cloud (ex Riordina OneDrive)
 
 Programma Python (libreria standard + PyQt6 per la finestra) per eliminare doppioni e riorganizzare
-le cartelle di OneDrive, di un altro remote rclone o di una cartella del PC. Repository **privato** `Eraser-025/tidy-my-cloud`.
+le cartelle di OneDrive, di un altro remote rclone o di una cartella del PC. Repository **pubblico** (dal 01/12/2026) `Eraser-025/tidy-my-cloud`.
 Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere README.md.
 
 ## Regole
@@ -21,8 +21,8 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 - Build: `packaging/windows/build.ps1` (PyInstaller: TidyMyCloud.exe finestra + tidy-my-cloud.exe terminale; Inno Setup `installatore.iss`, per utente). Workflow `.github/workflows/windows.yml`: test su Linux e Windows a ogni push, installatore allegato alla Release quando la si pubblica. Prova completa: `tests/fumo_windows.py`.
 - VM di prova: podman `tmc-windows` (dockur/windows, Windows 11 IT) in `/mnt/DATI/VM/tmc-windows`; cartella condivisa `shared` = `Z:`; l'agente esegue gli script messi in `shared/cmd` e scrive in `shared/out`. Web: http://127.0.0.1:8006.
 
-## Stato (30/11/2026)
-- 0.8.3 pubblicata (Linux + installatore Windows). Sul PC di Marco installata la **0.6.0**: aggiornare da ⚙ Opzioni → Verifica aggiornamenti (prima prova dal vero dell'aggiornamento dalla finestra).
+## Stato (01/12/2026)
+- 0.8.6 pubblicata (Linux + installatore Windows). Windows: rclone da winget trovato anche senza WinGet\\Links (0.8.5), «Failed to lsjson with N errors» spiegato nel riquadro errori (0.8.6). Scansione OneDrive su Windows fatta da Marco: 2 cartelle illeggibili (Vault personale). Sul PC di Marco installata la **0.6.0**: aggiornare da ⚙ Opzioni → Verifica aggiornamenti (prima prova dal vero dell'aggiornamento dalla finestra).
 - Sessione reale `pulizia-2026-11-30`: 5 regole IA verso `da_decidere/…` → premere *Riapplica* in IA (39 regole + 8 da decidere, 0 conflitti, 30,5 GB).
 - Non provati dal vero: login OneDrive completato su Windows, scansione/esecuzione su OneDrive (prima `Marco-Live:Cloud-sync-Test`), Gemini, Claude Code, apertura reale di Dolphin/Esplora file.
 - Hash delle cartelle locali calcolati dal programma, mai da un'IA. La chiave della risposta IA è l'hash della richiesta: non cambiare il testo di `PROMPT` per OneDrive (`descrizione_archivio`).
