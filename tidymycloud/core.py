@@ -2205,7 +2205,7 @@ def icone_disponibili():
 
 
 def impostazioni():
-    d = {"icona": ICONA_PREDEFINITA, "chiudi_in_tray": True}
+    d = {"icona": ICONA_PREDEFINITA, "chiudi_in_tray": True, "cerca_aggiornamenti": True}
     try:
         d.update(json.loads(IMPOSTAZIONI.read_text()))
     except (OSError, json.JSONDecodeError):

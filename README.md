@@ -20,7 +20,7 @@ git clone https://github.com/Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
 `tidy-my-cloud-update` in `~/.local/bin` e aggiunge la voce «Tidy My Cloud» nel menu.
 Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serve `gio` (glib2, quasi sempre già presente).
 
-- **Aggiornare:** ⚙ Opzioni → *Verifica aggiornamenti* (poi *Installa e riavvia*), oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque.
+- **Aggiornare:** ⚙ Opzioni → *Verifica aggiornamenti* (poi *Installa e riavvia*), oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque. A ogni avvio il programma controlla da solo e, se c'è una versione nuova, chiede se aggiornare o annullare (si spegne in ⚙ Opzioni).
 - **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
 - **Cartelle del PC**: scansione, spostamenti e cestino li fa Tidy My Cloud stesso (rinomine sullo stesso disco, mai copie né sovrascritture; cestino del sistema). Annullare: pulsante *Annulla spostamenti* in ESEGUI o `tidy-my-cloud annulla`.
 - **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
