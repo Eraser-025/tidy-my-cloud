@@ -10,6 +10,7 @@ Principi:
   dopo un'interruzione si riprende da dove ci si era fermati.
 """
 
+import fnmatch
 import hashlib
 import json
 import os
@@ -421,6 +422,10 @@ def scansiona_locale(radice, uscita, fermati=None):
                         "ModTime": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(), "IsDir": False}
                 if sistema.attributi_online(st):
                     voce["Online"] = True
+                if st.st_nlink > 1 and st.st_ino:
+                    # collegamento fisico (hardlink): stessi dati sul disco di un altro nome. Su Windows
+                    # os.scandir non dà inode e numero di collegamenti (0): lì non si riconoscono
+                    voce["Inode"] = f"{st.st_dev}:{st.st_ino}"
                 out.write(("," if n else "") + json.dumps(voce, ensure_ascii=False) + "\n")
                 n += 1
                 if n % 2000 == 0:
@@ -455,7 +460,10 @@ def _sessione_vuota(nome_s, remote):
     return {
         "formato": 1, "nome": nome_s, "remote": remote, "creata": adesso(), "aggiornata": adesso(),
         "inventario": None,                     # {"data", "file", "byte"}
-        "opzioni": {"profondita": 3, "max_figli": 30, "min_dim": 1, "max_caratteri": 150_000},
+        "opzioni": {"profondita": 3, "max_figli": 30, "min_dim": 1, "max_caratteri": 150_000,
+                    # copia da tenere in automatico (criterio_copia); nelle sessioni vecchie mancano:
+                    # valgono "predefinita" e nome_pulito spento, così il loro piano non cambia da solo
+                    "regola_copia": "predefinita", "nome_pulito": True},
         "istruzioni": ISTRUZIONI_DEFAULT,
         "ia": {"risposte": {}, "provider": "manuale", "modello_gemini": MODELLO_GEMINI},
         "regole": [],                           # [{"da","a","motivo","origine"}]
@@ -480,6 +488,8 @@ class Sessione:
         vuota = _sessione_vuota(self.d.get("nome", self.dir.name), self.d.get("remote", ""))
         for k, v in vuota.items():          # sessioni di versioni precedenti
             self.d.setdefault(k, v)
+        # Sessioni create prima della 0.9.0: «nome pulito» resta spento, il loro piano non cambia da solo
+        self.d["opzioni"].setdefault("nome_pulito", False)
         for k, v in vuota["opzioni"].items():
             self.d["opzioni"].setdefault(k, v)
         self._files = None
@@ -705,6 +715,16 @@ class Sessione:
         radice = Path(os.path.expanduser(self.remote))
         voci = self._voci_inventario()
         file_v = [v for v in voci if not v.get("IsDir")]
+        # Memoria delle impronte: un file con stesso percorso, dimensione e data di una scansione
+        # precedente (anche di un'altra sessione) riprende l'MD5 senza essere riletto
+        memoria = leggi_impronte()
+        self.impronte_riprese = 0
+        for v in file_v:
+            if not (v.get("Hashes") or {}).get("md5"):
+                m = memoria.get(str(radice / v["Path"]))
+                if m and m[0] == int(v.get("Size") or 0) and m[1] == v.get("ModTime"):
+                    v.setdefault("Hashes", {})["md5"] = m[2]
+                    self.impronte_riprese += 1
         per_dim = defaultdict(list)
         for v in file_v:
             s = int(v.get("Size") or 0)
@@ -768,8 +788,10 @@ class Sessione:
             fatti += len(lst)
             if avanzamento:
                 avanzamento(fatti, totale, letti)
-        if calcolati:
+        if calcolati or self.impronte_riprese:
             self._riscrivi_inventario(voci)
+        if calcolati or self.impronte_riprese or memoria:
+            salva_impronte(memoria, radice, file_v)
         self.d["inventario"]["hash_completi"] = not interrotto
         self.d["inventario"]["solo_online"] = sum(1 for v in file_v if v.get("Online"))
         self.salva()
@@ -803,7 +825,7 @@ class Sessione:
 
     def analisi(self, ricalcola=False):
         if self._analisi is None or ricalcola:
-            self._analisi = analizza(self.files(), self.d["opzioni"])
+            self._analisi = analizza(self.files(), self.d["opzioni"], filtri_analisi())
         return self._analisi
 
     def invalida(self):
@@ -876,6 +898,7 @@ class File:
     s: int
     t: str
     h: str | None
+    i: str | None = None        # cartelle del PC: "dispositivo:inode" se il file ha collegamenti fisici
 
 
 def leggi_inventario(path):
@@ -890,7 +913,7 @@ def leggi_inventario(path):
         if hk is None and h:
             hk = sorted(h)[0]
         files.append(File(norm(e["Path"]), int(e.get("Size", 0) or 0), e.get("ModTime", ""),
-                          f"{hk}:{h[hk]}" if hk else None))
+                          f"{hk}:{h[hk]}" if hk else None, e.get("Inode")))
     return files
 
 
@@ -942,9 +965,15 @@ class Analisi:
     profondita: int = 3
     testo: str = ""
     recuperabile: int = 0
+    esclusi: int = 0            # file lasciati fuori dalle esclusioni (Opzioni → Esclusioni)
+    ignorati: int = 0           # gruppi segnati «non sono doppioni»
+    collegati: int = 0          # nomi in più di file con collegamenti fisici (non sono doppioni)
 
 
-def analizza(files, opz):
+def analizza(files, opz, filtri=None):
+    """filtri (filtri_analisi): {"escluso": File -> bool, "ignorati": chiavi dei gruppi «non sono doppioni»}.
+    Si applicano DOPO il riepilogo per l'IA: il testo della richiesta non cambia (la risposta salvata è
+    legata al suo hash), cambiano solo gruppi, omonimi e spazzatura proposti."""
     a = Analisi(totale_file=len(files), totale_byte=sum(f.s for f in files))
     min_dim = opz.get("min_dim", 1)
 
@@ -955,6 +984,19 @@ def analizza(files, opz):
     for (h, s), lst in g.items():
         if len(lst) > 1:
             lst.sort(key=lambda f: f.p.lower())
+            if any(f.i for f in lst):
+                # collegamenti fisici: due nomi degli stessi dati non sono doppioni (eliminarne uno non
+                # libera spazio). Resta un nome per inode, il primo in ordine alfabetico
+                visti, tenuti = set(), []
+                for f in lst:
+                    if f.i and f.i in visti:
+                        a.collegati += 1
+                        continue
+                    visti.add(f.i)
+                    tenuti.append(f)
+                lst = tenuti
+                if len(lst) < 2:
+                    continue
             k = f"{h}:{s}"
             a.gruppi.append(Gruppo(k, s, lst))
             for f in lst:
@@ -994,7 +1036,149 @@ def analizza(files, opz):
         "COPPIE DI CARTELLE CON PIÙ FILE IDENTICI (aiuta a scegliere cosa tenere):",
         "\n".join(f"{x}  <=>  {y}  ({human(b)} in comune)" for x, y, b, _ in a.coppie[:25]) or "(nessuna)",
     ])
+    if filtri:
+        _applica_filtri(a, files, filtri.get("escluso"), set(filtri.get("ignorati") or ()))
     return a
+
+
+def _applica_filtri(a, files, escluso, ignorati):
+    """Toglie dalle proposte i file esclusi e i gruppi «non sono doppioni». Un gruppo che resta con
+    una sola copia non è più un gruppo: il file escluso non viene mai eliminato."""
+    if not escluso and not ignorati:
+        return
+    fuori = {f.p for f in files if escluso(f)} if escluso else set()
+    a.esclusi = len(fuori)
+    gruppi = []
+    for gr in a.gruppi:
+        if gr.chiave in ignorati:
+            a.ignorati += 1
+            continue
+        resto = [f for f in gr.files if f.p not in fuori]
+        if len(resto) >= 2:
+            gruppi.append(gr if len(resto) == len(gr.files) else Gruppo(gr.chiave, gr.s, resto))
+    a.gruppi = gruppi
+    a.gruppo_di = {f.p: gr.chiave for gr in gruppi for f in gr.files}
+    a.recuperabile = sum(gr.s * (len(gr.files) - 1) for gr in gruppi)
+    if fuori:
+        omonimi = []
+        for n, lst in a.omonimi:
+            resto = [f for f in lst if f.p not in fuori]
+            if len(resto) > 1 and len({(f.h, f.s) for f in resto}) > 1 and len({padre(f.p) for f in resto}) > 1:
+                omonimi.append((n, resto))
+        a.omonimi = omonimi
+        a.spazzatura = [f for f in a.spazzatura if f.p not in fuori]
+
+
+# ================================================================ memoria delle impronte (cartelle del PC)
+
+IMPRONTE = DATI / "impronte-locali.json"
+
+
+def leggi_impronte():
+    """{percorso assoluto: [dimensione, data, md5]}"""
+    try:
+        d = json.loads(IMPRONTE.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def salva_impronte(memoria, radice, file_v):
+    """Aggiorna la memoria con gli MD5 di questa cartella; toglie i file di questa cartella che non ci
+    sono più (le altre cartelle restano com'erano)."""
+    prefisso = str(radice).rstrip("/\\") + os.sep
+    attuali = {}
+    for v in file_v:
+        md5 = (v.get("Hashes") or {}).get("md5")
+        if md5:
+            attuali[str(radice / v["Path"])] = [int(v.get("Size") or 0), v.get("ModTime"), md5]
+    nuova = {k: x for k, x in memoria.items() if not k.startswith(prefisso)}
+    nuova.update(attuali)
+    try:
+        scrivi_atomico(IMPRONTE, json.dumps(nuova, ensure_ascii=False, separators=(",", ":")))
+    except OSError:
+        pass        # la memoria è solo un'accelerazione
+
+
+# ================================================================ esclusioni e «non sono doppioni»
+
+ESCLUSIONI_VUOTE = {"schemi": [], "nascosti": False, "max_mb": 0}
+NON_DOPPIONI = CONF / "non-doppioni.json"
+
+
+def esclusioni():
+    """Esclusioni (uguali per tutte le sessioni): schemi di nomi o percorsi, file nascosti, dimensione massima."""
+    e = dict(ESCLUSIONI_VUOTE)
+    e.update(impostazioni().get("esclusioni") or {})
+    return e
+
+
+def salva_esclusioni(e):
+    d = impostazioni()
+    schemi = [x.strip().strip("/") for x in e.get("schemi", []) if x and x.strip().strip("/")]
+    d["esclusioni"] = {"schemi": list(dict.fromkeys(schemi)), "nascosti": bool(e.get("nascosti")),
+                       "max_mb": max(0, int(e.get("max_mb") or 0))}
+    salva_impostazioni(d)
+
+
+def filtro_esclusioni(e=None):
+    """Funzione File -> True se escluso, o None se non c'è nessuna esclusione.
+    Schema senza «/» (es. node_modules, *.tmp, .git): vale per il nome di qualunque cartella o file.
+    Schema con «/» (es. Foto/2014, */Cache): un percorso dalla radice, con tutto ciò che contiene.
+    Maiuscole e minuscole non contano; * e ? come nei nomi di file."""
+    e = e or esclusioni()
+    nomi = [x for x in e["schemi"] if "/" not in x]
+    percorsi = [x for x in e["schemi"] if "/" in x]
+    re_nome = re.compile("|".join(fnmatch.translate(x) for x in nomi), re.I) if nomi else None
+    re_perc = re.compile("|".join(f"(?:{fnmatch.translate(x)[:-2]})(?:/.*)?\\Z" for x in percorsi), re.I | re.S) \
+        if percorsi else None
+    nascosti = e["nascosti"]
+    massimo = int(e["max_mb"] or 0) * 1024 * 1024
+    if not (re_nome or re_perc or nascosti or massimo):
+        return None
+
+    def escluso(f):
+        if massimo and f.s > massimo:
+            return True
+        ps = f.p.split("/")
+        if nascosti and any(x.startswith(".") for x in ps):
+            return True
+        if re_nome and any(re_nome.match(x) for x in ps):
+            return True
+        return bool(re_perc and re_perc.match(f.p))
+    return escluso
+
+
+def non_doppioni():
+    """Gruppi segnati «non sono doppioni»: {chiave: {"nome", "data"}}. Valgono per tutte le sessioni
+    (la chiave è hash e dimensione: stesso contenuto, ovunque si trovi)."""
+    try:
+        d = json.loads(NON_DOPPIONI.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def segna_non_doppioni(gruppi):
+    d = non_doppioni()
+    for g in gruppi:
+        d[g.chiave] = {"nome": nome(g.files[0].p), "data": adesso()}
+    scrivi_atomico(NON_DOPPIONI, json.dumps(d, ensure_ascii=False, indent=1))
+    return len(gruppi)
+
+
+def togli_non_doppioni(chiavi=None):
+    """Toglie alcune chiavi (None = tutte). Ritorna quante ne ha tolte."""
+    d = non_doppioni()
+    via = list(d) if chiavi is None else [k for k in chiavi if k in d]
+    for k in via:
+        d.pop(k)
+    scrivi_atomico(NON_DOPPIONI, json.dumps(d, ensure_ascii=False, indent=1))
+    return len(via)
+
+
+def filtri_analisi():
+    return {"escluso": filtro_esclusioni(), "ignorati": set(non_doppioni())}
 
 
 def _riepilogo(files, a, prof, max_figli):
@@ -1244,16 +1428,71 @@ def destinazione(p, idx):
     return p
 
 
+REGOLE_COPIA = {
+    "predefinita": "cartella meno profonda, poi la più vecchia",
+    "recente": "la più recente",
+    "vecchia": "la più vecchia",
+    "corto": "il percorso più corto",
+}
+
+# Nomi da copia: «foto (1).jpg», «Copia di foto.jpg», «foto - Copia.jpg», «foto_copy2.jpg», «Nuova cartella (2)»
+_NOME_COPIA = re.compile(
+    r"^(?:copia di|copy of|kopie von|copie de)\s"
+    r"|\s*-\s*(?:copia|copy|kopie|copie)(?:\s*\(\d+\))?$"
+    r"|[\s_-](?:copia|copy)\s*\d*$"
+    r"|\s*\(\d+\)$", re.I)
+
+
+def nome_da_copia(p):
+    """Quante parti del percorso (cartelle e nome del file, senza estensione) sembrano una copia."""
+    ps = p.split("/")
+    ps[-1] = ps[-1].rsplit(".", 1)[0] if "." in ps[-1].lstrip(".") else ps[-1]
+    return sum(1 for x in ps if _NOME_COPIA.search(x))
+
+
+def secondi_iso(t, _cache={}):
+    """Data di rclone (anche con nanosecondi o «Z») -> secondi; None se non si legge."""
+    if not t:
+        return None
+    if t not in _cache:
+        m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(\.\d+)?(.*)$", t)
+        try:
+            fr = (m.group(2) or "")[:7]
+            zona = (m.group(3) or "").replace("Z", "+00:00")
+            _cache[t] = datetime.fromisoformat(m.group(1) + fr + zona).timestamp()
+        except (AttributeError, ValueError):
+            _cache[t] = None
+    return _cache[t]
+
+
 def criterio_copia(sess):
-    """Funzione File -> rango (più basso = copia da tenere), con le preferenze lette una volta sola."""
+    """Funzione File -> rango (più basso = copia da tenere), con le preferenze lette una volta sola.
+    Ordine: cartelle preferite, fuori dalle cartelle «da decidere», nome senza «(1)»/«Copia di»
+    (se attivo), poi la regola scelta (REGOLE_COPIA), infine il percorso."""
     pref = list(sess.d["preferisci_tenere"])
     incerte = [x["cartella"] for x in sess.d["da_decidere"] if x.get("cartella")]
+    opz = sess.d.get("opzioni") or {}
+    regola = opz.get("regola_copia", "predefinita")
+    pulito = bool(opz.get("nome_pulito", False))
+    INF = float("inf")
+
+    def criterio(f):
+        p = f.p
+        if regola == "recente":
+            ts = secondi_iso(f.t)
+            return (-ts if ts is not None else INF, p.count("/"))
+        if regola == "vecchia":
+            ts = secondi_iso(f.t)
+            return (ts if ts is not None else INF, p.count("/"))
+        if regola == "corto":
+            return (len(p), p.count("/"))
+        return (p.count("/"), f.t or "9999")
 
     def rango(f):
         p = f.p
         idx = next((i for i, x in enumerate(pref) if p == x or p.startswith(x + "/")), len(pref))
         incerto = any(p == x or p.startswith(x + "/") for x in incerte)
-        return (idx, incerto, p.count("/"), f.t or "9999", p.lower())
+        return (idx, incerto, nome_da_copia(p) if pulito else 0, *criterio(f), p.lower())
     return rango
 
 

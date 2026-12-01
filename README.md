@@ -11,10 +11,8 @@ Si può usare da terminale (`tidy-my-cloud`) o dalla finestra (`tidy-my-cloud-gu
 
 ## Installazione
 
-Il repository è privato, quindi serve prima `gh auth login`.
-
 ```fish
-gh repo clone Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
+git clone https://github.com/Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
 ~/.local/src/tidy-my-cloud/install.sh
 ```
 
@@ -31,8 +29,13 @@ Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serv
 
 Scarica `TidyMyCloud-Setup-X.exe` dalla pagina delle Release e avvialo: si installa solo per il tuo
 utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggiornamenti si fanno da
-⚙ Opzioni → *Verifica aggiornamenti* (finché il repository è privato serve GitHub CLI collegato:
-`winget install GitHub.cli`, poi `gh auth login`).
+⚙ Opzioni → *Verifica aggiornamenti*.
+
+Per scaricare e avviare l'ultimo installatore da PowerShell:
+
+```powershell
+$a = (irm https://api.github.com/repos/Eraser-025/tidy-my-cloud/releases/latest).assets | ? name -like '*Setup*.exe'; iwr $a.browser_download_url -OutFile "$env:TEMP\$($a.name)"; & "$env:TEMP\$($a.name)"
+```
 
 - **Cartelle del PC**: funzionano subito, senza rclone.
 - **OneDrive**: come su Linux, una sessione sola e una lista unica. Nella nuova sessione premi
@@ -57,6 +60,31 @@ utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggi
 | — | **Altro** | tasto destro su file e cartelle: elimina subito (nel cestino), vedi i doppioni della cartella, riscansiona, copia il percorso. Colonne allargabili col mouse |
 | ⚙ | **Opzioni** | icona (10 varianti), «la X manda nella tray», «avvia all'accesso al sistema» (nascosta nella tray). Uscire davvero: tray → Esci o Ctrl+Q |
 | 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
+
+## Doppioni: scelte automatiche, esclusioni, «non sono doppioni»
+
+In DOPPIONI → GRUPPI, sopra l'elenco:
+
+- **Tieni in automatico**: quale copia tenere quando non scegli tu. *Cartella meno profonda, poi la più
+  vecchia* (com'era prima), *la più recente*, *la più vecchia* o *il percorso più corto*. Le cartelle
+  preferite indicate dall'IA vengono sempre prima, e le scelte fatte a mano restano.
+- **Prima il nome pulito**: tra copie identiche scarta quelle con «(1)», «Copia di», «- Copy», «_copia»
+  nel nome del file o delle cartelle. Attivo nelle sessioni nuove; nelle sessioni create prima della
+  0.9.0 è spento finché non lo accendi, così il loro piano non cambia da solo.
+- **Esclusioni…** (valgono per tutte le sessioni): nomi di cartelle o file da non considerare mai
+  (`node_modules`, `.git`, `*.tmp`), percorsi dalla radice (`Foto/2014`, `*/Cache`), file nascosti,
+  file più grandi di N MB. Un file escluso non viene mai eliminato come doppione, omonimo o spazzatura.
+- **Non sono doppioni** (pulsante, o tasto destro sui gruppi): il gruppo non viene più proposto, in
+  nessuna sessione (un backup che vuoi tenere apposta). *Non doppioni…* li elenca e li fa tornare.
+- Colonna **Differenza** nelle copie: data e nome rispetto alla copia tenuta, in arancione se diversi.
+
+Esclusioni e «non sono doppioni» non cambiano la richiesta per l'IA: una risposta già salvata resta valida.
+Cartelle del PC: due nomi dello stesso file sul disco (collegamenti fisici, *hardlink*) non sono doppioni
+(su Windows non si riconoscono); gli MD5 già calcolati vengono ricordati (`impronte-locali.json` nella
+cartella dei dati), così una nuova scansione rilegge solo i file nuovi o cambiati.
+
+Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-cloud esclusioni
+--aggiungi node_modules "*.tmp"`, `tidy-my-cloud non-doppioni --segna "Backup/foto.jpg"`.
 
 ## Sessioni, salvataggi, ripresa
 

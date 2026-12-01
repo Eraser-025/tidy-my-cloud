@@ -182,7 +182,8 @@ def completa_hash(s):
         avviso("confronto fermato: rilancia 'scansiona --hash' per completarlo")
         return
     print()
-    ok(f"{n} file letti per trovare i doppioni")
+    ok(f"{n} file letti per trovare i doppioni" +
+       (f" · {s.impronte_riprese} impronte riprese dalla memoria" if getattr(s, "impronte_riprese", 0) else ""))
 
 
 def cmd_nuova(a):
@@ -359,7 +360,7 @@ def _avvisi_scansione(s):
 
 def cmd_analizza(a):
     s = sessione_corrente(a)
-    for k in ("profondita", "max_figli", "min_dim"):
+    for k in ("profondita", "max_figli", "min_dim", "regola_copia", "nome_pulito"):
         v = getattr(a, k, None)
         if v is not None:
             s.d["opzioni"][k] = v
@@ -368,9 +369,57 @@ def cmd_analizza(a):
     titolo("analisi")
     print(f"file {an.totale_file}  ·  spazio {human(an.totale_byte)}")
     print(f"doppioni {len(an.gruppi)} gruppi  ·  recuperabili {c(YEL, human(an.recuperabile), True)}")
+    fuori = [x for x in (f"{an.esclusi} file esclusi" if an.esclusi else "",
+                         f"{an.ignorati} gruppi «non sono doppioni»" if an.ignorati else "",
+                         f"{an.collegati} collegamenti fisici" if an.collegati else "") if x]
+    if fuori:
+        print(c(GREY, "lasciati fuori: " + " · ".join(fuori)))
+    o = s.d["opzioni"]
+    print(c(GREY, f"copia tenuta in automatico: {core.REGOLE_COPIA.get(o.get('regola_copia', 'predefinita'))}"
+                  + (", nome senza «(1)»/«Copia di» prima" if o.get("nome_pulito") else "")))
     print(f"omonimi con contenuto diverso {len(an.omonimi)}  ·  file spazzatura {len(an.spazzatura)}")
     print(f"riepilogo per l'IA: {len(an.righe)} cartelle, ~{len(s.prompt()) // 4} token "
           f"(profondità {an.profondita})")
+
+
+def cmd_esclusioni(a):
+    e = core.esclusioni()
+    if a.svuota:
+        e["schemi"] = []
+    e["schemi"] = [x for x in e["schemi"] if x not in (a.togli or [])] + (a.aggiungi or [])
+    if a.nascosti is not None:
+        e["nascosti"] = a.nascosti == "si"
+    if a.max_mb is not None:
+        e["max_mb"] = a.max_mb
+    if a.aggiungi or a.togli or a.svuota or a.nascosti is not None or a.max_mb is not None:
+        core.salva_esclusioni(e)
+        e = core.esclusioni()
+        ok("esclusioni salvate (valgono per tutte le sessioni)")
+    titolo("esclusioni")
+    print("schemi: " + ("; ".join(e["schemi"]) or c(GREY, "nessuno")))
+    print(f"file nascosti (nome con il punto): {'esclusi' if e['nascosti'] else 'inclusi'}")
+    print(f"dimensione massima: {str(e['max_mb']) + ' MB' if e['max_mb'] else 'nessuna'}")
+    print(c(GREY, "schema senza / = nome di cartella o file ovunque (node_modules, *.tmp); con / = percorso "
+                  "dalla radice (Foto/2014, */Cache)"))
+
+
+def cmd_non_doppioni(a):
+    if a.svuota:
+        ok(f"{core.togli_non_doppioni()} gruppi tornano a essere proposti")
+    elif a.togli:
+        ok(f"{core.togli_non_doppioni(a.togli)} gruppi tornano a essere proposti")
+    elif a.segna:
+        s = sessione_corrente(a)
+        an = s.analisi()
+        scelti = [g for g in an.gruppi if any(f.p in a.segna for f in g.files)]
+        if not scelti:
+            errore("nessun gruppo di doppioni contiene questi percorsi")
+            sys.exit(1)
+        ok(f"{core.segna_non_doppioni(scelti)} gruppi segnati: non verranno più proposti")
+    d = core.non_doppioni()
+    titolo(f"non sono doppioni ({len(d)})")
+    for k, v in sorted(d.items(), key=lambda x: x[1].get("data", "")):
+        print(f"{v.get('nome', '?')}  {c(GREY, k)}")
 
 
 def copia_appunti(testo):
@@ -645,7 +694,24 @@ def main(argv=None):
     p.add_argument("--profondita", type=int)
     p.add_argument("--max-figli", type=int)
     p.add_argument("--min-dim", type=int)
+    p.add_argument("--regola", dest="regola_copia", choices=list(core.REGOLE_COPIA),
+                   help="copia da tenere in automatico: " + "; ".join(f"{k} = {v}" for k, v in core.REGOLE_COPIA.items()))
+    p.add_argument("--nome-pulito", dest="nome_pulito", action="store_true", default=None,
+                   help="prima le copie senza «(1)», «Copia di», «- Copy» nel nome")
+    p.add_argument("--no-nome-pulito", dest="nome_pulito", action="store_false")
     p.set_defaults(f=cmd_analizza)
+    p = sub.add_parser("esclusioni", help="cartelle e file da non considerare mai doppioni (tutte le sessioni)")
+    p.add_argument("--aggiungi", nargs="+", metavar="SCHEMA", help="es. node_modules *.tmp Foto/2014")
+    p.add_argument("--togli", nargs="+", metavar="SCHEMA")
+    p.add_argument("--svuota", action="store_true", help="toglie tutti gli schemi")
+    p.add_argument("--nascosti", choices=["si", "no"], help="escludere i file e le cartelle che iniziano con il punto")
+    p.add_argument("--max-mb", type=int, help="escludi i file più grandi di N MB (0 = nessun limite)")
+    p.set_defaults(f=cmd_esclusioni)
+    p = sub.add_parser("non-doppioni", help="gruppi da non proporre più (backup voluti), per tutte le sessioni")
+    p.add_argument("--segna", nargs="+", metavar="PERCORSO", help="segna i gruppi che contengono questi file")
+    p.add_argument("--togli", nargs="+", metavar="CHIAVE")
+    p.add_argument("--svuota", action="store_true")
+    p.set_defaults(f=cmd_non_doppioni)
     p = sub.add_parser("ia", help="UNA richiesta all'IA, o copia manuale")
     p.add_argument("--provider", choices=["manuale", "gemini", "claude"])
     p.add_argument("--modello")
