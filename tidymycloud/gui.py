@@ -32,6 +32,7 @@ from .core import Errore, Sessione, dentro, human, nome, padre, parts
 from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
 
 GUI_CONF = core.CONF / "gui.json"
+ATTESA_AGGIORNAMENTI_MS = 10_000   # controllo all'avvio: dopo l'accesso la rete deve avere il tempo di salire
 
 
 # ====================================================================== mattoncini
@@ -510,6 +511,23 @@ def chiedi_conferma(parent, titolo, testo, parola=None):
     return d.exec() == QDialog.DialogCode.Accepted
 
 
+def chiedi_scelta(parent, titolo, testo, si):
+    """Domanda con due pulsanti: «si» (primario) e Annulla. True se si sceglie il primo."""
+    d = QDialog(parent)
+    d.setWindowTitle(titolo)
+    v = QVBoxLayout(d)
+    v.addWidget(sezione(titolo))
+    v.addWidget(etichetta(testo, wrap=True))
+    bb = QDialogButtonBox()
+    bb.addButton(bottone(si, "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+    bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+    bb.accepted.connect(d.accept)
+    bb.rejected.connect(d.reject)
+    v.addWidget(bb)
+    d.setMinimumWidth(480)
+    return d.exec() == QDialog.DialogCode.Accepted
+
+
 def messaggio(parent, testo, errore=False):
     box = QMessageBox(parent)
     box.setIcon(QMessageBox.Icon.Warning if errore else QMessageBox.Icon.Information)
@@ -944,8 +962,11 @@ class DialogoOpzioni(QDialog):
         self.b_installa = bottone("Installa e riavvia", "primario", self._installa,
                                   "Scarica i commit nuovi e reinstalla (senza sudo); sessioni e chiave restano")
         self.b_installa.hide()
+        self.cb_aggiornamenti = QCheckBox("Cerca aggiornamenti all'avvio (se c'è una versione nuova chiede se installarla)")
+        self.cb_aggiornamenti.setChecked(imp["cerca_aggiornamenti"])
         v.addWidget(self.agg_stato)
         v.addLayout(riga(self.b_verifica, self.b_installa))
+        v.addWidget(self.cb_aggiornamenti)
         v.addStretch(1)
         bb = QDialogButtonBox()
         bb.addButton(bottone("Salva", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
@@ -1012,7 +1033,8 @@ class DialogoOpzioni(QDialog):
     def valori(self):
         b = self.gr.checkedButton()
         return {"icona": b.property("nome_icona") if b else core.ICONA_PREDEFINITA,
-                "chiudi_in_tray": self.cb_tray.isChecked()}, self.cb_avvio.isChecked()
+                "chiudi_in_tray": self.cb_tray.isChecked(),
+                "cerca_aggiornamenti": self.cb_aggiornamenti.isChecked()}, self.cb_avvio.isChecked()
 
 
 class DialogoEsclusioni(QDialog):
@@ -3115,6 +3137,8 @@ class Finestra(QMainWindow):
         self.addAction(esci_a)
         self._carica_geometria()
         QTimer.singleShot(50, lambda: self._avvio(nome_sessione))
+        if core.impostazioni()["cerca_aggiornamenti"]:
+            QTimer.singleShot(ATTESA_AGGIORNAMENTI_MS, self._cerca_aggiornamenti_avvio)
 
     # --- sessione
     def _avvio(self, nome_sessione):
@@ -3238,6 +3262,32 @@ class Finestra(QMainWindow):
         else:
             self.mostra()
 
+    # --- aggiornamenti all'avvio
+    def _cerca_aggiornamenti_avvio(self):
+        """Controllo in sottofondo: non segna la finestra come occupata e, senza rete o senza novità,
+        non mostra niente."""
+        w = Lavoratore(core.controlla_aggiornamenti)
+        self._lavori.append(w)
+
+        def fine():
+            if w in self._lavori:
+                self._lavori.remove(w)
+
+        w.finito.connect(lambda info: (fine(), self._proponi_aggiornamento(info)))
+        w.fallito.connect(lambda _e: fine())
+        w.start()
+
+    def _proponi_aggiornamento(self, info):
+        if not info.get("disponibile") or not info.get("aggiornabile"):
+            return
+        novita = "\n".join("· " + n.split(" ", 1)[-1] if not n.startswith("·") else n
+                           for n in info.get("novita", [])[:8])
+        testo = (f"È disponibile Tidy My Cloud {info['ultima']} (installata: {info['installata']})."
+                 + (f"\n\nNovità:\n{novita}" if novita else "")
+                 + "\n\nAggiornare ora? Tidy My Cloud si riavvia sulla stessa sessione.")
+        if chiedi_scelta(self, "Aggiornamento disponibile", testo, "Aggiorna"):
+            self.opzioni(installa=True)
+
     def riavvia(self):
         """Riparte con il codice nuovo sulla stessa sessione. La nuova istanza (--dopo-riavvio) aspetta che
         questa chiuda, perché la finestra è a istanza unica. Uguale su Linux e Windows."""
@@ -3256,11 +3306,18 @@ class Finestra(QMainWindow):
         else:
             self._esci = False
 
-    def opzioni(self):
+    def opzioni(self, installa=False):
+        """Finestra ⚙ Opzioni; installa=True parte subito con l'aggiornamento (domanda all'avvio)."""
         d = DialogoOpzioni(self, self.tray is not None)
+        if installa:
+            QTimer.singleShot(0, d._installa)
         if d.exec() != QDialog.DialogCode.Accepted:
             return
         imp, avvio = d.valori()
+        # si uniscono alle impostazioni salvate: le esclusioni globali stanno nello stesso file
+        tutte = core.impostazioni()
+        tutte.update(imp)
+        imp = tutte
         core.salva_impostazioni(imp)
         core.imposta_avvio_automatico(avvio)
         core.installa_icona_menu(imp["icona"])

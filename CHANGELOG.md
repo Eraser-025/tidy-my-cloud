@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1 — 2026-12-01
+- **Aggiornamenti all'avvio**: ogni volta che Tidy My Cloud parte controlla in sottofondo se c'è una versione
+  nuova e, se c'è, chiede se aggiornare o annullare. Senza rete o senza novità non mostra niente. Si spegne
+  in ⚙ Opzioni → *Cerca aggiornamenti all'avvio*.
+- Corretto: salvare ⚙ Opzioni cancellava le **esclusioni** globali (stanno nello stesso file delle opzioni).
+
 ## 0.9.0 — 2026-12-01
 Idee prese da dupeGuru, AllDup, fdupes e Auslogics Duplicate File Finder.
 - **Tieni in automatico** (DOPPIONI → GRUPPI): la copia da tenere quando non scegli tu può essere quella in
