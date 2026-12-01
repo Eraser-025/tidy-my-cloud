@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0 — 2026-12-01
+Idee prese da dupeGuru, AllDup, fdupes e Auslogics Duplicate File Finder.
+- **Tieni in automatico** (DOPPIONI → GRUPPI): la copia da tenere quando non scegli tu può essere quella in
+  cartella meno profonda (come prima), la più recente, la più vecchia o con il percorso più corto.
+- **Prima il nome pulito**: tra copie identiche si scartano quelle con «(1)», «Copia di», «- Copy», «_copia».
+  Attivo nelle sessioni nuove; spento in quelle esistenti finché non lo accendi.
+- **Esclusioni** (per tutte le sessioni): nomi o percorsi da non considerare mai (`node_modules`, `.git`,
+  `*.tmp`, `Foto/2014`), file nascosti, file oltre N MB. Comando `tidy-my-cloud esclusioni`.
+- **Non sono doppioni**: un gruppo segnato non viene più proposto in nessuna sessione; si può far tornare.
+  Comando `tidy-my-cloud non-doppioni`.
+- Colonna **Differenza** tra le copie di un gruppo: data e nome rispetto alla copia tenuta.
+- Cartelle del PC: i **collegamenti fisici** (hardlink) non sono più contati come doppioni (Linux); gli MD5
+  già calcolati sono **ricordati** e una nuova scansione rilegge solo i file nuovi o cambiati.
+- Esclusioni e «non sono doppioni» non cambiano la richiesta per l'IA: la risposta salvata resta valida.
+
 ## 0.8.6 — 2026-12-01
 - Scansione: la riga finale di rclone «Failed to lsjson with N errors… ObjectHandle is Invalid» sembrava un
   fallimento. Ora sotto compare la spiegazione: scansione completa e registrata, saltate solo le cartelle che

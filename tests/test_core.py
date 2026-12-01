@@ -464,6 +464,139 @@ class TestPercorsoSulPC(unittest.TestCase):
         self.assertIsNone(core.percorso_sul_pc(s, "sparita")[0])
 
 
+class TestFunzioniDoppioni(unittest.TestCase):
+    """Esclusioni, «non sono doppioni», regole di scelta, collegamenti fisici, memoria delle impronte."""
+
+    def setUp(self):
+        self.s = core.Sessione.nuova(f"fd{self.id().rsplit('.', 1)[-1]}", "Finto:")
+        inv = INVENTARIO + [
+            voce("Foto/mare (1).jpg", 70, "hm", "2018-05-01T10:00:00.123456789+02:00"),
+            voce("Foto/mare.jpg", 70, "hm", "2019-05-01T10:00:00Z"),
+            voce("Copia di Foto/vecchie/mare.jpg", 70, "hm", "2021-05-01T10:00:00Z"),
+            voce("node_modules/x/a.js", 4, "hj"),
+            voce("src/a.js", 4, "hj"),
+        ]
+        tmp = self.s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(inv))
+        self.s.registra_inventario(tmp)
+        self.addCleanup(lambda: core.salva_esclusioni(core.ESCLUSIONI_VUOTE))
+        self.addCleanup(lambda: core.togli_non_doppioni())
+
+    def gruppi(self):
+        return {g.chiave.split(":")[1]: sorted(f.p for f in g.files) for g in self.s.analisi(ricalcola=True).gruppi}
+
+    def test_esclusioni(self):
+        testo_prima = self.s.analisi(ricalcola=True).testo
+        core.salva_esclusioni({"schemi": ["node_modules", "*.db", "Backup telefono/Nexus5 copia"]})
+        g = self.gruppi()
+        self.assertNotIn("hj", g)                       # gruppo con una sola copia fuori dalle esclusioni
+        self.assertNotIn("h1", g)                       # cartella esclusa con il percorso
+        a = self.s.analisi()
+        self.assertEqual(a.spazzatura, [])              # Thumbs.db escluso
+        self.assertEqual(a.esclusi, 4)
+        self.assertEqual(a.testo, testo_prima)          # la richiesta per l'IA non cambia
+        core.salva_esclusioni({"schemi": [], "max_mb": 0, "nascosti": False})
+        self.assertIsNone(core.filtro_esclusioni())     # nessuna esclusione: nessun filtro
+
+    def test_esclusioni_nascosti_e_dimensione(self):
+        f = core.File(".git/config", 10, "", "x")
+        self.assertTrue(core.filtro_esclusioni({"schemi": [], "nascosti": True, "max_mb": 0})(f))
+        grande = core.File("a/b.iso", 5 * 1024 * 1024, "", "x")
+        self.assertTrue(core.filtro_esclusioni({"schemi": [], "nascosti": False, "max_mb": 4})(grande))
+        self.assertFalse(core.filtro_esclusioni({"schemi": ["*/cache"], "nascosti": False, "max_mb": 0})(grande))
+        self.assertTrue(core.filtro_esclusioni({"schemi": ["*/Cache"], "nascosti": False, "max_mb": 0})(
+            core.File("app/cache/x.bin", 1, "", "x")))
+
+    def test_non_doppioni_per_tutte_le_sessioni(self):
+        a = self.s.analisi(ricalcola=True)
+        g = next(gr for gr in a.gruppi if "hm" in gr.chiave)
+        core.segna_non_doppioni([g])
+        self.assertNotIn("hm", self.gruppi())
+        altra = core.Sessione.nuova("fd-altra", "Finto:")
+        tmp = altra.dir / "inv.tmp"
+        tmp.write_text(json.dumps([voce("x/mare.jpg", 70, "hm"), voce("y/mare.jpg", 70, "hm")]))
+        altra.registra_inventario(tmp)
+        self.assertEqual(altra.analisi().gruppi, [])
+        self.assertEqual(altra.analisi().ignorati, 1)
+        self.assertEqual(core.togli_non_doppioni([g.chiave]), 1)
+        self.assertIn("hm", self.gruppi())
+
+    def tenuta(self, **opz):
+        self.s.d["opzioni"].update(opz)
+        a = self.s.analisi(ricalcola=True)
+        g = next(gr for gr in a.gruppi if "hm" in gr.chiave)
+        return core.tenuti_gruppo(g, self.s)[0][0]
+
+    def test_regole_di_scelta(self):
+        self.assertTrue(self.s.d["opzioni"]["nome_pulito"])          # sessione nuova: attivo
+        self.assertEqual(self.tenuta(regola_copia="predefinita", nome_pulito=False), "Foto/mare (1).jpg")
+        self.assertEqual(self.tenuta(nome_pulito=True), "Foto/mare.jpg")
+        self.assertEqual(self.tenuta(regola_copia="recente", nome_pulito=False), "Copia di Foto/vecchie/mare.jpg")
+        self.assertEqual(self.tenuta(regola_copia="recente", nome_pulito=True), "Foto/mare.jpg")
+        self.assertEqual(self.tenuta(regola_copia="vecchia", nome_pulito=False), "Foto/mare (1).jpg")
+        self.assertEqual(self.tenuta(regola_copia="vecchia", nome_pulito=True), "Foto/mare.jpg")
+        self.assertEqual(self.tenuta(regola_copia="corto", nome_pulito=False), "Foto/mare.jpg")
+        # sessione vecchia (salvata senza le nuove opzioni): riaperta, comportamento di prima
+        del self.s.d["opzioni"]["regola_copia"], self.s.d["opzioni"]["nome_pulito"]
+        self.s.salva()
+        self.s = core.Sessione.apri(self.s.nome)
+        self.assertFalse(self.s.d["opzioni"]["nome_pulito"])
+        self.assertEqual(self.s.d["opzioni"]["regola_copia"], "predefinita")
+        self.assertEqual(self.tenuta(), "Foto/mare (1).jpg")
+
+    def test_nome_da_copia(self):
+        for n in ("a/foto (1).jpg", "a/Copia di foto.jpg", "a/foto - Copia.jpg", "a/foto - Copy (2).jpg",
+                  "a/foto_copy2.jpg", "Nuova cartella (2)/x.txt", "a/foto copia.jpg"):
+            self.assertEqual(core.nome_da_copia(n), 1, n)
+        for n in ("Vacanze 2014/foto.jpg", "a/copiatrice.pdf", "a/(1) intro.mp3", "a/.bashrc"):
+            self.assertEqual(core.nome_da_copia(n), 0, n)
+        self.assertIsNotNone(core.secondi_iso("2020-05-01T10:00:00.123456789+02:00"))
+        self.assertIsNone(core.secondi_iso("boh"))
+
+
+@unittest.skipIf(core.sistema.WINDOWS, "os.scandir su Windows non dà inode e collegamenti")
+class TestCollegamentiEMemoria(unittest.TestCase):
+    def setUp(self):
+        self.radice = Path(tempfile.mkdtemp(prefix="tmc-link-"))
+        dati = os.urandom(200_000)
+        (self.radice / "a").mkdir()
+        (self.radice / "b").mkdir()
+        (self.radice / "a/orig.bin").write_bytes(dati)
+        os.link(self.radice / "a/orig.bin", self.radice / "b/link.bin")      # stessi dati, due nomi
+        (self.radice / "b/copia.bin").write_bytes(dati)                      # copia vera
+        (self.radice / "a/solo1.bin").write_bytes(b"x" * 5000)
+        (self.radice / "b/solo2.bin").write_bytes(b"x" * 5000)
+
+    def sessione(self, nome_s):
+        s = core.Sessione.nuova(nome_s, str(self.radice))
+        tmp = s.dir / "inv.tmp"
+        s.registra_inventario(tmp, core.scansiona_locale(s.remote, tmp))
+        return s
+
+    def test_collegamenti_fisici_non_sono_doppioni(self):
+        s = self.sessione("link1")
+        s.completa_hash_locali()
+        a = s.analisi(ricalcola=True)
+        gr = next(g for g in a.gruppi if g.s == 200_000)
+        self.assertEqual(sorted(f.p for f in gr.files), ["a/orig.bin", "b/copia.bin"])   # un nome per inode
+        self.assertEqual(a.collegati, 1)
+        self.assertEqual(a.recuperabile, 200_000 + 5000)
+
+    def test_memoria_delle_impronte(self):
+        s1 = self.sessione("mem1")
+        self.assertEqual(s1.completa_hash_locali(), 5)
+        s2 = self.sessione("mem2")
+        self.assertEqual(s2.completa_hash_locali(), 0)          # niente da rileggere
+        self.assertEqual(s2.impronte_riprese, 5)
+        self.assertEqual(len(s2.analisi().gruppi), 2)
+        (self.radice / "b/solo2.bin").write_bytes(b"y" * 5000)  # cambiato: si rilegge
+        os.utime(self.radice / "b/solo2.bin", (1, 1))
+        s3 = self.sessione("mem3")
+        s3.completa_hash_locali()
+        self.assertEqual(s3.impronte_riprese, 4)
+        self.assertEqual(len(s3.analisi().gruppi), 1)
+
+
 class TestTrovaRclone(unittest.TestCase):
     """Windows: rclone installato da winget nella cartella del pacchetto (senza il collegamento in
     WinGet\\Links, che senza Modalità sviluppatore manca) va trovato lo stesso, senza riavviare."""

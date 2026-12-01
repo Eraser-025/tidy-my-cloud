@@ -1015,6 +1015,111 @@ class DialogoOpzioni(QDialog):
                 "chiudi_in_tray": self.cb_tray.isChecked()}, self.cb_avvio.isChecked()
 
 
+class DialogoEsclusioni(QDialog):
+    """Cartelle e file che non devono mai essere proposti come doppioni (tutte le sessioni)."""
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setWindowTitle("Esclusioni")
+        self.resize(620, 520)
+        e = core.esclusioni()
+        v = QVBoxLayout(self)
+        v.addWidget(sezione("Non considerare mai"))
+        v.addWidget(etichetta(
+            "Uno schema per riga. Senza «/» vale per il nome di qualunque cartella o file, ovunque si trovi "
+            "(es. <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). Con «/» è un percorso "
+            "dalla radice con tutto ciò che contiene (es. <b>Foto/2014</b>, <b>*/Cache</b>). Maiuscole e "
+            "minuscole non contano; * e ? come nei nomi di file.", "nota", wrap=True))
+        self.schemi = QPlainTextEdit("\n".join(e["schemi"]))
+        self.schemi.setPlaceholderText("node_modules\n.git\n*.tmp\nFoto/2014")
+        v.addWidget(self.schemi, 1)
+        self.nascosti = QCheckBox("Escludi file e cartelle nascosti (il nome inizia con il punto)")
+        self.nascosti.setChecked(e["nascosti"])
+        v.addWidget(self.nascosti)
+        self.max_mb = QSpinBox()
+        self.max_mb.setRange(0, 10_000_000)
+        self.max_mb.setSuffix(" MB")
+        self.max_mb.setSpecialValueText("nessun limite")
+        self.max_mb.setValue(int(e["max_mb"] or 0))
+        v.addLayout(riga(etichetta("Escludi i file più grandi di"), self.max_mb))
+        v.addWidget(etichetta(
+            "I file esclusi non vengono mai eliminati come doppioni, omonimi o spazzatura; se in un gruppo "
+            "resta una sola copia, il gruppo sparisce. Le cartelle si spostano comunque con la struttura. "
+            "La richiesta per l'IA non cambia: la risposta salvata resta valida.", "nota", wrap=True))
+        bb = QDialogButtonBox()
+        bb.addButton(bottone("Salva", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(bottone("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        v.addWidget(bb)
+
+    def valori(self):
+        return {"schemi": self.schemi.toPlainText().splitlines(), "nascosti": self.nascosti.isChecked(),
+                "max_mb": self.max_mb.value()}
+
+
+class DialogoNonDoppioni(QDialog):
+    """Gruppi segnati «non sono doppioni»: si possono far tornare tra le proposte."""
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setWindowTitle("Non sono doppioni")
+        self.resize(640, 480)
+        self.cambiati = False
+        v = QVBoxLayout(self)
+        v.addWidget(etichetta("Questi file identici non vengono più proposti come doppioni, in nessuna sessione "
+                              "(es. un backup che vuoi tenere apposta). Selezionane qualcuno per farli tornare.",
+                              "nota", wrap=True))
+        self.lista = QListWidget()
+        self.lista.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        v.addWidget(self.lista, 1)
+        v.addLayout(riga(bottone("Riproponi i selezionati", "primario", self._togli_sel),
+                         bottone("Riproponi tutti", "magenta", self._togli_tutti), None,
+                         bottone("Chiudi", None, self.accept), stretch_fine=False))
+        self._riempi()
+
+    def _riempi(self):
+        self.lista.clear()
+        for k, x in sorted(core.non_doppioni().items(), key=lambda kv: kv[1].get("data", ""), reverse=True):
+            dim = k.rsplit(":", 1)[-1]
+            it = QListWidgetItem(f"{x.get('nome', '?')}   ·   {human(int(dim)) if dim.isdigit() else ''}   ·   "
+                                 f"{data_breve(x.get('data'))}")
+            it.setData(Qt.ItemDataRole.UserRole, k)
+            self.lista.addItem(it)
+
+    def _togli_sel(self):
+        chiavi = [it.data(Qt.ItemDataRole.UserRole) for it in self.lista.selectedItems()]
+        if chiavi:
+            core.togli_non_doppioni(chiavi)
+            self.cambiati = True
+            self._riempi()
+
+    def _togli_tutti(self):
+        if self.lista.count() and chiedi_conferma(self, "Riproporre tutti?",
+                                                  f"{self.lista.count()} gruppi torneranno tra i doppioni proposti."):
+            core.togli_non_doppioni()
+            self.cambiati = True
+            self._riempi()
+
+
+def differenza_data(t, rif):
+    """Testo breve della differenza di data rispetto alla copia di riferimento (None = uguale o ignota)."""
+    a, b = core.secondi_iso(t), core.secondi_iso(rif)
+    if a is None or b is None or abs(a - b) < 60:
+        return None
+    d = abs(a - b)
+    for unita, sec in (("anni", 365.25 * 86400), ("mesi", 30.44 * 86400), ("g", 86400), ("h", 3600), ("min", 60)):
+        if d >= sec:
+            q = d / sec
+            testo = f"{q:.1f}".rstrip("0").rstrip(".") if q < 10 and unita in ("anni", "mesi") else f"{int(q)}"
+            if unita == "anni" and testo == "1":
+                unita = "anno"
+            elif unita == "mesi" and testo == "1":
+                unita = "mese"
+            return f"{'più recente' if a > b else 'più vecchia'} di {testo} {unita}"
+    return None
+
+
 # ====================================================================== pagine
 
 class Pagina(QWidget):
@@ -1885,13 +1990,31 @@ class PaginaDoppioni(Pagina):
     def _crea_gruppi(self):
         w = QWidget()
         v = QVBoxLayout(w)
+        self.regola = QComboBox()
+        for k, testo in core.REGOLE_COPIA.items():
+            self.regola.addItem(testo, k)
+        self.regola.setToolTip("Quale copia tenere quando non scegli tu (le cartelle preferite dell'IA vengono "
+                               "sempre prima)")
+        self.regola.currentIndexChanged.connect(self._cambia_regola)
+        self.pulito = QCheckBox("prima il nome pulito")
+        self.pulito.setToolTip("Tra copie identiche scarta quelle con «(1)», «Copia di», «- Copy», «_copia» "
+                               "nel nome del file o delle cartelle")
+        self.pulito.toggled.connect(self._cambia_pulito)
+        self.b_ignorati = bottone("Non doppioni…", None, self._vedi_non_doppioni,
+                                  "Gruppi che hai segnato come «non sono doppioni»: puoi farli tornare")
+        v.addLayout(riga(etichetta("Tieni in automatico"), self.regola, self.pulito, None,
+                         bottone("Esclusioni…", None, self._esclusioni,
+                                 "Cartelle e file da non considerare mai (node_modules, .git, *.tmp, …)"),
+                         self.b_ignorati, stretch_fine=False))
         self.f_gr = QLineEdit()
         self.f_gr.setPlaceholderText("filtra per nome o cartella…")
         self.info_gr = etichetta("", "nota")
         v.addLayout(riga(self.f_gr, self.info_gr, None, stretch_fine=False))
         sp = QSplitter(Qt.Orientation.Vertical)
         self.m_gr = Modello(["File", "Copie", "Dimensione", "Spreco", "Scelta"])
-        self.t_gr = Tabella(self.m_gr, ordina=(3, True), nome_v="gruppi")
+        self.t_gr = Tabella(self.m_gr, ordina=(3, True), nome_v="gruppi", multipla=True)
+        menu_contestuale(self.t_gr, lambda: [("Non sono doppioni: non proporli più (tutte le sessioni)",
+                                              self._segna_non_doppioni)] if self.t_gr.dati_selezionati() else [])
         self.t_gr.selectionModel().selectionChanged.connect(self._mostra_gruppo)
         self.f_gr.textChanged.connect(self.t_gr.filtra)
         sp.addWidget(self.t_gr)
@@ -1902,9 +2025,9 @@ class PaginaDoppioni(Pagina):
                                "(o NESSUNA COPIA) si eliminano tutte, dopo conferma. Selezione multipla e tasto destro "
                                "per eliminarle subito.",
                                "nota"))
-        self.m_cp = Modello(["Tieni", "Percorso attuale", "Modificato", "Finirà in"], spuntabili=[0])
+        self.m_cp = Modello(["Tieni", "Percorso attuale", "Modificato", "Differenza", "Finirà in"], spuntabili=[0])
         self.m_cp.spunta.connect(self._spunta_copia)
-        self.t_cp = Tabella(self.m_cp, nome_v="copie", multipla=True)
+        self.t_cp = Tabella(self.m_cp, nome_v="copie2", multipla=True)
         self.t_cp.setSortingEnabled(False)
         vb.addWidget(self.t_cp, 1)
         vb.addLayout(riga(bottone("Tieni solo la selezionata", None, self._solo_sel),
@@ -1912,6 +2035,8 @@ class PaginaDoppioni(Pagina):
                           bottone("Automatico", None, self._auto, "Torna alla scelta automatica"),
                           bottone("Nessuna copia", "magenta", self._nessuna,
                                   "Elimina tutte le copie quando esegui il piano (chiede conferma)"),
+                          bottone("Non sono doppioni", None, self._segna_non_doppioni,
+                                  "Non proporre più i gruppi selezionati, in nessuna sessione (es. un backup voluto)"),
                           None,
                           bottone_apri(self.win, self.t_cp, self.t_cp.dati_selezionati),
                           bottone("🗑 Elimina ora", "pericolo",
@@ -1940,8 +2065,13 @@ class PaginaDoppioni(Pagina):
             dati.append(g)
             colori.append({4: col, 3: MAG})
         self.m_gr.imposta(righe, dati, colori)
+        fuori = [x for x in (f"{a.esclusi} file esclusi" if a.esclusi else "",
+                             f"{a.ignorati} non doppioni" if a.ignorati else "",
+                             f"{a.collegati} collegamenti fisici" if a.collegati else "") if x]
         self.info_gr.setText(f"{len(dati)} gruppi · {human(spreco)} recuperabili" +
-                             (f" (su {len(a.gruppi)} in tutto)" if self.cartelle else ""))
+                             (f" (su {len(a.gruppi)} in tutto)" if self.cartelle else "") +
+                             (f" · fuori: {', '.join(fuori)}" if fuori else ""))
+        self.b_ignorati.setText(f"Non doppioni ({len(core.non_doppioni())})…")
         if self.cartelle:
             self.info_filtro.setText(f"{len(dati)} gruppi in questo percorso · {human(spreco)} recuperabili")
         self.m_cp.imposta([])
@@ -1952,13 +2082,25 @@ class PaginaDoppioni(Pagina):
             return self.m_cp.imposta([])
         tieni, _ = core.tenuti_gruppo(g, self.sess)
         idx = core._indice_regole(self.sess.d["regole"])
-        righe, check, colori = [], [], []
+        # Differenze rispetto alla copia tenuta (la prima): data e nome, in arancione
+        rif = next((f for f in g.files if f.p in tieni), g.files[0])
+        righe, check, colori, tips = [], [], [], []
         for f in g.files:
             k = f.p in tieni
-            righe.append([None, f.p, data_breve(f.t), core.destinazione(f.p, idx) if k else "✖ cestino"])
+            if f is rif:
+                diff, col_d = "riferimento", CYA
+            else:
+                parti = [x for x in (differenza_data(f.t, rif.t),
+                                     "nome diverso" if nome(f.p) != nome(rif.p) else "") if x]
+                diff, col_d = (", ".join(parti), ORG) if parti else ("uguale", DIM)
+            righe.append([None, f.p, data_breve(f.t), diff, core.destinazione(f.p, idx) if k else "✖ cestino"])
             check.append({0: k})
-            colori.append({-1: TXT if k else DIM, 3: GRN if k else RED})
-        self.m_cp.imposta(righe, [f.p for f in g.files], colori, check)
+            col = {-1: TXT if k else DIM, 3: col_d, 4: GRN if k else RED}
+            if f is not rif and differenza_data(f.t, rif.t):
+                col[2] = ORG
+            colori.append(col)
+            tips.append(f"Confronto con «{rif.p}»" if f is not rif else "La copia con cui si confrontano le altre")
+        self.m_cp.imposta(righe, [f.p for f in g.files], colori, check, tips)
 
     def _scegli(self, g, tieni):
         s = self.sess
@@ -2015,6 +2157,51 @@ class PaginaDoppioni(Pagina):
         g = self.t_gr.dato_selezionato()
         if g:
             self._scegli(g, None)
+
+    def _cambia_regola(self, *_):
+        if not self.sess or getattr(self, "_carico", False):
+            return
+        self.sess.d["opzioni"]["regola_copia"] = self.regola.currentData()
+        self._regole_cambiate()
+
+    def _cambia_pulito(self, on):
+        if not self.sess or getattr(self, "_carico", False):
+            return
+        self.sess.d["opzioni"]["nome_pulito"] = bool(on)
+        self._regole_cambiate()
+
+    def _regole_cambiate(self):
+        """Le scelte automatiche cambiano; quelle fatte a mano restano."""
+        self.sess.salva()
+        self._riempi_gruppi()
+        self._cambiato()
+        self.win.notifica("copia da tenere in automatico: " + self.regola.currentText() +
+                          (", prima il nome pulito" if self.pulito.isChecked() else ""))
+
+    def _segna_non_doppioni(self):
+        gruppi = self.t_gr.dati_selezionati()
+        if not gruppi:
+            return self.win.notifica("seleziona uno o più gruppi")
+        n = len(gruppi)
+        if not chiedi_conferma(self, "Non sono doppioni",
+                               (f"«{nome(gruppi[0].files[0].p)}»" if n == 1 else f"{n} gruppi") +
+                               " non verranno più proposti come doppioni, in nessuna sessione: tutte le copie "
+                               "restano. Puoi farli tornare da «Non doppioni…»."):
+            return
+        core.segna_non_doppioni(gruppi)
+        self.win.nuova_analisi(vai=None)
+
+    def _esclusioni(self):
+        d = DialogoEsclusioni(self)
+        if d.exec() == QDialog.DialogCode.Accepted:
+            core.salva_esclusioni(d.valori())
+            self.win.nuova_analisi(vai=None)
+
+    def _vedi_non_doppioni(self):
+        d = DialogoNonDoppioni(self)
+        d.exec()
+        if d.cambiati:
+            self.win.nuova_analisi(vai=None)
 
     # ---- cartelle gemelle
     def _crea_gemelle(self):
@@ -2229,6 +2416,11 @@ class PaginaDoppioni(Pagina):
             for m in (self.m_gr, self.m_cp, self.m_gm, self.m_om, self.m_ov, self.m_sz, self.m_ce):
                 m.imposta([])
             return
+        self._carico = True
+        o = self.sess.d.get("opzioni") or {}
+        self.regola.setCurrentIndex(max(0, self.regola.findData(o.get("regola_copia", "predefinita"))))
+        self.pulito.setChecked(bool(o.get("nome_pulito", False)))
+        self._carico = False
         self._riempi_gruppi()
         self._riempi_gemelle()
         self._riempi_omonimi()
