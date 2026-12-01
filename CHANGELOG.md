@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.6 — 2026-12-01
+- Scansione: la riga finale di rclone «Failed to lsjson with N errors… ObjectHandle is Invalid» sembrava un
+  fallimento. Ora sotto compare la spiegazione: scansione completa e registrata, saltate solo le cartelle che
+  il cloud non lascia leggere (con i nomi; il Vault personale di OneDrive è sempre chiuso per rclone).
+
 ## 0.8.5 — 2026-12-01
 - **Windows: rclone installato ma non trovato (ciclo «Collega OneDrive» → installa → «già presente»).**
   Se Windows non permette a winget di creare il collegamento in `WinGet\Links` (senza Modalità

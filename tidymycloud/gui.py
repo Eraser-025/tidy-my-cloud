@@ -1426,6 +1426,17 @@ class PaginaScansione(Pagina):
             return messaggio(self, str(e), True)
         if not self.errori.toPlainText().strip():
             self.errori.hide()
+        elif avvisi:
+            # Le righe di rclone («Failed to lsjson with N errors…») sembrano un fallimento: non lo sono
+            nomi = sorted({a.split("ERROR :", 1)[-1].split(":", 1)[0].strip() for a in avvisi})
+            una = len(avvisi) == 1
+            self.errori.appendPlainText(
+                f"\n✔ Scansione completa e registrata. Le righe qui sopra riguardano solo "
+                f"{len(avvisi)} cartell{'a' if una else 'e'} che il cloud non lascia leggere "
+                f"({'; '.join(nomi[:6])}): saltat{'a' if una else 'e'}, non analizzat{'a' if una else 'e'} "
+                f"e mai toccat{'a' if una else 'e'}."
+                + (" Il «Vault personale» di OneDrive è sempre chiuso per rclone." if self.sess.tipo == "onedrive"
+                   else ""))
         testo = "✔ scansione completata" + (f" ({len(avvisi)} cartell{'a' if len(avvisi) == 1 else 'e'}"
                                             " non leggibil" + ("e" if len(avvisi) == 1 else "i") +
                                             ")" if avvisi else "")
