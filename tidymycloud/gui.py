@@ -1710,16 +1710,31 @@ class PaginaIA(Pagina):
             QLineEdit.EchoMode.Normal if self.chiave.echoMode() == QLineEdit.EchoMode.Password
             else QLineEdit.EchoMode.Password))
         occhio.setFixedWidth(46)
-        self.modello = QLineEdit()
-        self.modello.editingFinished.connect(self._salva_modello)
+        self.chiave.textEdited.connect(lambda _: self._stato_test())
+        self.modello = QComboBox()
+        self.modello.setToolTip("Modelli che la tua chiave può usare (elenco letto da Google)")
+        self.modello.activated.connect(self._salva_modello)
+        self._modelli = []            # [(id, nome)] letti da Google; vuoto = elenco non ancora letto
+        self._modelli_per = ""        # chiave con cui è stato letto l'elenco
+        self._errore_elenco = ""
+        self._test_ko = ("", "")      # (impronta chiave+modello, errore) dell'ultimo test fallito
+        self.b_elenco = bottone("↻", None, self.carica_modelli, "Rileggi l'elenco dei modelli da Google")
+        self.b_elenco.setFixedWidth(46)
+        self.b_test = bottone("✔ Test", None, self.test_gemini,
+                              "Prova chiave e modello con una richiesta minima (pochi token)")
         g.addWidget(etichetta("Chiave"), 0, 0)
         g.addWidget(self.chiave, 0, 1)
         g.addWidget(occhio, 0, 2)
         g.addWidget(bottone("Salva", None, self.salva_chiave), 0, 3)
         g.addWidget(etichetta("Modello"), 1, 0)
-        g.addWidget(self.modello, 1, 1, 1, 3)
+        g.addWidget(self.modello, 1, 1)
+        g.addWidget(self.b_elenco, 1, 2)
+        g.addWidget(self.b_test, 1, 3)
+        self.stato_test = etichetta("", wrap=True)
+        g.addWidget(self.stato_test, 2, 1, 1, 3)
         self.stato_chiave = etichetta("", "nota", True)
-        g.addWidget(self.stato_chiave, 2, 1, 1, 3)
+        g.addWidget(self.stato_chiave, 3, 1, 1, 3)
+        g.setColumnStretch(1, 1)
         vd.addWidget(self.box_gem)
         vd.addWidget(sezione("Richiesta"))
         self.info = etichetta("", wrap=True)
@@ -1750,10 +1765,15 @@ class PaginaIA(Pagina):
         self.istr.blockSignals(False)
         prov = s.d["ia"].get("provider", "manuale")
         {"manuale": self.r_man, "gemini": self.r_gem, "claude": self.r_cla}[prov].setChecked(True)
-        self.modello.setText(s.d["ia"].get("modello_gemini") or core.MODELLO_GEMINI)
+        if s.d["ia"].get("modello_gemini") in core.MODELLI_RITIRATI or not s.d["ia"].get("modello_gemini"):
+            s.d["ia"]["modello_gemini"] = core.MODELLO_GEMINI    # ritirato da Google per le chiavi nuove
+            s.salva()
+        self._riempi_modelli()
         k = core.leggi_chiave_gemini()
         if k and not self.chiave.text():
             self.chiave.setText(k)
+        if prov == "gemini" and k and self._modelli_per != k and self.b_elenco.isEnabled():
+            self.carica_modelli()
         self.stato_chiave.setText(
             "da variabile GEMINI_API_KEY" if os.environ.get("GEMINI_API_KEY") else
             f"salvata in {core.CHIAVE_GEMINI} (leggibile solo da te)" if core.CHIAVE_GEMINI.exists() else
@@ -1784,6 +1804,7 @@ class PaginaIA(Pagina):
         self.info.setText(testo)
         self.b_copia.setEnabled(True)
         self.b_riapplica.setEnabled(bool(salv))
+        self._stato_test()
         if s.d["note_ia"] and not self.esito.toPlainText():
             self.esito.setPlainText("Note dell'IA:\n" + s.d["note_ia"])
 
@@ -1795,6 +1816,10 @@ class PaginaIA(Pagina):
         if self.sess and self.sess.d["ia"].get("provider") != prov:
             self.sess.d["ia"]["provider"] = prov
             self.sess.salva()
+        if prov == "gemini" and self.chiave.text().strip() and self._modelli_per != self.chiave.text().strip() \
+                and self.b_elenco.isEnabled():
+            self.carica_modelli()
+        self._stato_test()
 
     def _salva_istr(self):
         if self.sess and self.istr.toPlainText() != self.sess.d["istruzioni"]:
@@ -1802,13 +1827,110 @@ class PaginaIA(Pagina):
             self.sess.salva()
             self.aggiorna()
 
-    def _salva_modello(self):
-        if self.sess:
-            self.sess.d["ia"]["modello_gemini"] = self.modello.text().strip() or core.MODELLO_GEMINI
+    # ---- Gemini: elenco modelli, test, invio abilitato solo dopo un test riuscito
+    def _modello_scelto(self):
+        return self.modello.currentData() or (self.sess.d["ia"].get("modello_gemini") if self.sess else "") \
+            or core.MODELLO_GEMINI
+
+    def _riempi_modelli(self):
+        scelto = (self.sess.d["ia"].get("modello_gemini") if self.sess else "") or core.MODELLO_GEMINI
+        voci = list(self._modelli)
+        if scelto not in [m for m, _ in voci]:
+            voci.insert(0, (scelto, scelto + ("" if not self._modelli else "  (non nell'elenco della chiave)")))
+        self.modello.blockSignals(True)
+        self.modello.clear()
+        for mid, nome_m in voci:
+            self.modello.addItem(nome_m, mid)
+            self.modello.setItemData(self.modello.count() - 1, mid, Qt.ItemDataRole.ToolTipRole)
+        self.modello.setCurrentIndex(max(0, self.modello.findData(scelto)))
+        self.modello.blockSignals(False)
+
+    def carica_modelli(self):
+        k = self.chiave.text().strip()
+        if not k:
+            self.stato_test.setText(f"<span style='color:{ORG}'>Inserisci la chiave per vedere i modelli.</span>")
+            return
+        self.b_elenco.setEnabled(False)
+        self.stato_test.setText(f"<span style='color:{DIM}'>⟳ leggo l'elenco dei modelli…</span>")
+
+        def ok(lista):
+            self.b_elenco.setEnabled(True)
+            self._modelli, self._modelli_per, self._errore_elenco = lista, k, ""
+            self._riempi_modelli()
+            self._stato_test()
+
+        def ko(e):
+            self.b_elenco.setEnabled(True)
+            self._modelli_per, self._errore_elenco = k, e   # non riprovare da solo a ogni aggiornamento
+            self._stato_test()
+        self.win.lavora(lambda: core.modelli_gemini(k), ok, ko)
+
+    def _gemini_ok(self):
+        return bool(self.sess) and self.sess.d["ia"].get("gemini_ok") == core.impronta_gemini(
+            self._modello_scelto(), self.chiave.text().strip())
+
+    def _stato_test(self):
+        """Il pulsante Invia (Gemini) si accende solo se chiave e modello scelti hanno passato il test."""
+        if not self.sess:
+            return
+        prov = self.sess.d["ia"].get("provider", "manuale")
+        provato = self._gemini_ok()
+        if prov == "gemini" and self.b_elenco.isEnabled() and self.b_test.isEnabled():   # niente in corso
+            mod = self._modello_scelto()
+            imp = core.impronta_gemini(mod, self.chiave.text().strip())
+            if not self.chiave.text().strip():
+                t = f"<span style='color:{ORG}'>Inserisci la chiave</span>, poi scegli il modello e premi ✔ Test."
+            elif provato:
+                t = f"<span style='color:{GRN}'>✔ Test superato con {mod}</span>: puoi inviare la richiesta."
+            elif self._test_ko[0] == imp:
+                t = (f"<span style='color:{RED}'>✖ Test fallito con {mod}</span>: prova un altro modello "
+                     "(dettagli in ESITO)")
+            else:
+                t = (f"<span style='color:{ORG}'>Scegli il modello e premi ✔ Test</span>: "
+                     "l'invio si abilita quando il test riesce.")
+            if self._errore_elenco:
+                t += f"<br><span style='color:{RED}'>✖ elenco dei modelli non letto: {self._errore_elenco}</span>"
+            self.stato_test.setText(t)
+        self.b_invia.setEnabled(bool(self.win.analisi) and (prov != "gemini" or provato))
+
+    def test_gemini(self):
+        k, mod = self.chiave.text().strip(), self._modello_scelto()
+        if not k:
+            return messaggio(self, "Inserisci prima la chiave API di Gemini (Google AI Studio).", True)
+        self.b_test.setEnabled(False)
+        self.stato_test.setText(f"<span style='color:{DIM}'>⟳ provo {mod}…</span>")
+
+        def ok(t):
+            self.b_test.setEnabled(True)
+            self._test_ko = ("", "")
+            if k != core.leggi_chiave_gemini():
+                core.salva_chiave_gemini(k)     # la chiave provata è quella che userà l'invio
+            self.sess.d["ia"]["gemini_ok"] = core.impronta_gemini(mod, k)
             self.sess.salva()
+            self.aggiorna()
+            self.win.notifica(f"test Gemini riuscito ({mod}: «{t}»)")
+            self.esito.setPlainText(f"✔ Test di {mod} riuscito (risposta: «{t}»).\n"
+                                    "Ora puoi premere «Invia a Gemini».")
+
+        def ko(e):
+            self.b_test.setEnabled(True)
+            if self.sess.d["ia"].get("gemini_ok"):
+                self.sess.d["ia"]["gemini_ok"] = ""
+                self.sess.salva()
+            self._test_ko = (core.impronta_gemini(mod, k), e)
+            self.esito.setPlainText(f"✖ Test di {mod} fallito:\n{e}")
+            self._stato_test()
+        self.win.lavora(lambda: core.prova_gemini(mod, k), ok, ko)
+
+    def _salva_modello(self, *_):
+        if self.sess:
+            self.sess.d["ia"]["modello_gemini"] = self._modello_scelto()
+            self.sess.salva()
+        self._stato_test()
 
     def salva_chiave(self):
         core.salva_chiave_gemini(self.chiave.text())
+        self._modelli_per = ""
         self.aggiorna()
         self.win.notifica("chiave Gemini salvata" if self.chiave.text() else "chiave Gemini rimossa")
 
@@ -1876,9 +1998,9 @@ class PaginaIA(Pagina):
                 "Una nuova richiesta consuma quota: vuoi davvero rifarla?"):
             return
         if prov == "gemini":
-            if self.chiave.text().strip() and self.chiave.text().strip() != core.leggi_chiave_gemini():
-                core.salva_chiave_gemini(self.chiave.text())
-            prompt, mod = s.prompt(), s.d["ia"]["modello_gemini"]
+            if not self._gemini_ok():
+                return messaggio(self, "Prima premi ✔ Test: l'invio parte solo con chiave e modello provati.", True)
+            prompt, mod = s.prompt(), self._modello_scelto()
             fn = lambda: core.chiama_gemini(prompt, mod)  # noqa: E731
         else:
             prompt, cwd = s.prompt(), s.dir
@@ -1886,7 +2008,7 @@ class PaginaIA(Pagina):
         self.b_invia.setEnabled(False)
         self.esito.setPlainText(f"⟳ richiesta in corso a {prov}…")
         self.win.lavora(fn, lambda t: (self.b_invia.setEnabled(True), self._applica(t, prov)),
-                        lambda e: (self.b_invia.setEnabled(True), self.esito.setPlainText("✖ " + e)))
+                        lambda e: (self._stato_test(), self.esito.setPlainText("✖ " + e)))
 
 
 class PaginaDoppioni(Pagina):

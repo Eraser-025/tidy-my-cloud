@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.2 — 2026-12-03
+- **Gemini non funzionava con le chiavi nuove**: Google ha ritirato `gemini-2.5-flash` (il modello
+  predefinito) per chi crea la chiave adesso, e i modelli nuovi rispondono solo alla nuova *Interactions API*.
+  Ora le richieste usano quell'indirizzo e il modello predefinito è `gemini-3.5-flash`; le sessioni con il
+  vecchio modello passano da sole al nuovo.
+- **Modello da un menu a tendina**: l'elenco viene letto da Google con la tua chiave (solo i modelli che
+  scrivono testo, i più nuovi in cima; leggerlo non consuma quota). Pulsante ↻ per rileggerlo.
+- **Pulsante ✔ Test**: prova chiave e modello con una richiesta minima. *Invia a Gemini* si accende solo
+  dopo un test riuscito per quella chiave e quel modello; cambiando l'uno o l'altro va rifatto.
+  Errori spiegati in ESITO (modello non disponibile, quota finita, modello sovraccarico, chiave errata).
+- Terminale: `tidy-my-cloud ia --modelli` (elenco) e `tidy-my-cloud ia --test [--modello NOME]`.
+
 ## 0.9.1 — 2026-12-01
 - **Aggiornamenti all'avvio**: ogni volta che Tidy My Cloud parte controlla in sottofondo se c'è una versione
   nuova e, se c'è, chiede se aggiornare o annullare. Senza rete o senza novità non mostra niente. Si spegne

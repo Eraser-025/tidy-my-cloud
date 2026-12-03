@@ -441,6 +441,20 @@ def copia_appunti(testo):
 
 
 def cmd_ia(a):
+    if getattr(a, "modelli", False) or getattr(a, "test", False):
+        try:
+            if a.modelli:
+                titolo("modelli gemini disponibili per la tua chiave")
+                for mid, nome_m in core.modelli_gemini():
+                    print(f"  {mid:<34} {c(GREY, nome_m)}")
+            if a.test:
+                s = sessione_corrente(a, obbligatoria=False)
+                mod = a.modello or (s.d["ia"].get("modello_gemini") if s else "") or core.MODELLO_GEMINI
+                ok(f"test riuscito con {mod}: «{core.prova_gemini(mod)}»")
+        except Errore as e:
+            errore(str(e))
+            sys.exit(1)
+        return
     s = sessione_corrente(a)
     prompt = s.prompt()
     salvata = s.risposta_salvata()
@@ -464,7 +478,9 @@ def cmd_ia(a):
     titolo(f"richiesta a {prov}")
     print(f"UNA richiesta, ~{len(prompt) // 4} token")
     try:
-        testo = core.chiama_gemini(prompt, a.modello or s.d["ia"]["modello_gemini"]) if prov == "gemini" \
+        mod_g = s.d["ia"].get("modello_gemini")
+        mod_g = core.MODELLO_GEMINI if not mod_g or mod_g in core.MODELLI_RITIRATI else mod_g
+        testo = core.chiama_gemini(prompt, a.modello or mod_g) if prov == "gemini" \
             else core.chiama_claude(prompt, s.dir, a.modello or "haiku")
         mostra_errori(s.applica_risposta(testo, prov))
     except Errore as e:
@@ -714,7 +730,9 @@ def main(argv=None):
     p.set_defaults(f=cmd_non_doppioni)
     p = sub.add_parser("ia", help="UNA richiesta all'IA, o copia manuale")
     p.add_argument("--provider", choices=["manuale", "gemini", "claude"])
-    p.add_argument("--modello")
+    p.add_argument("--modello", help="modello Gemini (vedi --modelli)")
+    p.add_argument("--modelli", action="store_true", help="elenca i modelli Gemini usabili con la tua chiave")
+    p.add_argument("--test", action="store_true", help="prova chiave e modello Gemini con una richiesta minima")
     p.add_argument("--forza", action="store_true", help="ignora la risposta già salvata")
     p.add_argument("--riapplica", action="store_true", help="riapplica la risposta salvata")
     p.set_defaults(f=cmd_ia)

@@ -57,7 +57,7 @@ def migra_dal_vecchio_nome():
     return fatto
 CHIAVE_GEMINI = CONF / "gemini.key"
 ULTIMA = CONF / "ultima_sessione"
-MODELLO_GEMINI = os.environ.get("TMC_GEMINI_MODEL", "gemini-2.5-flash")
+MODELLO_GEMINI = os.environ.get("TMC_GEMINI_MODEL", "gemini-3.5-flash")
 
 PREF_HASH = ["quickxor", "sha1", "md5", "sha256", "crc32", "dropbox", "whirlpool"]
 
@@ -1307,31 +1307,96 @@ def salva_chiave_gemini(chiave):
     os.chmod(CHIAVE_GEMINI, 0o600)
 
 
-def chiama_gemini(prompt, modello, chiave=None):
-    chiave = chiave or leggi_chiave_gemini()
+_API_GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+# modelli dell'elenco che non scrivono testo (voce, immagini, musica, agenti, robot…): non servono qui
+_GEMINI_NO = ("tts", "image", "banana", "lyria", "robotics", "computer-use", "antigravity", "deep-research",
+              "transcribe", "embedding", "customtools", "veo", "imagen", "aqa", "live", "audio")
+# chiamati con un nome che Google ha ritirato per le chiavi nuove: si passa al predefinito
+MODELLI_RITIRATI = {"gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"}
+
+
+def _errore_gemini(e):
+    """Errore leggibile da una risposta HTTP di Gemini (vecchio e nuovo formato)."""
+    grezzo = e.read().decode(errors="replace")
+    try:
+        msg = json.loads(grezzo)["error"]["message"]
+    except (ValueError, KeyError, TypeError):
+        msg = grezzo[:400] or "(risposta vuota)"
+    hint = {404: " (modello non disponibile per la tua chiave: scegline un altro dal menu)",
+            429: " (quota gratuita esaurita: riprova più tardi, scegli un modello «lite» o usa la copia manuale)",
+            400: " (richiesta rifiutata: chiave errata o testo troppo lungo?)",
+            401: " (chiave non valida)",
+            403: " (chiave non valida o non abilitata)",
+            503: " (modello sovraccarico in questo momento: riprova tra poco o scegline un altro)"}.get(e.code, "")
+    return Errore(f"Gemini HTTP {e.code}{hint}: {msg[:400]}")
+
+
+def _gemini(metodo, percorso, chiave, corpo=None, timeout=60):
+    chiave = (chiave or leggi_chiave_gemini()).strip()
     if not chiave:
         raise Errore("manca la chiave API di Gemini")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{modello}:generateContent"
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}).encode()
-    req = urllib.request.Request(url, data=body, method="POST",
+    req = urllib.request.Request(f"{_API_GEMINI}/{percorso}", method=metodo,
+                                 data=json.dumps(corpo).encode() if corpo is not None else None,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": chiave})
     try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            data = json.load(r)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
     except urllib.error.HTTPError as e:
-        msg = e.read().decode(errors="replace")[:400]
-        hint = {404: " (modello inesistente: cambia il nome del modello)",
-                429: " (quota gratuita esaurita: riprova più tardi o usa la copia manuale)",
-                400: " (richiesta rifiutata: chiave errata o testo troppo lungo?)",
-                403: " (chiave non valida o non abilitata)"}.get(e.code, "")
-        raise Errore(f"Gemini HTTP {e.code}{hint}: {msg}")
-    except (urllib.error.URLError, TimeoutError) as e:
+        raise _errore_gemini(e)
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise Errore(f"Gemini non raggiungibile: {e}")
-    try:
-        return "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
-    except (KeyError, IndexError):
-        raise Errore(f"risposta di Gemini inattesa: {json.dumps(data)[:400]}")
+    except ValueError:
+        raise Errore("risposta di Gemini non leggibile")
+
+
+def modelli_gemini(chiave=None):
+    """Modelli di testo che la chiave può usare: [(id, nome leggibile)], i più nuovi prima.
+    Leggere l'elenco non consuma quota."""
+    out, pagina = [], ""
+    for _ in range(10):
+        d = _gemini("GET", "models?pageSize=200" + (f"&pageToken={pagina}" if pagina else ""), chiave)
+        for m in d.get("models", []):
+            mid = m.get("name", "").removeprefix("models/")
+            if (mid.startswith("gemini") and "generateContent" in m.get("supportedGenerationMethods", [])
+                    and not any(x in mid for x in _GEMINI_NO)):
+                out.append((mid, m.get("displayName") or mid))
+        pagina = d.get("nextPageToken")
+        if not pagina:
+            break
+
+    def chiave_ord(x):
+        num = re.findall(r"\d+(?:\.\d+)?", x[0])
+        return (-float(num[0]) if num else 0, "latest" in x[0], "preview" in x[0], "lite" in x[0], x[0])
+    return sorted(dict(out).items(), key=chiave_ord)
+
+
+def chiama_gemini(prompt, modello, chiave=None, timeout=300):
+    """Una richiesta a Gemini (Interactions API, quella che Google chiede per i modelli nuovi)."""
+    data = _gemini("POST", "interactions", chiave,
+                   {"model": modello, "input": prompt, "generation_config": {"temperature": 0.2}}, timeout)
+    testi = [c.get("text", "") for st in data.get("steps", []) if st.get("type") == "model_output"
+             for c in st.get("content", []) if c.get("type", "text") == "text"]
+    if not testi:   # formato vecchio (generateContent), per sicurezza
+        try:
+            testi = [p.get("text", "") for p in data["candidates"][0]["content"]["parts"]]
+        except (KeyError, IndexError, TypeError):
+            pass
+    testo = "".join(testi)
+    if not testo.strip():
+        raise Errore(f"risposta di Gemini vuota o inattesa: {json.dumps(data)[:400]}")
+    return testo
+
+
+def prova_gemini(modello, chiave=None):
+    """Richiesta minima (pochi token) per controllare chiave e modello. Ritorna il testo ricevuto."""
+    t = chiama_gemini("Rispondi solo con la parola OK.", modello, chiave, timeout=60)
+    return t.strip()[:80]
+
+
+def impronta_gemini(modello, chiave=None):
+    """Identifica la coppia chiave+modello già provata (la chiave non viene salvata in chiaro)."""
+    k = (chiave or leggi_chiave_gemini()).strip()
+    return hashlib.sha256(f"{k}|{modello}".encode()).hexdigest()[:16] if k and modello else ""
 
 
 def chiama_claude(prompt, cwd, modello="haiku"):
