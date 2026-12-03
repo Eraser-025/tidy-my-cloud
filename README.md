@@ -53,7 +53,7 @@ $a = (irm https://api.github.com/repos/Eraser-025/tidy-my-cloud/releases/latest)
 |---|---|---|
 | 01 | **Scansione** | `rclone lsjson` con gli hash: sola lettura, non scarica nulla. Mostra anche la quota del cloud. Su una cartella del PC legge solo i file con dimensione uguale a un altro |
 | 02 | **Analisi** | doppioni, omonimi, spazzatura e albero delle cartelle con l'indizio del dispositivo (Nexus, Dell…) |
-| 03 | **IA** | istruzioni modificabili e una sola richiesta: *Copia richiesta per l'IA* (gratis, da incollare in claude.ai o Gemini), *Gemini API* (chiave salvata con permessi 600) oppure *Claude Code* (Haiku) |
+| 03 | **IA** | istruzioni modificabili e una sola richiesta: *Copia richiesta per l'IA* (gratis, da incollare in claude.ai o Gemini), *Gemini API* (chiave salvata con permessi 600, modello da un menu, pulsante *Test* prima dell'invio) oppure *Claude Code* (Haiku) |
 | 04 | **Doppioni** | gruppi (spunti le copie da tenere), cartelle gemelle (una scelta per due cartelle intere), omonimi, spazzatura. Campo *Percorso*: solo i doppioni di una cartella, con *Tieni le copie QUI / FUORI* |
 | 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
 | 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |

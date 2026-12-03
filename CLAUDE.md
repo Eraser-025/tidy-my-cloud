@@ -21,11 +21,12 @@ Testi, commenti e interfaccia in **italiano**. Per uso e struttura leggere READM
 - Build: `packaging/windows/build.ps1` (PyInstaller: TidyMyCloud.exe finestra + tidy-my-cloud.exe terminale; Inno Setup `installatore.iss`, per utente). Workflow `.github/workflows/windows.yml`: test su Linux e Windows a ogni push, installatore allegato alla Release quando la si pubblica. Prova completa: `tests/fumo_windows.py`.
 - VM di prova: podman `tmc-windows` (dockur/windows, Windows 11 IT) in `/mnt/DATI/VM/tmc-windows`; cartella condivisa `shared` = `Z:`; l'agente esegue gli script messi in `shared/cmd` e scrive in `shared/out`. Web: http://127.0.0.1:8006.
 
-## Stato (01/12/2026)
+## Stato (03/12/2026)
+- 0.9.2: Gemini via Interactions API (`POST v1beta/interactions`, testo negli `steps` di tipo `model_output`; `generateContent` dà 404 vuoto sui modelli 3.x e `gemini-2.5-flash` è ritirato per chiavi nuove). Menu modelli (`modelli_gemini`), `prova_gemini`, Invia abilitato solo se `ia.gemini_ok` == `impronta_gemini(modello, chiave)`. Provato dal vero con la chiave di Marco (test OK con gemini-3.5-flash-lite).
 - 0.9.1 (solo push, niente Release/installatore Windows): controllo aggiornamenti all'avvio (`cerca_aggiornamenti`, finestra Aggiorna/Annulla) e fix: salvare ⚙ Opzioni non cancella più le esclusioni. Sul PC di Marco c'è la 0.9.0: aggiornare a mano una volta.
 - 0.9.0 pubblicata (Linux + installatore Windows): regola copia (`opzioni.regola_copia`, `nome_pulito`; sessioni vecchie senza chiavi = comportamento di prima), esclusioni globali (`impostazioni.esclusioni`, `filtro_esclusioni`), «non sono doppioni» globali (`CONF/non-doppioni.json`), hardlink (`Inode` nell'inventario locale), memoria MD5 (`DATI/impronte-locali.json`), colonna Differenza. Esclusioni e non-doppioni si applicano DOPO `a.testo` (`_applica_filtri`): la chiave della risposta IA non cambia. Windows: rclone da winget trovato anche senza WinGet\\Links (0.8.5). 
 - Sessione reale `pulizia-2026-11-30`: 5 regole IA verso `da_decidere/…` → premere *Riapplica* in IA (39 regole + 8 da decidere, 0 conflitti, 30,5 GB).
-- Non provati dal vero: login OneDrive completato su Windows, scansione/esecuzione su OneDrive (prima `Marco-Live:Cloud-sync-Test`), Gemini, Claude Code, apertura reale di Dolphin/Esplora file.
+- Non provati dal vero: login OneDrive completato su Windows, scansione/esecuzione su OneDrive (prima `Marco-Live:Cloud-sync-Test`), invio completo a Gemini, Claude Code, apertura reale di Dolphin/Esplora file.
 - Hash delle cartelle locali calcolati dal programma, mai da un'IA. La chiave della risposta IA è l'hash della richiesta: non cambiare il testo di `PROMPT` per OneDrive (`descrizione_archivio`).
 
 Storico dettagliato: ~/.claude/storico/Tidy My Cloud.md. Non leggerlo tutto: cercare con grep -n -i "parola" "~/.claude/storico/Tidy My Cloud.md" e leggere solo la voce trovata.

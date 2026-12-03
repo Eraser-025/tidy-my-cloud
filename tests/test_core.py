@@ -658,3 +658,41 @@ esac
         with self.assertRaises(core.Errore):
             core.collega_onedrive("OneDrive")
         self.assertIn("config delete OneDrive", self.log.read_text())
+
+
+class TestGemini(unittest.TestCase):
+    """Senza rete: _gemini finto."""
+
+    def test_elenco_solo_modelli_di_testo_piu_nuovi_prima(self):
+        modelli = {"models": [
+            {"name": "models/gemini-2.5-flash", "displayName": "Gemini 2.5 Flash",
+             "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.5-flash", "displayName": "Gemini 3.5 Flash",
+             "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.5-flash-preview-tts", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-3.1-flash-image", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]},
+            {"name": "models/gemma-4-31b-it", "supportedGenerationMethods": ["generateContent"]}]}
+        with mock.patch.object(core, "_gemini", return_value=modelli):
+            self.assertEqual(core.modelli_gemini("k"), [("gemini-3.5-flash", "Gemini 3.5 Flash"),
+                                                         ("gemini-2.5-flash", "Gemini 2.5 Flash")])
+
+    def test_risposta_interactions(self):
+        r = {"steps": [{"type": "thought", "signature": "x"},
+                       {"type": "model_output", "content": [{"type": "text", "text": '{"ok": true}'}]}]}
+        with mock.patch.object(core, "_gemini", return_value=r) as g:
+            self.assertEqual(core.chiama_gemini("ciao", "gemini-3.5-flash", "k"), '{"ok": true}')
+        self.assertEqual(g.call_args[0][:2], ("POST", "interactions"))
+        self.assertEqual(g.call_args[0][3]["model"], "gemini-3.5-flash")
+
+    def test_risposta_vuota_errore(self):
+        with mock.patch.object(core, "_gemini", return_value={"steps": []}):
+            with self.assertRaises(core.Errore):
+                core.chiama_gemini("ciao", "m", "k")
+
+    def test_impronta_cambia_con_chiave_e_modello(self):
+        a = core.impronta_gemini("m1", "k1")
+        self.assertEqual(a, core.impronta_gemini("m1", "k1"))
+        self.assertNotEqual(a, core.impronta_gemini("m2", "k1"))
+        self.assertNotEqual(a, core.impronta_gemini("m1", "k2"))
+        self.assertNotIn("k1", a)
