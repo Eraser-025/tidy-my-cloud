@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
                              QVBoxLayout, QWidget)
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import core, sistema, stile
+from . import caveau_qt, core, sistema, stile
 from .core import Errore, Sessione, dentro, human, nome, padre, parts
 from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
 
@@ -536,6 +536,9 @@ def messaggio(parent, testo, errore=False):
     box.exec()
 
 
+caveau_qt.usa(bottone=bottone, sezione=sezione, etichetta=etichetta, riga=riga, messaggio=messaggio)
+
+
 # ====================================================================== dialoghi sessione
 
 class DialogoSessioni(QDialog):
@@ -604,6 +607,8 @@ class DialogoSessioni(QDialog):
                               "OneDrive si controlla tutto dal cloud, senza scaricare nulla: le modifiche "
                               "arrivano poi sul PC da sole.", "nota", True))
         v.addLayout(riga(bottone("Crea", "primario", self.crea), bottone("Apri selezionata", None, self.apri),
+                         bottone("Apri nascosta…", None, self.apri_nascosta,
+                                 "Apre una sessione protetta tolta dall'elenco: serve il nome esatto"),
                          None, bottone("Elimina selezionata", "pericolo", self.elimina),
                          bottone("Chiudi", None, self.reject), stretch_fine=False))
         self.ricarica()
@@ -733,15 +738,33 @@ class DialogoSessioni(QDialog):
 
     def ricarica(self):
         el = Sessione.elenco()
-        self.mod.imposta([[x["nome"], x["remote"], data_breve(x["aggiornata"])] for x in el],
+        self.mod.imposta([[("🔓 " if x.get("aperta") else "🔒 " if x.get("protetta") else "") + x["nome"],
+                           x["remote"], data_breve(x["aggiornata"])] for x in el],
                          dati=[x["nome"] for x in el])
         if el:
             self.tab.selectRow(0)
 
     def apri(self, *_):
         n = self.tab.dato_selezionato()
-        if n:
+        if not n:
+            return
+        try:
             self.scelta = Sessione.apri(n)
+        except core.Bloccato:
+            if not caveau_qt.sblocca(self, core.CUSTODE, n):
+                return
+            self.scelta = Sessione.apri(n)
+        except Errore as e:
+            return messaggio(self, str(e), True)
+        self.accept()
+
+    def apri_nascosta(self):
+        n = caveau_qt.apri_nascosta(self, core.CUSTODE, "sessione")
+        if n:
+            try:
+                self.scelta = Sessione.apri(n)
+            except Errore as e:
+                return messaggio(self, str(e), True)
             self.accept()
 
     def crea(self):
@@ -765,8 +788,16 @@ class DialogoSessioni(QDialog):
         n = self.tab.dato_selezionato()
         if n and chiedi_conferma(self, "Elimina sessione",
                                  f"Elimino la sessione «{n}» da questo PC (inventario, risposte IA, scelte). "
-                                 "Il cloud non viene toccato.", "ELIMINA"):
-            shutil.rmtree(core.SESSIONI / n, ignore_errors=True)
+                                 "Il cloud non viene toccato."
+                                 + (" È protetta: si cancella anche il suo caveau cifrato."
+                                    if core.CUSTODE.protezione(n) else ""), "ELIMINA"):
+            win = self.parent()
+            if win.sess and win.sess.nome == n and win.sess.protetta:
+                win.chiudi_sessione()
+            try:
+                Sessione.elimina(n)
+            except Errore as e:
+                messaggio(self, str(e), True)
             self.ricarica()
 
 
@@ -1172,6 +1203,8 @@ class PaginaScansione(Pagina):
         self.v.addWidget(sezione("Sessione"))
         self.info_sess = etichetta("", wrap=True)
         self.v.addWidget(pannello(riga(self.info_sess, None, bottone("Sessioni…", None, win.dialogo_sessioni),
+                                       bottone("🔒 Protetti", None, win.dialogo_protetti,
+                                               "Protegge la sessione con password o chiave di sicurezza (cifrata)"),
                                        stretch_fine=False)))
         self.tit_inv = sezione("Inventario del cloud")
         self.v.addWidget(self.tit_inv)
@@ -1279,7 +1312,7 @@ class PaginaScansione(Pagina):
                 "non vengono mai aperti, per non farli scaricare, quindi non entrano nel confronto dei doppioni. "
                 "Per controllare tutto OneDrive in una volta usa il pulsante <b>☁ OneDrive</b> nella nuova "
                 "sessione: legge dal cloud, senza scaricare niente.".replace(",", "."))
-        self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{s.nome}</b></span>"
+        self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{'🔒 ' if s.protetta else ''}{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")
         inv = s.d.get("inventario")
@@ -3266,6 +3299,8 @@ class Finestra(QMainWindow):
     def _avvio(self, nome_sessione):
         try:
             s = Sessione.apri(nome_sessione) if nome_sessione else Sessione.ultima()
+        except core.Bloccato as e:
+            s = Sessione.apri(e.nome) if caveau_qt.sblocca(self, core.CUSTODE, e.nome) else None
         except Errore as e:
             messaggio(self, str(e), True)
             s = None
@@ -3284,6 +3319,9 @@ class Finestra(QMainWindow):
             self.aggiorna_tutto()
 
     def apri_sessione(self, s):
+        prima = self.sess
+        if prima and prima.protetta and prima.nome != s.nome:
+            core.CUSTODE.blocca(prima.nome)     # aprendo un'altra sessione la protetta si richiude
         self.sess = s
         self.analisi = None
         self._piano = None
@@ -3299,6 +3337,38 @@ class Finestra(QMainWindow):
         if ex and not ex.get("finita"):
             self.nav.setCurrentRow(6)
             self.notifica("c'è un'esecuzione interrotta: puoi riprenderla")
+
+    def chiudi_sessione(self):
+        """Lascia la sessione aperta (e la richiude se è protetta)."""
+        s = self.sess
+        self.sess, self.analisi, self._piano = None, None, None
+        self.testata.sessione, self.testata.remote, self.testata.tipo = "—", "", "CLOUD"
+        self.aggiorna_tutto()
+        if s and s.protetta:
+            core.CUSTODE.blocca(s.nome)
+
+    def dialogo_protetti(self):
+        if not self.sess:
+            return messaggio(self, "Apri prima una sessione.", True)
+        if self._occupato:
+            return messaggio(self, "Attendi la fine dell'operazione in corso.", True)
+        nome_s = self.sess.nome
+
+        def riapri(n):
+            try:
+                self.apri_sessione(Sessione.apri(n))
+            except Errore as e:
+                self.chiudi_sessione()
+                messaggio(self, str(e), True)
+
+        def chiudi():
+            self.chiudi_sessione()
+            QTimer.singleShot(150, self.dialogo_sessioni)
+
+        caveau_qt.DialogoProtetti(
+            self, core.CUSTODE, nome_s, "sessione", occupato=lambda: bool(self._occupato), riapri=riapri,
+            chiudi=chiudi, nota_proteggi="Il cloud e le cartelle del PC non cambiano: si cifrano inventario, "
+            "risposte dell'IA, scelte e registri della sessione.").exec()
 
     def nuova_analisi(self, vai=1):
         s = self.sess
@@ -3605,6 +3675,7 @@ class Finestra(QMainWindow):
             pass
         if self.tray:
             self.tray.hide()
+        core.CUSTODE.blocca_tutti()          # le sessioni protette si richiudono
         e.accept()
         QApplication.quit()
 

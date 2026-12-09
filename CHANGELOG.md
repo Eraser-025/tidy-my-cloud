@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0 — 2026-12-09
+- **Sessioni protette** (pulsante **🔒 Protetti** in SCANSIONE, solo Linux): una sessione si cifra con
+  gocryptfs (AES-256) e si apre con una **password** o con una **chiave di sicurezza** FIDO2 (YubiKey,
+  Token2: tocco + PIN). Inventario, risposte dell'IA, scelte e registri finiscono in una cartella cifrata
+  (`~/.local/share/tidy-my-cloud/caveau/<nome>`); in `sessioni/<nome>/` resta solo `caveau.json`, senza
+  segreti. Il cloud e le cartelle del PC non cambiano.
+- Alla creazione viene mostrata una sola volta la **chiave di recupero**: apre anche se dimentichi la password
+  o perdi la chiave.
+- Una sessione aperta sta in chiaro solo in memoria (`$XDG_RUNTIME_DIR`) e si richiude chiudendo il programma,
+  aprendo un'altra sessione o con *Blocca ora*. Si può cambiare password o metodo e togliere la protezione.
+- **Sessioni nascoste**: una sessione protetta può sparire dall'elenco; si riapre con *Apri nascosta…*
+  scrivendo il nome esatto.
+- Terminale: chiede password o PIN quando serve (e richiude all'uscita); `tidy-my-cloud blocca` richiude
+  le sessioni protette aperte.
+
 ## 0.9.2 — 2026-12-03
 - **Gemini non funzionava con le chiavi nuove**: Google ha ritirato `gemini-2.5-flash` (il modello
   predefinito) per chi crea la chiave adesso, e i modelli nuovi rispondono solo alla nuova *Interactions API*.

@@ -19,6 +19,7 @@ fi
 
 command -v rclone >/dev/null || echo "ATTENZIONE: rclone non trovato (serve per scansione ed esecuzione)."
 python3 -c "import PyQt6.QtWidgets" 2>/dev/null || echo "ATTENZIONE: manca PyQt6 per la finestra (pacman -S python-pyqt6)."
+command -v gocryptfs >/dev/null || echo "Per le sessioni protette (facoltativo): pacman -S gocryptfs fuse3 libfido2."
 
 mkdir -p "$BIN" "$APP" "$ICO"
 # nome precedente (Riordina OneDrive, fino alla 0.3.0): via comandi, voce di menu e icona vecchi.
