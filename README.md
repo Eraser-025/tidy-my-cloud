@@ -93,6 +93,22 @@ Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-
 - Prima di partire, l'esecuzione reale viene **bloccata** in sessione, e ogni operazione completata viene segnata. Dopo un'interruzione compare **RIPRENDI** e le operazioni già fatte vengono saltate.
 - Le regole che scrivi a mano vincono su quelle dell'IA, anche se richiedi una nuova risposta.
 
+## Sessioni protette (🔒 Protetti)
+
+Solo Linux; servono `gocryptfs`, `fuse3` e, per la chiave di sicurezza, `libfido2`
+(`sudo pacman -S gocryptfs fuse3 libfido2`).
+
+- In SCANSIONE, **🔒 Protetti** → *Proteggi…*: password (almeno 8 caratteri) oppure chiave di sicurezza FIDO2
+  (YubiKey, Token2) con il suo PIN. Tutto quello che c'è nella cartella della sessione viene copiato,
+  controllato byte per byte e cifrato in `~/.local/share/tidy-my-cloud/caveau/<nome>`; solo dopo si cancella
+  la copia in chiaro. Il cloud e le cartelle del PC non vengono toccati.
+- La **chiave di recupero** compare una sola volta: scrivila su carta. Apre la sessione anche senza password
+  o chiave (poi da *Cambia metodo o chiave* se ne imposta una nuova).
+- Aperta, la sessione sta in `$XDG_RUNTIME_DIR/tidy-my-cloud-aperti/<nome>` (memoria, solo tuo utente) e si
+  richiude chiudendo il programma (non quando va nella tray), aprendo un'altra sessione o con *Blocca ora*.
+- *Nascondi dall'elenco*: la sessione non compare più; in Sessioni → *Apri nascosta…* con il nome esatto.
+- La cartella dei caveau si cambia con `"cartella_caveau"` in `impostazioni.json`.
+
 ## Sicurezza
 
 - Niente parte senza una prova (dry-run) e una conferma: per l'esecuzione reale bisogna scrivere `SI`.
@@ -118,6 +134,7 @@ tidy-my-cloud importa risposta.txt   # oppure: importa -   e incolla
 tidy-my-cloud piano                  # report in <sessione>/report/
 tidy-my-cloud esegui                 # prova
 tidy-my-cloud esegui --davvero [--vuote]
+tidy-my-cloud blocca                 # richiude le sessioni protette aperte
 tidy-my-cloud gui
 ```
 

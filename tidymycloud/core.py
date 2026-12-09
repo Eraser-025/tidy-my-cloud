@@ -130,6 +130,27 @@ class Errore(Exception):
     """Errore da mostrare all'utente così com'è."""
 
 
+class Interrotto(Errore):
+    """Operazione fermata dall'utente: niente è cambiato."""
+
+
+from . import caveau  # noqa: E402 - usa le classi d'errore appena definite
+
+caveau.configura(Errore, Interrotto)
+Bloccato = caveau.Bloccato      # sessione protetta e chiusa: serve password o chiave
+
+
+def cartella_caveau():
+    """Dove stanno le sessioni protette (cifrate): impostazione «cartella_caveau», altrimenti DATI/caveau."""
+    return Path(impostazioni().get("cartella_caveau") or DATI / "caveau").expanduser()
+
+
+# Sessioni protette («Protetti»): in sessioni/<nome>/ resta solo caveau.json, il resto è nel caveau cifrato
+# e, quando è aperta, si usa la cartella montata ($XDG_RUNTIME_DIR/tidy-my-cloud-aperti/<nome>).
+CUSTODE = caveau.Custode(SESSIONI, "tidy-my-cloud", cartella_caveau, CONF / "caveau.json",
+                         "tidy-my-cloud-sessione-nascosta", "sessione.json", "la sessione")
+
+
 # ================================================================ utilità
 
 def adesso():
@@ -509,6 +530,16 @@ class Sessione:
                                     "aggiornata": j.get("aggiornata", "")})
                     except (OSError, json.JSONDecodeError):
                         out.append({"nome": d.name, "remote": "?", "aggiornata": "", "rotta": True})
+        for n in CUSTODE.visibili():
+            x = {"nome": n, "remote": "🔒 protetta", "aggiornata": "", "protetta": True,
+                 "aperta": CUSTODE.aperto(n)}
+            if x["aperta"]:
+                try:
+                    j = json.loads((CUSTODE.punto(n) / "sessione.json").read_text(encoding="utf-8"))
+                    x.update(remote=j.get("remote", ""), aggiornata=j.get("aggiornata", ""))
+                except (OSError, json.JSONDecodeError):
+                    pass
+            out.append(x)
         return sorted(out, key=lambda x: x["aggiornata"], reverse=True)
 
     @staticmethod
@@ -529,7 +560,7 @@ class Sessione:
             if not os.path.isdir(remote):
                 raise Errore(f"la cartella {remote} non esiste")
         d = SESSIONI / nome_s
-        if (d / "sessione.json").exists():
+        if (d / "sessione.json").exists() or CUSTODE.protezione(nome_s):
             raise Errore(f"esiste già una sessione '{nome_s}'")
         d.mkdir(parents=True, exist_ok=True)
         vuota = _sessione_vuota(nome_s, remote)
@@ -543,7 +574,7 @@ class Sessione:
 
     @classmethod
     def apri(cls, nome_s):
-        d = SESSIONI / nome_s
+        d = CUSTODE.cartella(nome_s)        # Bloccato se è protetta e chiusa
         f = d / "sessione.json"
         if not f.exists():
             raise Errore(f"sessione '{nome_s}' non trovata")
@@ -560,14 +591,31 @@ class Sessione:
 
     @classmethod
     def ultima(cls):
+        """L'ultima sessione usata (Bloccato se è protetta e chiusa), o la più recente non protetta."""
         try:
             return cls.apri(ULTIMA.read_text().strip())
+        except Bloccato:
+            raise
         except (OSError, Errore):
-            el = cls.elenco()
+            el = [x for x in cls.elenco() if not x.get("protetta") and not x.get("rotta")]
             return cls.apri(el[0]["nome"]) if el else None
 
     def segna_ultima(self):
-        scrivi_atomico(ULTIMA, self.dir.name)
+        # una sessione nascosta non lascia il suo nome in giro
+        prot = CUSTODE.protezione(self.dir.name) if self.protetta else None
+        scrivi_atomico(ULTIMA, "" if prot and prot.get("nascosto") else self.dir.name)
+
+    @property
+    def protetta(self):
+        return CUSTODE.e_protetta(self.dir)
+
+    @staticmethod
+    def elimina(nome_s):
+        """Cancella la sessione da questo PC (anche il suo caveau, se è protetta). Il cloud non si tocca."""
+        if CUSTODE.protezione(nome_s):
+            CUSTODE.elimina(nome_s)
+        else:
+            shutil.rmtree(SESSIONI / nome_s, ignore_errors=True)
 
     def salva(self):
         self.d["aggiornata"] = adesso()

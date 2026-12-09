@@ -7,6 +7,8 @@
 """
 
 import argparse
+import atexit
+import getpass
 import os
 import shutil
 import subprocess
@@ -63,9 +65,41 @@ def banner():
 
 # ------------------------------------------------------------------ sessione
 
+_SBLOCCATE = []
+
+
+@atexit.register
+def _richiudi():
+    """Le sessioni protette aperte dal terminale si richiudono all'uscita."""
+    for n in _SBLOCCATE:
+        core.CUSTODE.blocca(n)
+
+
+def sblocca(nome):
+    """Chiede password o PIN e apre la sessione protetta «nome»."""
+    if not sys.stdin.isatty():
+        raise Errore(f"la sessione «{nome}» è protetta: aprila dalla finestra o da un terminale")
+    prot = core.CUSTODE.protezione(nome) or {}
+    print(c(YEL, f"🔒 la sessione «{nome}» è protetta"))
+    if prot.get("metodo") == "fido2":
+        val = {"pin": getpass.getpass("PIN della chiave di sicurezza (poi toccala quando lampeggia): ")}
+    else:
+        val = {"password": getpass.getpass("Password: ")}
+    core.CUSTODE.sblocca(nome, avviso=print, **val)
+    _SBLOCCATE.append(nome)
+    return Sessione.apri(nome)
+
+
+def apri_sessione(nome=None):
+    try:
+        return Sessione.apri(nome) if nome else Sessione.ultima()
+    except core.Bloccato as e:
+        return sblocca(e.nome)
+
+
 def sessione_corrente(a, obbligatoria=True):
     try:
-        s = Sessione.apri(a.sessione) if a.sessione else Sessione.ultima()
+        s = apri_sessione(a.sessione)
     except Errore as e:
         errore(str(e))
         sys.exit(1)
@@ -103,7 +137,8 @@ def cmd_sessioni(a):
     ult = core.ULTIMA.read_text().strip() if core.ULTIMA.exists() else ""
     for x in Sessione.elenco():
         seg = c(YEL, "▶ ") if x["nome"] == ult else "  "
-        print(f"{seg}{c(CYA, x['nome'], True)}  {x['remote']}  {c(GREY, x['aggiornata'][:16].replace('T', ' '))}")
+        print(f"{seg}{c(CYA, x['nome'], True)}  {x['remote']}  {c(GREY, x['aggiornata'][:16].replace('T', ' '))}"
+              + (c(GREY, "  (aperta)") if x.get("aperta") else ""))
     print(c(GREY, f"cartella: {core.SESSIONI}"))
 
 
@@ -196,8 +231,18 @@ def cmd_nuova(a):
 
 
 def cmd_usa(a):
-    s = Sessione.apri(a.nome)
+    try:
+        s = apri_sessione(a.nome)
+    except Errore as e:
+        errore(str(e))
+        sys.exit(1)
     ok(f"sessione attiva: {s.nome}")
+
+
+def cmd_blocca(a):
+    """Richiude le sessioni protette aperte (anche quelle lasciate aperte dalla finestra)."""
+    core.CUSTODE.blocca_tutti()
+    ok("sessioni protette chiuse")
 
 
 def cmd_scansiona(a):
@@ -694,6 +739,7 @@ def main(argv=None):
     p.add_argument("nome")
     p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella  oppure  /home/io/Documenti")
     p.set_defaults(f=cmd_nuova)
+    sub.add_parser("blocca", help="richiude le sessioni protette aperte").set_defaults(f=cmd_blocca)
     p = sub.add_parser("usa", help="rende attiva una sessione")
     p.add_argument("nome")
     p.set_defaults(f=cmd_usa)

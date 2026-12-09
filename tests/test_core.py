@@ -15,6 +15,7 @@ os.environ["TMC_DATI"] = os.path.join(TMP, "dati")
 os.environ["TMC_CONF"] = os.path.join(TMP, "conf")
 os.environ["RCLONE_CONFIG"] = os.path.join(TMP, "rclone-vuoto.conf")   # mai i cloud veri
 Path(os.environ["RCLONE_CONFIG"]).write_text("")
+os.environ["CAVEAU_APERTI"] = os.path.join(TMP, "aperti")                # caveau di prova
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tidymycloud import core  # noqa: E402
@@ -196,6 +197,78 @@ class TestMotore(unittest.TestCase):
         with self.assertRaises(core.Errore):
             self.s.togli_dall_inventario(["A/foto.jpg"])
 
+
+
+
+@unittest.skipIf(core.caveau.disponibile(), "gocryptfs/FUSE non disponibili")
+class TestProtetti(unittest.TestCase):
+    """Sessioni protette con gocryptfs vero (password; la chiave FIDO2 va provata a mano)."""
+
+    def tearDown(self):
+        core.CUSTODE.blocca_tutti()
+
+    def _sessione(self, nome):
+        s = core.Sessione.nuova(nome, "Finto:")
+        s.d["regole"] = [{"prova": "segreta"}]
+        s.salva()
+        (s.dir / "inventario.json").write_text(json.dumps(INVENTARIO))
+        return s
+
+    def test_proteggi_blocca_togli(self):
+        s = self._sessione("prot-uno")
+        mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password="password-lunga")
+        self.assertRegex(chiave, r"^([0-9a-f]{8}-){7}[0-9a-f]{8}$")
+        self.assertEqual([x.name for x in (core.SESSIONI / s.nome).iterdir()], ["caveau.json"])
+        s2 = core.Sessione.apri(s.nome)
+        self.assertTrue(s2.protetta)
+        self.assertEqual(s2.dir, mp)
+        self.assertEqual(s2.d["regole"], [{"prova": "segreta"}])
+        self.assertTrue(s2.inv.exists())
+        voce_el = next(x for x in core.Sessione.elenco() if x["nome"] == s.nome)
+        self.assertTrue(voce_el["aperta"])
+        self.assertEqual(voce_el["remote"], "Finto:")
+        # chiusa: illeggibile, l'ultima sessione chiede di sbloccare
+        self.assertTrue(core.CUSTODE.blocca(s.nome))
+        with self.assertRaises(core.Bloccato):
+            core.Sessione.apri(s.nome)
+        with self.assertRaises(core.Bloccato):
+            core.Sessione.ultima()
+        self.assertIsInstance(core.Bloccato(s.nome), core.Errore)
+        cif = Path(core.CUSTODE.protezione(s.nome)["cifrato"])
+        self.assertFalse(any("segreta".encode() in f.read_bytes() for f in cif.rglob("*") if f.is_file()))
+        self.assertFalse(any("sessione.json" in str(f) for f in cif.rglob("*")))
+        with self.assertRaisesRegex(core.Errore, "password sbagliata"):
+            core.CUSTODE.sblocca(s.nome, password="sbagliata!!")
+        with self.assertRaisesRegex(core.Errore, "esiste già"):
+            core.Sessione.nuova(s.nome, "Finto:")
+        core.CUSTODE.sblocca(s.nome, recupero=chiave)
+        s3 = core.Sessione.apri(s.nome)
+        s3.d["regole"].append({"prova": "dopo"})
+        s3.salva()
+        # di nuovo in chiaro
+        core.CUSTODE.togli(s.nome)
+        self.assertIsNone(core.CUSTODE.protezione(s.nome))
+        self.assertFalse(cif.exists())
+        s4 = core.Sessione.apri(s.nome)
+        self.assertFalse(s4.protetta)
+        self.assertEqual(len(s4.d["regole"]), 2)
+
+    def test_nascosta_ed_elimina(self):
+        s = self._sessione("prot-nascosta")
+        core.CUSTODE.proteggi(s.nome, "password", password="password-lunga", nascosto=True)
+        self.assertFalse((core.SESSIONI / s.nome).exists())
+        core.Sessione.apri(s.nome).segna_ultima()
+        self.assertEqual(core.ULTIMA.read_text().strip(), "")      # il nome non resta in giro
+        self.assertNotIn(s.nome, [x["nome"] for x in core.Sessione.elenco()])
+        core.CUSTODE.blocca(s.nome)
+        self.assertTrue(core.CUSTODE.protezione(s.nome)["nascosto"])
+        self.assertIsNone(core.CUSTODE.protezione("prot-Nascosta"))
+        core.CUSTODE.mostra(s.nome)
+        self.assertIn(s.nome, [x["nome"] for x in core.Sessione.elenco()])
+        cif = Path(core.CUSTODE.protezione(s.nome)["cifrato"])
+        core.Sessione.elimina(s.nome)
+        self.assertIsNone(core.CUSTODE.protezione(s.nome))
+        self.assertFalse(cif.exists())
 
 if __name__ == "__main__":
     unittest.main()
