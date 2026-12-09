@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
                              QVBoxLayout, QWidget)
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import caveau_qt, core, sistema, stile
+from . import caveau_qt, core, cornice_qt, sistema, stile
 from .core import Errore, Sessione, dentro, human, nome, padre, parts
 from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
 
@@ -209,7 +209,7 @@ class Intestazione(QWidget):
         # info sessione a destra
         p.setFont(QFont(stile.UI, 11, QFont.Weight.Bold))
         p.setPen(QColor(DIM))
-        dx = r.width() - 520
+        dx = r.width() - 520 - cornice_qt.margine()     # a sinistra dei pulsanti della finestra
         p.drawText(QRectF(dx, 12, 500, 20), Qt.AlignmentFlag.AlignRight, "SESSIONE  ·  REMOTE")
         f3 = QFont(stile.TITOLO, 12, QFont.Weight.Bold)
         p.setFont(f3)
@@ -986,6 +986,10 @@ class DialogoOpzioni(QDialog):
         if not tray_disponibile:
             v.addWidget(etichetta("La tray di sistema non è disponibile in questa sessione.", "avviso"))
         v.addWidget(etichetta("Per uscire davvero: menu della tray → Esci (oppure Ctrl+Q).", "nota"))
+        self.cb_barra = QCheckBox("Usa la barra della finestra del sistema invece dei pulsanti a tema "
+                                  "(vale dal prossimo avvio)")
+        self.cb_barra.setChecked(bool(imp.get("barra_sistema")))
+        v.addWidget(self.cb_barra)
         v.addWidget(sezione("Aggiornamenti"))
         self.agg_stato = etichetta(f"Versione installata: {core.VERSIONE}", wrap=True)
         self.b_verifica = bottone("↻ Verifica aggiornamenti", None, self._verifica,
@@ -1064,7 +1068,7 @@ class DialogoOpzioni(QDialog):
     def valori(self):
         b = self.gr.checkedButton()
         return {"icona": b.property("nome_icona") if b else core.ICONA_PREDEFINITA,
-                "chiudi_in_tray": self.cb_tray.isChecked(),
+                "chiudi_in_tray": self.cb_tray.isChecked(), "barra_sistema": self.cb_barra.isChecked(),
                 "cerca_aggiornamenti": self.cb_aggiornamenti.isChecked()}, self.cb_avvio.isChecked()
 
 
@@ -3290,6 +3294,7 @@ class Finestra(QMainWindow):
         esci_a.setShortcut(QKeySequence("Ctrl+Q"))
         esci_a.triggered.connect(self.esci)
         self.addAction(esci_a)
+        cornice_qt.applica(self, trascina=[self.testata], attiva=not core.impostazioni().get("barra_sistema"))
         self._carica_geometria()
         QTimer.singleShot(50, lambda: self._avvio(nome_sessione))
         if core.impostazioni()["cerca_aggiornamenti"]:

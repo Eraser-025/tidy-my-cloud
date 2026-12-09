@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.1 — 2026-12-09
+- **Finestra senza la barra del sistema**: in alto a destra ci sono pulsanti riduci / ingrandisci / chiudi a tema;
+  la finestra si sposta trascinando la testata (doppio clic = ingrandisci) e si ridimensiona dai bordi; le scritte
+  della testata si spostano un po' a sinistra per non finire sotto i pulsanti. Per tornare alla barra del sistema:
+  spunta «Usa la barra della finestra del sistema» in ⚙ Opzioni (vale dal prossimo avvio).
+- `cornice_qt.py`: stesso file in Transcriber, Tidy My Cloud e Audio-Guida-Generator (se si cambia, ricopiarlo).
+
 ## 0.10.0 — 2026-12-09
 - **Sessioni protette** (pulsante **🔒 Protetti** in SCANSIONE, solo Linux): una sessione si cifra con
   gocryptfs (AES-256) e si apre con una **password** o con una **chiave di sicurezza** FIDO2 (YubiKey,
