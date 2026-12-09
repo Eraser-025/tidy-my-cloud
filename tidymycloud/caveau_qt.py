@@ -12,7 +12,10 @@ from PyQt6.QtGui import QGuiApplication
 from PyQt6.QtWidgets import (QButtonGroup, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QGridLayout,
                              QInputDialog, QLineEdit, QMessageBox, QProgressBar, QRadioButton, QVBoxLayout, QWidget)
 
-from . import caveau
+try:
+    from . import caveau
+except ImportError:          # programma senza pacchetto (Audio-Guida-Generator)
+    import caveau
 
 _ui = {}
 
