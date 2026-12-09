@@ -109,6 +109,9 @@ Solo Linux; servono `gocryptfs`, `fuse3` e, per la chiave di sicurezza, `libfido
 - *Nascondi dall'elenco*: la sessione non compare più; in Sessioni → *Apri nascosta…* con il nome esatto.
 - La cartella dei caveau si cambia con `"cartella_caveau"` in `impostazioni.json`.
 
+La finestra non ha la barra del sistema: riduci / ingrandisci / chiudi a tema in alto a destra, si sposta dalla
+testata e si ridimensiona dai bordi. In ⚙ Opzioni si torna alla barra del sistema (dal prossimo avvio).
+
 ## Sicurezza
 
 - Niente parte senza una prova (dry-run) e una conferma: per l'esecuzione reale bisogna scrivere `SI`.
