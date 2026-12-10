@@ -156,6 +156,7 @@ class DialogoSegreto(QDialog):
 
     def __init__(self, parent, titolo, testo, metodo="password", nascondi=False, solo_password=False):
         super().__init__(parent)
+        solo_password = solo_password or not caveau.fido2_possibile()
         self.setWindowTitle(titolo)
         self.setMinimumWidth(760)
         v = QVBoxLayout(self)
@@ -286,7 +287,10 @@ class DialogoSblocca(QDialog):
         v = QVBoxLayout(self)
         v.addWidget(_s(f"🔒 {nome}"))
         fido = self.metodo == "fido2"
+        senza_chiave = fido and not caveau.fido2_possibile()
         v.addWidget(_e("È cifrata. " + (
+            "È protetta con una chiave di sicurezza, che su Windows non si può usare: si apre con la chiave di "
+            "recupero." if senza_chiave else
             "Collega la chiave di sicurezza, scrivi il suo PIN e premi «Apri»: poi tocca la chiave quando lampeggia."
             if fido else "Scrivi la password per aprirla."), None, True))
         self.segreto = campo_segreto("PIN della chiave" if fido else "password")
@@ -298,13 +302,16 @@ class DialogoSblocca(QDialog):
         self.recupero.setVisible(False)
         v.addWidget(self.recupero)
         self.ck_rec.toggled.connect(lambda on: (self.recupero.setVisible(on), self.segreto.setEnabled(not on)))
+        if senza_chiave:
+            self.ck_rec.setChecked(True)
+            self.ck_rec.setEnabled(False)
         bb = QDialogButtonBox()
         bb.addButton(_b("🔓 Apri", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
         bb.addButton(_b("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         v.addWidget(bb)
-        self.segreto.setFocus()
+        (self.recupero if senza_chiave else self.segreto).setFocus()
 
     def valori(self):
         if self.ck_rec.isChecked():
@@ -328,7 +335,7 @@ def sblocca(parent, custode, nome):
             continue
         if val.get("recupero"):
             _m(parent, "Aperta con la chiave di recupero. Imposta subito una nuova password o chiave da «🔒 Protetti» "
-                       "(«Cambia metodo o chiave»).")
+                       + ("(«Cambia metodo o chiave»)." if caveau.fido2_possibile() else "(«Nuova chiave di recupero…»)."))
         return True
 
 
@@ -372,7 +379,10 @@ class DialogoProtetti(QDialog):
             v.addLayout(_r(_b("🔒 Blocca ora", "primario", self.blocca, "La chiude e la rende illeggibile"),
                            _b("Cambia password", None, self.cambia_password) if prot.get("metodo") == "password" else None,
                            _b("Cambia metodo o chiave…", None, self.cambia_metodo,
-                              "Da password a chiave di sicurezza (o viceversa), o un'altra chiave")))
+                              "Da password a chiave di sicurezza (o viceversa), o un'altra chiave")
+                           if caveau.fido2_possibile() else
+                           _b("Nuova chiave di recupero…", None, self.cambia_metodo,
+                              "Rifà il caveau con una nuova password e una nuova chiave di recupero")))
             if prot.get("nascosto"):
                 v.addWidget(_e(f"● nascosta: non compare nell'elenco; si riapre con «Apri nascosta…» scrivendo il "
                                "nome esatto.", None, True))
@@ -389,9 +399,21 @@ class DialogoProtetti(QDialog):
                 v.addWidget(_e(manca, "errore", True))
             b = _b("🔒 Proteggi…", "primario", self.proteggi)
             b.setEnabled(not manca)
-            v.addLayout(_r(b))
+            dokan = None
+            if caveau.WINDOWS and not caveau.dokan_installato() and caveau.installatore_dokan():
+                dokan = _b("Installa Dokany…", None, self.installa_dokan,
+                           "Il driver che serve per aprire le cartelle protette (chiede il permesso di amministratore)")
+            v.addLayout(_r(b, dokan))
         v.addLayout(_r(_b("Togli protezione…", "pericolo", self.togli) if prot else None, None,
                        _b("Chiudi", None, self.reject)))
+
+    def installa_dokan(self):
+        try:
+            DialogoAttesa(self, "Installo Dokany", lambda w: caveau.installa_dokan(), fermabile=False).esegui()
+        except caveau.Errore as e:
+            return _m(self, str(e), True)
+        _m(self, "Dokany installato: ora si può proteggere.")
+        self.accept()
 
     def _no(self):
         if self.occupato():
@@ -441,7 +463,8 @@ class DialogoProtetti(QDialog):
         if self._no():
             return
         prot = self.c.protezione(self.nome) or {}
-        d = DialogoSegreto(self, "Cambia metodo o chiave", "Il caveau viene rifatto con il nuovo metodo (copia di tutto, "
+        d = DialogoSegreto(self, "Cambia metodo o chiave" if caveau.fido2_possibile() else "Rifai il caveau",
+                           "Il caveau viene rifatto con il nuovo metodo (copia di tutto, "
                            "poi scambio): riceverai una NUOVA chiave di recupero, la vecchia non varrà più.",
                            metodo="password" if prot.get("metodo") == "fido2" else "fido2")
         if d.exec() != QDialog.DialogCode.Accepted:
