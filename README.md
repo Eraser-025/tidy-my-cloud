@@ -95,8 +95,17 @@ Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-
 
 ## Sessioni protette (🔒 Protetti)
 
-Solo Linux; servono `gocryptfs`, `fuse3` e, per la chiave di sicurezza, `libfido2`
-(`sudo pacman -S gocryptfs fuse3 libfido2`).
+- **Linux**: servono `gocryptfs`, `fuse3` e, per la chiave di sicurezza, `libfido2`
+  (`sudo pacman -S gocryptfs fuse3 libfido2`).
+- **Windows**: l'installatore porta con sé [cppcryptfs](https://github.com/bailey27/cppcryptfs) (stesso
+  formato di gocryptfs) e propone, alla fine, di installare il driver [Dokany](https://github.com/dokan-dev/dokany)
+  (chiede il permesso di amministratore; c'è anche il pulsante *Installa Dokany…* in 🔒 Protetti). Su Windows
+  si protegge **solo con password**: cppcryptfs non conosce le chiavi FIDO2 (una sessione protetta con la
+  chiave su Linux si apre lì solo con la chiave di recupero). Mentre una sessione è aperta, cppcryptfs resta
+  nell'area di notifica; si chiude da solo quando non ha più niente aperto. Le password possono usare le
+  lettere e i simboli della tastiera (non caratteri come «ł» o emoji, che cppcryptfs non legge).
+- Un caveau creato su Linux si apre su Windows e viceversa (provato), con la stessa password e la stessa
+  chiave di recupero.
 
 - In SCANSIONE, **🔒 Protetti** → *Proteggi…*: password (almeno 8 caratteri) oppure chiave di sicurezza FIDO2
   (YubiKey, Token2) con il suo PIN. Tutto quello che c'è nella cartella della sessione viene copiato,
@@ -104,7 +113,8 @@ Solo Linux; servono `gocryptfs`, `fuse3` e, per la chiave di sicurezza, `libfido
   la copia in chiaro. Il cloud e le cartelle del PC non vengono toccati.
 - La **chiave di recupero** compare una sola volta: scrivila su carta. Apre la sessione anche senza password
   o chiave (poi da *Cambia metodo o chiave* se ne imposta una nuova).
-- Aperta, la sessione sta in `$XDG_RUNTIME_DIR/tidy-my-cloud-aperti/<nome>` (memoria, solo tuo utente) e si
+- Aperta, la sessione sta in `$XDG_RUNTIME_DIR/tidy-my-cloud-aperti/<nome>` (memoria, solo tuo utente;
+  su Windows nella cartella temporanea dell'utente) e si
   richiude chiudendo il programma (non quando va nella tray), aprendo un'altra sessione o con *Blocca ora*.
 - *Nascondi dall'elenco*: la sessione non compare più; in Sessioni → *Apri nascosta…* con il nome esatto.
 - La cartella dei caveau si cambia con `"cartella_caveau"` in `impostazioni.json`.

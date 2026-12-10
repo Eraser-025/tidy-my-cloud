@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0 — 2026-12-10
+- **Sessioni protette anche su Windows**, con [cppcryptfs](https://github.com/bailey27/cppcryptfs) (stesso
+  formato di gocryptfs: una sessione protetta si apre su Linux e su Windows, con la stessa password e la stessa
+  chiave di recupero). L'installatore contiene cppcryptfs e, alla fine, propone di installare il driver
+  **Dokany** (serve l'amministratore; in 🔒 Protetti c'è anche *Installa Dokany…*). Su Windows solo password:
+  la chiave FIDO2 non è supportata da cppcryptfs, quindi le sessioni protette con la chiave si aprono lì solo con
+  la chiave di recupero. Al posto di *Cambia metodo o chiave* c'è *Nuova chiave di recupero…*.
+- **Corretto**: cambiare la password con una chiave di recupero **sbagliata** veniva accettato e la sessione
+  diventava illeggibile (con la password nuova si apriva vuota). Ora si prova ad aprire con la password nuova e,
+  se non si legge, si rimette tutto com'era: «chiave di recupero sbagliata».
+- `caveau.py` e `caveau_qt.py` aggiornati anche in Transcriber e Audio-Guida-Generator (stesso file).
+
 ## 0.10.1 — 2026-12-09
 - **Finestra senza la barra del sistema**: in alto a destra ci sono pulsanti riduci / ingrandisci / chiudi a tema;
   la finestra si sposta trascinando la testata (doppio clic = ingrandisci) e si ridimensiona dai bordi; le scritte

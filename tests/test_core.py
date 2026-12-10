@@ -270,6 +270,45 @@ class TestProtetti(unittest.TestCase):
         self.assertIsNone(core.CUSTODE.protezione(s.nome))
         self.assertFalse(cif.exists())
 
+    def test_password_recupero_e_metodo(self):
+        s = self._sessione("prot-cambi")
+        _mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password="prima-password")
+        core.CUSTODE.blocca(s.nome)
+        core.CUSTODE.cambia_password(s.nome, "prima-password", "seconda-password")
+        with self.assertRaisesRegex(core.Errore, "password sbagliata"):
+            core.CUSTODE.cambia_password(s.nome, "prima-password", "terza-password")
+        core.CUSTODE.cambia_password(s.nome, nuova="terza-password", recupero=chiave)
+        sbagliata = "0" * 8 + chiave[8:]
+        with self.assertRaisesRegex(core.Errore, "recupero sbagliata"):
+            core.CUSTODE.sblocca(s.nome, recupero=sbagliata)
+        with self.assertRaisesRegex(core.Errore, "recupero sbagliata"):
+            core.CUSTODE.cambia_password(s.nome, nuova="quarta-password", recupero=sbagliata)
+        core.CUSTODE.sblocca(s.nome, password="terza-password")       # il recupero sbagliato non ha rovinato niente
+        nuova_chiave = core.CUSTODE.cambia_metodo(s.nome, "password", password="quinta-password")
+        self.assertNotEqual(nuova_chiave, chiave)
+        self.assertTrue(core.CUSTODE.aperto(s.nome))
+        core.CUSTODE.rinomina(s.nome, "prot-cambi-2")
+        core.CUSTODE.sblocca("prot-cambi-2", recupero=nuova_chiave)
+        self.assertEqual(core.Sessione.apri("prot-cambi-2").d["regole"], [{"prova": "segreta"}])
+        core.Sessione.elimina("prot-cambi-2")
+        self.assertIsNone(core.CUSTODE.protezione("prot-cambi-2"))
+
+
+class TestCaveauTesti(unittest.TestCase):
+    """Le risposte di cppcryptfsctl (Windows) lette su qualunque sistema."""
+
+    def test_chiave_di_recupero_di_cppcryptfs(self):
+        testo = ("Reading password from stdin\n\nYour master key is as follows.  Keep it in a safe place.\n\n"
+                 "    d7c1e136-e7f872e9-458a7e83-15b37953-\n    8b3b6eb2-4e5138fe-52ec865a-452406bc\n")
+        self.assertEqual(core.caveau._chiave_da_testo(testo),
+                         "d7c1e136-e7f872e9-458a7e83-15b37953-8b3b6eb2-4e5138fe-52ec865a-452406bc")
+        self.assertEqual(core.caveau._chiave_da_testo("password incorrect"), "")
+
+    def test_errori_di_cppcryptfs(self):
+        self.assertEqual(str(core.caveau._errore_ctl("cppcryptfs: Password incorrect\n", "sblocco")), "password sbagliata")
+        self.assertIn("Mount point", str(core.caveau._errore_ctl("cppcryptfs: Mount point X is already in use.", "sblocco")))
+
+
 if __name__ == "__main__":
     unittest.main()
 

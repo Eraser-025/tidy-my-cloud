@@ -45,7 +45,16 @@ Name: "{autoprograms}\Tidy My Cloud"; Filename: "{app}\TidyMyCloud.exe"
 Name: "{autodesktop}\Tidy My Cloud"; Filename: "{app}\TidyMyCloud.exe"; Tasks: desktop
 
 [Run]
+; Dokany (driver per le sessioni protette): serve l'amministratore, quindi solo se lo si sceglie
+Filename: "msiexec.exe"; Parameters: "/i ""{app}\cppcryptfs\Dokan_x64.msi"" /passive /norestart"; Verb: "runas"; Description: "Installa Dokany, per le sessioni protette (chiede il permesso di amministratore)"; Flags: postinstall shellexec waituntilterminated unchecked skipifsilent; Check: SenzaDokany
 Filename: "{app}\TidyMyCloud.exe"; Description: "Avvia Tidy My Cloud"; Flags: nowait postinstall
 
 [UninstallRun]
+Filename: "{app}\cppcryptfs\cppcryptfsctl.exe"; Parameters: "-x"; Flags: runhidden skipifdoesntexist; RunOnceId: "ChiudiCppcryptfs"
 Filename: "{cmd}"; Parameters: "/c reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v ""Tidy My Cloud"" /f"; Flags: runhidden; RunOnceId: "TogliAvvio"
+
+[Code]
+function SenzaDokany: Boolean;
+begin
+  Result := not FileExists(ExpandConstant('{sys}\dokan2.dll'));
+end;

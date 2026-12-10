@@ -29,6 +29,27 @@ python -m PyInstaller @comuni --console --onefile --exclude-module PyQt6 --name 
     --distpath "$build\dist\TidyMyCloud" "$build\tidy_my_cloud_cli.py"
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller (terminale) fallito" }
 
+# sessioni protette: cppcryptfs (cifra, stesso formato di gocryptfs) e l'installatore di Dokany (il driver),
+# versioni fisse controllate con SHA256
+$cpp = "$build\dist\TidyMyCloud\cppcryptfs"
+New-Item -ItemType Directory -Force $cpp | Out-Null
+$scarica = @(
+    @("https://github.com/bailey27/cppcryptfs/releases/download/v1.4.5.2/cppcryptfs.exe", "cppcryptfs.exe",
+      "e8721d8ad7f6c1c9c4b07442adf3a309e3e65516e1e9c579e1840817d4974b1f"),
+    @("https://github.com/bailey27/cppcryptfs/releases/download/v1.4.5.2/cppcryptfsctl.exe", "cppcryptfsctl.exe",
+      "587be2317a762ba8bc0f374cff97530d38bafa9db033ad7690a9dc521d2651f5"),
+    @("https://github.com/dokan-dev/dokany/releases/download/v2.3.1.1000/Dokan_x64.msi", "Dokan_x64.msi",
+      "69ff8cb37bfec3a75921c85ffd1c6370b50a9ec4ecef2cf3a009d488dcbf5465"),
+    @("https://raw.githubusercontent.com/bailey27/cppcryptfs/v1.4.5.2/LICENSE.txt", "LICENSE-cppcryptfs.txt", ""),
+    @("https://raw.githubusercontent.com/dokan-dev/dokany/v2.3.1.1000/license.lgpl.txt", "LICENSE-Dokany-LGPL.txt", ""),
+    @("https://raw.githubusercontent.com/dokan-dev/dokany/v2.3.1.1000/license.mit.txt", "LICENSE-Dokany-MIT.txt", "")
+)
+foreach ($f in $scarica) {
+    $dest = Join-Path $cpp $f[1]
+    Invoke-WebRequest -Uri $f[0] -OutFile $dest -UseBasicParsing
+    if ($f[2] -and (Get-FileHash $dest -Algorithm SHA256).Hash.ToLower() -ne $f[2]) { throw "SHA256 sbagliato: $($f[1])" }
+}
+
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) {
     $iscc = @("$env:ProgramFiles\Inno Setup 7\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
