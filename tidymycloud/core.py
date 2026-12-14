@@ -2175,6 +2175,20 @@ def _git(*args, timeout=60):
 
 
 REPO_GITHUB = "Eraser-025/tidy-my-cloud"
+# Chi non vede il repository di Marco (amici, installati da Eraser Launcher) si aggiorna dalle release della
+# copia «solo app» nell'organizzazione: stessa versione, senza la storia git (come Soul Spark e Transcriber).
+REPO_ORG = (os.environ.get("ERASER_ORG") or "eraser-launcher") + "/tidy-my-cloud"
+STATO_INSTALLATO = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "tidy-my-cloud-installed-commit"
+_FONTE = {"da": None}          # da dove ha trovato la versione nuova l'ultimo controllo: "git" o "org"
+
+
+def _gh():
+    """gh nel PATH; su Windows anche quello di Eraser Launcher (che lo porta con sé)."""
+    g = shutil.which("gh")
+    if not g and sistema.WINDOWS:
+        p = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData/Local") / "Programs/Eraser Launcher/bin/gh.exe"
+        g = str(p) if p.is_file() else None
+    return g
 
 
 def _versione_tupla(v):
@@ -2190,22 +2204,26 @@ def _ultima_release():
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.load(r)
         return {"versione": d["tag_name"].lstrip("v"), "note": d.get("body") or "",
-                "file": {a["name"]: a["browser_download_url"] for a in d.get("assets", [])}, "gh": False}
+                "file": {a["name"]: a["browser_download_url"] for a in d.get("assets", [])}, "gh": False,
+                "repo": REPO_GITHUB}
     except urllib.error.HTTPError as e:
         if e.code not in (403, 404):
             raise Errore(f"GitHub ha risposto con l'errore {e.code}")
     except (urllib.error.URLError, OSError) as e:
         raise Errore(f"GitHub non raggiungibile: {e}")
-    gh = shutil.which("gh")
+    gh = _gh()
     if not gh:
-        raise Errore("il repository è privato: installa GitHub CLI (winget install GitHub.cli) e fai «gh auth login»")
-    r = subprocess.run([gh, "release", "view", "--repo", REPO_GITHUB, "--json", "tagName,body,assets"],
-                       capture_output=True, text=True, timeout=60, **sistema.senza_console())
-    if r.returncode != 0:
-        raise Errore(f"gh non riesce a leggere la release: {r.stderr.strip()[-300:]}")
-    d = json.loads(r.stdout)
-    return {"versione": d["tagName"].lstrip("v"), "note": d.get("body") or "",
-            "file": {a["name"]: "" for a in d.get("assets", [])}, "gh": True}
+        raise Errore("il repository è privato: installa Eraser Launcher (o GitHub CLI) e collega il tuo account")
+    errori = []
+    for repo in (REPO_GITHUB, REPO_ORG):         # prima quello di Marco, poi la copia nell'organizzazione
+        r = subprocess.run([gh, "release", "view", "--repo", repo, "--json", "tagName,body,assets"],
+                           capture_output=True, text=True, timeout=60, **sistema.senza_console())
+        if r.returncode == 0:
+            d = json.loads(r.stdout)
+            return {"versione": d["tagName"].lstrip("v"), "note": d.get("body") or "",
+                    "file": {a["name"]: "" for a in d.get("assets", [])}, "gh": True, "repo": repo}
+        errori.append(f"{repo}: {r.stderr.strip()[-200:]}")
+    raise Errore("gh non riesce a leggere le release (serve l'invito nell'organizzazione):\n" + "\n".join(errori))
 
 
 NOME_SETUP = "TidyMyCloud-Setup-{v}.exe"
@@ -2230,7 +2248,7 @@ def scarica_installatore():
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     if rel["gh"]:
-        r = subprocess.run([shutil.which("gh"), "release", "download", f"v{rel['versione']}", "--repo", REPO_GITHUB,
+        r = subprocess.run([_gh(), "release", "download", f"v{rel['versione']}", "--repo", rel["repo"],
                             "--pattern", nome_f, "--pattern", "SHA256SUMS", "--dir", str(dest)],
                            capture_output=True, text=True, timeout=900, **sistema.senza_console())
         if r.returncode != 0:
@@ -2257,7 +2275,48 @@ def controlla_aggiornamenti():
     if sistema.CONGELATO:
         return _controlla_release()
     if not (SORGENTE / ".git").exists() or not shutil.which("git"):
-        raise Errore(f"questa copia ({SORGENTE}) non è una copia git: aggiorna con tidy-my-cloud-update")
+        return _controlla_org()          # copia installata da Eraser Launcher (senza .git)
+    try:
+        info = _controlla_git()
+    except Errore as e:
+        try:
+            return _controlla_org()      # il repository di Marco non risponde (niente accesso)
+        except Errore:
+            raise e from None
+    return info
+
+
+def _controlla_org():
+    """Ultima release di REPO_ORG letta con gh (collegato a GitHub da Eraser Launcher)."""
+    gh = _gh()
+    if not gh:
+        raise Errore("per gli aggiornamenti serve GitHub CLI (gh) collegato: gh auth login")
+    try:
+        r = subprocess.run([gh, "release", "view", "--repo", REPO_ORG, "--json", "tagName,body"],
+                           capture_output=True, text=True, timeout=60, **sistema.senza_console())
+    except subprocess.TimeoutExpired:
+        raise Errore("GitHub non ha risposto in tempo") from None
+    if r.returncode != 0:
+        raise Errore(f"non riesco a leggere le release di {REPO_ORG} (serve l'invito nell'organizzazione "
+                     f"e «gh auth login»):\n{r.stderr.strip()[-400:]}")
+    dati = json.loads(r.stdout)
+    tag = dati.get("tagName", "")
+    ultima = tag.lstrip("v") or "?"
+    try:
+        segno = STATO_INSTALLATO.read_text().strip()
+    except OSError:
+        segno = ""
+    if segno.startswith("release:"):
+        disponibile = segno != f"release:{tag}"
+    else:
+        disponibile = _versione_tupla(ultima) > _versione_tupla(VERSIONE)
+    righe = [x.strip("-* ").strip() for x in (dati.get("body") or "").splitlines() if x.strip()]
+    _FONTE["da"] = "org"
+    return {"installata": VERSIONE, "ultima": ultima, "disponibile": disponibile, "novita": righe[:30],
+            "aggiornabile": (SORGENTE / "tidy-my-cloud-update").exists(), "da": "org"}
+
+
+def _controlla_git():
     try:
         r = _git("fetch", "--quiet", "origin", "main")
         if r.returncode != 0:
@@ -2269,11 +2328,12 @@ def controlla_aggiornamenti():
         novita = _git("log", "--oneline", "--no-decorate", f"{locale_}..{remoto}").stdout.splitlines()
     except subprocess.TimeoutExpired:
         raise Errore("GitHub non ha risposto in tempo")
+    _FONTE["da"] = "git"
     return {"installata": VERSIONE, "ultima": ultima, "disponibile": bool(novita), "novita": novita[:30],
-            "aggiornabile": (SORGENTE / "tidy-my-cloud-update").exists()}
+            "aggiornabile": (SORGENTE / "tidy-my-cloud-update").exists(), "da": "git"}
 
 
-def installa_aggiornamento():
+def installa_aggiornamento(da=None):
     """Lancia tidy-my-cloud-update della copia installata (git pull + install.sh, senza sudo).
     Sessioni e chiave Gemini non vengono toccate. Ritorna l'output; solleva Errore se fallisce."""
     if sistema.CONGELATO:
@@ -2288,6 +2348,8 @@ def installa_aggiornamento():
     if not script.exists():
         raise Errore("manca tidy-my-cloud-update nella copia installata")
     env = dict(os.environ, TMC_SRC=str(SORGENTE))
+    if (da or _FONTE["da"]) == "org":     # con git lo script sceglie da sé (e ripiega sull'organizzazione)
+        env["ERASER_FONTE"] = "org"
     try:
         r = subprocess.run(["sh", str(script)], capture_output=True, text=True, timeout=600, env=env)
     except subprocess.TimeoutExpired:
