@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.1 — 2026-12-14
+- **Aggiornamenti anche per chi è nell'organizzazione eraser-launcher** (installato da Eraser Launcher), come
+  Soul Spark e Transcriber: se il repository di Marco non risponde, o la copia non viene da git, la versione nuova
+  si prende dalle release di `eraser-launcher/tidy-my-cloud`. Su Windows l'installatore nuovo arriva da lì e si usa
+  anche il `gh` di Eraser Launcher per Windows.
+- `tidy-my-cloud-update` e `_fonte.sh` allineati a quelli di eraser-apps (git dal repo di Marco o release
+  dell'organizzazione).
+
 ## 0.11.0 — 2026-12-10
 - **Sessioni protette anche su Windows**, con [cppcryptfs](https://github.com/bailey27/cppcryptfs) (stesso
   formato di gocryptfs: una sessione protetta si apre su Linux e su Windows, con la stessa password e la stessa

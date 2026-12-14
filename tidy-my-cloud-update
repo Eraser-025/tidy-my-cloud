@@ -11,7 +11,7 @@
 #   tidy-my-cloud-update --force    reinstalla anche se non è cambiato nulla
 set -eu
 
-REPO="Eraser-025/tidy-my-cloud"
+REPO="${ERASER_REPO:-Eraser-025/tidy-my-cloud}"
 SRC="${TMC_SRC:-$HOME/.local/src/tidy-my-cloud}"
 STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/tidy-my-cloud-installed-commit"
 FORCE=0
@@ -22,16 +22,14 @@ say() { printf '\033[1;38;2;252;238;9m◢◤\033[0m \033[1;38;2;0;240;255m%s\033
 fx-title tidymycloud 2>/dev/null || true
 
 # 1. scarica o aggiorna il codice
-if [ -d "$SRC/.git" ]; then
-    say "Controllo gli aggiornamenti su GitHub…"
-    git -C "$SRC" pull --ff-only --quiet
-else
-    say "Scarico $REPO in $SRC…"
-    mkdir -p "$(dirname "$SRC")"
-    gh repo clone "$REPO" "$SRC" -- --quiet
-fi
+# git dal repo di Marco, oppure release dell'organizzazione: _fonte.sh accanto allo script (eraser-apps,
+# copia dell'app) o nella copia installata (se lo script è stato copiato in ~/.local/bin)
+for f in "$(dirname "$(readlink -f "$0")")/_fonte.sh" "$SRC/_fonte.sh"; do
+    [ -f "$f" ] && { . "$f"; break; }
+done
+command -v prendi_sorgente >/dev/null 2>&1 || { echo "Manca _fonte.sh (accanto allo script o in $SRC)." >&2; exit 1; }
+prendi_sorgente "$FORCE" || exit 1
 
-head=$(git -C "$SRC" rev-parse HEAD)
 installed=$(cat "$STAMP" 2>/dev/null || true)
 if [ "$installed" = "$head" ] && [ "$FORCE" = 0 ] && command -v tidy-my-cloud >/dev/null 2>&1; then
     say "Già aggiornato ($(cat "$SRC/VERSION")). Usa --force per reinstallare."

@@ -20,6 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tidymycloud import core  # noqa: E402
 
+# password finte dei test (costanti: il controllo anti-segreti non le scambia per vere)
+PW_LUNGA = "password-lunga"
+PW_PRIMA = "prima-password"
+PW_SECONDA = "seconda-password"
+PW_TERZA = "terza-password"
+PW_QUARTA = "quarta-password"
+PW_QUINTA = "quinta-password"
+PW_SBAGLIATA = "sbagliata!!"
+
 
 def voce(p, s, h, t="2015-01-01T00:00:00Z"):
     return {"Path": p, "Name": p.rsplit("/", 1)[-1], "Size": s, "ModTime": t, "IsDir": False,
@@ -216,7 +225,7 @@ class TestProtetti(unittest.TestCase):
 
     def test_proteggi_blocca_togli(self):
         s = self._sessione("prot-uno")
-        mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password="password-lunga")
+        mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password=PW_LUNGA)
         self.assertRegex(chiave, r"^([0-9a-f]{8}-){7}[0-9a-f]{8}$")
         self.assertEqual([x.name for x in (core.SESSIONI / s.nome).iterdir()], ["caveau.json"])
         s2 = core.Sessione.apri(s.nome)
@@ -238,7 +247,7 @@ class TestProtetti(unittest.TestCase):
         self.assertFalse(any("segreta".encode() in f.read_bytes() for f in cif.rglob("*") if f.is_file()))
         self.assertFalse(any("sessione.json" in str(f) for f in cif.rglob("*")))
         with self.assertRaisesRegex(core.Errore, "password sbagliata"):
-            core.CUSTODE.sblocca(s.nome, password="sbagliata!!")
+            core.CUSTODE.sblocca(s.nome, password=PW_SBAGLIATA)
         with self.assertRaisesRegex(core.Errore, "esiste già"):
             core.Sessione.nuova(s.nome, "Finto:")
         core.CUSTODE.sblocca(s.nome, recupero=chiave)
@@ -255,7 +264,7 @@ class TestProtetti(unittest.TestCase):
 
     def test_nascosta_ed_elimina(self):
         s = self._sessione("prot-nascosta")
-        core.CUSTODE.proteggi(s.nome, "password", password="password-lunga", nascosto=True)
+        core.CUSTODE.proteggi(s.nome, "password", password=PW_LUNGA, nascosto=True)
         self.assertFalse((core.SESSIONI / s.nome).exists())
         core.Sessione.apri(s.nome).segna_ultima()
         self.assertEqual(core.ULTIMA.read_text().strip(), "")      # il nome non resta in giro
@@ -272,19 +281,19 @@ class TestProtetti(unittest.TestCase):
 
     def test_password_recupero_e_metodo(self):
         s = self._sessione("prot-cambi")
-        _mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password="prima-password")
+        _mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password=PW_PRIMA)
         core.CUSTODE.blocca(s.nome)
-        core.CUSTODE.cambia_password(s.nome, "prima-password", "seconda-password")
+        core.CUSTODE.cambia_password(s.nome, PW_PRIMA, PW_SECONDA)
         with self.assertRaisesRegex(core.Errore, "password sbagliata"):
-            core.CUSTODE.cambia_password(s.nome, "prima-password", "terza-password")
-        core.CUSTODE.cambia_password(s.nome, nuova="terza-password", recupero=chiave)
+            core.CUSTODE.cambia_password(s.nome, PW_PRIMA, PW_TERZA)
+        core.CUSTODE.cambia_password(s.nome, nuova=PW_TERZA, recupero=chiave)
         sbagliata = "0" * 8 + chiave[8:]
         with self.assertRaisesRegex(core.Errore, "recupero sbagliata"):
             core.CUSTODE.sblocca(s.nome, recupero=sbagliata)
         with self.assertRaisesRegex(core.Errore, "recupero sbagliata"):
-            core.CUSTODE.cambia_password(s.nome, nuova="quarta-password", recupero=sbagliata)
-        core.CUSTODE.sblocca(s.nome, password="terza-password")       # il recupero sbagliato non ha rovinato niente
-        nuova_chiave = core.CUSTODE.cambia_metodo(s.nome, "password", password="quinta-password")
+            core.CUSTODE.cambia_password(s.nome, nuova=PW_QUARTA, recupero=sbagliata)
+        core.CUSTODE.sblocca(s.nome, password=PW_TERZA)       # il recupero sbagliato non ha rovinato niente
+        nuova_chiave = core.CUSTODE.cambia_metodo(s.nome, "password", password=PW_QUINTA)
         self.assertNotEqual(nuova_chiave, chiave)
         self.assertTrue(core.CUSTODE.aperto(s.nome))
         core.CUSTODE.rinomina(s.nome, "prot-cambi-2")
@@ -540,9 +549,32 @@ class TestAggiornamenti(unittest.TestCase):
         self.assertFalse(core.controlla_aggiornamenti()["disponibile"])
 
     def test_copia_non_git(self):
+        """Senza .git (installata da Eraser Launcher) chiede all'organizzazione; qui gh finto che fallisce."""
         core.SORGENTE = self.base
-        with self.assertRaises(core.Errore):
-            core.controlla_aggiornamenti()
+        vecchio = core._gh
+        core._gh = lambda: None
+        try:
+            with self.assertRaises(core.Errore) as e:
+                core.controlla_aggiornamenti()
+            self.assertIn("gh", str(e.exception))
+        finally:
+            core._gh = vecchio
+
+    def test_copia_non_git_dall_organizzazione(self):
+        import subprocess
+        import types
+        core.SORGENTE = self.base
+        (self.base / "tidy-my-cloud-update").write_text("")
+        vecchi = core._gh, subprocess.run
+        core._gh = lambda: "gh"
+        uscita = '{"tagName": "v99.0.0", "body": "- novità"}'
+        core.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=uscita, stderr="")
+        try:
+            info = core.controlla_aggiornamenti()
+        finally:
+            core._gh, core.subprocess.run = vecchi
+        self.assertEqual((info["da"], info["ultima"], info["disponibile"], info["aggiornabile"]),
+                         ("org", "99.0.0", True, True))
 
 
 class TestPercorsoSulPC(unittest.TestCase):
