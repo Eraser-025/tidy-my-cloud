@@ -495,6 +495,44 @@ class TestCartellaLocale(unittest.TestCase):
         with self.assertRaises(core.Errore):
             core.esegui_locale(self.s, {"azione": "rinomina", "args": ["c/unico.txt", "../fuori.txt"]})
 
+    def _elimina(self, percorsi):
+        tolti = []
+        with mock.patch.object(core.sistema, "nel_cestino", lambda p: (tolti.extend(p), (len(p), []))[1]):
+            try:
+                core.elimina_subito(self.s, percorsi)
+            except core.Errore as e:
+                return tolti, str(e)
+        return tolti, ""
+
+    def test_copia_da_tenere_sparita_o_cambiata(self):
+        self.s.completa_hash_locali()
+        self.assertEqual(len(self._elimina(["c/piccolo2.txt"])[0]), 1)       # la copia c'è: si elimina
+        self.scansiona()
+        self.s.completa_hash_locali()
+        tenuta = self.radice / "a/uno.bin"
+        st = tenuta.stat()
+        tenuta.write_bytes(b"z" * st.st_size)                                # stessa dimensione, riscritta dopo
+        os.utime(tenuta, (st.st_atime, st.st_mtime + 60))
+        tolti, errore = self._elimina(["b/copia.bin"])
+        self.assertEqual(tolti, [])
+        self.assertIn("a/uno.bin", errore)
+        tenuta.unlink()
+        self.assertEqual(self._elimina(["b/copia.bin"])[0], [])
+        self.assertTrue((self.radice / "b/copia.bin").exists())
+        # eliminarle tutte e due è una scelta esplicita (già confermata): non si blocca
+        self.assertEqual(len(self._elimina(["a/uno.bin", "b/copia.bin"])[0]), 1)
+
+    def test_piano_si_ferma_se_la_copia_tenuta_non_c_e_piu(self):
+        self.s.completa_hash_locali()
+        tenuti = {t for _p, _m, t, _b in self.s.piano().elimina if t}
+        ops = core.inizia_esecuzione(self.s, {"doppioni": True})["ops"]
+        (self.radice / sorted(tenuti)[0]).unlink()
+        cestino, righe = mock.Mock(return_value=(0, [])), []
+        with mock.patch.object(core.sistema, "nel_cestino", cestino):
+            self.assertEqual(core.esegui_locale(self.s, ops[0], False, righe.append), 1)
+        cestino.assert_not_called()
+        self.assertIn("non ho eliminato nulla", righe[0])
+
     def test_prova_non_tocca_nulla(self):
         self.s.completa_hash_locali()
         pl = self.s.piano()
@@ -502,6 +540,44 @@ class TestCartellaLocale(unittest.TestCase):
         for op in core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": True, "vuote": True}):
             core.esegui_locale(self.s, op, True, lambda r: None)
         self.assertEqual(sorted(self.radice.rglob("*")), prima)
+
+
+class TestCopieNelCloud(unittest.TestCase):
+    """verifica_copie su un cloud, con le risposte di rclone finte."""
+
+    def setUp(self):
+        self.s = core.Sessione.nuova(f"cc{self.id().rsplit('.', 1)[-1]}", "Finto:")
+        tmp = self.s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(INVENTARIO))
+        self.s.registra_inventario(tmp)
+
+    def elimina(self, voci, codice=0):
+        """Elimina Roba/tesi.doc quando rclone dice che nel cloud ci sono 'voci'. Ritorna i comandi lanciati."""
+        comandi = []
+
+        def finto(cmd, **_k):
+            comandi.append(cmd[2] if cmd[1] == "-v" else cmd[1])
+            testo = "[\n" + ",\n".join(json.dumps(v) for v in voci) + "\n]\n" if "lsjson" in cmd else ""
+            return core.subprocess.CompletedProcess(cmd, codice if "lsjson" in cmd else 0, testo, "guasto di rete")
+        with mock.patch.object(core.subprocess, "run", finto):
+            try:
+                core.elimina_subito(self.s, ["Roba/tesi.doc"])
+            except core.Errore as e:
+                self.assertIn("non ho eliminato nulla", str(e))
+        return comandi
+
+    def test_copia_presente(self):
+        self.assertEqual(self.elimina([voce("PC Dell/tesi.doc", 10, "ht")]), ["lsjson", "delete"])
+
+    def test_copia_sparita(self):
+        self.assertEqual(self.elimina([]), ["lsjson"])
+
+    def test_copia_cambiata(self):
+        self.assertEqual(self.elimina([voce("PC Dell/tesi.doc", 10, "altro")]), ["lsjson"])
+        self.assertEqual(self.elimina([voce("PC Dell/tesi.doc", 11, "ht")]), ["lsjson"])
+
+    def test_controllo_non_riuscito(self):
+        self.assertEqual(self.elimina([], 1), ["lsjson"])
 
 
 @unittest.skipUnless(__import__("shutil").which("git"), "serve git")
