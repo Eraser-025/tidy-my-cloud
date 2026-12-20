@@ -27,7 +27,7 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
                              QVBoxLayout, QWidget)
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
-from . import caveau_qt, core, cornice_qt, sistema, stile
+from . import caveau_qt, core, cornice_qt, misure_qt, sistema, stile
 from .core import Errore, Sessione, dentro, human, nome, padre, parts
 from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
 
@@ -3754,6 +3754,7 @@ def main(nome_sessione=None, tray=False):
     app.setStyle("Fusion")
     stile.carica_caratteri()
     app.setStyleSheet(stile.foglio())
+    misure_qt.applica(app)
     app.setWindowIcon(icona())
     w = Finestra(nome_sessione)
     server.newConnection.connect(lambda: (server.nextPendingConnection(), w.mostra()))

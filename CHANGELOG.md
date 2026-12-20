@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.2 — 2026-12-20
+- **Niente scritte tagliate**: rimpicciolendo certe finestre sparivano delle righe, anche la seconda metà della
+  **chiave di recupero**. Ora le finestre di dialogo non scendono sotto lo spazio che serve a quello che contengono.
+- I pop-up con un messaggio corto non sono più stretti del loro titolo.
+
 ## 0.11.1 — 2026-12-14
 - **Aggiornamenti anche per chi è nell'organizzazione eraser-launcher** (installato da Eraser Launcher), come
   Soul Spark e Transcriber: se il repository di Marco non risponde, o la copia non viene da git, la versione nuova
