@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.4 — 2026-12-20
+- **Controllo in più prima di eliminare i doppioni**: si verifica che la copia da tenere ci sia ancora e non sia
+  cambiata dopo la scansione (PC: dimensione e data; cloud: dimensione e impronta). Se manca, o se il controllo non
+  riesce, non si elimina **nulla** e si dice quali file rivedere. Vale per il piano e per «Elimina ora», dalla
+  finestra e dal terminale. Eliminare tutte le copie resta possibile, con la solita conferma.
+
 ## 0.11.3 — 2026-12-20
 - Pulizia interna del codice (parti inutilizzate tolte, controlli automatici configurati): l'uso non cambia.
 
