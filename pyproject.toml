@@ -1,0 +1,27 @@
+# Solo configurazione dei controlli del codice (ruff e mypy): l'app non si installa da qui.
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+ignore = [
+    "BLE001", "S110", "S112",   # «except Exception»: voluto, un errore secondario non deve chiudere l'app
+    "PLW1510",                  # subprocess.run senza check: l'esito si legge da returncode
+    "RUF100",                   # i «noqa» restano come spiegazione anche dove la regola è spenta
+    "RUF046", "RUF059",         # int() superflui e valori non usati in «a, b = …»: innocui
+    "ISC004",                   # testi lunghi spezzati su più righe dentro un elenco
+    "B023",                     # funzioni usate subito dentro un ciclo: controllate a mano
+    "B006", "B008",           # valori predefiniti condivisi: una cache voluta e i QModelIndex di Qt
+    "C408", "C419", "EXE001", "FLY002", "FURB167", "I001", "FURB188", "FURB192", "PERF102", "PIE808", "PIE810", "PLR1730",
+    "PYI034", "RUF007", "RUF012", "RUF015", "RUF022", "SIM102", "SIM103", "SIM115", "SIM117", "SIM905", "TRY004",
+    "UP012", "UP017", "UP031", "UP032", "UP033", "UP035",
+]
+
+[tool.mypy]
+ignore_missing_imports = true
+explicit_package_bases = true
+
+# PyQt6 descrive male pyqtSignal («arguments» non è davvero obbligatorio); caveau_qt importa caveau in due modi
+[[tool.mypy.overrides]]
+module = ["tidymycloud.gui", "tidymycloud.caveau_qt"]
+disable_error_code = ["call-arg", "no-redef"]

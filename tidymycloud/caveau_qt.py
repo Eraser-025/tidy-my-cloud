@@ -17,7 +17,7 @@ try:
 except ImportError:          # programma senza pacchetto (Audio-Guida-Generator)
     import caveau
 
-_ui = {}
+_ui: dict = {}
 
 
 def usa(**funzioni):
@@ -384,7 +384,7 @@ class DialogoProtetti(QDialog):
                            _b("Nuova chiave di recupero…", None, self.cambia_metodo,
                               "Rifà il caveau con una nuova password e una nuova chiave di recupero")))
             if prot.get("nascosto"):
-                v.addWidget(_e(f"● nascosta: non compare nell'elenco; si riapre con «Apri nascosta…» scrivendo il "
+                v.addWidget(_e("● nascosta: non compare nell'elenco; si riapre con «Apri nascosta…» scrivendo il "
                                "nome esatto.", None, True))
                 v.addLayout(_r(_b("Mostra nell'elenco", None, self.mostra)))
             else:

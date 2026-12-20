@@ -9,15 +9,14 @@ import json
 import os
 import random
 import re
-import shutil
 import sys
 import time
 from pathlib import Path
 
-from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QSize, QObject, QPointF, QProcess, QRectF,
+from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QSize, QPointF, QProcess, QRectF,
                           QSortFilterProxyModel, Qt, QThread, QTimer, QUrl, pyqtSignal)
 from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
-                         QKeySequence, QPainter, QPainterPath, QPen, QPixmap, QPolygonF)
+                         QKeySequence, QPainter, QPen, QPixmap, QPolygonF)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
                              QCompleter, QDialog, QDialogButtonBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
                              QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu,
@@ -28,8 +27,8 @@ from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QChe
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 
 from . import caveau_qt, core, cornice_qt, misure_qt, sistema, stile
-from .core import Errore, Sessione, dentro, human, nome, padre, parts
-from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, PANEL2, RED, TXT, YEL, colore
+from .core import Errore, Sessione, human, nome, padre, parts
+from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, RED, TXT, YEL, colore
 
 GUI_CONF = core.CONF / "gui.json"
 ATTESA_AGGIORNAMENTI_MS = 10_000   # controllo all'avvio: dopo l'accesso la rete deve avere il tempo di salire
@@ -372,8 +371,8 @@ class Dimensione(int):
     """Intero mostrato come dimensione leggibile ma ordinato come numero."""
 
 
-COLONNE = {}   # nome -> QHeaderView (larghezze salvate alla chiusura)
-STATI_COLONNE = {}   # nome -> stato salvato (esadecimale), caricato all'avvio
+COLONNE: dict = {}   # nome -> QHeaderView (larghezze salvate alla chiusura)
+STATI_COLONNE: dict = {}   # nome -> stato salvato (esadecimale), caricato all'avvio
 
 
 def regolabili(vista, nome_v, larghezze=None):
@@ -413,7 +412,7 @@ def menu_contestuale(vista, voci):
 
 
 class Tabella(QTableView):
-    def __init__(self, modello, filtrabile=True, stretch=0, ordina=None, nome_v=None, multipla=False):
+    def __init__(self, modello, ordina=None, nome_v=None, multipla=False):
         super().__init__()
         self.modello = modello
         self.proxy = QSortFilterProxyModel()
@@ -1303,7 +1302,7 @@ class PaginaScansione(Pagina):
         self.avvisi.setVisible(bool(av))
         if av:
             esempi = "; ".join(sorted({a.split("ERROR :", 1)[-1].split(":", 1)[0].strip() for a in av})[:4])
-            n = f"1 cartella non leggibile è stata saltata" if len(av) == 1 else \
+            n = "1 cartella non leggibile è stata saltata" if len(av) == 1 else \
                 f"{len(av)} cartelle non leggibili sono state saltate"
             self.avvisi.setText(f"▲ {n} ({esempi}). "
                                 "Il loro contenuto non viene analizzato né toccato. Il «Vault personale» di "

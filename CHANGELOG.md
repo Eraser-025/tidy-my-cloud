@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.3 — 2026-12-20
+- Pulizia interna del codice (parti inutilizzate tolte, controlli automatici configurati): l'uso non cambia.
+
 ## 0.11.2 — 2026-12-20
 - **Niente scritte tagliate**: rimpicciolendo certe finestre sparivano delle righe, anche la seconda metà della
   **chiave di recupero**. Ora le finestre di dialogo non scendono sotto lo spazio che serve a quello che contengono.
