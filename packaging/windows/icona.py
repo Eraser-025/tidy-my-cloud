@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import QBuffer, QByteArray, QIODevice, QSize
+from PyQt6.QtCore import QBuffer, QIODevice, QSize
 from PyQt6.QtGui import QGuiApplication, QIcon
 
 app = QGuiApplication(sys.argv[:1])

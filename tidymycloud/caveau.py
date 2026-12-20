@@ -956,7 +956,7 @@ class Custode:
         """Toglie l'elemento dall'elenco e lo chiude: si riapre solo scrivendone il nome esatto."""
         prot = self.protezione(nome)
         if not prot:
-            raise Errore(f"si possono nascondere solo gli elementi protetti")
+            raise Errore("si possono nascondere solo gli elementi protetti")
         if prot.get("nascosto"):
             return
         if not self.blocca(nome):

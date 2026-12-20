@@ -426,7 +426,7 @@ def scansiona_locale(radice, uscita, fermati=None):
             except OSError as e:
                 avvisi.append(f"ERROR : {rel or '.'}: {e.strerror or e}")
                 continue
-            for e in voci:
+            for e in voci:  # type: ignore[misc]
                 try:
                     if e.is_symlink() or (hasattr(e, "is_junction") and e.is_junction()):
                         continue
@@ -1807,8 +1807,8 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
         except sistema.CestinoNonDisponibile as e:
             scrivi(f"ERROR : {e}")
             return problemi + 1
-        for e in errori:
-            scrivi(f"ERROR : {e}")
+        for err in errori:
+            scrivi(f"ERROR : {err}")
         scrivi(f"INFO  : nel {cestino_di(sess)} {fatti}/{len(presenti)} file")
         return problemi + len(errori)
     if azione == "rinomina":

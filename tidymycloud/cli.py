@@ -65,7 +65,7 @@ def banner():
 
 # ------------------------------------------------------------------ sessione
 
-_SBLOCCATE = []
+_SBLOCCATE: list = []
 
 
 @atexit.register
@@ -518,7 +518,7 @@ def cmd_ia(a):
         else:
             print(f"apri e copia: {f}")
         print("incollala in claude.ai o gemini.google.com, salva la risposta in un file e poi:\n"
-              f"  tidy-my-cloud importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
+              "  tidy-my-cloud importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
         return
     titolo(f"richiesta a {prov}")
     print(f"UNA richiesta, ~{len(prompt) // 4} token")
@@ -560,7 +560,7 @@ def cmd_piano(a):
     print(f"da eliminare   {len(pl.elimina)} file, {c(YEL, human(pl.byte_liberati), True)}")
     print(f"spostamenti    {len(pl.spostamenti)} cartelle, {pl.file_spostati} file")
     print(f"rinomine       {len(pl.rinomina)}")
-    print(f"conflitti      " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
+    print("conflitti      " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
     for e in pl.errori:
         errore(e)
     print(c(GREY, f"dettagli in {d}/  (per scegliere caso per caso: tidy-my-cloud gui)"))

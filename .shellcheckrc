@@ -1,0 +1,2 @@
+# _fonte.sh si carica da un percorso calcolato: shellcheck non vede che usa REPO e imposta head
+disable=SC1090,SC2034,SC2154
