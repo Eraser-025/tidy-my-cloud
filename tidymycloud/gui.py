@@ -3227,7 +3227,7 @@ class PaginaEsegui(Pagina):
 # ====================================================================== finestra
 
 class Finestra(QMainWindow):
-    def __init__(self, nome_sessione=None):
+    def __init__(self, nome_sessione=None, nascosta=False):
         super().__init__()
         self.setWindowTitle("Tidy My Cloud")
         self.resize(1360, 860)
@@ -3319,7 +3319,11 @@ class Finestra(QMainWindow):
         self.addAction(esci_a)
         cornice_qt.applica(self, trascina=[self.testata], attiva=not core.impostazioni().get("barra_sistema"))
         self._carica_geometria()
-        QTimer.singleShot(50, lambda: self._avvio(nome_sessione))
+        self.pannello_chiesto = False        # --impostazioni: le Opzioni, dopo l'eventuale password della sessione
+        # partito con il sistema, nascosto: la sessione si apre alla prima apertura della finestra (può servire la password)
+        self._da_aprire = [nome_sessione] if nascosta and self.tray else []
+        if not self._da_aprire:
+            QTimer.singleShot(50, lambda: (self._avvio(nome_sessione), self.pannello_chiesto and self.apri_pannello()))
         if core.impostazioni()["cerca_aggiornamenti"]:
             QTimer.singleShot(ATTESA_AGGIORNAMENTI_MS, self._cerca_aggiornamenti_avvio)
 
@@ -3475,6 +3479,8 @@ class Finestra(QMainWindow):
         self.showNormal()
         self.raise_()
         self.activateWindow()
+        if self._da_aprire:
+            self._avvio(self._da_aprire.pop())
 
     def mostra_nascondi(self):
         if self.isVisible() and not self.isMinimized():
@@ -3525,6 +3531,11 @@ class Finestra(QMainWindow):
             QApplication.quit()
         else:
             self._esci = False
+
+    def apri_pannello(self):
+        """Le Opzioni chieste da fuori (--impostazioni): non sopra un'altra finestra di dialogo."""
+        if QApplication.activeModalWidget() is None:
+            self.opzioni()
 
     def opzioni(self, installa=False):
         """Finestra ⚙ Opzioni; installa=True parte subito con l'aggiornamento (domanda all'avvio)."""
@@ -3746,7 +3757,7 @@ def icona():
     return QIcon(pm)
 
 
-def main(nome_sessione=None, tray=False):
+def main(nome_sessione=None, tray=False, pannello=False):
     core.migra_dal_vecchio_nome()
     app = QApplication.instance() or QApplication(sys.argv[:1])
     app.setApplicationName("tidy-my-cloud")
@@ -3767,7 +3778,7 @@ def main(nome_sessione=None, tray=False):
     sock = QLocalSocket()
     sock.connectToServer(nome_server)
     if sock.waitForConnected(300):
-        sock.write(b"mostra")
+        sock.write(b"impostazioni" if pannello else b"mostra")
         sock.flush()
         sock.waitForBytesWritten(300)
         return 0
@@ -3779,10 +3790,22 @@ def main(nome_sessione=None, tray=False):
     app.setStyleSheet(stile.foglio())
     misure_qt.applica(app)
     app.setWindowIcon(icona())
-    w = Finestra(nome_sessione)
-    server.newConnection.connect(lambda: (server.nextPendingConnection(), w.mostra()))
+    w = Finestra(nome_sessione, nascosta=tray)
+
+    def messaggio():
+        c = server.nextPendingConnection()
+        if c is None:
+            return
+        c.waitForReadyRead(300)
+        testo = bytes(c.readAll())
+        c.close()
+        w.mostra()
+        if testo == b"impostazioni":
+            w.apri_pannello()
+    server.newConnection.connect(messaggio)
     if w.tray:
         app.setQuitOnLastWindowClosed(False)
     if not (tray and w.tray):
         w.show()
+    w.pannello_chiesto = pannello
     return app.exec()

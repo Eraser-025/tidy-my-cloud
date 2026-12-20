@@ -576,11 +576,12 @@ def smonta_tutti(aperti):
             _ctl(["-x"])          # cppcryptfs si chiude se non ha più niente aperto (anche di altri programmi)
 
 
-def cambia_password(cif, vecchia=None, nuova=None, recupero=None):
+def cambia_password(cif, vecchia=None, nuova=None, recupero=None, prova=()):
     """Nuova password (caveau con password); con la chiave di recupero al posto della vecchia password.
     La chiave di recupero resta la stessa. Né gocryptfs né cppcryptfs controllano che la chiave di
     recupero sia giusta: si prova ad aprire con la nuova password e, se non si legge, si rimette il
-    gocryptfs.conf di prima."""
+    gocryptfs.conf di prima. prova: nomi che devono esserci dentro (con la chiave sbagliata può comparire, per
+    caso, un nome senza senso: circa 1 volta su 256 per ogni file)."""
     if metodo_di(cif) != "password":
         raise Errore("la password si cambia solo nei caveau protetti con password (per la chiave: «cambia metodo»)")
     controlla_segreto("password", nuova)
@@ -614,7 +615,7 @@ def cambia_password(cif, vecchia=None, nuova=None, recupero=None):
         mp = Path(tempfile.mkdtemp(prefix="caveau-prova-")) / "aperto"
         try:
             monta(cif, mp, "password", nuova)
-            ok = _decifra(mp, cif, ())
+            ok = _decifra(mp, cif, prova)
         finally:
             smonta(mp)
             with contextlib.suppress(OSError):
@@ -933,7 +934,7 @@ class Custode:
         prot = self.protezione(nome)
         if not prot:
             raise Errore(f"{self.cosa} «{nome}» non è protetto")
-        cambia_password(prot["cifrato"], vecchia, nuova, recupero)
+        cambia_password(prot["cifrato"], vecchia, nuova, recupero, (self.principale, self.principale + ".bak"))
 
     def cambia_metodo(self, nome, metodo, password=None, pin=None, dispositivo=None, avviso=None,
                       avanzamento=None, fermati=None):

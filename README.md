@@ -121,6 +121,7 @@ Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-
 
 La finestra non ha la barra del sistema: riduci / ingrandisci / chiudi a tema in alto a destra, si sposta dalla
 testata e si ridimensiona dai bordi. In ⚙ Opzioni si torna alla barra del sistema (dal prossimo avvio).
+Le scelte più semplici si cambiano anche da Eraser Launcher (`tidy-my-cloud opzioni`).
 
 ## Sicurezza
 

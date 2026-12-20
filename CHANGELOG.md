@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0 — 2026-12-20
+- **Avvio con il sistema davvero nascosto**: la scelta della sessione o la sua password si chiedono alla prima apertura
+  della finestra, non all'accensione del computer.
+- **Caveau**: il cambio password con una chiave di recupero sbagliata poteva, molto di rado, essere accettato. Ora si
+  controlla che dentro ci siano proprio i file attesi.
+- **Impostazioni anche da Eraser Launcher**: le più semplici si leggono e si cambiano dal launcher (comando nuovo
+  `tidy-my-cloud opzioni`, risposta in JSON). Una finestra già aperta segue subito la modifica.
+- `tidy-my-cloud-gui --impostazioni` apre il programma direttamente sulle impostazioni.
+
 ## 0.11.4 — 2026-12-20
 - **Controllo in più prima di eliminare i doppioni**: si verifica che la copia da tenere ci sia ancora e non sia
   cambiata dopo la scansione (PC: dimensione e data; cloud: dimensione e impronta). Se manca, o se il controllo non

@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import core, sistema
+from . import core, opzioni, sistema
 from .core import Errore, Sessione, human
 
 # palette dello splash di audio-guida-generate
@@ -636,6 +636,10 @@ def cmd_esegui(a):
         avviso(f"controlla il risultato, poi svuota il {core.cestino_di(s)} per liberare spazio")
 
 
+def cmd_opzioni(a):
+    sys.exit(opzioni.comando(a.cambi + (["--su", a.su] if a.su else []), core.voci_opzioni()))
+
+
 def cmd_gui(a):
     try:
         from . import gui
@@ -803,9 +807,16 @@ def main(argv=None):
     p.add_argument("--no-spostamenti", action="store_true")
     p.add_argument("--abbandona", action="store_true", help="dimentica un'esecuzione interrotta")
     p.set_defaults(f=cmd_esegui)
+    p = sub.add_parser("opzioni", help="impostazioni semplici in JSON; con id=valore le cambia (usato da Eraser Launcher)")
+    p.add_argument("cambi", nargs="*", metavar="id=valore")
+    p.add_argument("--su", metavar="FILE", help="scrive la risposta in un file")
+    p.set_defaults(f=cmd_opzioni)
     sub.add_parser("gui", help="apre la finestra grafica").set_defaults(f=cmd_gui)
 
     a = ap.parse_args(argv)
+    if a.cmd == "opzioni":                      # l'uscita dev'essere solo JSON: niente messaggi
+        core.migra_dal_vecchio_nome()
+        a.f(a)
     for x in core.migra_dal_vecchio_nome():
         ok(f"spostato dal vecchio nome: {x}")
     if not a.cmd:

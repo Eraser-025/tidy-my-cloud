@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import sistema
+from . import opzioni, sistema
 
 try:
     VERSIONE = (Path(__file__).resolve().parents[1] / "VERSION").read_text().strip()
@@ -2480,6 +2480,19 @@ def installa_icona_menu(nome):
         shutil.copyfile(file_icona(nome), ICONA_MENU)
     except OSError:
         pass
+
+
+def voci_opzioni():
+    """Le impostazioni semplici che Eraser Launcher può mostrare e cambiare (comando «opzioni»)."""
+    def voce(chiave, etichetta):
+        # si rilegge ogni volta: nello stesso file ci sono anche icona ed esclusioni
+        return opzioni.Voce(chiave, etichetta, lambda: impostazioni()[chiave],
+                            lambda si: salva_impostazioni({**impostazioni(), chiave: si}))
+    return [opzioni.Voce("avvio", "Parte all'accesso al sistema (nascosta nella tray)",
+                         avvio_automatico_attivo, imposta_avvio_automatico),
+            voce("chiudi_in_tray", "Con ✕ va nella tray invece di chiudersi"),
+            voce("cerca_aggiornamenti", "Cerca aggiornamenti all'avvio"),
+            voce("barra_sistema", "Barra della finestra del sistema (dal prossimo avvio)")]
 
 
 def avvio_automatico_attivo():
