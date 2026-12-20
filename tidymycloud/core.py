@@ -1787,13 +1787,19 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
     problemi = 0
     if azione == "cestino":
         rel = [x for x in Path(args[0]).read_text(encoding="utf-8").splitlines() if x.strip()]
-        percorsi = []
+        percorsi, validi = [], []
         for r in rel:
             try:
                 percorsi.append(_dentro_radice(radice, r))
+                validi.append(r)
             except Errore as e:
                 scrivi(f"ERROR : {e}")
                 problemi += 1
+        try:
+            verifica_copie(sess, validi)
+        except Errore as e:
+            scrivi(f"ERROR : {e}")
+            return problemi + 1
         presenti = [p for p in percorsi if os.path.lexists(p)]
         if len(presenti) < len(percorsi):
             scrivi(f"NOTICE: {len(percorsi) - len(presenti)} file non c'erano più (già eliminati?)")
@@ -2080,6 +2086,69 @@ def senza_altre_copie(sess, percorsi):
     return unici, len(gruppi)
 
 
+def _copie_presenti(sess, attese):
+    """Quali dei File attesi ci sono ancora, uguali all'ultima scansione. Ritorna (percorsi, errore di rclone).
+    PC: dimensione e data. Cloud: dimensione e, se c'è, hash. Nel dubbio un file NON risulta presente."""
+    if sess.locale:
+        radice, presenti = Path(os.path.expanduser(sess.remote)), set()
+        for f in attese:
+            try:
+                st = os.stat(_dentro_radice(radice, f.p))
+                if st.st_size == f.s and abs(st.st_mtime - datetime.fromisoformat(f.t).timestamp()) < 2:
+                    presenti.add(f.p)
+            except (OSError, ValueError, Errore):
+                pass
+        return presenti, ""
+    cmd = comando_scansione(sess.remote)
+    if len(attese) <= 2000:                      # pochi: si chiedono solo quelli, senza elencare tutto il cloud
+        elenco = sess.dir / "copie_da_tenere.txt"
+        scrivi_atomico(elenco, "".join(f.p + "\n" for f in attese))
+        cmd += ["--files-from-raw", str(elenco)]
+    r = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=3600, check=False,
+                       **sistema.senza_console())
+    trovati = {}
+    for riga_ in r.stdout.splitlines():          # una voce per riga, anche se rclone si interrompe a metà
+        try:
+            v = json.loads(riga_.strip().rstrip(","))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(v, dict) and "Path" in v:
+            trovati[norm(v["Path"])] = v
+    presenti = set()
+    for f in attese:
+        v = trovati.get(f.p)
+        if v is None or v.get("Size") != f.s:
+            continue
+        tipo, _, valore = (f.h or "").partition(":")
+        nuovo = (v.get("Hashes") or {}).get(tipo)
+        if not nuovo or nuovo == valore:
+            presenti.add(f.p)
+    return presenti, (r.stderr.strip().splitlines() or [""])[-1] if r.returncode else ""
+
+
+def verifica_copie(sess, percorsi):
+    """Prima di eliminare dei doppioni: di ognuno c'è ancora una copia che resta? Dall'ultima scansione potrebbe
+    essere stata cancellata, spostata o modificata. Se ne manca anche solo una solleva Errore: non si elimina nulla.
+    I gruppi di cui si eliminano TUTTE le copie (scelta dell'utente, già confermata) non si controllano."""
+    a, via = sess.analisi(), {norm(p) for p in percorsi}
+    restano = {}
+    for g in a.gruppi:
+        if any(f.p in via for f in g.files):
+            copie = [f for f in g.files if f.p not in via]
+            if copie:
+                restano[g.chiave] = copie
+    if not restano:
+        return
+    presenti, guasto = _copie_presenti(sess, [f for copie in restano.values() for f in copie])
+    perse = [copie[0].p for copie in restano.values() if not any(f.p in presenti for f in copie)]
+    if perse:
+        raise Errore(f"non ho eliminato nulla: {len(perse)} copie da tenere non ci sono più, o sono cambiate dopo "
+                     "la scansione:\n" + "\n".join("  " + p for p in perse[:10])
+                     + (f"\n  … e altre {len(perse) - 10}" if len(perse) > 10 else "")
+                     + (f"\n(rclone: {guasto})" if guasto else "")
+                     + "\nRifai la scansione (se c'è un'esecuzione interrotta, prima abbandonala).")
+
+
 def elimina_subito(sess, percorsi):
     """Elimina ora dal cloud (rclone delete: su OneDrive finiscono nel cestino) e aggiorna l'inventario.
     Ritorna l'output di rclone; solleva Errore se rclone fallisce (l'inventario resta com'era)."""
@@ -2099,6 +2168,7 @@ def elimina_subito(sess, percorsi):
         sess.registra_eliminazione(percorsi, "nel cestino")
         sess.togli_dall_inventario(percorsi)
         return uscita
+    verifica_copie(sess, percorsi)
     r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, text=True, timeout=3600,
                        **sistema.senza_console())
     uscita = (r.stdout + r.stderr).strip()

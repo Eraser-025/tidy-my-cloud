@@ -613,6 +613,12 @@ def cmd_esegui(a):
         if op.get("programma") == "locale":
             codice = core.esegui_locale(s, op, prova)
         else:
+            if op["id"] == "elimina" and not prova:
+                try:
+                    core.verifica_copie(s, Path(op["args"][-1]).read_text(encoding="utf-8").splitlines())
+                except Errore as e:
+                    errore(str(e))
+                    sys.exit(1)
             codice = subprocess.run(core.comando_rclone(op, prova, log)).returncode
         if codice != 0:
             errore(f"operazione non riuscita (codice {codice}). Rilancia lo stesso comando per riprendere.")

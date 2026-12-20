@@ -3118,6 +3118,30 @@ class PaginaEsegui(Pagina):
                 self._finita_op(op, 1, QProcess.ExitStatus.NormalExit)
             self.win.lavora(lavoro, fatto, fallito)
             return
+        if op["id"] == "elimina" and not self.prova:
+            self.proc = "locale"                 # come sopra: «Ferma» vale dopo questo passo
+            self._log("controllo che le copie da tenere ci siano ancora…", DIM)
+            s = self.sess
+
+            def controllo():
+                core.verifica_copie(s, Path(op["args"][-1]).read_text(encoding="utf-8").splitlines())
+
+            def controllate(_):
+                self.proc = None
+                if getattr(self, "_ferma_dopo", False):
+                    self._ferma_dopo = False
+                    self._log("■ fermato prima di eliminare: puoi riprendere", ORG)
+                    return self._fine(False)
+                self._avvia_rclone(op)
+
+            def mancanti(e):
+                self._log(f"✖ {e}", RED)
+                self._finita_op(op, 1, QProcess.ExitStatus.NormalExit)
+            self.win.lavora(controllo, controllate, mancanti)
+            return
+        self._avvia_rclone(op)
+
+    def _avvia_rclone(self, op):
         cmd = core.comando_rclone(op, self.prova, None if self.prova else self.sess.dir / "esecuzione.log")
         self.proc = QProcess(self)
         self.proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
