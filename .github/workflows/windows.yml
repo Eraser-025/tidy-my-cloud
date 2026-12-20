@@ -45,6 +45,18 @@ jobs:
           $trovato = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 7\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe") | Where-Object { Test-Path $_ }
           if (-not $trovato) { choco install innosetup -y --no-progress }
           ./packaging/windows/build.ps1
+      - name: Impostazioni lette e cambiate da fuori (Eraser Launcher)
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          foreach ($valore in "true", "false") {
+            Remove-Item opzioni.json -ErrorAction SilentlyContinue
+            $p = Start-Process -PassThru -FilePath "build\windows\dist\TidyMyCloud\TidyMyCloud.exe" -ArgumentList "opzioni","--su","$PWD\opzioni.json","avvio=$valore"
+            if (-not $p.WaitForExit(120000)) { $p | Stop-Process -Force; throw "opzioni non termina" }
+            if ($p.ExitCode -ne 0) { throw "codice $($p.ExitCode)" }
+            $avvio = (Get-Content opzioni.json -Raw -Encoding utf8 | ConvertFrom-Json).options | Where-Object id -eq "avvio"
+            if ("$($avvio.value)" -ne $valore) { throw "avvio: $($avvio.value) invece di $valore" }
+          }
       - name: Prova dell'eseguibile
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         shell: pwsh

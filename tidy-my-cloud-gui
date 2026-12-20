@@ -17,5 +17,8 @@ except ImportError as e:   # lanciato dal menu non c'è un terminale: avvisa
         pass
     sys.exit(1)
 
+if sys.argv[1:2] == ["opzioni"]:     # Windows: il programma è uno solo, e senza console (vedi opzioni.py)
+    from tidymycloud import core, opzioni  # noqa: E402
+    sys.exit(opzioni.comando(sys.argv[2:], core.voci_opzioni()))
 nome = sys.argv[sys.argv.index("--sessione") + 1] if "--sessione" in sys.argv[:-1] else None
-sys.exit(main(nome, tray="--tray" in sys.argv))
+sys.exit(main(nome, tray="--tray" in sys.argv, pannello="--impostazioni" in sys.argv))

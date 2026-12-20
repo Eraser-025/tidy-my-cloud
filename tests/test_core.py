@@ -279,6 +279,19 @@ class TestProtetti(unittest.TestCase):
         self.assertIsNone(core.CUSTODE.protezione(s.nome))
         self.assertFalse(cif.exists())
 
+    def test_recupero_sbagliato_con_un_nome_leggibile_per_caso(self):
+        s = self._sessione("prot-caso")
+        _mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password=PW_PRIMA)
+        core.CUSTODE.blocca(s.nome)
+        vero = core.caveau.monta
+
+        def monta(cif, mp, *a, **k):            # la chiave sbagliata fa comparire un nome senza senso
+            vero(cif, mp, *a, **k)
+            (Path(mp) / "nome a caso").write_text("")
+        with mock.patch.object(core.caveau, "monta", monta), self.assertRaisesRegex(core.Errore, "recupero sbagliata"):
+            core.CUSTODE.cambia_password(s.nome, nuova=PW_SECONDA, recupero="0" * 8 + chiave[8:])
+        core.CUSTODE.sblocca(s.nome, password=PW_PRIMA)       # la password di prima vale ancora
+
     def test_password_recupero_e_metodo(self):
         s = self._sessione("prot-cambi")
         _mp, chiave = core.CUSTODE.proteggi(s.nome, "password", password=PW_PRIMA)
