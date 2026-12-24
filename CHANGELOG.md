@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.2 — 2026-12-24
+- **Un errore imprevisto non chiude più il programma**: compare un avviso e i dettagli finiscono in `errori.log`,
+  nella cartella dei dati.
+
 ## 0.12.1 — 2026-12-24
 ### Sicurezza dei file
 - **Cloud: uno spostamento non sovrascrive più un file diverso** comparso a destinazione dopo la scansione: si ferma,
