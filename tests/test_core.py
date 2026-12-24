@@ -376,7 +376,7 @@ class TestRispostaIA(unittest.TestCase):
 class TestCartellaLocale(unittest.TestCase):
     def setUp(self):
         self.radice = Path(tempfile.mkdtemp(prefix="tmc-locale-"))
-        grande = os.urandom(300_000)
+        grande = os.urandom(299_999) + b"g"      # fine fissa: a caso, 1 volta su 256 era «x» e «diverso» diventava uguale
         for rel, dati in {"a/uno.bin": grande, "b/copia.bin": grande,
                           "b/diverso.bin": grande[:-1] + b"x",          # stessa dimensione, contenuto diverso
                           "c/piccolo.txt": b"ciao", "c/piccolo2.txt": b"ciao",

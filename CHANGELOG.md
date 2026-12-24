@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.12.1 — 2026-12-24
 ### Sicurezza dei file
 - **Cloud: uno spostamento non sovrascrive più un file diverso** comparso a destinazione dopo la scansione: si ferma,
   lo dice e conserva tutti e due. Vale anche per lo script che annulla gli spostamenti.
