@@ -1,5 +1,34 @@
 # Changelog
 
+## [Unreleased]
+### Sicurezza dei file
+- **Cloud: uno spostamento non sovrascrive più un file diverso** comparso a destinazione dopo la scansione: si ferma,
+  lo dice e conserva tutti e due. Vale anche per lo script che annulla gli spostamenti.
+- OneDrive, Dropbox, Box e Windows non distinguono le maiuscole: `Foto.jpg` e `foto.JPG` nello stesso posto ora sono
+  un conflitto da risolvere, non una sovrascrittura.
+- **Un file modificato dopo la scansione non viene più eliminato** come doppione: prima si ricontrollava solo la copia
+  da tenere.
+- Spostare senza eliminare: il piano conta anche i file che restano e segnala i nomi che si scontrerebbero.
+- Scegliendo di eliminare un omonimo che era anche la copia tenuta di un doppione, si perdevano tutte le copie: ora se
+  ne tiene un'altra.
+- Nomi con spazi all'inizio o alla fine, o con un a capo, non possono più indicare un altro file. I file esclusi non
+  vengono mai eliminati, neanche se prima erano stati scelti tra gli omonimi.
+### Scansione ed esecuzione
+- Una scansione interrotta non viene più proposta come «completata».
+- Un solo nome con caratteri non validi (vecchi dischi) non blocca più tutta la scansione: si salta e si segnala.
+- Riprendere un'esecuzione usa l'elenco confermato, anche se nel frattempo si è fatta una prova; se si era interrotta
+  subito dopo uno spostamento non resta più bloccata. Abbandonarla a metà della prima operazione chiede una nuova
+  scansione.
+- Cartelle del PC: «Annulla spostamenti» toglie solo le cartelle che ha svuotato lui; «cartelle vuote» non tocca i
+  repository git.
+### Finestra
+- **Chiudere durante un'operazione su una cartella del PC non fa più crash**: si aspetta il passo in corso.
+- Scansione, eliminazioni ed esecuzione non possono più partire insieme; se rclone non parte, la finestra non resta
+  bloccata; «Ferma» non vale più anche per la volta dopo.
+- La conferma dice solo quello che verrà fatto davvero. Corretti l'avviso vuoto sulle cartelle illeggibili e i nomi con
+  simboli nella console. Una risposta dell'IA non valida resta nel riquadro. Eliminare la sessione aperta la chiude.
+- Windows: nomi con lettere accentate corretti nelle cartelle del cloud e nelle impostazioni.
+
 ## 0.12.0 — 2026-12-20
 - **Avvio con il sistema davvero nascosto**: la scelta della sessione o la sua password si chiedono alla prima apertura
   della finestra, non all'accensione del computer.

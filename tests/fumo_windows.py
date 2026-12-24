@@ -7,12 +7,20 @@ piano ed esecuzione reale (su Windows con il Cestino vero), poi annulla gli spos
 al primo problema. Non tocca nessun cloud né i dati dell'utente (cartelle temporanee).
 """
 import os
+import shutil
 import sys
 import tempfile
 import time
 from pathlib import Path
 
-TMP = Path(tempfile.mkdtemp(prefix="tmc-fumo-"))
+if sys.platform == "win32":
+    TMP = Path(tempfile.mkdtemp(prefix="tmc-fumo-"))
+else:
+    # gio non ha un cestino per /tmp: cartella sul disco della home, con un cestino finto lì dentro
+    cache = Path.home() / ".cache"
+    cache.mkdir(exist_ok=True)
+    TMP = Path(tempfile.mkdtemp(prefix="tmc-fumo-", dir=cache))
+    os.environ["XDG_DATA_HOME"] = str(TMP / "share")
 os.environ["TMC_DATI"] = str(TMP / "dati")
 os.environ["TMC_CONF"] = str(TMP / "conf")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -87,10 +95,10 @@ es = w.pagine[6]
 w.nav.setCurrentRow(6)
 app.processEvents()
 es.avvia(False)
-controlla(attendi(lambda: (s.d.get("esecuzione") or {}).get("finita") and not w._occupato, 120),
-          "esecuzione reale completata")
+attendi(lambda: es.proc is None and not w._occupato, 120)
 testo = es.console.toPlainText()
 print(testo[-1500:])
+controlla((s.d.get("esecuzione") or {}).get("finita"), "esecuzione reale completata")
 rimasti = sorted(str(p.relative_to(radice)).replace("\\", "/") for p in radice.rglob("*") if p.is_file())
 print("rimasti:", rimasti)
 controlla("Archivio/Backup vecchio" in " ".join(rimasti) or not (radice / "Backup vecchio").exists(),
@@ -118,3 +126,4 @@ if sistema.WINDOWS:
 print("TUTTO OK")
 w._esci = True
 w.close()
+shutil.rmtree(TMP, ignore_errors=True)      # solo se è andato tutto bene: altrimenti resta da guardare
