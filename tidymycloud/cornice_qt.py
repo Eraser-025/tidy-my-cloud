@@ -1,6 +1,7 @@
 """Finestra senza la barra del sistema: pulsanti riduci / ingrandisci / chiudi a tema, in alto a destra.
 
-Stesso file in Transcriber, Tidy My Cloud e Audio-Guida-Generator (se si cambia, ricopiarlo nei tre).
+Stesso file in Transcriber, Tidy My Cloud, Audio-Guida-Generator e Soul Spark (se si cambia, ricopiarlo in tutti).
+In Soul Spark la testata è scura anche nel tema chiaro: i colori qui sotto restano quelli originali.
 
   cornice_qt.applica(finestra, trascina=[testata])   prima di finestra.show()
 
@@ -114,12 +115,14 @@ def alterna_ingrandita(w):
 class _Cornice(QObject):
     """Sposta (dalla testata), ridimensiona (dai bordi) e tiene i pulsanti al loro posto."""
 
+    w = None             # resta questo quando Python smaltisce la finestra: Qt può mandare ancora qualche evento
+    cursore = False
+
     def __init__(self, finestra, trascina):
         super().__init__(finestra)
         self.w = finestra
         self.trascina = list(trascina)
         self.pulsanti = Pulsanti(finestra)
-        self.cursore = False
         finestra.installEventFilter(self)
         QApplication.instance().installEventFilter(self)
 
@@ -162,6 +165,8 @@ class _Cornice(QObject):
             self.cursore = False
 
     def eventFilter(self, ogg, ev):
+        if self.w is None:
+            return False
         t = ev.type()
         if ogg is self.w:
             if t in (QEvent.Type.Resize, QEvent.Type.Show):
@@ -202,4 +207,4 @@ def applica(finestra, trascina=(), attiva=True):
     return finestra._cornice
 
 
-__all__ = ["applica", "margine", "alterna_ingrandita"]
+__all__ = ["alterna_ingrandita", "applica", "margine"]
