@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
@@ -209,6 +210,23 @@ def scrivi_atomico(path, testo):
     tmp.replace(path)
 
 
+def scrivi_elenco(path, percorsi, locale):
+    """Elenco di file da eliminare. PC: separati da un carattere nullo (un nome può contenere un a capo).
+    Cloud: uno per riga, come vuole rclone --files-from-raw; un nome con un a capo indicherebbe altri file."""
+    if locale:
+        return scrivi_atomico(path, "".join(p + "\0" for p in percorsi))
+    strani = [p for p in percorsi if "\n" in p or "\r" in p]
+    if strani:
+        raise Errore(f"rclone non può eliminare un file con un a capo nel nome: {strani[0]!r}. "
+                     "Rinominalo o toglilo dalle eliminazioni.")
+    scrivi_atomico(path, "".join(p + "\n" for p in percorsi))
+
+
+def leggi_elenco(path):
+    testo = Path(path).read_text(encoding="utf-8")
+    return [x for x in testo.split("\0" if "\0" in testo else "\n") if x]
+
+
 def indizio(nome_cartella):
     for tipo, rx in INDIZI_RE:
         m = rx.search(nome_cartella)
@@ -217,16 +235,16 @@ def indizio(nome_cartella):
     return "", ""
 
 
-def remote_disponibili():
-    return [r["remote"] for r in elenco_remote()]
-
-
 CLOUD_SYNC_CONF = _XDG_CONF / "cloud-sync" / "config.toml"
 NOMI_TIPO = {"onedrive": "OneDrive", "drive": "Google Drive", "dropbox": "Dropbox", "mega": "MEGA",
              "box": "Box", "pcloud": "pCloud", "s3": "S3", "webdav": "WebDAV", "sftp": "SFTP",
              "ftp": "FTP", "smb": "SMB", "protondrive": "Proton Drive", "koofr": "Koofr",
              "jottacloud": "Jottacloud", "yandex": "Yandex Disk", "local": "disco locale",
              "crypt": "cifrato", "alias": "alias", "union": "unione", "combine": "unione"}
+
+
+# cloud che non distinguono maiuscole e minuscole nei nomi (come li considera rclone)
+CLOUD_SENZA_MAIUSCOLE = {"onedrive", "dropbox", "box", "smb", "jottacloud"}
 
 
 def _cloud_sync_remote():
@@ -246,7 +264,7 @@ def elenco_remote():
     if not sistema.trova_rclone():
         return []
     try:
-        r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, text=True, timeout=20,
+        r = subprocess.run(["rclone", "listremotes", "--long"], capture_output=True, encoding="utf-8", errors="replace", timeout=20,
                            **sistema.senza_console())
     except (OSError, subprocess.SubprocessError):
         return []
@@ -288,9 +306,8 @@ def collega_onedrive(nome="OneDrive", al_link=None):
     rifiutati, ultimo = {}, None
 
     def passo(args, timeout):
-        p = subprocess.Popen(["rclone", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        p = subprocess.Popen(["rclone", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8", errors="replace",
                              **sistema.senza_console())
-        import threading
         timer = threading.Timer(timeout, p.kill)
         timer.start()
         err = []
@@ -371,7 +388,7 @@ def cartelle_remote(remote, timeout=90):
         except OSError as e:
             raise Errore(f"non riesco a leggere {p}: {e}")
     try:
-        r = subprocess.run(["rclone", "lsf", "--dirs-only", remote], capture_output=True, text=True, **sistema.senza_console(),
+        r = subprocess.run(["rclone", "lsf", "--dirs-only", remote], capture_output=True, encoding="utf-8", errors="replace", **sistema.senza_console(),
                            timeout=timeout)
     except subprocess.TimeoutExpired:
         raise Errore("rclone non ha risposto in tempo")
@@ -386,7 +403,7 @@ def spazio_remote(remote):
     """Quota del remote (rclone about), oppure None."""
     try:
         base = remote.split(":", 1)[0] + ":" if ":" in remote else remote
-        r = subprocess.run(["rclone", "about", "--json", base], capture_output=True, text=True, timeout=60,
+        r = subprocess.run(["rclone", "about", "--json", base], capture_output=True, encoding="utf-8", errors="replace", timeout=60,
                            **sistema.senza_console())
         return json.loads(r.stdout) if r.returncode == 0 else None
     except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
@@ -414,6 +431,9 @@ def scansiona_locale(radice, uscita, fermati=None):
         raise Errore(f"la cartella {radice} non esiste")
     avvisi = []
     n = 0
+    # La virgola si scrive PRIMA della voce seguente, ma sulla riga di quella precedente: un elenco interrotto
+    # finisce con una virgola e non può passare per completo
+    in_attesa = ""
     with open(uscita, "w", encoding="utf-8") as out:
         out.write("[\n")
         pila = [(radice, "")]
@@ -429,6 +449,12 @@ def scansiona_locale(radice, uscita, fermati=None):
             for e in voci:  # type: ignore[misc]
                 try:
                     if e.is_symlink() or (hasattr(e, "is_junction") and e.is_junction()):
+                        continue
+                    try:
+                        e.name.encode("utf-8")
+                    except UnicodeEncodeError:       # nomi di vecchi dischi (es. Latin-1): non si possono salvare
+                        leggibile = os.fsencode(e.name).decode("utf-8", "replace")
+                        avvisi.append(f"ERROR : {rel + '/' if rel else ''}{leggibile}: nome con caratteri non validi, saltato")
                         continue
                     p_rel = f"{rel}/{e.name}" if rel else e.name
                     if e.is_dir(follow_symlinks=False):
@@ -447,11 +473,13 @@ def scansiona_locale(radice, uscita, fermati=None):
                     # collegamento fisico (hardlink): stessi dati sul disco di un altro nome. Su Windows
                     # os.scandir non dà inode e numero di collegamenti (0): lì non si riconoscono
                     voce["Inode"] = f"{st.st_dev}:{st.st_ino}"
-                out.write(("," if n else "") + json.dumps(voce, ensure_ascii=False) + "\n")
+                if in_attesa:
+                    out.write(in_attesa + ",\n")
+                in_attesa = json.dumps(voce, ensure_ascii=False)
                 n += 1
                 if n % 2000 == 0:
                     out.flush()
-        out.write("]\n")
+        out.write((in_attesa + "\n" if in_attesa else "") + "]\n")
     return avvisi
 
 
@@ -515,6 +543,7 @@ class Sessione:
             self.d["opzioni"].setdefault(k, v)
         self._files = None
         self._analisi = None
+        self._blocco = threading.Lock()     # la finestra salva una scelta mentre un altro thread salva gli hash
 
     # -- elenco / creazione
     @staticmethod
@@ -593,7 +622,7 @@ class Sessione:
     def ultima(cls):
         """L'ultima sessione usata (Bloccato se è protetta e chiusa), o la più recente non protetta."""
         try:
-            return cls.apri(ULTIMA.read_text().strip())
+            return cls.apri(ULTIMA.read_text(encoding="utf-8").strip())
         except Bloccato:
             raise
         except (OSError, Errore):
@@ -618,13 +647,14 @@ class Sessione:
             shutil.rmtree(SESSIONI / nome_s, ignore_errors=True)
 
     def salva(self):
-        self.d["aggiornata"] = adesso()
-        if self.file.exists():
-            try:
-                shutil.copy2(self.file, self.dir / "sessione.json.bak")
-            except OSError:
-                pass
-        scrivi_atomico(self.file, json.dumps(self.d, ensure_ascii=False, indent=1))
+        with self._blocco:
+            self.d["aggiornata"] = adesso()
+            if self.file.exists():
+                try:
+                    shutil.copy2(self.file, self.dir / "sessione.json.bak")
+                except OSError:
+                    pass
+            scrivi_atomico(self.file, json.dumps(self.d, ensure_ascii=False, indent=1))
 
     @property
     def nome(self):
@@ -648,6 +678,11 @@ class Sessione:
             self.d["tipo"] = t
         return self.d["tipo"]
 
+    @property
+    def senza_maiuscole(self):
+        """True se per questa sorgente «Foto/a.jpg» e «foto/A.jpg» sono lo stesso posto."""
+        return sistema.WINDOWS if self.locale else self.tipo in CLOUD_SENZA_MAIUSCOLE
+
     def descrizione_archivio(self):
         if self.locale:
             return "una cartella del disco del PC"
@@ -662,7 +697,9 @@ class Sessione:
 
     def scansione_recuperabile(self):
         """C'è una scansione terminata ma non registrata (es. rclone ha segnalato cartelle illeggibili)?
-        Controllo veloce: il file JSON è chiuso ed è più recente dell'inventario registrato."""
+        Controllo veloce: il file è più recente dell'inventario registrato ed è chiuso da «]», oppure rclone era
+        arrivato in fondo (segna_scansione_finita). Senza quel segno un elenco che finisce con «}» può essere
+        una scansione interrotta: rclone scrive ogni voce intera, quindi non si distinguerebbe."""
         p = self.scansione_parziale
         if not p.exists() or (self.inv.exists() and self.inv.stat().st_mtime >= p.stat().st_mtime):
             return False
@@ -671,9 +708,20 @@ class Sessione:
                 f.seek(max(0, p.stat().st_size - 64))
                 fine = f.read().rstrip()
             # "]" = elenco chiuso; "}" = rclone ha finito con errori e non ha scritto la "]" finale
-            return fine.endswith(b"]") or fine.endswith(b"}")
+            return fine.endswith(b"]") or (fine.endswith(b"}") and self._scansione_finita.exists())
         except OSError:
             return False
+
+    @property
+    def _scansione_finita(self):
+        return self.dir / "inventario.json.finita"
+
+    def segna_scansione_finita(self, finita=True):
+        """finita=False all'avvio di una scansione; True quando rclone è uscito da solo (anche con errori)."""
+        if finita:
+            self._scansione_finita.touch()
+        else:
+            self._scansione_finita.unlink(missing_ok=True)
 
     def registra_inventario(self, tmp_path, avvisi=()):
         """Registra una scansione. Accetta anche quelle con avvisi di rclone (cartelle illeggibili,
@@ -687,6 +735,7 @@ class Sessione:
         except OSError as e:
             raise Errore(f"la scansione non è leggibile ({e})")
         Path(tmp_path).replace(self.inv)
+        self.segna_scansione_finita(False)
         self._files = None
         self._analisi = None
         files = self.files()
@@ -717,7 +766,7 @@ class Sessione:
     def unisci_scansione_cartella(self, cartella, tmp_path=None, non_trovata=False):
         """Sostituisce nell'inventario il contenuto di 'cartella' con una nuova scansione solo di lei.
         non_trovata=True: la cartella non esiste più, i suoi file vengono tolti. Ritorna (prima, dopo)."""
-        cartella = norm(cartella)
+        cartella = "/".join(parts(cartella))
         if not cartella:
             raise Errore("per tutta la radice usa la scansione completa")
         nuovi = []
@@ -731,10 +780,10 @@ class Sessione:
                 with open(tmp_path, encoding="utf-8") as f:
                     nuovi = json.load(f)
         voci = self._voci_inventario()
-        resto = [v for v in voci if not dentro(norm(v["Path"]), cartella)]
+        resto = [v for v in voci if not dentro(v["Path"], cartella)]
         prima = len(voci) - len(resto)
         for v in nuovi:
-            v["Path"] = cartella + "/" + norm(v["Path"])
+            v["Path"] = cartella + "/" + v["Path"]
         self._riscrivi_inventario(resto + nuovi)
         if self.locale and nuovi:
             self.d["inventario"]["hash_completi"] = False
@@ -847,9 +896,9 @@ class Sessione:
 
     def togli_dall_inventario(self, percorsi):
         """Dopo un'eliminazione riuscita: toglie i file dall'inventario (e dalle scelte che li citano)."""
-        via = {norm(p) for p in percorsi}
+        via = set(percorsi)
         voci = self._voci_inventario()
-        self._riscrivi_inventario([v for v in voci if norm(v["Path"]) not in via])
+        self._riscrivi_inventario([v for v in voci if v["Path"] not in via])
         self.d["omonimi_elimina"] = [p for p in self.d["omonimi_elimina"] if p not in via]
         self.d["spazzatura"]["esclusi"] = [p for p in self.d["spazzatura"]["esclusi"] if p not in via]
         self.salva()
@@ -876,9 +925,6 @@ class Sessione:
             self._analisi = analizza(self.files(), self.d["opzioni"], filtri_analisi())
         return self._analisi
 
-    def invalida(self):
-        self._analisi = None
-
     # -- IA
     def prompt(self):
         return PROMPT.format(archivio=self.descrizione_archivio(), istruzioni=self.d["istruzioni"].strip(),
@@ -896,7 +942,7 @@ class Sessione:
         Le regole scritte a mano restano (vincono su quelle dell'IA). Ritorna gli errori."""
         dec = estrai_json(testo)
         cartelle = self.analisi().cartelle
-        spost, incerte_extra = separa_da_decidere(dec.get("spostamenti", []))
+        spost, incerte_extra = separa_da_decidere(dec.get("spostamenti") or [])
         if incerte_extra:
             dec["da_decidere"] = list(dec.get("da_decidere") or []) + [
                 x for x in incerte_extra
@@ -912,17 +958,19 @@ class Sessione:
         manuali = [] if sostituisci_manuali else [r for r in self.d["regole"] if r.get("origine") == "manuale"]
         da_man = {r["da"] for r in manuali}
         self.d["regole"] = manuali + [dict(r, origine="ia") for r in valide if r["da"] not in da_man]
-        self.d["da_decidere"] = [{"cartella": norm(x.get("cartella", "")), "domanda": x.get("domanda", "")}
-                                 for x in dec.get("da_decidere", []) if isinstance(x, dict)
-                                 and norm(x.get("cartella", "")) in cartelle]
-        self.d["preferisci_tenere"] = [norm(x) for x in dec.get("preferisci_tenere", []) if isinstance(x, str) and x]
-        self.d["note_ia"] = str(dec.get("note", ""))[:2000]
+        incerte = [("/".join(parts(str(x.get("cartella") or ""))), str(x.get("domanda") or ""))
+                   for x in dec.get("da_decidere") or [] if isinstance(x, dict)]
+        # le cartelle a cui hai già dato una destinazione a mano non sono più da decidere
+        self.d["da_decidere"] = [{"cartella": c, "domanda": d} for c, d in incerte if c in cartelle and c not in da_man]
+        self.d["preferisci_tenere"] = ["/".join(parts(x)) for x in dec.get("preferisci_tenere") or []
+                                       if isinstance(x, str) and parts(x)]
+        self.d["note_ia"] = str(dec.get("note") or "")[:2000]
         self.salva()
         return errori
 
     # -- regole manuali
     def imposta_regola(self, da, a, motivo="scelta manuale"):
-        da = norm(da)
+        da = "/".join(parts(da))
         self.d["regole"] = [r for r in self.d["regole"] if r["da"] != da]
         a = norm(a) if a else ""
         if a and a != da:
@@ -934,8 +982,10 @@ class Sessione:
         return next((r for r in self.d["regole"] if r["da"] == da), None)
 
     # -- piano
-    def piano(self):
-        return calcola_piano(self)
+    def piano(self, opz=None):
+        """opz (come in operazioni): se si sposta senza eliminare, il piano tiene conto dei file che restano."""
+        opz = opz or {}
+        return calcola_piano(self, elimina=opz.get("doppioni", True) or not opz.get("spostamenti", True))
 
 
 # ================================================================ inventario e analisi
@@ -960,7 +1010,8 @@ def leggi_inventario(path):
         hk = next((k for k in PREF_HASH if h.get(k)), None)
         if hk is None and h:
             hk = sorted(h)[0]
-        files.append(File(norm(e["Path"]), int(e.get("Size", 0) or 0), e.get("ModTime", ""),
+        # il percorso resta com'è: togliere spazi o cambiare «\\» indicherebbe un altro file
+        files.append(File(e["Path"], int(e.get("Size", 0) or 0), e.get("ModTime", ""),
                           f"{hk}:{h[hk]}" if hk else None, e.get("Inode")))
     return files
 
@@ -1013,6 +1064,7 @@ class Analisi:
     profondita: int = 3
     testo: str = ""
     recuperabile: int = 0
+    fuori: set = field(default_factory=set)     # percorsi dei file esclusi: mai eliminati
     esclusi: int = 0            # file lasciati fuori dalle esclusioni (Opzioni → Esclusioni)
     ignorati: int = 0           # gruppi segnati «non sono doppioni»
     collegati: int = 0          # nomi in più di file con collegamenti fisici (non sono doppioni)
@@ -1095,7 +1147,7 @@ def _applica_filtri(a, files, escluso, ignorati):
     if not escluso and not ignorati:
         return
     fuori = {f.p for f in files if escluso(f)} if escluso else set()
-    a.esclusi = len(fuori)
+    a.fuori, a.esclusi = fuori, len(fuori)
     gruppi = []
     for gr in a.gruppi:
         if gr.chiave in ignorati:
@@ -1451,8 +1503,11 @@ def chiama_claude(prompt, cwd, modello="haiku"):
     if not shutil.which("claude"):
         raise Errore("comando 'claude' (Claude Code) non trovato")
     # Eseguito nella cartella della sessione: non carica CLAUDE.md di altri progetti.
-    r = subprocess.run(["claude", "-p", "--model", modello], input=prompt, capture_output=True, text=True,
-                       cwd=cwd, timeout=600, **sistema.senza_console())
+    try:
+        r = subprocess.run(["claude", "-p", "--model", modello], input=prompt, capture_output=True,
+                           encoding="utf-8", errors="replace", cwd=cwd, timeout=600, **sistema.senza_console())
+    except subprocess.TimeoutExpired:
+        raise Errore("Claude Code non ha risposto in 10 minuti")
     if r.returncode != 0:
         raise Errore(f"Claude Code ha fallito: {(r.stderr or r.stdout)[:400]}")
     return r.stdout
@@ -1481,7 +1536,9 @@ def valida_regole(regole, cartelle):
         if not isinstance(r, dict):
             continue
         try:
-            da, a = norm(r.get("da")), norm(r.get("a"))
+            da, a = str(r.get("da") or ""), norm(r.get("a"))
+            if da not in cartelle:
+                da = norm(da)
         except ValueError as e:
             err.append(str(e))
             continue
@@ -1497,12 +1554,15 @@ def valida_regole(regole, cartelle):
     return out, err
 
 
-def errori_regole(regole):
-    """Incoerenze che impedirebbero un'esecuzione corretta."""
+def errori_regole(regole, minuscole=False):
+    """Incoerenze che impedirebbero un'esecuzione corretta. minuscole: il cloud non distingue Foto da foto."""
     err = []
+    forma = str.lower if minuscole else str
     for r in regole:
         for q in regole:
-            if dentro(r["a"], q["da"]):
+            if r is q and forma(r["a"]) == forma(q["da"]):
+                continue                    # cambiano solo le maiuscole del nome
+            if dentro(forma(r["a"]), forma(q["da"])):
                 err.append(f"«{r['da']}» → «{r['a']}»: la destinazione sta dentro «{q['da']}», che viene "
                            f"spostata. Usa direttamente il percorso finale.")
     return err
@@ -1587,6 +1647,7 @@ def criterio_copia(sess):
     opz = sess.d.get("opzioni") or {}
     regola = opz.get("regola_copia", "predefinita")
     pulito = bool(opz.get("nome_pulito", False))
+    scartati = set(sess.d["omonimi_elimina"])      # già scelti per l'eliminazione: si tiene un'altra copia
     INF = float("inf")
 
     def criterio(f):
@@ -1605,12 +1666,8 @@ def criterio_copia(sess):
         p = f.p
         idx = next((i for i, x in enumerate(pref) if p == x or p.startswith(x + "/")), len(pref))
         incerto = any(p == x or p.startswith(x + "/") for x in incerte)
-        return (idx, incerto, nome_da_copia(p) if pulito else 0, *criterio(f), p.lower())
+        return (p in scartati, idx, incerto, nome_da_copia(p) if pulito else 0, *criterio(f), p.lower())
     return rango
-
-
-def rango_copia(f, sess, finale=None):   # noqa: ARG001
-    return criterio_copia(sess)(f)
 
 
 def tenuti_gruppo(g, sess, rango=None):
@@ -1627,12 +1684,15 @@ def tenuti_gruppo(g, sess, rango=None):
     return [min(g.files, key=rango or criterio_copia(sess)).p], False
 
 
-def calcola_piano(sess):
+def calcola_piano(sess, elimina=True):
+    """elimina=False: solo spostamenti. I file da eliminare restano, quindi contano anche loro nei conflitti e
+    le scelte che ne eliminerebbero uno («tieni solo…») non valgono."""
     a = sess.analisi()
     files = sess.files()
     regole = [r for r in sess.d["regole"] if r["da"] in a.cartelle]   # ignora cartelle sparite
     pl = Piano()
-    pl.errori = errori_regole(regole)
+    minuscole = sess.senza_maiuscole
+    pl.errori = errori_regole(regole, minuscole)
     idx = _indice_regole(regole)
 
     via = {}
@@ -1641,31 +1701,42 @@ def calcola_piano(sess):
         tieni, _ = tenuti_gruppo(g, sess, rango)
         pl.tieni_auto[g.chiave] = tieni
         for f in g.files:
-            if f.p not in tieni:
+            if elimina and f.p not in tieni:
                 via[f.p] = ("doppione", tieni[0], f.s) if tieni else \
                     ("doppione: eliminate TUTTE le copie (scelta tua)", None, f.s)
-    if sess.d["spazzatura"]["attiva"]:
+    if elimina and sess.d["spazzatura"]["attiva"]:
         esclusi = set(sess.d["spazzatura"]["esclusi"])
         for f in a.spazzatura:
             if f.p not in esclusi and f.p not in via:
                 via[f.p] = ("spazzatura", None, f.s)
     dim = {f.p: f.s for f in files}
-    for p in sess.d["omonimi_elimina"]:
+    scartati = set(sess.d["omonimi_elimina"]) if elimina else set()
+    gruppi = {g.chiave: g for g in a.gruppi}
+    for p in sorted(scartati - a.fuori):
         if p in dim and p not in via:
+            g = gruppi.get(a.gruppo_di.get(p))
+            if g and pl.tieni_auto[g.chiave] == [p] and not all(f.p in scartati for f in g.files):
+                continue        # è la copia che hai scelto di tenere tra i doppioni: non si perdono tutte
             via[p] = ("omonimo scelto", None, dim[p])
 
     # posizioni finali e conflitti
-    rimasti = [f for f in files if f.p not in via]
-    per_finale = defaultdict(list)
-    for f in rimasti:
-        per_finale[destinazione(f.p, idx)].append(f.p)
+    def posto(fin):
+        return fin.lower() if minuscole else fin
+
+    per_posto, nome_posto = defaultdict(list), {}
+    for f in files:
+        if f.p not in via:
+            fin = destinazione(f.p, idx)
+            per_posto[posto(fin)].append(f.p)
+            nome_posto[posto(fin)] = min(fin, nome_posto.get(posto(fin), fin))
+    per_finale = {nome_posto[k]: v for k, v in per_posto.items()}
     # File identici che finiscono nello stesso posto non sono un conflitto: ne resta uno.
     per_p = {f.p: f for f in files}
     for fin, orig in per_finale.items():
         if len(orig) > 1:
             visti, restano = {}, []
             for p in sorted(orig, key=lambda p: rango(per_p[p])):
-                k = (per_p[p].h, per_p[p].s) if per_p[p].h else ("", p)
+                k = (per_p[p].h, per_p[p].s) if elimina and per_p[p].h else ("", p)
                 if k in visti:
                     via[p] = ("identico, unito nella stessa cartella", visti[k], per_p[p].s)
                 else:
@@ -1673,12 +1744,12 @@ def calcola_piano(sess):
                     restano.append(p)
             per_finale[fin] = restano
     pl.conflitti_tutti = {k: v for k, v in per_finale.items() if len(v) > 1}
-    occupati = set(per_finale)
-    esistenti = {f.p for f in files}
+    occupati = {posto(fin) for fin in per_finale}
+    esistenti = {posto(f.p) for f in files}
     rinominati = {}
     for fin, orig in sorted(pl.conflitti_tutti.items()):
         scelta = sess.d["conflitti"].get(fin, "")
-        if scelta.startswith("tieni:") and scelta[6:] in orig:
+        if elimina and scelta.startswith("tieni:") and scelta[6:] in orig:
             for p in orig:
                 if p != scelta[6:]:
                     via[p] = ("conflitto: tenuta l'altra versione", scelta[6:], dim[p])
@@ -1690,12 +1761,12 @@ def calcola_piano(sess):
                     nuovo_nome = f"{base} ({n})" + (f".{ext}" if ext else "")
                     nuovo = (padre(p) + "/" if padre(p) else "") + nuovo_nome
                     nuova_fin = destinazione(nuovo, idx)
-                    if nuovo not in esistenti and nuova_fin not in occupati:
+                    if posto(nuovo) not in esistenti and posto(nuova_fin) not in occupati:
                         break
                     n += 1
                 rinominati[p] = nuovo
-                occupati.add(nuova_fin)
-                esistenti.add(nuovo)
+                occupati.add(posto(nuova_fin))
+                esistenti.add(posto(nuovo))
         else:
             pl.conflitti[fin] = orig
 
@@ -1727,13 +1798,17 @@ def albero_finale(pl, files, livelli=3):
 
 # ================================================================ operazioni
 
-def operazioni(sess, pl, opz):
-    """Elenco ordinato di operazioni rclone. opz: doppioni, spostamenti, vuote (bool)."""
+def operazioni(sess, pl, opz, congela=False):
+    """Elenco ordinato di operazioni rclone. opz: doppioni, spostamenti, vuote (bool).
+    congela=True solo per l'esecuzione vera: il suo elenco dei file da eliminare non viene più riscritto
+    dalle prove, così un'esecuzione interrotta riprende esattamente quello che era stato confermato.
+    Mai sovrascritture: --immutable ferma lo spostamento su un file diverso e conserva tutti e due (per un file
+    solo rclone non lo rispetta: lì serve --ignore-existing)."""
     root = sess.remote
     ops = []
     if opz.get("doppioni", True) and pl.elimina:
-        lista = sess.dir / "da_eliminare.txt"
-        scrivi_atomico(lista, "".join(p + "\n" for p, *_ in pl.elimina))
+        lista = sess.dir / ("da_eliminare.txt" if congela else "da_eliminare-prova.txt")
+        scrivi_elenco(lista, [p for p, *_ in pl.elimina], sess.locale)
         if sess.locale:
             ops.append({"id": "elimina", "programma": "locale", "azione": "cestino",
                         "desc": f"Nel cestino del PC {len(pl.elimina)} file ({human(pl.byte_liberati)})",
@@ -1748,14 +1823,15 @@ def operazioni(sess, pl, opz):
                             "desc": f"Rinomina {da} → {nome(a)}", "args": [da, a]})
             else:
                 ops.append({"id": f"rinomina-{i}", "desc": f"Rinomina {da} → {nome(a)}",
-                            "args": ["moveto", rpath(root, da), rpath(root, a)]})
+                            "args": ["moveto", rpath(root, da), rpath(root, a), "--ignore-existing"]})
         for i, r in enumerate(pl.spostamenti):
             if sess.locale:
                 ops.append({"id": f"sposta-{i}", "programma": "locale", "azione": "sposta",
                             "desc": f"Sposta {r['da']} → {r['a']}", "args": [r["da"], r["a"]]})
             else:
                 ops.append({"id": f"sposta-{i}", "desc": f"Sposta {r['da']} → {r['a']}",
-                            "args": ["move", rpath(root, r["da"]), rpath(root, r["a"]), "--delete-empty-src-dirs"]})
+                            "args": ["move", rpath(root, r["da"]), rpath(root, r["a"]), "--immutable",
+                                     "--delete-empty-src-dirs"]})
     if opz.get("vuote"):
         if sess.locale:
             ops.append({"id": "vuote", "programma": "locale", "azione": "vuote",
@@ -1786,7 +1862,7 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
     azione, args = op["azione"], op["args"]
     problemi = 0
     if azione == "cestino":
-        rel = [x for x in Path(args[0]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        rel = leggi_elenco(args[0])
         percorsi, validi = [], []
         for r in rel:
             try:
@@ -1808,6 +1884,7 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
                 scrivi(f"NOTICE: {p.relative_to(radice).as_posix()}: andrebbe nel cestino (prova)")
             scrivi(f"INFO  : prova: {len(presenti)} file andrebbero nel {cestino_di(sess)}")
             return problemi
+        segna_avviata(sess)
         try:
             fatti, errori = sistema.nel_cestino(presenti)
         except sistema.CestinoNonDisponibile as e:
@@ -1822,11 +1899,18 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
         if prova:
             scrivi(f"NOTICE: {args[0]} → {args[1]} (prova)")
             return 0
+        if not os.path.lexists(da):
+            scrivi(f"NOTICE: {args[0]} non c'è più: niente da rinominare")
+            return 0
         if os.path.lexists(a):
             scrivi(f"ERROR : {args[1]} esiste già: non sovrascrivo")
             return 1
-        a.parent.mkdir(parents=True, exist_ok=True)
-        os.rename(da, a)
+        segna_avviata(sess)
+        try:
+            os.rename(da, a)
+        except OSError as e:
+            scrivi(f"ERROR : {args[0]} → {args[1]}: {e}")
+            return 1
         scrivi(f"INFO  : rinominato {args[0]} → {args[1]}")
         return 0
     if azione == "sposta":
@@ -1834,13 +1918,15 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
         if not da.exists():
             scrivi(f"NOTICE: {args[0]} non c'è più: niente da spostare")
             return 0
-        if not os.path.lexists(a):
-            # destinazione nuova: basta rinominare la cartella intera (istantaneo)
+        if not prova:
+            segna_avviata(sess)
+        if not os.path.lexists(a) or os.path.samefile(da, a):
+            # destinazione nuova (o cambiano solo le maiuscole, su Windows): si rinomina la cartella intera
             if prova:
                 scrivi(f"NOTICE: {args[0]} → {args[1]} (prova)")
                 return 0
-            a.parent.mkdir(parents=True, exist_ok=True)
             try:
+                a.parent.mkdir(parents=True, exist_ok=True)
                 os.rename(da, a)
             except OSError as e:
                 scrivi(f"ERROR : {args[0]} → {args[1]}: {e} (dischi diversi? non copio)")
@@ -1861,8 +1947,8 @@ def esegui_locale(sess, op, prova=False, scrivi=print):
                     scrivi(f"ERROR : {(Path(args[1]) / rel).as_posix()} esiste già: non sovrascrivo")
                     problemi += 1
                     continue
-                dest.parent.mkdir(parents=True, exist_ok=True)
                 try:
+                    dest.parent.mkdir(parents=True, exist_ok=True)
                     os.rename(sorg, dest)
                     n += 1
                 except OSError as e:
@@ -1885,7 +1971,10 @@ def _togli_vuote(cartella, compresa):
     tolte = 0
     for cart, sotto, files in os.walk(cartella, topdown=False):
         p = Path(cart)
-        if (p == Path(cartella) and not compresa) or _SALTA.match(p.name):
+        if p == Path(cartella) and not compresa:
+            continue
+        # nella radice non si toccano i cestini né i repository git (senza le sue cartelle vuote, .git si rompe)
+        if not compresa and any(x == ".git" or _SALTA.match(x) for x in p.relative_to(cartella).parts):
             continue
         try:
             if not any(p.iterdir()):
@@ -1943,11 +2032,11 @@ def script_annulla(sess, ops, pl):
                 continue
             f = cart / f"{n:04d}.txt"
             scrivi_atomico(f, "".join(x + "\n" for x in elenco))
-            righe.append(f"rclone -v move {q(rpath(root, r['a']))} {q(rpath(root, r['da']))} "
+            righe.append(f"rclone -v move --immutable {q(rpath(root, r['a']))} {q(rpath(root, r['da']))} "
                          f"--files-from-raw {q('annulla/' + f.name)}")
     if any(op["id"].startswith("rinomina") for op in ops):
         for da, a in reversed(pl.rinomina):
-            righe.append(f"rclone -v moveto {q(rpath(root, a))} {q(rpath(root, da))}")
+            righe.append(f"rclone -v moveto --ignore-existing {q(rpath(root, a))} {q(rpath(root, da))}")
     if sistema.WINDOWS:
         righe = ["@echo off", "rem Annulla gli spostamenti fatti da Tidy My Cloud: ogni file torna dov'era.",
                  f"rem I file eliminati si recuperano dal {cestino_di(sess)}, non da qui.", 'cd /d "%~dp0"'] + \
@@ -1969,6 +2058,7 @@ def annulla_spostamenti(sess, scrivi=print):
         raise Errore("non c'è niente da annullare (nessuno spostamento eseguito in questa sessione)")
     radice = Path(os.path.expanduser(sess.remote))
     rimessi = problemi = 0
+    lasciate = set()            # cartelle da cui è uscito qualcosa: si tolgono se restano vuote, le altre no
     for fin, orig in json.loads(f.read_text(encoding="utf-8")):
         a, o = _dentro_radice(radice, fin), _dentro_radice(radice, orig)
         if not os.path.lexists(a):
@@ -1977,14 +2067,22 @@ def annulla_spostamenti(sess, scrivi=print):
             scrivi(f"ERROR : {orig} esiste già: lascio {fin} dov'è")
             problemi += 1
             continue
-        o.parent.mkdir(parents=True, exist_ok=True)
         try:
+            o.parent.mkdir(parents=True, exist_ok=True)
             os.rename(a, o)
             rimessi += 1
+            lasciate.update(x for x in a.parents if radice in x.parents)
         except OSError as e:
             scrivi(f"ERROR : {fin}: {e}")
             problemi += 1
-    _togli_vuote(radice, compresa=False)
+    for cartella in sorted(lasciate, key=lambda x: -len(x.parts)):
+        try:
+            cartella.rmdir()    # solo se è vuota
+        except OSError:
+            pass
+    ex = sess.d.get("esecuzione")
+    if ex and not ex.get("finita"):
+        abbandona_esecuzione(sess)      # riprenderla salterebbe gli spostamenti appena annullati
     return rimessi, problemi
 
 
@@ -2005,6 +2103,31 @@ def comando_rclone(op, prova, log=None):
     return cmd + op["args"]
 
 
+def esito_rclone(op, codice):
+    """Codice di uscita di un'operazione rclone. Uno spostamento la cui partenza non c'è più è già stato fatto
+    (interruzione subito dopo lo spostamento): non è un errore, altrimenti non si potrebbe più riprendere."""
+    return 0 if codice == CARTELLA_NON_TROVATA and op["id"].startswith(("sposta", "rinomina")) else codice
+
+
+def piano_eseguibile(sess, opz):
+    """Il piano per queste opzioni, o Errore con il motivo per cui non si può eseguire."""
+    pl = sess.piano(opz)
+    if pl.eseguibile:
+        return pl
+    if not opz.get("doppioni", True) and not pl.errori and sess.piano().eseguibile:
+        raise Errore(f"spostando senza eliminare, {len(pl.conflitti)} nomi sarebbero occupati da più di un file "
+                     f"(es. «{min(pl.conflitti)}»): attiva anche l'eliminazione, oppure rinomina quei file")
+    raise Errore("il piano ha conflitti o errori da risolvere")
+
+
+def segna_avviata(sess):
+    """Da chiamare appena prima di modificare davvero dei file: da qui l'inventario non è più sicuro."""
+    ex = sess.d.get("esecuzione")
+    if ex and not ex.get("finita") and not ex.get("avviata"):
+        ex["avviata"] = True
+        sess.salva()
+
+
 def inizia_esecuzione(sess, opz):
     """Congela il piano in sessione (o riprende quello interrotto). Ritorna l'esecuzione."""
     ex = sess.d.get("esecuzione")
@@ -2012,10 +2135,8 @@ def inizia_esecuzione(sess, opz):
         return ex
     if ex and ex.get("finita"):
         raise Errore("questa sessione è già stata eseguita: rifai la scansione prima di un nuovo piano")
-    pl = sess.piano()
-    if not pl.eseguibile:
-        raise Errore("il piano ha conflitti o errori da risolvere")
-    ops = operazioni(sess, pl, opz)
+    pl = piano_eseguibile(sess, opz)
+    ops = operazioni(sess, pl, opz, congela=True)
     ex = {"ops": ops, "fatti": [], "iniziata": adesso(), "finita": None, "opzioni": opz}
     sess.d["esecuzione"] = ex
     script_annulla(sess, ops, pl)
@@ -2027,7 +2148,7 @@ def abbandona_esecuzione(sess):
     """Dimentica un'esecuzione interrotta (per ripianificare). Se qualcosa era già stato fatto,
     l'inventario non è più affidabile: serve una nuova scansione."""
     ex = sess.d.get("esecuzione")
-    if ex and ex.get("fatti") and not ex.get("opzioni", {}).get("prova"):
+    if ex and (ex.get("fatti") or ex.get("avviata")) and not ex.get("opzioni", {}).get("prova"):
         ex["finita"] = adesso()
         ex["abbandonata"] = True
     else:
@@ -2086,26 +2207,29 @@ def senza_altre_copie(sess, percorsi):
     return unici, len(gruppi)
 
 
-def _copie_presenti(sess, attese):
-    """Quali dei File attesi ci sono ancora, uguali all'ultima scansione. Ritorna (percorsi, errore di rclone).
-    PC: dimensione e data. Cloud: dimensione e, se c'è, hash. Nel dubbio un file NON risulta presente."""
+def _stato_file(sess, attesi):
+    """Confronta i File attesi con quello che c'è ora. Ritorna ({percorso: True se è uguale all'ultima scansione,
+    False se è cambiato}, errore di rclone); un file che non risulta manca dal dizionario.
+    PC: dimensione e data. Cloud: dimensione e, se c'è, hash."""
     if sess.locale:
-        radice, presenti = Path(os.path.expanduser(sess.remote)), set()
-        for f in attese:
+        radice, stato = Path(os.path.expanduser(sess.remote)), {}
+        for f in attesi:
             try:
                 st = os.stat(_dentro_radice(radice, f.p))
-                if st.st_size == f.s and abs(st.st_mtime - datetime.fromisoformat(f.t).timestamp()) < 2:
-                    presenti.add(f.p)
+                stato[f.p] = st.st_size == f.s and abs(st.st_mtime - datetime.fromisoformat(f.t).timestamp()) < 2
             except (OSError, ValueError, Errore):
                 pass
-        return presenti, ""
+        return stato, ""
     cmd = comando_scansione(sess.remote)
-    if len(attese) <= 2000:                      # pochi: si chiedono solo quelli, senza elencare tutto il cloud
-        elenco = sess.dir / "copie_da_tenere.txt"
-        scrivi_atomico(elenco, "".join(f.p + "\n" for f in attese))
+    if len(attesi) <= 2000:                      # pochi: si chiedono solo quelli, senza elencare tutto il cloud
+        elenco = sess.dir / "da_controllare.txt"
+        scrivi_elenco(elenco, [f.p for f in attesi], False)
         cmd += ["--files-from-raw", str(elenco)]
-    r = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=3600, check=False,
-                       **sistema.senza_console())
+    try:
+        r = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=3600, check=False,
+                           **sistema.senza_console())
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Errore(f"non ho eliminato nulla: il controllo dei file non è riuscito ({e})")
     trovati = {}
     for riga_ in r.stdout.splitlines():          # una voce per riga, anche se rclone si interrompe a metà
         try:
@@ -2113,50 +2237,62 @@ def _copie_presenti(sess, attese):
         except json.JSONDecodeError:
             continue
         if isinstance(v, dict) and "Path" in v:
-            trovati[norm(v["Path"])] = v
-    presenti = set()
-    for f in attese:
+            trovati[v["Path"]] = v
+    stato = {}
+    for f in attesi:
         v = trovati.get(f.p)
-        if v is None or v.get("Size") != f.s:
+        if v is None:
             continue
         tipo, _, valore = (f.h or "").partition(":")
         nuovo = (v.get("Hashes") or {}).get(tipo)
-        if not nuovo or nuovo == valore:
-            presenti.add(f.p)
-    return presenti, (r.stderr.strip().splitlines() or [""])[-1] if r.returncode else ""
+        stato[f.p] = v.get("Size") == f.s and (not nuovo or nuovo == valore)
+    return stato, (r.stderr.strip().splitlines() or [""])[-1] if r.returncode else ""
 
 
 def verifica_copie(sess, percorsi):
-    """Prima di eliminare dei doppioni: di ognuno c'è ancora una copia che resta? Dall'ultima scansione potrebbe
-    essere stata cancellata, spostata o modificata. Se ne manca anche solo una solleva Errore: non si elimina nulla.
-    I gruppi di cui si eliminano TUTTE le copie (scelta dell'utente, già confermata) non si controllano."""
-    a, via = sess.analisi(), {norm(p) for p in percorsi}
+    """Prima di eliminare: dall'ultima scansione i file potrebbero essere stati cancellati, spostati o modificati.
+    - di ogni doppione c'è ancora una copia che resta? (i gruppi di cui si eliminano TUTTE le copie, scelta
+      dell'utente già confermata, non si controllano)
+    - i file da eliminare sono ancora quelli visti dalla scansione? Uno modificato dopo non è più un doppione.
+    Se qualcosa non torna solleva Errore: non si elimina nulla."""
+    a, via = sess.analisi(), set(percorsi)
     restano = {}
     for g in a.gruppi:
         if any(f.p in via for f in g.files):
             copie = [f for f in g.files if f.p not in via]
             if copie:
                 restano[g.chiave] = copie
-    if not restano:
+    da_eliminare = [f for f in sess.files() if f.p in via]
+    if not da_eliminare:
         return
-    presenti, guasto = _copie_presenti(sess, [f for copie in restano.values() for f in copie])
-    perse = [copie[0].p for copie in restano.values() if not any(f.p in presenti for f in copie)]
+    stato, guasto = _stato_file(sess, da_eliminare + [f for copie in restano.values() for f in copie])
+    perse = [copie[0].p for copie in restano.values() if not any(stato.get(f.p) for f in copie)]
+    cambiati = [f.p for f in da_eliminare if stato.get(f.p) is False]
+    if not perse and not cambiati:
+        return
+
+    def elenco(lst):
+        return "\n".join("  " + p for p in lst[:10]) + (f"\n  … e altri {len(lst) - 10}" if len(lst) > 10 else "")
+    testo = ""
     if perse:
-        raise Errore(f"non ho eliminato nulla: {len(perse)} copie da tenere non ci sono più, o sono cambiate dopo "
-                     "la scansione:\n" + "\n".join("  " + p for p in perse[:10])
-                     + (f"\n  … e altre {len(perse) - 10}" if len(perse) > 10 else "")
-                     + (f"\n(rclone: {guasto})" if guasto else "")
-                     + "\nRifai la scansione (se c'è un'esecuzione interrotta, prima abbandonala).")
+        testo += f"\n{len(perse)} copie da tenere non ci sono più, o sono cambiate dopo la scansione:\n{elenco(perse)}"
+    if cambiati:
+        testo += f"\n{len(cambiati)} file da eliminare sono stati modificati dopo la scansione:\n{elenco(cambiati)}"
+    raise Errore("non ho eliminato nulla." + testo + (f"\n(rclone: {guasto})" if guasto else "")
+                 + "\nRifai la scansione (se c'è un'esecuzione interrotta, prima abbandonala).")
 
 
 def elimina_subito(sess, percorsi):
     """Elimina ora dal cloud (rclone delete: su OneDrive finiscono nel cestino) e aggiorna l'inventario.
     Ritorna l'output di rclone; solleva Errore se rclone fallisce (l'inventario resta com'era)."""
-    percorsi = sorted({norm(p) for p in percorsi if p})
+    percorsi = sorted({p for p in percorsi if p})
     if not percorsi:
         raise Errore("nessun file scelto")
+    ex = sess.d.get("esecuzione")
+    if ex and not ex.get("finita"):          # prima di toccare i file: dopo, l'inventario non si potrebbe aggiornare
+        raise Errore("c'è un'esecuzione interrotta: riprendila o abbandonala prima di eliminare altri file")
     elenco = sess.dir / "elimina_ora.txt"
-    scrivi_atomico(elenco, "".join(p + "\n" for p in percorsi))
+    scrivi_elenco(elenco, percorsi, sess.locale)
     if sess.locale:
         righe = []
         problemi = esegui_locale(sess, {"azione": "cestino", "args": [str(elenco)]}, scrivi=righe.append)
@@ -2169,7 +2305,7 @@ def elimina_subito(sess, percorsi):
         sess.togli_dall_inventario(percorsi)
         return uscita
     verifica_copie(sess, percorsi)
-    r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, text=True, timeout=3600,
+    r = subprocess.run(comando_elimina(sess, elenco), capture_output=True, encoding="utf-8", errors="replace", timeout=3600,
                        **sistema.senza_console())
     uscita = (r.stdout + r.stderr).strip()
     if r.returncode != 0:
@@ -2240,7 +2376,7 @@ SORGENTE = Path(__file__).resolve().parents[1]     # la copia che sta girando (~
 
 
 def _git(*args, timeout=60):
-    return subprocess.run(["git", "-C", str(SORGENTE), *args], capture_output=True, text=True, timeout=timeout,
+    return subprocess.run(["git", "-C", str(SORGENTE), *args], capture_output=True, encoding="utf-8", errors="replace", timeout=timeout,
                           **sistema.senza_console())
 
 
@@ -2287,7 +2423,7 @@ def _ultima_release():
     errori = []
     for repo in (REPO_GITHUB, REPO_ORG):         # prima quello di Marco, poi la copia nell'organizzazione
         r = subprocess.run([gh, "release", "view", "--repo", repo, "--json", "tagName,body,assets"],
-                           capture_output=True, text=True, timeout=60, **sistema.senza_console())
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=60, **sistema.senza_console())
         if r.returncode == 0:
             d = json.loads(r.stdout)
             return {"versione": d["tagName"].lstrip("v"), "note": d.get("body") or "",
@@ -2320,7 +2456,7 @@ def scarica_installatore():
     if rel["gh"]:
         r = subprocess.run([_gh(), "release", "download", f"v{rel['versione']}", "--repo", rel["repo"],
                             "--pattern", nome_f, "--pattern", "SHA256SUMS", "--dir", str(dest)],
-                           capture_output=True, text=True, timeout=900, **sistema.senza_console())
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=900, **sistema.senza_console())
         if r.returncode != 0:
             raise Errore(f"download non riuscito: {r.stderr.strip()[-300:]}")
     else:
@@ -2363,7 +2499,7 @@ def _controlla_org():
         raise Errore("per gli aggiornamenti serve GitHub CLI (gh) collegato: gh auth login")
     try:
         r = subprocess.run([gh, "release", "view", "--repo", REPO_ORG, "--json", "tagName,body"],
-                           capture_output=True, text=True, timeout=60, **sistema.senza_console())
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=60, **sistema.senza_console())
     except subprocess.TimeoutExpired:
         raise Errore("GitHub non ha risposto in tempo") from None
     if r.returncode != 0:
@@ -2421,7 +2557,7 @@ def installa_aggiornamento(da=None):
     if (da or _FONTE["da"]) == "org":     # con git lo script sceglie da sé (e ripiega sull'organizzazione)
         env["ERASER_FONTE"] = "org"
     try:
-        r = subprocess.run(["sh", str(script)], capture_output=True, text=True, timeout=600, env=env)
+        r = subprocess.run(["sh", str(script)], capture_output=True, encoding="utf-8", errors="replace", timeout=600, env=env)
     except subprocess.TimeoutExpired:
         raise Errore("l'aggiornamento non è terminato in 10 minuti")
     uscita = re.sub(r"\x1b\[[0-9;]*m", "", (r.stdout + r.stderr)).strip()
@@ -2452,8 +2588,8 @@ def icone_disponibili():
 def impostazioni():
     d = {"icona": ICONA_PREDEFINITA, "chiudi_in_tray": True, "cerca_aggiornamenti": True, "barra_sistema": False}
     try:
-        d.update(json.loads(IMPOSTAZIONI.read_text()))
-    except (OSError, json.JSONDecodeError):
+        d.update(json.loads(IMPOSTAZIONI.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
         pass
     if not (ICONE_DIR / f"{d['icona']}.svg").exists():
         d["icona"] = ICONA_PREDEFINITA

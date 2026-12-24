@@ -134,7 +134,7 @@ def stato(s):
 
 def cmd_sessioni(a):
     titolo("sessioni")
-    ult = core.ULTIMA.read_text().strip() if core.ULTIMA.exists() else ""
+    ult = core.ULTIMA.read_text(encoding="utf-8").strip() if core.ULTIMA.exists() else ""
     for x in Sessione.elenco():
         seg = c(YEL, "▶ ") if x["nome"] == ult else "  "
         print(f"{seg}{c(CYA, x['nome'], True)}  {x['remote']}  {c(GREY, x['aggiornata'][:16].replace('T', ' '))}"
@@ -250,6 +250,9 @@ def cmd_scansiona(a):
     if getattr(a, "cartella", None):
         return scansiona_cartelle(s, a.cartella)
     if getattr(a, "recupera", False) or (s.scansione_recuperabile() and not a.rifai and not s.inv.exists()):
+        if not s.scansione_recuperabile():
+            errore("non c'è una scansione completa da usare: rifalla con  scansiona --rifai")
+            sys.exit(1)
         try:
             s.registra_inventario(s.scansione_parziale, _avvisi_scansione(s))
         except Errore as e:
@@ -271,6 +274,7 @@ def cmd_scansiona(a):
     titolo("scansione")
     print(c(GREY, "sola lettura: rclone elenca i file con il loro hash, senza scaricarli"))
     tmp = s.dir / "inventario.json.parziale"
+    s.segna_scansione_finita(False)
     t0 = time.time()
     log_err = s.dir / "scansione-errori.log"
     with open(tmp, "w", encoding="utf-8") as out, open(log_err, "w", encoding="utf-8") as err:
@@ -282,10 +286,15 @@ def cmd_scansiona(a):
                 print(f"\r{c(CYA, '◢◤')} {n} file trovati  {int(time.time() - t0)} s   ", end="", flush=True)
         except KeyboardInterrupt:
             p.terminate()
+            p.wait()
             print()
             errore("scansione interrotta")
             sys.exit(1)
     print()
+    if p.returncode < 0:                # chiuso da fuori: l'elenco può sembrare intero ma non lo è
+        errore("scansione interrotta: rclone è stato chiuso")
+        sys.exit(1)
+    s.segna_scansione_finita()
     avvisi = _avvisi_scansione(s)
     for r in avvisi[:10]:
         avviso(r)
@@ -334,7 +343,7 @@ def scansiona_cartelle(s, cartelle):
         sys.exit(1)
     titolo("scansione di cartelle")
     for cart in cartelle:
-        cart = core.norm(cart)
+        cart = "/".join(core.parts(cart))
         tmp = s.dir / "cartella.json.parziale"
         print(c(CYA, "◢◤ ") + cart)
         if s.locale:
@@ -346,7 +355,7 @@ def scansiona_cartelle(s, cartelle):
         else:
             with open(tmp, "w", encoding="utf-8") as out:
                 r = subprocess.run(core.comando_scansione(core.rpath(s.remote, cart)), stdout=out,
-                                   stderr=subprocess.PIPE, text=True, **core.sistema.senza_console())
+                                   stderr=subprocess.PIPE, encoding="utf-8", errors="replace", **core.sistema.senza_console())
             for riga_err in r.stderr.splitlines():
                 if "ERROR" in riga_err:
                     avviso(riga_err)
@@ -366,10 +375,11 @@ def scansiona_cartelle(s, cartelle):
 
 def cmd_elimina(a):
     s = sessione_corrente(a)
-    percorsi = [core.norm(p) for p in a.percorsi]
+    percorsi = list(a.percorsi)
     if a.da_file:
-        percorsi += [core.norm(x) for x in Path(a.da_file).read_text(encoding="utf-8").splitlines() if x.strip()]
+        percorsi += [x for x in Path(a.da_file).read_text(encoding="utf-8").split("\n") if x.strip()]
     esistenti = {f.p for f in s.files()}
+    percorsi = [p if p in esistenti else core.norm(p) for p in percorsi]
     mancanti = [p for p in percorsi if p not in esistenti]
     for p in mancanti:
         avviso(f"non è nell'inventario: {p}")
@@ -579,10 +589,7 @@ def cmd_esegui(a):
     prova = not a.davvero
     try:
         if prova:
-            pl = s.piano()
-            if not pl.eseguibile:
-                raise Errore("il piano ha conflitti o errori: vedi 'piano' o risolvili nella finestra")
-            ops = core.operazioni(s, pl, opz)
+            ops = core.operazioni(s, core.piano_eseguibile(s, opz), opz)
             fatti = []
         else:
             ex = s.d.get("esecuzione")
@@ -615,11 +622,13 @@ def cmd_esegui(a):
         else:
             if op["id"] == "elimina" and not prova:
                 try:
-                    core.verifica_copie(s, Path(op["args"][-1]).read_text(encoding="utf-8").splitlines())
+                    core.verifica_copie(s, core.leggi_elenco(op["args"][-1]))
                 except Errore as e:
                     errore(str(e))
                     sys.exit(1)
-            codice = subprocess.run(core.comando_rclone(op, prova, log)).returncode
+            if not prova:
+                core.segna_avviata(s)
+            codice = core.esito_rclone(op, subprocess.run(core.comando_rclone(op, prova, log)).returncode)
         if codice != 0:
             errore(f"operazione non riuscita (codice {codice}). Rilancia lo stesso comando per riprendere.")
             sys.exit(1)

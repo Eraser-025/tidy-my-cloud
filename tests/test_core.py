@@ -142,8 +142,7 @@ class TestMotore(unittest.TestCase):
         pl = self.s.piano()
         ops = core.operazioni(self.s, pl, {"doppioni": True, "spostamenti": True})
         self.assertEqual(ops[0]["args"][:2], ["delete", "Finto:"])
-        righe = (self.s.dir / "da_eliminare.txt").read_text().splitlines()
-        self.assertIn("Roba/Thumbs.db", righe)
+        self.assertIn("Roba/Thumbs.db", core.leggi_elenco(ops[0]["args"][-1]))
 
     def test_scansione_con_avvisi_e_incompleta(self):
         s = core.Sessione.nuova("tscan", "Finto:")
@@ -158,6 +157,8 @@ class TestMotore(unittest.TestCase):
         # più recente dell'inventario anche su un disco veloce (stessa ora di modifica)
         m = s.inv.stat().st_mtime
         os.utime(s.scansione_parziale, (m + 5, m + 5))
+        self.assertFalse(s.scansione_recuperabile())     # potrebbe essere stata interrotta: ogni voce è intera
+        s.segna_scansione_finita()
         self.assertTrue(s.scansione_recuperabile())
         s.registra_inventario(s.scansione_parziale)
         self.assertEqual(s.d["inventario"]["file"], 3)
@@ -591,6 +592,150 @@ class TestCopieNelCloud(unittest.TestCase):
 
     def test_controllo_non_riuscito(self):
         self.assertEqual(self.elimina([], 1), ["lsjson"])
+
+
+    def test_file_da_eliminare_modificato_dopo_la_scansione(self):
+        self.assertEqual(self.elimina([voce("PC Dell/tesi.doc", 10, "ht"), voce("Roba/tesi.doc", 12, "nuovo")]),
+                         ["lsjson"])
+
+
+class TestSicurezzaSpostamenti(unittest.TestCase):
+    """Niente file persi: maiuscole, spostamenti senza eliminazioni, interruzioni, nomi strani."""
+
+    def sessione(self, voci, tipo="onedrive"):
+        s = core.Sessione.nuova(f"ss{self.id().rsplit('.', 1)[-1]}", "Finto:")
+        s.d["tipo"] = tipo
+        tmp = s.dir / "inv.tmp"
+        tmp.write_text(json.dumps(voci))
+        s.registra_inventario(tmp)
+        return s
+
+    def test_maiuscole_diverse_stesso_posto(self):
+        voci = [voce("A/Foto.jpg", 5, "ha"), voce("B/foto.JPG", 6, "hb")]
+        for tipo, conflitti in (("onedrive", 1), ("drive", 0)):
+            s = self.sessione(voci, tipo)
+            s.imposta_regola("A", "Unita")
+            s.imposta_regola("B", "unita")
+            pl = s.piano()
+            self.assertEqual(len(pl.conflitti), conflitti, tipo)
+            if conflitti:
+                s.d["conflitti"][next(iter(pl.conflitti))] = "rinomina"
+                self.assertEqual(len(s.piano().rinomina), 1)
+                self.assertTrue(s.piano().eseguibile)
+            core.Sessione.elimina(s.nome)
+
+    def test_spostare_senza_eliminare(self):
+        s = self.sessione([voce("A/x.jpg", 5, "h1"), voce("C/x.jpg", 5, "h1"), voce("B/x.jpg", 6, "h2")])
+        s.d["doppioni"]["quickxor:h1:5"] = {"tieni": ["C/x.jpg"]}
+        s.imposta_regola("A", "Z")
+        s.imposta_regola("B", "Z")
+        self.assertTrue(s.piano().eseguibile)          # A/x.jpg viene eliminato: nessun conflitto
+        with self.assertRaisesRegex(core.Errore, "senza eliminare"):
+            core.inizia_esecuzione(s, {"doppioni": False, "spostamenti": True})
+        self.assertIsNone(s.d["esecuzione"])
+
+    def test_omonimo_scelto_non_toglie_l_ultima_copia(self):
+        s = self.sessione([voce("A/x.jpg", 5, "h1"), voce("C/x.jpg", 5, "h1"), voce("B/x.jpg", 6, "h2")])
+        tenuto = next(iter(s.piano().tieni_auto.values()))[0]
+        s.d["omonimi_elimina"] = [tenuto]
+        via = {x[0] for x in s.piano().elimina}
+        self.assertEqual(via, {tenuto})                # si tiene l'altra copia
+        s.d["omonimi_elimina"] = ["A/x.jpg", "C/x.jpg"]
+        self.assertEqual({x[0] for x in s.piano().elimina}, {"A/x.jpg", "C/x.jpg"})   # scelte tutte a mano
+
+    def test_la_prova_non_cambia_l_elenco_confermato(self):
+        s = self.sessione(INVENTARIO)
+        op = core.inizia_esecuzione(s, {"doppioni": True})["ops"][0]
+        prima = core.leggi_elenco(op["args"][-1])
+        s.d["spazzatura"]["attiva"] = True
+        core.operazioni(s, s.piano(), {"doppioni": True})
+        self.assertEqual(core.leggi_elenco(op["args"][-1]), prima)
+
+    def test_interrotta_a_meta_della_prima_operazione(self):
+        s = self.sessione(INVENTARIO)
+        core.inizia_esecuzione(s, {"doppioni": True})
+        core.segna_avviata(s)
+        core.abbandona_esecuzione(s)
+        with self.assertRaises(core.Errore):            # qualcosa può essere cambiato: serve una scansione
+            core.inizia_esecuzione(s, {})
+
+    def test_nome_con_a_capo(self):
+        elenco = Path(TMP) / "elenco.txt"
+        core.scrivi_elenco(elenco, ["a\nb.txt", " c.txt"], True)
+        self.assertEqual(core.leggi_elenco(elenco), ["a\nb.txt", " c.txt"])
+        with self.assertRaises(core.Errore):
+            core.scrivi_elenco(elenco, ["a\nb.txt"], False)
+
+    def test_spazi_nel_nome_restano(self):
+        s = self.sessione([voce(" a.txt", 5, "h1"), voce("a.txt", 6, "h2")])
+        self.assertEqual({f.p for f in s.files()}, {" a.txt", "a.txt"})
+
+    @unittest.skipUnless(__import__("shutil").which("rclone"), "serve rclone")
+    def test_rclone_vero_non_sovrascrive(self):
+        """rclone vero, ma solo su cartelle temporanee e con la configurazione vuota."""
+        radice = Path(tempfile.mkdtemp(prefix="tmc-rclone-"))
+        for rel, testo in {"A/x.txt": "nuovo nuovo", "Z/x.txt": "vecchio", "A/solo.txt": "s", "r1": "uno", "r2": "due!"}.items():
+            (radice / rel).parent.mkdir(exist_ok=True)
+            (radice / rel).write_text(testo)
+        s = self.sessione(INVENTARIO)
+        s.d["remote"] = str(radice)
+        with mock.patch.object(core.Sessione, "locale", False):
+            pl = core.Piano(rinomina=[("r1", "r2")], spostamenti=[{"da": "A", "a": "Z"}])
+            ops = core.operazioni(s, pl, {"doppioni": False})
+        codici = [core.subprocess.run(core.comando_rclone(op, False), capture_output=True).returncode for op in ops]
+        self.assertNotEqual(codici[1], 0)
+        self.assertEqual((radice / "Z/x.txt").read_text(), "vecchio")
+        self.assertEqual((radice / "A/x.txt").read_text(), "nuovo nuovo")
+        self.assertEqual((radice / "Z/solo.txt").read_text(), "s")
+        self.assertEqual((radice / "r1").read_text() + (radice / "r2").read_text(), "unodue!")
+        # ripresa dopo uno spostamento già riuscito: la partenza non c'è più, non è un errore
+        ops[1]["args"][1] = str(radice / "sparita")
+        codice = core.subprocess.run(core.comando_rclone(ops[1], False), capture_output=True).returncode
+        self.assertEqual(core.esito_rclone(ops[1], codice), 0)
+
+
+@unittest.skipIf(core.sistema.WINDOWS, "nomi e cartelle di Linux")
+class TestCartellaLocaleLinux(unittest.TestCase):
+    def setUp(self):
+        self.radice = Path(tempfile.mkdtemp(prefix="tmc-linux-"))
+        self.s = core.Sessione.nuova(f"lx{self.id().rsplit('.', 1)[-1]}", str(self.radice))
+
+    def test_nome_di_un_vecchio_disco(self):
+        (self.radice / "buono.txt").write_text("x")
+        Path(os.fsdecode(os.fsencode(self.radice) + b"/caff\xe8.txt")).write_text("y")
+        tmp = self.s.dir / "inv.tmp"
+        avvisi = core.scansiona_locale(self.radice, tmp)
+        self.s.registra_inventario(tmp, avvisi)
+        self.assertEqual([f.p for f in self.s.files()], ["buono.txt"])
+        self.assertIn("caratteri non validi", avvisi[0])
+
+    def test_scansione_fermata_non_passa_per_completa(self):
+        for i in range(4):
+            (self.radice / f"d{i}").mkdir()
+            (self.radice / f"d{i}/f").write_text("x")
+        giri = iter([False, False, False, True])
+        with self.assertRaises(core.Errore):
+            core.scansiona_locale(self.radice, self.s.scansione_parziale, lambda: next(giri))
+        self.assertFalse(self.s.scansione_recuperabile())
+        with self.assertRaises(core.Errore):
+            self.s.registra_inventario(self.s.scansione_parziale)
+
+    def test_cartelle_vuote_di_git_e_annulla(self):
+        for d in ("progetto/.git/refs/tags", "mia vuota", "da"):
+            (self.radice / d).mkdir(parents=True)
+        (self.radice / "da/f.txt").write_text("x")
+        tmp = self.s.dir / "inv.tmp"
+        self.s.registra_inventario(tmp, core.scansiona_locale(self.radice, tmp))
+        self.s.imposta_regola("da", "nuova/a")
+        ex = core.inizia_esecuzione(self.s, {"spostamenti": True})
+        core.esegui_locale(self.s, ex["ops"][0], False, lambda _r: None)
+        self.assertEqual(core.annulla_spostamenti(self.s), (1, 0))
+        self.assertTrue((self.radice / "da/f.txt").exists())
+        self.assertTrue((self.radice / "mia vuota").exists())       # non l'abbiamo svuotata noi
+        self.assertFalse((self.radice / "nuova").exists())
+        core.esegui_locale(self.s, {"azione": "vuote", "args": []}, False, lambda _r: None)
+        self.assertFalse((self.radice / "mia vuota").exists())
+        self.assertTrue((self.radice / "progetto/.git/refs/tags").exists())
 
 
 @unittest.skipUnless(__import__("shutil").which("git"), "serve git")

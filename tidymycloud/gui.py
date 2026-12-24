@@ -5,6 +5,7 @@ chiudere la finestra, un crash o uno spegnimento non fanno perdere nulla, e le r
 dell'IA restano salvate, quindi non vanno richieste di nuovo.
 """
 
+import html
 import json
 import os
 import random
@@ -484,6 +485,15 @@ class Lavoratore(QThread):
             self.fallito.emit(f"{type(e).__name__}: {e}")
 
 
+def avvia_processo(proc, cmd, fine):
+    """Avvia un QProcess; fine(codice, stato) arriva sempre, anche se il programma non parte proprio."""
+    proc.finished.connect(fine)
+    proc.errorOccurred.connect(
+        lambda e: e == QProcess.ProcessError.FailedToStart
+        and QTimer.singleShot(0, lambda: fine(-1, QProcess.ExitStatus.CrashExit)))
+    proc.start(cmd[0], cmd[1:])
+
+
 def chiedi_conferma(parent, titolo, testo, parola=None):
     """Conferma; con 'parola' bisogna scriverla (per le azioni irreversibili)."""
     d = QDialog(parent)
@@ -791,7 +801,7 @@ class DialogoSessioni(QDialog):
                                  + (" È protetta: si cancella anche il suo caveau cifrato."
                                     if core.CUSTODE.protezione(n) else ""), "ELIMINA"):
             win = self.parent()
-            if win.sess and win.sess.nome == n and win.sess.protetta:
+            if win.sess and win.sess.nome == n:      # altrimenti il primo salvataggio la ricreerebbe
                 win.chiudi_sessione()
             try:
                 Sessione.elimina(n)
@@ -1225,7 +1235,7 @@ class PaginaScansione(Pagina):
         self.b_recupera = bottone("⇪ Usa la scansione completata", "magenta", self.recupera,
                                   "rclone ha finito ma ha segnalato cartelle illeggibili: usa comunque i risultati")
         self.b_recupera.hide()
-        self.b_hash = bottone("▶ Completa il confronto dei file", "magenta", lambda: self._hash_locali(None),
+        self.b_hash = bottone("▶ Completa il confronto dei file", "magenta", lambda: self.win.occupata() or self._hash_locali(None),
                               "Il confronto dei file era stato fermato: riprendilo da dove era arrivato")
         self.b_hash.hide()
         self.v.addLayout(riga(self.b_avvia, self.b_ferma, self.b_recupera, self.b_hash))
@@ -1277,7 +1287,7 @@ class PaginaScansione(Pagina):
         if s.locale:
             self.tit_inv.setText("Inventario della cartella")
             self.nota_inv.setText(
-                "rclone elenca i file della cartella senza modificare nulla. Poi Tidy My Cloud legge "
+                "Tidy My Cloud elenca i file della cartella senza modificare nulla. Poi legge "
                 "<b>solo i file che hanno la stessa dimensione di un altro</b> per capire se sono identici "
                 "(prima pochi KB, il file intero solo se serve). Puoi fermarlo e riprenderlo.")
             self.c_quota.titolo = "DISCO"
@@ -1304,17 +1314,18 @@ class PaginaScansione(Pagina):
             esempi = "; ".join(sorted({a.split("ERROR :", 1)[-1].split(":", 1)[0].strip() for a in av})[:4])
             n = "1 cartella non leggibile è stata saltata" if len(av) == 1 else \
                 f"{len(av)} cartelle non leggibili sono state saltate"
-            self.avvisi.setText(f"▲ {n} ({esempi}). "
-                                "Il loro contenuto non viene analizzato né toccato. Il «Vault personale» di "
-                                "OneDrive è sempre chiuso per rclone: è normale." if s.tipo == "onedrive" else "")
+            self.avvisi.setText(f"▲ {n} ({esempi}). Il loro contenuto non viene analizzato né toccato."
+                                + (" Il «Vault personale» di OneDrive è sempre chiuso per rclone: è normale."
+                                   if s.tipo == "onedrive" else ""))
         n_online = (s.d.get("inventario") or {}).get("solo_online") or 0
         self.online.setVisible(bool(n_online))
         if n_online:
+            quanti = f"{n_online:,}".replace(",", ".")
             self.online.setText(
-                f"<span style='color:{CYA}'>☁ {n_online:,} file sono «solo online» (OneDrive, File su richiesta)</span>: "
+                f"<span style='color:{CYA}'>☁ {quanti} file sono «solo online» (OneDrive, File su richiesta)</span>: "
                 "non vengono mai aperti, per non farli scaricare, quindi non entrano nel confronto dei doppioni. "
                 "Per controllare tutto OneDrive in una volta usa il pulsante <b>☁ OneDrive</b> nella nuova "
-                "sessione: legge dal cloud, senza scaricare niente.".replace(",", "."))
+                "sessione: legge dal cloud, senza scaricare niente.")
         self.info_sess.setText(f"<span style='color:{CYA};font-size:18px'><b>{'🔒 ' if s.protetta else ''}{s.nome}</b></span>"
                                f"&nbsp;&nbsp;remote <b>{s.remote}</b><br>"
                                f"<span style='color:{DIM}'>{s.dir}</span>")
@@ -1340,6 +1351,8 @@ class PaginaScansione(Pagina):
 
     def avvia(self):
         s = self.sess
+        if self.win.occupata():
+            return
         if not s.locale and not sistema.trova_rclone():
             return messaggio(self, "rclone non trovato: serve per i cloud (le cartelle del PC no).", True)
         if s.d.get("inventario") and not chiedi_conferma(
@@ -1353,12 +1366,11 @@ class PaginaScansione(Pagina):
         self.proc.setStandardOutputFile(str(self.tmp))
         self.proc.readyReadStandardError.connect(
             lambda: self.errori.appendPlainText(bytes(self.proc.readAllStandardError()).decode(errors="replace")))
-        self.proc.finished.connect(self._fine)
-        cmd = core.comando_scansione(s.remote)
+        s.segna_scansione_finita(False)
         self.t0 = time.time()
         self.errori.clear()
         self.errori.show()
-        self.proc.start(cmd[0], cmd[1:])
+        avvia_processo(self.proc, core.comando_scansione(s.remote), self._fine)
         self.barra.show()
         self.b_avvia.setEnabled(False)
         self.b_rc.setEnabled(False)
@@ -1403,11 +1415,11 @@ class PaginaScansione(Pagina):
                         fatto, fallito)
 
     def riscansiona(self, cartelle):
-        cart = list(dict.fromkeys(c for c in (core.norm(x) for x in cartelle if x and x.strip()) if c))
+        cart = self.win.cartelle_scritte(cartelle)
         if not cart:
             return self.win.notifica("scrivi o scegli almeno una cartella")
-        if self.proc or self.proc_c:
-            return messaggio(self, "C'è già una scansione in corso.", True)
+        if self.win.occupata():
+            return
         s = self.sess
         if not s.inv.exists():
             return messaggio(self, "Serve prima una scansione completa.", True)
@@ -1452,9 +1464,8 @@ class PaginaScansione(Pagina):
         self.proc_c.setStandardOutputFile(str(self.tmp_c))
         self.proc_c.readyReadStandardError.connect(
             lambda: self.errori.appendPlainText(bytes(self.proc_c.readAllStandardError()).decode(errors="replace")))
-        self.proc_c.finished.connect(lambda codice, st, c=c: self._fine_c(c, codice, st))
-        cmd = core.comando_scansione(core.rpath(self.sess.remote, c))
-        self.proc_c.start(cmd[0], cmd[1:])
+        avvia_processo(self.proc_c, core.comando_scansione(core.rpath(self.sess.remote, c)),
+                       lambda codice, st, c=c: self._fine_c(c, codice, st))
 
     def _fine_c(self, c, codice, st):
         self.proc_c = None
@@ -1574,6 +1585,7 @@ class PaginaScansione(Pagina):
             self.stato.setText("✖ scansione interrotta")
             self.aggiorna()
             return
+        self.sess.segna_scansione_finita()
         avvisi = [r for r in self.errori.toPlainText().splitlines() if "ERROR" in r]
         self._registra(avvisi, codice)
 
@@ -1604,16 +1616,10 @@ class PaginaScansione(Pagina):
                                             " non leggibil" + ("e" if len(avvisi) == 1 else "i") +
                                             ")" if avvisi else "")
         self.stato.setText(testo)
-        self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota)
+        self.win.leggi_quota("quota_prima", lambda _q: self.aggiorna())
         if self.sess.locale:
             return self._hash_locali(testo)
         self.win.nuova_analisi(vai=None)
-        self.aggiorna()
-
-    def _quota(self, q):
-        if q:
-            self.sess.d["quota_prima"] = q
-            self.sess.salva()
         self.aggiorna()
 
 
@@ -2001,7 +2007,8 @@ class PaginaIA(Pagina):
             err = self.sess.applica_risposta(testo, provider)
         except Errore as e:
             core.scrivi_atomico(self.sess.dir / "risposta_non_valida.txt", testo)
-            return messaggio(self, f"{e}\n\nLa risposta è stata salvata in risposta_non_valida.txt", True)
+            messaggio(self, f"{e}\n\nLa risposta è stata salvata in risposta_non_valida.txt", True)
+            return False
         s = self.sess
         righe = [f"✔ {len(s.d['regole'])} regole di spostamento, {len(s.d['da_decidere'])} cartelle da decidere."]
         if s.d["note_ia"]:
@@ -2012,13 +2019,14 @@ class PaginaIA(Pagina):
         self.esito.setPlainText("\n".join(righe))
         self.win.cambiato()
         self.aggiorna()
+        return True
 
     def importa(self):
         t = self.incolla.toPlainText().strip()
         if not t:
             return messaggio(self, "Incolla prima la risposta dell'IA.", True)
-        self._applica(t, "manuale")
-        self.incolla.clear()
+        if self._applica(t, "manuale"):
+            self.incolla.clear()
 
     def riapplica(self):
         salv = self.sess.risposta_salvata()
@@ -2098,15 +2106,7 @@ class PaginaDoppioni(Pagina):
 
     def imposta_cartelle(self, cartelle):
         """Mostra solo i doppioni di queste cartelle (lista vuota = tutto)."""
-        out = []
-        for c in cartelle:
-            try:
-                c = core.norm(c)
-            except ValueError:
-                continue
-            if c:
-                out.append(c)
-        self.cartelle = list(dict.fromkeys(out))
+        self.cartelle = self.win.cartelle_scritte(cartelle)
         self.f_cart.setText("; ".join(self.cartelle))
         self.riga_az.setVisible(bool(self.cartelle))
         self.aggiorna()
@@ -2437,10 +2437,11 @@ class PaginaDoppioni(Pagina):
             return
         x, y = sel
         s = self.sess
+        rango = core.criterio_copia(s)
         for g in self.gruppi_di_coppia.get(sel, []):
             in_a = [f for f in g.files if self._cartella_tr(f.p) == x]
             in_b = [f for f in g.files if self._cartella_tr(f.p) == y]
-            best = lambda lst: min(lst, key=lambda f: core.rango_copia(f, s)).p  # noqa: E731
+            best = lambda lst: min(lst, key=rango).p  # noqa: E731
             if quale is None:
                 s.d["doppioni"].pop(g.chiave, None)
             elif quale == "A":
@@ -2957,6 +2958,7 @@ class PaginaEsegui(Pagina):
         self.v.addWidget(sp, 1)
         self.proc = None
         self.coda = []
+        self._ferma_dopo = False
 
     def aggiorna(self):
         s = self.sess
@@ -2987,19 +2989,29 @@ class PaginaEsegui(Pagina):
                           RED if not pl.eseguibile else GRN)
         finita = bool(ex and ex.get("finita"))
         libero = self.proc is None
-        self.b_annulla.setVisible(bool(s.locale and (s.dir / "annulla.json").exists() and ex and ex.get("fatti")))
+        self.b_annulla.setVisible(bool(s.locale and (s.dir / "annulla.json").exists() and ex
+                                       and (ex.get("fatti") or ex.get("avviata"))))
         self.b_annulla.setEnabled(libero)
         self.b_prova.setEnabled(libero and pl.eseguibile)
         self.b_vero.setEnabled(libero and pl.eseguibile and not finita and not interrotta)
         self.b_vero.setToolTip("Sessione già eseguita: rifai la scansione" if finita else "")
         if libero and not self.esito_visibile:
-            ops = ex["ops"] if interrotta else core.operazioni(s, pl, self._opz()) if pl.eseguibile else []
+            try:
+                ops = ex["ops"] if interrotta else core.operazioni(s, self._piano_scelto(), self._opz())
+            except Errore:
+                ops = []            # il motivo si legge premendo Prova o Esegui
             fatti = set(ex["fatti"]) if interrotta else set()
             self._lista(ops, fatti)
 
     def _opzioni_cambiate(self, *_):
         self.esito_visibile = False
         self.aggiorna()
+
+    def _piano_scelto(self):
+        """Il piano per le caselle spuntate (senza eliminazioni restano più file: possono nascere conflitti)."""
+        opz = self._opz()
+        return self.win.piano() if opz["doppioni"] and self.win.piano().eseguibile \
+            else core.piano_eseguibile(self.sess, opz)
 
     def _opz(self):
         return {"doppioni": self.cb_del.isChecked(), "spostamenti": self.cb_mv.isChecked(),
@@ -3026,9 +3038,13 @@ class PaginaEsegui(Pagina):
 
     def avvia(self, prova):
         s = self.sess
+        if self.win.occupata():
+            return
+        if not s.locale and not sistema.trova_rclone():
+            return messaggio(self, "rclone non trovato: serve per i cloud.", True)
         try:
             if prova:
-                self.ops = core.operazioni(s, self.win.piano(), self._opz())
+                self.ops = core.operazioni(s, self._piano_scelto(), self._opz())
                 self.fatti = set()
             else:
                 ex = s.d.get("esecuzione")
@@ -3037,15 +3053,20 @@ class PaginaEsegui(Pagina):
                     eta = s.eta_inventario_giorni() or 0
                     extra = (f"\n\n⚠ L'inventario ha {eta} giorni: se nel frattempo hai cambiato file, "
                              "rifai prima la scansione.") if eta >= 3 else ""
-                    pl = self.win.piano()
+                    pl, opz = self._piano_scelto(), self._opz()
+                    if not any(opz.values()):
+                        return messaggio(self, "Spunta almeno una delle operazioni da eseguire.", True)
+                    fai = [t for t, si in (
+                        (f"eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)})", opz["doppioni"]),
+                        (f"spostate {len(pl.spostamenti)} cartelle", opz["spostamenti"]),
+                        ("tolte le cartelle vuote", opz["vuote"])) if si]
                     tutte = [x for x in pl.elimina if "TUTTE" in x[1]]
                     if tutte:
                         extra += (f"\n\n⚠ {len(tutte)} file sono doppioni di cui hai scelto di NON tenere nessuna "
                                   "copia: non ne resterà nessuna.")
                     if not chiedi_conferma(
                             self, "Esecuzione reale",
-                            f"Verranno eliminati {len(pl.elimina)} file ({human(pl.byte_liberati)}) e spostate "
-                            f"{len(pl.spostamenti)} cartelle su {s.remote}.\n\nI file eliminati vanno "
+                            f"Verranno {', '.join(fai)} su {s.remote}.\n\nI file eliminati vanno "
                             f"nel {core.cestino_di(s)}: si recuperano da lì finché non lo svuoti. Gli spostamenti si annullano "
                             f"con {core.nome_script_annulla(s)}.{extra}", "SI"):
                         return
@@ -3054,6 +3075,7 @@ class PaginaEsegui(Pagina):
         except Errore as e:
             return messaggio(self, str(e), True)
         self.prova = prova
+        self._ferma_dopo = False        # un «Ferma» di una volta precedente non vale per questa
         self.esito_visibile = False
         self.coda = [o for o in self.ops if o["id"] not in self.fatti]
         self.console.clear()
@@ -3086,7 +3108,8 @@ class PaginaEsegui(Pagina):
 
     def _log(self, t, col=None):
         if col:
-            self.console.appendHtml(f"<span style='color:{col}'>{t}</span>")
+            testo = html.escape(str(t)).replace("\n", "<br>")
+            self.console.appendHtml(f"<span style='color:{col}'>{testo}</span>")
         else:
             self.console.appendPlainText(t)
 
@@ -3124,11 +3147,11 @@ class PaginaEsegui(Pagina):
             s = self.sess
 
             def controllo():
-                core.verifica_copie(s, Path(op["args"][-1]).read_text(encoding="utf-8").splitlines())
+                core.verifica_copie(s, core.leggi_elenco(op["args"][-1]))
 
             def controllate(_):
                 self.proc = None
-                if getattr(self, "_ferma_dopo", False):
+                if self._ferma_dopo:
                     self._ferma_dopo = False
                     self._log("■ fermato prima di eliminare: puoi riprendere", ORG)
                     return self._fine(False)
@@ -3146,8 +3169,9 @@ class PaginaEsegui(Pagina):
         self.proc = QProcess(self)
         self.proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         self.proc.readyReadStandardOutput.connect(self._leggi_rclone)
-        self.proc.finished.connect(lambda c, st, op=op: self._finita_op(op, c, st))
-        self.proc.start(cmd[0], cmd[1:])
+        if not self.prova:
+            core.segna_avviata(self.sess)
+        avvia_processo(self.proc, cmd, lambda c, st, op=op: self._finita_op(op, core.esito_rclone(op, c), st))
 
     def _leggi_rclone(self):
         if not self.proc:
@@ -3171,7 +3195,7 @@ class PaginaEsegui(Pagina):
             core.segna_fatta(self.sess, op["id"])
             self.win.intestazione_salvata()
         self.coda.pop(0)
-        if getattr(self, "_ferma_dopo", False):
+        if self._ferma_dopo:
             self._ferma_dopo = False
             self._log("■ fermato: le operazioni fatte restano segnate, puoi riprendere", ORG)
             return self._fine(False)
@@ -3187,15 +3211,13 @@ class PaginaEsegui(Pagina):
                       f"Per annullare gli spostamenti: {core.nome_script_annulla(self.sess)}\n"
                       f"Controlla il risultato, poi svuota il {core.cestino_di(self.sess)} per liberare davvero "
                       "lo spazio.", GRN)
-            self.win.lavora(lambda s=self.sess: core.spazio_remote(s.remote), self._quota_dopo)
+            self.win.leggi_quota("quota_dopo", self._quota_dopo)
         self._lista(self.ops, self.fatti)
         self.esito_visibile = True
         QTimer.singleShot(0, self.aggiorna)
 
     def _quota_dopo(self, q):
         if q:
-            self.sess.d["quota_dopo"] = q
-            self.sess.salva()
             self._log(f"Quota ora: {human(q.get('used', 0))} usati di {human(q.get('total', 0))} "
                       "(il cestino conta finché non lo svuoti)", CYA)
 
@@ -3407,6 +3429,8 @@ class Finestra(QMainWindow):
         self.notifica("analisi in corso…")
 
         def fatto(a):
+            if s is not self.sess:
+                return              # nel frattempo si è aperta un'altra sessione
             self.analisi = a
             self._piano = None
             self.aggiorna_tutto()
@@ -3645,13 +3669,45 @@ class Finestra(QMainWindow):
         pag.imposta_cartelle(cartelle)
 
     # --- servizi
-    def lavora(self, fn, ok=None, ko=None):
+    def occupata(self):
+        """True (con un avviso) se c'è già un'operazione in corso: due insieme si rovinerebbero l'inventario."""
+        if self._occupato:
+            messaggio(self, "Attendi la fine dell'operazione in corso.", True)
+        return bool(self._occupato)
+
+    def cartelle_scritte(self, cartelle):
+        """Percorsi scelti o scritti a mano, senza ripetizioni; quelli non validi (es. «..») si saltano."""
+        note, out = self.analisi.cartelle if self.analisi else set(), []
+        for c in cartelle:
+            try:
+                out.append(c if c in note else core.norm(c))
+            except ValueError:
+                self.notifica(f"percorso non valido: {c.strip()}")
+        return list(dict.fromkeys(c for c in out if c))
+
+    def leggi_quota(self, chiave, poi):
+        """Legge lo spazio del cloud in sottofondo (può volerci un minuto) e lo salva nella sessione."""
+        s = self.sess
+
+        def ok(q):
+            if s is not self.sess:
+                return
+            if q:
+                s.d[chiave] = q
+                s.salva()
+            poi(q)
+        self.lavora(lambda: core.spazio_remote(s.remote), ok, sfondo=True)
+
+    def lavora(self, fn, ok=None, ko=None, sfondo=False):
+        """sfondo=True: una lettura che non impedisce di fare altro."""
         w = Lavoratore(fn)
         self._lavori.append(w)
-        self.occupato(True)
+        if not sfondo:
+            self.occupato(True)
 
         def fine():
-            self.occupato(False)
+            if not sfondo:
+                self.occupato(False)
             self._lavori.remove(w)
 
         w.finito.connect(lambda r: (fine(), ok and ok(r)))
@@ -3681,6 +3737,23 @@ class Finestra(QMainWindow):
         if g:
             self.restoreGeometry(bytes.fromhex(g))
 
+    def _ferma_tutto(self, attesa=30):
+        """Prima di chiudere: ferma rclone e aspetta i lavori in corso (un file sul PC non resta a metà)."""
+        scansione, esegui = self.pagine[0], self.pagine[6]
+        scansione._ferma_locale, scansione.coda_c, esegui.coda = True, [], []
+        if scansione.hash_in_corso:
+            scansione.hash_in_corso["ferma"] = True
+        for proc in (scansione.proc, scansione.proc_c, esegui.proc):
+            if isinstance(proc, QProcess):      # «locale» = lo fa un thread, qui sotto
+                proc.blockSignals(True)
+                proc.kill()
+                proc.waitForFinished(3000)
+        fine = time.time() + attesa
+        for w in self._lavori:
+            w.blockSignals(True)
+            if w.isRunning():
+                w.wait(int(max(0.0, fine - time.time()) * 1000))
+
     def closeEvent(self, e):
         if not self._esci and self.tray and core.impostazioni()["chiudi_in_tray"]:
             e.ignore()
@@ -3695,9 +3768,8 @@ class Finestra(QMainWindow):
                 "già salvate e un'esecuzione si potrà riprendere. Chiudere?"):
             e.ignore()
             return
-        for p in self.pagine:
-            if getattr(p, "proc", None):
-                p.proc.kill()
+        self.hide()
+        self._ferma_tutto()
         if isinstance(self.pagine[2], PaginaIA):
             self.pagine[2]._salva_istr()
         try:
@@ -3808,4 +3880,8 @@ def main(nome_sessione=None, tray=False, pannello=False):
     if not (tray and w.tray):
         w.show()
     w.pannello_chiesto = pannello
-    return app.exec()
+    codice = app.exec()
+    if any(x.isRunning() for x in w._lavori):
+        # una richiesta di rete ancora in attesa: tutto è già salvato, e distruggere il suo thread farebbe crash
+        os._exit(codice)
+    return codice
