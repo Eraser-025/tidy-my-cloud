@@ -12,18 +12,30 @@ MODULO = next(p for p in (QUI / "transcriber/errori_qt.py", QUI / "tidymycloud/e
                           QUI / "soulspark/errori_qt.py") if p.exists())
 PROVA = """
 import sys
+from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import errori_qt
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication, QMessageBox
 app = QApplication([])
-errori_qt.installa("Prova", sys.argv[2])
+registro = Path(sys.argv[2])
+errori_qt.installa("Prova", registro)
 for ms in (20, 40, 60):
     QTimer.singleShot(ms, lambda: 1 / 0)
+def avvisi():
+    return len([w for w in app.topLevelWidgets() if isinstance(w, QMessageBox) and w.isVisible()])
 def fine():
-    print(len([w for w in app.topLevelWidgets() if isinstance(w, QMessageBox)]), "avviso")
+    print(avvisi(), "avviso")
     app.exit(0)
-QTimer.singleShot(300, fine)
+def guarda(giri=[0]):       # niente attesa fissa: su un PC lento l'avviso può arrivare dopo
+    giri[0] += 1
+    scritti = registro.read_text(encoding="utf-8").count("ZeroDivisionError") if registro.exists() else 0
+    if (scritti >= 3 and avvisi()) or giri[0] > 400:
+        orologio.stop()
+        QTimer.singleShot(300, fine)            # il tempo di vedere se per sbaglio ne compare un secondo
+orologio = QTimer()
+orologio.timeout.connect(guarda)
+orologio.start(50)
 sys.exit(app.exec())
 """
 
