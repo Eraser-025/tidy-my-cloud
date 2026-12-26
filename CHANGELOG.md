@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.3 — 2026-12-26
+- **Chiusura delle finestre più pulita**: una finestra già chiusa non può più provocare un errore imprevisto se il
+  sistema le manda ancora qualche evento.
+- La prova automatica dell'avviso di errore non sbaglia più sui PC Windows lenti.
+
 ## 0.12.2 — 2026-12-24
 - **Un errore imprevisto non chiude più il programma**: compare un avviso e i dettagli finiscono in `errori.log`,
   nella cartella dei dati.
