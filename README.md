@@ -164,3 +164,9 @@ Variabili utili per le prove: `TMC_DATI` e `TMC_CONF` (cartelle separate), `RCLO
 (un file vuoto, insieme a una cartella locale usata come remote) e `TMC_GEMINI_MODEL`.
 
 I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`tidymycloud/fonts/OFL-*.txt`).
+
+## Sostienimi
+
+Se Tidy My Cloud ti è utile, puoi offrirmi un caffè ☕
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8N429WLRR)
