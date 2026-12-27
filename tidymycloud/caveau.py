@@ -22,6 +22,7 @@ Due livelli:
 Gli errori sono di classe `Errore` (e `Interrotto`): un programma con le sue classi chiama `configura()`.
 """
 
+import base64
 import contextlib
 import hashlib
 import json
@@ -341,7 +342,7 @@ def chiavi_fido2():
     for riga in r.stdout.splitlines():
         m = re.match(r"(/dev/\S+?):\s*(.*)", riga.strip())
         if m:
-            d = re.search(r"\(([^)]*)\)", m.group(2))
+            d = re.search(r"\((.*)\)", m.group(2))
             out.append((m.group(1), d.group(1) if d else m.group(2)))
     return out
 
@@ -415,12 +416,47 @@ def _opzioni_fido2(dispositivo, pin):
 
 
 def _dispositivo_fido2(dispositivo=None):
+    """La chiave scelta dall'utente. Mai un'altra al suo posto: il PIN di una chiave provato su un'altra
+    ne consuma i tentativi. Senza scelta va bene solo se ce n'è una sola."""
     chiavi = chiavi_fido2()
-    if dispositivo and any(d == dispositivo for d, _ in chiavi):
-        return dispositivo
     if not chiavi:
         raise Errore("nessuna chiave di sicurezza collegata (YubiKey, Token2…): collegala e riprova")
+    if dispositivo:
+        if any(d == dispositivo for d, _ in chiavi):
+            return dispositivo
+        raise Errore("la chiave scelta non è più collegata: ricollegala e sceglila di nuovo")
+    if len(chiavi) > 1:
+        raise Errore("ci sono più chiavi di sicurezza collegate: scegli quale usare")
     return chiavi[0][0]
+
+
+def scegli_chiave_terminale():
+    """Dal terminale: l'elenco numerato delle chiavi collegate e la scelta dell'utente (anche se è una sola)."""
+    chiavi = chiavi_fido2()
+    if not chiavi:
+        raise Errore("nessuna chiave di sicurezza collegata (YubiKey, Token2…): collegala e riprova")
+    for i, (dev, descr) in enumerate(chiavi, 1):
+        print(f"  {i}. {descr}  ({dev})")
+    scelta = input("Quale chiave usare? Numero: ").strip()
+    if scelta not in [str(i) for i in range(1, len(chiavi) + 1)]:
+        raise Errore("nessuna chiave scelta: serve uno dei numeri dell'elenco")
+    return chiavi[int(scelta) - 1][0]
+
+
+def _controlla_chiave(cif, dispositivo):
+    """Errore se la chiave non è quella del caveau. Si chiede alla chiave senza PIN e senza tocco, PRIMA di
+    mandarle il PIN: così una scelta sbagliata non consuma tentativi. Nel dubbio si va avanti: decide gocryptfs."""
+    cred = ((leggi_json(Path(cif) / "gocryptfs.conf", {}) or {}).get("FIDO2") or {}).get("CredentialID")
+    if not cred or not shutil.which("fido2-assert"):
+        return
+    sfida = base64.b64encode(os.urandom(32)).decode()
+    try:
+        r = subprocess.run(["fido2-assert", "-G", "-t", "up=false", dispositivo], input=f"{sfida}\ngocryptfs\n{cred}\n",
+                           capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return
+    if r.returncode and "FIDO_ERR_NO_CREDENTIALS" in r.stderr:
+        raise Errore("la chiave scelta non è quella giusta (il PIN non le è stato mandato: nessun tentativo consumato)")
 
 
 def controlla_segreto(metodo, password):
@@ -486,9 +522,11 @@ def crea(cif, metodo, password=None, pin=None, dispositivo=None, avviso=None):
     return re.sub(r"\s+", "", m.group(1)) if m else ""
 
 
-def monta(cif, mp, metodo="password", password=None, pin=None, recupero=None, avviso=None, prova=()):
+def monta(cif, mp, metodo="password", password=None, pin=None, recupero=None, avviso=None, prova=(),
+          dispositivo=None):
     """Apre il caveau cif nella cartella mp. prova: nomi di file che devono esserci dentro (con una
-    chiave di recupero sbagliata gocryptfs monta lo stesso, ma non decifra niente)."""
+    chiave di recupero sbagliata gocryptfs monta lo stesso, ma non decifra niente). dispositivo: la chiave
+    di sicurezza scelta."""
     mp = Path(mp)
     if os.path.ismount(mp):
         return
@@ -520,7 +558,9 @@ def monta(cif, mp, metodo="password", password=None, pin=None, recupero=None, av
                                input=_chiave_recupero(recupero) + "\n", capture_output=True, text=True, timeout=120)
             codice, testo = r.returncode, r.stdout + r.stderr
         elif metodo == "fido2":
-            codice, testo = _terminale([GOCRYPTFS] + _opzioni_fido2(_dispositivo_fido2(), True) + [str(cif), str(mp)],
+            dispositivo = _dispositivo_fido2(dispositivo)
+            _controlla_chiave(cif, dispositivo)
+            codice, testo = _terminale([GOCRYPTFS] + _opzioni_fido2(dispositivo, True) + [str(cif), str(mp)],
                                        [pin] * 2 if pin else [], avviso)
         else:
             r = subprocess.run([GOCRYPTFS, "-q", str(cif), str(mp)], input=password or "",
@@ -734,7 +774,7 @@ def rifai(mp, cif, metodo, password=None, pin=None, dispositivo=None, avviso=Non
     controlla_spazio(cif.parent, dimensione_cartella(mp))
     try:
         chiave = crea(cif_nuovo, metodo, password, pin, dispositivo, avviso)
-        monta(cif_nuovo, mp_nuovo, metodo, password, pin, avviso=avviso)
+        monta(cif_nuovo, mp_nuovo, metodo, password, pin, avviso=avviso, dispositivo=dispositivo)
         copia_file(mappa_cartella(mp, mp_nuovo), avanzamento, fermati)
     except BaseException:
         smonta(mp_nuovo)
@@ -845,7 +885,7 @@ class Custode:
                     or self.trova_nascosto(nome) or self.aperto(nome))
 
     # -- aprire e chiudere
-    def sblocca(self, nome, password=None, pin=None, recupero=None, avviso=None):
+    def sblocca(self, nome, password=None, pin=None, recupero=None, avviso=None, dispositivo=None):
         prot = self.protezione(nome)
         if not prot:
             raise Errore(f"{self.cosa} «{nome}» non è protetto")
@@ -854,7 +894,7 @@ class Custode:
             raise Errore(msg)
         mp = self.punto(nome)
         monta(prot["cifrato"], mp, prot.get("metodo", "password"), password, pin, recupero, avviso,
-              prova=(self.principale, self.principale + ".bak"))
+              prova=(self.principale, self.principale + ".bak"), dispositivo=dispositivo)
         return mp
 
     def blocca(self, nome):
@@ -886,7 +926,7 @@ class Custode:
         creato = not cif.exists()
         try:
             chiave = crea(cif, metodo, password, pin, dispositivo, avviso)
-            monta(cif, mp, metodo, password, pin, avviso=avviso)
+            monta(cif, mp, metodo, password, pin, avviso=avviso, dispositivo=dispositivo)
             copia_file(mappa_cartella(chiaro, mp), avanzamento, fermati)
             if adatta:
                 adatta(mp)
@@ -949,7 +989,7 @@ class Custode:
             nuovo = {k: v for k, v in prot.items() if k != "nascosto"}
             nuovo.update(metodo=metodo, creato=adesso())
             scrivi_atomico(self.base / nome / MARCATORE, json.dumps(nuovo, ensure_ascii=False, indent=1))
-        self.sblocca(nome, password, pin, avviso=avviso)
+        self.sblocca(nome, password, pin, avviso=avviso, dispositivo=dispositivo)
         return chiave
 
     # -- elenco: nascondere, mostrare, rinominare, eliminare

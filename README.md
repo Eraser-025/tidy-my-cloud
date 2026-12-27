@@ -108,7 +108,7 @@ Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-
   chiave di recupero.
 
 - In SCANSIONE, **🔒 Protetti** → *Proteggi…*: password (almeno 8 caratteri) oppure chiave di sicurezza FIDO2
-  (YubiKey, Token2) con il suo PIN. Tutto quello che c'è nella cartella della sessione viene copiato,
+  (YubiKey, Token2) con il suo PIN; per aprirla la chiave si sceglie dall'elenco. Tutto quello che c'è nella cartella della sessione viene copiato,
   controllato byte per byte e cifrato in `~/.local/share/tidy-my-cloud/caveau/<nome>`; solo dopo si cancella
   la copia in chiaro. Il cloud e le cartelle del PC non vengono toccati.
 - La **chiave di recupero** compare una sola volta: scrivila su carta. Apre la sessione anche senza password

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.4 — 2026-12-27
+- **Scegli tu la chiave di sicurezza**: per aprire una sessione protetta con chiave FIDO2 c'è l'elenco delle chiavi
+  collegate. Nessuna è già scelta e il programma non dice qual è quella giusta. Prima si usava la prima trovata: con
+  due chiavi collegate il PIN poteva finire su quella sbagliata.
+- **Una chiave sbagliata non consuma tentativi**: si controlla prima di mandarle il PIN.
+- Anche quando si protegge con una chiave bisogna sceglierla dall'elenco; dal terminale l'elenco è numerato.
+
 ## 0.12.3 — 2026-12-26
 - **Chiusura delle finestre più pulita**: una finestra già chiusa non può più provocare un errore imprevisto se il
   sistema le manda ancora qualche evento.

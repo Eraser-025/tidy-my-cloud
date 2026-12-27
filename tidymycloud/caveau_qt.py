@@ -150,6 +150,16 @@ def _con_avanzamento(w):
             "avanzamento": lambda f, n, nome: w.evento.emit("avanza", (f, n, nome)), "fermati": w.stop.is_set}
 
 
+def elenca_chiavi(elenco):
+    """Le chiavi di sicurezza collegate. Nessuna è già scelta, nemmeno se è una sola, e niente dice qual è
+    quella giusta: la sceglie chi apre."""
+    elenco.clear()
+    chiavi = caveau.chiavi_fido2()
+    elenco.addItem("scegli la chiave…" if chiavi else "nessuna chiave collegata: collegala e premi ↻", "")
+    for dev, descr in chiavi:
+        elenco.addItem(f"{descr}  ({dev})", dev)
+
+
 class DialogoSegreto(QDialog):
     """Password (due volte) oppure chiave di sicurezza FIDO2 + PIN; con nascondi=True anche la casella
     «nascondi dall'elenco»."""
@@ -211,11 +221,7 @@ class DialogoSegreto(QDialog):
         self._mostra()
 
     def cerca_chiavi(self):
-        self.chiavi.clear()
-        for dev, descr in caveau.chiavi_fido2():
-            self.chiavi.addItem(f"{descr}  ({dev})", dev)
-        if not self.chiavi.count():
-            self.chiavi.addItem("nessuna chiave collegata: collegala e premi ↻", "")
+        elenca_chiavi(self.chiavi)
 
     def _mostra(self):
         self.box_pw.setVisible(self.r_pw.isChecked())
@@ -230,7 +236,7 @@ class DialogoSegreto(QDialog):
                 return self.errore.setText("Le due password non sono uguali.")
         else:
             if not self.chiavi.currentData():
-                return self.errore.setText("Collega la chiave di sicurezza e premi ↻.")
+                return self.errore.setText("Scegli la chiave dall'elenco (se non c'è, collegala e premi ↻).")
             if len(self.pin.text()) < 4:
                 return self.errore.setText("Scrivi il PIN FIDO2 della chiave (almeno 4 caratteri).")
         self.accept()
@@ -291,8 +297,22 @@ class DialogoSblocca(QDialog):
         v.addWidget(_e("È cifrata. " + (
             "È protetta con una chiave di sicurezza, che su Windows non si può usare: si apre con la chiave di "
             "recupero." if senza_chiave else
-            "Collega la chiave di sicurezza, scrivi il suo PIN e premi «Apri»: poi tocca la chiave quando lampeggia."
+            "Scegli la chiave di sicurezza con cui l'hai protetta, scrivi il suo PIN e premi «Apri»: poi toccala "
+            "quando lampeggia."
             if fido else "Scrivi la password per aprirla."), None, True))
+        self.chiavi = QComboBox()
+        self.b_cerca = _b("↻", None, lambda: elenca_chiavi(self.chiavi), "Cerca di nuovo le chiavi collegate")
+        self.box_chiavi = QWidget()
+        g = QGridLayout(self.box_chiavi)
+        g.setContentsMargins(0, 0, 0, 0)
+        g.addWidget(_e("Chiave"), 0, 0)
+        g.addWidget(self.chiavi, 0, 1)
+        g.addWidget(self.b_cerca, 0, 2)
+        g.setColumnStretch(1, 1)
+        v.addWidget(self.box_chiavi)
+        self.box_chiavi.setVisible(fido and not senza_chiave)
+        if fido and not senza_chiave:
+            elenca_chiavi(self.chiavi)
         self.segreto = campo_segreto("PIN della chiave" if fido else "password")
         v.addLayout(_r(_e("PIN" if fido else "Password"), self.segreto, stretch_fine=False))
         self.ck_rec = QCheckBox("Ho perso la " + ("chiave o il PIN" if fido else "password") + ": uso la chiave di recupero")
@@ -301,22 +321,35 @@ class DialogoSblocca(QDialog):
         self.recupero.setPlaceholderText("xxxxxxxx-xxxxxxxx-… (64 cifre)")
         self.recupero.setVisible(False)
         v.addWidget(self.recupero)
-        self.ck_rec.toggled.connect(lambda on: (self.recupero.setVisible(on), self.segreto.setEnabled(not on)))
+        self.ck_rec.toggled.connect(lambda on: (self.recupero.setVisible(on), self.segreto.setEnabled(not on),
+                                           self.box_chiavi.setEnabled(not on)))
+        self.errore = _e("", "errore", True)
+        v.addWidget(self.errore)
         if senza_chiave:
             self.ck_rec.setChecked(True)
             self.ck_rec.setEnabled(False)
         bb = QDialogButtonBox()
         bb.addButton(_b("🔓 Apri", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
         bb.addButton(_b("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
-        bb.accepted.connect(self.accept)
+        bb.accepted.connect(self._controlla)
         bb.rejected.connect(self.reject)
         v.addWidget(bb)
         (self.recupero if senza_chiave else self.segreto).setFocus()
 
+    def _controlla(self):
+        if self.metodo == "fido2" and not self.ck_rec.isChecked():
+            if not self.chiavi.currentData():
+                return self.errore.setText("Scegli la chiave dall'elenco (se non c'è, collegala e premi ↻).")
+            if len(self.segreto.text()) < 4:
+                return self.errore.setText("Scrivi il PIN della chiave scelta (almeno 4 caratteri).")
+        self.accept()
+
     def valori(self):
         if self.ck_rec.isChecked():
             return {"recupero": self.recupero.text().strip()}
-        return {"pin": self.segreto.text()} if self.metodo == "fido2" else {"password": self.segreto.text()}
+        if self.metodo == "fido2":
+            return {"pin": self.segreto.text(), "dispositivo": self.chiavi.currentData()}
+        return {"password": self.segreto.text()}
 
 
 def sblocca(parent, custode, nome):

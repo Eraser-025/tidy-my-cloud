@@ -82,7 +82,8 @@ def sblocca(nome):
     prot = core.CUSTODE.protezione(nome) or {}
     print(c(YEL, f"🔒 la sessione «{nome}» è protetta"))
     if prot.get("metodo") == "fido2":
-        val = {"pin": getpass.getpass("PIN della chiave di sicurezza (poi toccala quando lampeggia): ")}
+        val = {"dispositivo": core.caveau.scegli_chiave_terminale(),
+               "pin": getpass.getpass("PIN della chiave scelta (poi toccala quando lampeggia): ")}
     else:
         val = {"password": getpass.getpass("Password: ")}
     core.CUSTODE.sblocca(nome, avviso=print, **val)
