@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.5 — 2026-12-28
+- Il link «offrimi un caffè» (Ko-fi) porta alla pagina col nome giusto. Nel programma non cambia nulla.
+
 ## 0.12.4 — 2026-12-27
 - **Scegli tu la chiave di sicurezza**: per aprire una sessione protetta con chiave FIDO2 c'è l'elenco delle chiavi
   collegate. Nessuna è già scelta e il programma non dice qual è quella giusta. Prima si usava la prima trovata: con
