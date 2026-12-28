@@ -25,3 +25,8 @@ explicit_package_bases = true
 [[tool.mypy.overrides]]
 module = ["tidymycloud.gui", "tidymycloud.caveau_qt"]
 disable_error_code = ["call-arg", "no-redef"]
+
+# Viene da Eraser Lingue: importa PyQt6 o, se manca, PyQt5
+[[tool.mypy.overrides]]
+module = ["tidymycloud.languages_qt"]
+disable_error_code = ["call-arg", "no-redef"]

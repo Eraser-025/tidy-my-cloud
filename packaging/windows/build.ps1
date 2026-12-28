@@ -20,6 +20,7 @@ $comuni = @("--noconfirm", "--clean", "--distpath", "$build\dist", "--workpath",
             "--paths", "$radice", "--add-data", "$radice\VERSION;.",
             "--add-data", "$radice\tidymycloud\icone;tidymycloud\icone",
             "--add-data", "$radice\tidymycloud\fonts;tidymycloud\fonts",
+            "--add-data", "$radice\tidymycloud\lang;tidymycloud\lang",
             "--icon", "$build\tidymycloud.ico")
 # finestra (senza console)
 python -m PyInstaller @comuni --windowed --name TidyMyCloud "$build\TidyMyCloud.py"

@@ -14,6 +14,18 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def _(testo):
+    from .lingua import _ as tradotto      # qui e non in cima: lingua usa le cartelle di questo modulo
+    return tradotto(testo)
+
+
+
+def _(testo):
+    from .lingua import _ as tradotto      # qui e non in cima: lingua usa le cartelle di questo modulo
+    return tradotto(testo)
+
+
 WINDOWS = sys.platform == "win32"
 CONGELATO = bool(getattr(sys, "frozen", False))      # eseguibile creato con PyInstaller
 
@@ -75,18 +87,17 @@ def installa_rclone():
     Ritorna l'output; solleva RuntimeError se non riesce. Se winget dice che è già installato va bene lo
     stesso: conta solo che poi rclone.exe si trovi."""
     if trova_rclone():
-        return "rclone già presente"
+        return _("rclone already present")
     winget = shutil.which("winget")
     if not winget:
-        raise RuntimeError("manca winget: installa rclone da https://rclone.org/downloads/")
+        raise RuntimeError(_("winget is missing: install rclone from https://rclone.org/downloads/"))
     r = subprocess.run([winget, "install", "--id", "Rclone.Rclone", "-e", "--silent",
                         "--accept-source-agreements", "--accept-package-agreements"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900,
                        **senza_console())
     if not trova_rclone():
-        raise RuntimeError("winget ha finito ma rclone.exe non si trova. Chiudi e riapri Tidy My Cloud "
-                           "(oppure riavvia il PC) e riprova.\n\nUltime righe di winget:\n"
-                           f"{(r.stdout + r.stderr).strip()[-600:]}")
+        raise RuntimeError(_("winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your "
+                             "PC) and try again.\n\nLast lines from winget:\n{x}").format(x=(r.stdout + r.stderr).strip()[-600:]))
     return r.stdout
 
 
@@ -180,13 +191,13 @@ def nel_cestino(percorsi):
                 continue
             codice = _cestino_windows(blocco)
             if codice:
-                errori.append(f"Cestino di Windows: errore {codice} (blocco di {len(blocco)} file)")
+                errori.append(_("Windows Recycle Bin: error {codice} (batch of {blocco} files)").format(codice=codice, blocco=len(blocco)))
             else:
                 fatti += len(blocco)
         return fatti, errori
     gio = shutil.which("gio")
     if not gio:
-        raise CestinoNonDisponibile("manca il comando 'gio' (pacchetto glib2): nessun file toccato")
+        raise CestinoNonDisponibile(_("the 'gio' command is missing (glib2 package): no files touched"))
     for i in range(0, len(percorsi), 200):
         blocco = [p for p in percorsi[i:i + 200] if os.path.lexists(p)]
         if not blocco:

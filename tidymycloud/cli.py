@@ -16,7 +16,8 @@ import sys
 import time
 from pathlib import Path
 
-from . import core, opzioni, sistema
+from . import core, lingua, opzioni, sistema
+from .lingua import _
 from .core import Errore, Sessione, human
 
 # palette dello splash di audio-guida-generate
@@ -33,6 +34,12 @@ def c(rgb, t, bold=False):
 
 def titolo(t):
     print("\n" + c(YEL, "▌", True) + c(YEL, f" {t.upper()} ", True) + c(GREY, "─" * max(4, 60 - len(t))))
+
+
+def domanda_si_no(testo):
+    """Domanda con risposta breve: y, o la lettera della lingua del programma. Invio = no."""
+    si = {"it": "s", "es": "s", "pt": "s", "fr": "o", "de": "j"}.get(lingua.testi().code, "y")
+    return input(f"{testo} [{si}/N] ").strip().lower() in (si, "y")
 
 
 def ok(t):
@@ -60,7 +67,7 @@ def banner():
     righe = BANNER.strip("\n").splitlines()
     for i, r in enumerate(righe):
         print(c(YEL if i < 3 else MAG, r, True))
-    print(c(CYA, "   MY CLOUD //  ") + c(GREY, f"doppioni · struttura · ia minima   v{core.VERSIONE}"))
+    print(c(CYA, "   MY CLOUD //  ") + c(GREY, _("duplicates · structure · minimal ai   v{VERSIONE}").format(VERSIONE=core.VERSIONE)))
 
 
 # ------------------------------------------------------------------ sessione
@@ -78,14 +85,14 @@ def _richiudi():
 def sblocca(nome):
     """Chiede password o PIN e apre la sessione protetta «nome»."""
     if not sys.stdin.isatty():
-        raise Errore(f"la sessione «{nome}» è protetta: aprila dalla finestra o da un terminale")
+        raise Errore(_("The session «{nome}» is protected: open it from the window or a terminal.").format(nome=nome))
     prot = core.CUSTODE.protezione(nome) or {}
-    print(c(YEL, f"🔒 la sessione «{nome}» è protetta"))
+    print(c(YEL, _("🔒 The session «{nome}» is protected").format(nome=nome)))
     if prot.get("metodo") == "fido2":
         val = {"dispositivo": core.caveau.scegli_chiave_terminale(),
-               "pin": getpass.getpass("PIN della chiave scelta (poi toccala quando lampeggia): ")}
+               "pin": getpass.getpass(_("PIN of the chosen key (then touch it when it flashes):") + " ")}
     else:
-        val = {"password": getpass.getpass("Password: ")}
+        val = {"password": getpass.getpass(_("Password:") + " ")}
     core.CUSTODE.sblocca(nome, avviso=print, **val)
     _SBLOCCATE.append(nome)
     return Sessione.apri(nome)
@@ -105,71 +112,72 @@ def sessione_corrente(a, obbligatoria=True):
         errore(str(e))
         sys.exit(1)
     if s is None and obbligatoria:
-        errore("nessuna sessione: creane una con  tidy-my-cloud nuova NOME REMOTE:")
+        errore(_("No session: create one with  tidy-my-cloud nuova NAME REMOTE:"))
         sys.exit(1)
     return s
 
 
 def stato(s):
     inv = s.d.get("inventario")
-    print(c(GREY, "sessione ") + c(CYA, s.nome, True) + c(GREY, "  remote ") + c(CYA, s.remote))
+    print(c(GREY, _("session") + " ") + c(CYA, s.nome, True) + c(GREY, "  remote ") + c(CYA, s.remote))
     if inv:
         eta = s.eta_inventario_giorni()
-        e = f" ({eta} giorni fa)" if eta else ""
-        print(c(GREY, "inventario ") + f"{inv['file']} file, {human(inv['byte'])}{e}")
+        e = (" " + _("({eta} days ago)").format(eta=eta)) if eta else ""
+        print(c(GREY, _("inventory") + " ") + _("{n} files, {spazio}").format(n=inv["file"], spazio=human(inv["byte"])) + e)
     else:
-        print(c(GREY, "inventario ") + c(MAG, "non ancora fatto"))
+        print(c(GREY, _("inventory") + " ") + c(MAG, _("not done yet")))
     if s.inv.exists():
         a = s.analisi()
-        print(c(GREY, "doppioni ") + f"{len(a.gruppi)} gruppi, {c(YEL, human(a.recuperabile))} recuperabili")
-    print(c(GREY, "regole ") + f"{len(s.d['regole'])}   " + c(GREY, "risposta IA ") +
-          (c(GRN, "presente") if s.inv.exists() and s.risposta_salvata() else c(GREY, "nessuna")))
+        print(c(GREY, _("duplicates") + " ") + _("{gruppi} groups, {YEL} recoverable").format(gruppi=len(a.gruppi), YEL=c(YEL, human(a.recuperabile))))
+    print(c(GREY, _("rules") + " ") + f"{len(s.d['regole'])}   " + c(GREY, (_("AI response") + " ")) +
+          (c(GRN, _("present")) if s.inv.exists() and s.risposta_salvata() else c(GREY, _("none"))))
     ex = s.d.get("esecuzione")
     if ex:
-        st = "abbandonata" if ex.get("abbandonata") else "completata" if ex.get("finita") else "INTERROTTA"
-        print(c(GREY, "esecuzione ") + c(MAG if st == "INTERROTTA" else GRN, st) +
-              f"  {len(ex['fatti'])}/{len(ex['ops'])} operazioni")
+        interrotta = not ex.get("abbandonata") and not ex.get("finita")
+        st = _("abandoned") if ex.get("abbandonata") else _("completed") if ex.get("finita") else _("INTERRUPTED")
+        print(c(GREY, _("run") + " ") + c(MAG if interrotta else GRN, st) +
+              ("  " + _("{fatti}/{ops} operations").format(fatti=len(ex['fatti']), ops=len(ex['ops']))))
 
 
 # ------------------------------------------------------------------ comandi
 
 def cmd_sessioni(a):
-    titolo("sessioni")
+    titolo(_("sessions"))
     ult = core.ULTIMA.read_text(encoding="utf-8").strip() if core.ULTIMA.exists() else ""
     for x in Sessione.elenco():
         seg = c(YEL, "▶ ") if x["nome"] == ult else "  "
         print(f"{seg}{c(CYA, x['nome'], True)}  {x['remote']}  {c(GREY, x['aggiornata'][:16].replace('T', ' '))}"
-              + (c(GREY, "  (aperta)") if x.get("aperta") else ""))
-    print(c(GREY, f"cartella: {core.SESSIONI}"))
+              + (c(GREY, "  " + _("(open)")) if x.get("aperta") else ""))
+    print(c(GREY, _("folder: {cartella}").format(cartella=core.SESSIONI)))
 
 
 def cmd_annulla(a):
     s = sessione_corrente(a)
     if not s.locale:
-        errore(f"per un cloud usa lo script {core.nome_script_annulla(s)}")
+        errore(_("For a cloud, use the script {s}").format(s=core.nome_script_annulla(s)))
         sys.exit(1)
-    if input("Rimetto ogni file spostato dov'era? Scrivi SI: ").strip() != "SI":
-        errore("annullato")
+    if not core.ha_scritto_si(input(_("Move every file back to where it was? Type {si}: ").format(si=core.SI))):
+        errore(_("canceled"))
         return
     try:
         rimessi, problemi = core.annulla_spostamenti(s)
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    (avviso if problemi else ok)(f"{rimessi} file rimessi a posto, {problemi} problemi. Rifai la scansione.")
+    (avviso if problemi else ok)(_("{rimessi} files put back, {problemi} issues. Run the scan again.").format(rimessi=rimessi, problemi=problemi))
 
 
 def cmd_aggiorna(a):
-    titolo("aggiornamenti")
+    titolo(_("updates"))
     try:
         info = core.controlla_aggiornamenti()
     except Errore as e:
         errore(str(e))
         sys.exit(1)
     if not info["disponibile"]:
-        ok(f"Tidy My Cloud è aggiornato ({info['installata']})")
+        ok(_("Tidy My Cloud is up to date ({installata})").format(installata=info['installata']))
         return
-    print(f"Disponibile la versione {info['ultima']} (installata: {info['installata']}):")
+    print(_("Version {ultima} is available (installed: {installata}):").format(ultima=info['ultima'], installata=info['installata']))
     for n in info["novita"]:
         print("    " + n)
     if a.controlla:
@@ -181,25 +189,25 @@ def cmd_aggiorna(a):
             errore(str(e))
             sys.exit(1)
         subprocess.Popen([str(setup), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"])
-        ok("installatore avviato: Tidy My Cloud si chiude e si riapre aggiornato")
+        ok(_("Installer started: Tidy My Cloud will close and reopen updated."))
         return
     try:
         print(core.installa_aggiornamento())
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok("aggiornato: se la finestra era aperta, chiudila e riaprila")
+    ok(_("Updated: if the window was open, close and reopen it."))
 
 
 def cmd_cloud(a):
-    titolo("cloud configurati in rclone")
+    titolo(_("clouds configured in rclone"))
     rem = core.elenco_remote()
     for r in rem:
         print(f"  {c(CYA, r['remote'], True)}  {c(GREY, core.NOMI_TIPO.get(r['tipo'], r['tipo']))}"
-              + (f"  {c(GREY, '(radice in Cloud-sync: ' + r['radice'] + ')')}" if r["radice"] else ""))
+              + (f"  {c(GREY, (_('(root in Cloud-sync:') + ' ') + r['radice'] + ')')}" if r["radice"] else ""))
     if not rem:
-        avviso("nessun cloud trovato (rclone config per aggiungerne)")
-    print(c(GREY, "anche una cartella del PC va bene, es.: tidy-my-cloud nuova pulizia-doc /home/io/Documenti"))
+        avviso(_("No cloud found (rclone config to add one)"))
+    print(c(GREY, _("A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents")))
 
 
 def completa_hash(s):
@@ -209,17 +217,16 @@ def completa_hash(s):
     t0 = time.time()
 
     def avanz(f, tot, b):
-        print(f"\r{c(CYA, '◢◤')} confronto file con la stessa dimensione: {f}/{tot} · {human(b)} letti · "
-              f"{int(time.time() - t0)} s   ", end="", flush=True)
+        print((_("\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s").format(CYA=c(CYA, '◢◤'), f=f, tot=tot, b=human(b), x=int(time.time() - t0)) + "   "), end="", flush=True)
     try:
         n = s.completa_hash_locali(avanz)
     except KeyboardInterrupt:
         print()
-        avviso("confronto fermato: rilancia 'scansiona --hash' per completarlo")
+        avviso(_("Comparison stopped: run 'scansiona --hash' again to complete it."))
         return
     print()
-    ok(f"{n} file letti per trovare i doppioni" +
-       (f" · {s.impronte_riprese} impronte riprese dalla memoria" if getattr(s, "impronte_riprese", 0) else ""))
+    ok(_("{n} files read to find duplicates").format(n=n) +
+       ((" · " + _("{impronte_riprese} fingerprints retrieved from memory").format(impronte_riprese=s.impronte_riprese)) if getattr(s, "impronte_riprese", 0) else ""))
 
 
 def cmd_nuova(a):
@@ -228,7 +235,7 @@ def cmd_nuova(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"sessione '{s.nome}' creata su {s.remote}. Ora: tidy-my-cloud scansiona")
+    ok(_("Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona").format(nome=s.nome, remote=s.remote))
 
 
 def cmd_usa(a):
@@ -237,13 +244,13 @@ def cmd_usa(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"sessione attiva: {s.nome}")
+    ok(_("active session: {nome}").format(nome=s.nome))
 
 
 def cmd_blocca(a):
     """Richiude le sessioni protette aperte (anche quelle lasciate aperte dalla finestra)."""
     core.CUSTODE.blocca_tutti()
-    ok("sessioni protette chiuse")
+    ok(_("protected sessions closed"))
 
 
 def cmd_scansiona(a):
@@ -252,28 +259,28 @@ def cmd_scansiona(a):
         return scansiona_cartelle(s, a.cartella)
     if getattr(a, "recupera", False) or (s.scansione_recuperabile() and not a.rifai and not s.inv.exists()):
         if not s.scansione_recuperabile():
-            errore("non c'è una scansione completa da usare: rifalla con  scansiona --rifai")
+            errore(_("No complete scan to use: run it again with scansiona --rifai"))
             sys.exit(1)
         try:
             s.registra_inventario(s.scansione_parziale, _avvisi_scansione(s))
         except Errore as e:
             errore(str(e))
             sys.exit(1)
-        ok(f"usata la scansione già completata: {s.d['inventario']['file']} file")
+        ok(_("Used the already completed scan: {file} files").format(file=s.d['inventario']['file']))
         completa_hash(s)
         return
     if getattr(a, "hash", False):
         return completa_hash(s)
     if s.inv.exists() and not a.rifai:
-        avviso("inventario già presente: uso quello (--rifai per rifarlo)")
+        avviso(_("Inventory already present: using existing one (--rifai to redo it)"))
         return
     if s.locale:
         return scansiona_locale_cli(s)
     if not sistema.trova_rclone():
-        errore("rclone non trovato")
+        errore(_("rclone not found"))
         sys.exit(1)
-    titolo("scansione")
-    print(c(GREY, "sola lettura: rclone elenca i file con il loro hash, senza scaricarli"))
+    titolo(_("scan"))
+    print(c(GREY, _("read-only: rclone lists files with their hash without downloading them")))
     tmp = s.dir / "inventario.json.parziale"
     s.segna_scansione_finita(False)
     t0 = time.time()
@@ -284,16 +291,16 @@ def cmd_scansiona(a):
             while p.poll() is None:
                 time.sleep(2)
                 n = core.conta_righe_parziali(tmp)
-                print(f"\r{c(CYA, '◢◤')} {n} file trovati  {int(time.time() - t0)} s   ", end="", flush=True)
+                print((_("\r{CYA} {n} files found  {x} s").format(CYA=c(CYA, '◢◤'), n=n, x=int(time.time() - t0)) + "   "), end="", flush=True)
         except KeyboardInterrupt:
             p.terminate()
             p.wait()
             print()
-            errore("scansione interrotta")
+            errore(_("Scan interrupted"))
             sys.exit(1)
     print()
     if p.returncode < 0:                # chiuso da fuori: l'elenco può sembrare intero ma non lo è
-        errore("scansione interrotta: rclone è stato chiuso")
+        errore(_("Scan interrupted: rclone was closed"))
         sys.exit(1)
     s.segna_scansione_finita()
     avvisi = _avvisi_scansione(s)
@@ -302,47 +309,47 @@ def cmd_scansiona(a):
     try:
         s.registra_inventario(tmp, avvisi)
     except Errore as e:
-        errore(f"rclone è uscito con codice {p.returncode}: {e}")
+        errore(_("rclone exited with code {returncode}: {e}").format(returncode=p.returncode, e=e))
         sys.exit(1)
     completa_hash(s)
     if avvisi:
-        avviso(f"{len(avvisi)} cartelle non leggibili saltate" +
-               (" (il Vault personale di OneDrive è normale)" if s.tipo == "onedrive" else ""))
+        avviso(_("{avvisi} unreadable folders skipped").format(avvisi=len(avvisi)) +
+               ((" " + _("(OneDrive Personal Vault is normal)")) if s.tipo == "onedrive" else ""))
     q = core.spazio_remote(s.remote)
     if q:
         s.d["quota_prima"] = q
         s.salva()
-    ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+    ok(_("{n} files, {spazio}").format(n=s.d["inventario"]["file"], spazio=human(s.d["inventario"]["byte"])))
 
 
 def scansiona_locale_cli(s):
-    titolo("scansione della cartella")
-    print(c(GREY, "sola lettura: solo i metadati (nome, dimensione, data); nessun file viene aperto"))
+    titolo(_("folder scan"))
+    print(c(GREY, _("read-only: metadata only (name, size, date); no files are opened")))
     tmp = s.dir / "inventario.json.parziale"
     try:
         avvisi = core.scansiona_locale(s.remote, tmp)
         s.registra_inventario(tmp, avvisi)
     except KeyboardInterrupt:
-        errore("scansione interrotta")
+        errore(_("Scan interrupted"))
         sys.exit(1)
     except Errore as e:
         errore(str(e))
         sys.exit(1)
     for r in avvisi[:10]:
         avviso(r)
-    ok(f"{s.d['inventario']['file']} file, {human(s.d['inventario']['byte'])}")
+    ok(_("{n} files, {spazio}").format(n=s.d["inventario"]["file"], spazio=human(s.d["inventario"]["byte"])))
     completa_hash(s)
     n_on = s.d["inventario"].get("solo_online")
     if n_on:
-        avviso(f"{n_on} file «solo online» (OneDrive): mai aperti né scaricati, esclusi dal confronto")
+        avviso(_("{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison").format(n_on=n_on))
 
 
 def scansiona_cartelle(s, cartelle):
     """Riscansiona solo alcune cartelle e le sostituisce nell'inventario."""
     if not s.inv.exists():
-        errore("serve prima una scansione completa")
+        errore(_("full scan required first"))
         sys.exit(1)
-    titolo("scansione di cartelle")
+    titolo(_("folder scan"))
     for cart in cartelle:
         cart = "/".join(core.parts(cart))
         tmp = s.dir / "cartella.json.parziale"
@@ -366,12 +373,11 @@ def scansiona_cartelle(s, cartelle):
         except Errore as e:
             errore(str(e))
             sys.exit(1)
-        ok(f"{cart}: {prima} → {dopo} file" + ("  (cartella non più presente)" if codice == core.CARTELLA_NON_TROVATA else ""))
+        ok(_("{cart}: {prima} → {dopo} files").format(cart=cart, prima=prima, dopo=dopo) + (("  " + _("(folder no longer exists)")) if codice == core.CARTELLA_NON_TROVATA else ""))
     tmp.unlink(missing_ok=True)
     completa_hash(s)
     an = s.analisi(ricalcola=True)
-    print(f"inventario: {s.d['inventario']['file']} file · doppioni {len(an.gruppi)} gruppi, "
-          f"{human(an.recuperabile)} recuperabili")
+    print(_("inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable").format(file=s.d['inventario']['file'], gruppi=len(an.gruppi), recuperabile=human(an.recuperabile)))
 
 
 def cmd_elimina(a):
@@ -383,28 +389,28 @@ def cmd_elimina(a):
     percorsi = [p if p in esistenti else core.norm(p) for p in percorsi]
     mancanti = [p for p in percorsi if p not in esistenti]
     for p in mancanti:
-        avviso(f"non è nell'inventario: {p}")
+        avviso(_("not in inventory: {p}").format(p=p))
     percorsi = [p for p in percorsi if p in esistenti]
     if not percorsi:
-        errore("nessun file da eliminare")
+        errore(_("no files to delete"))
         sys.exit(1)
     unici, gruppi = core.senza_altre_copie(s, percorsi)
-    titolo("eliminazione immediata")
+    titolo(_("immediate deletion"))
     for p in percorsi[:20]:
         print("  " + p)
     if len(percorsi) > 20:
-        print(f"  … e altri {len(percorsi) - 20}")
+        print("  " + _("… and {x} more").format(x=len(percorsi) - 20))
     if unici or gruppi:
-        avviso(f"{unici + gruppi} file non avranno più NESSUNA copia (restano solo nel {core.cestino_di(s)})")
-    if input(f"Eliminare ora {len(percorsi)} file da {s.remote}? Scrivi SI: ").strip() != "SI":
-        errore("annullato")
+        avviso(_("{x} files will have NO copies left (they remain only in {s})").format(x=unici + gruppi, s=core.cestino_di(s)))
+    if not core.ha_scritto_si(input(_("Delete {n} files from {remote} now? Type {si}: ").format(n=len(percorsi), remote=s.remote, si=core.SI))):
+        errore(_("canceled"))
         return
     try:
         core.elimina_subito(s, percorsi)
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"{len(percorsi)} file eliminati (nel {core.cestino_di(s)}) e tolti dall'inventario")
+    ok(_("{percorsi} files deleted (in {s}) and removed from inventory").format(percorsi=len(percorsi), s=core.cestino_di(s)))
 
 
 def _avvisi_scansione(s):
@@ -422,20 +428,19 @@ def cmd_analizza(a):
             s.d["opzioni"][k] = v
     s.salva()
     an = s.analisi(ricalcola=True)
-    titolo("analisi")
-    print(f"file {an.totale_file}  ·  spazio {human(an.totale_byte)}")
-    print(f"doppioni {len(an.gruppi)} gruppi  ·  recuperabili {c(YEL, human(an.recuperabile), True)}")
-    fuori = [x for x in (f"{an.esclusi} file esclusi" if an.esclusi else "",
-                         f"{an.ignorati} gruppi «non sono doppioni»" if an.ignorati else "",
-                         f"{an.collegati} collegamenti fisici" if an.collegati else "") if x]
+    titolo(_("analysis"))
+    print(_("files {totale_file}  ·  space {totale_byte}").format(totale_file=an.totale_file, totale_byte=human(an.totale_byte)))
+    print(_("duplicates {gruppi} groups  ·  recoverable {YEL}").format(gruppi=len(an.gruppi), YEL=c(YEL, human(an.recuperabile), True)))
+    fuori = [x for x in (_("{esclusi} files excluded").format(esclusi=an.esclusi) if an.esclusi else "",
+                         _("{ignorati} groups \"not duplicates\"").format(ignorati=an.ignorati) if an.ignorati else "",
+                         _("{collegati} hard links").format(collegati=an.collegati) if an.collegati else "") if x]
     if fuori:
-        print(c(GREY, "lasciati fuori: " + " · ".join(fuori)))
+        print(c(GREY, (_("left out:") + " ") + " · ".join(fuori)))
     o = s.d["opzioni"]
-    print(c(GREY, f"copia tenuta in automatico: {core.REGOLE_COPIA.get(o.get('regola_copia', 'predefinita'))}"
-                  + (", nome senza «(1)»/«Copia di» prima" if o.get("nome_pulito") else "")))
-    print(f"omonimi con contenuto diverso {len(an.omonimi)}  ·  file spazzatura {len(an.spazzatura)}")
-    print(f"riepilogo per l'IA: {len(an.righe)} cartelle, ~{len(s.prompt()) // 4} token "
-          f"(profondità {an.profondita})")
+    print(c(GREY, _("automatically kept copy: {x}").format(x=core.REGOLE_COPIA.get(o.get('regola_copia', 'predefinita')))
+                  + (_(", name without \"(1)\" / \"Copy of\" first") if o.get("nome_pulito") else "")))
+    print(_("same name but different content {omonimi}  ·  junk files {spazzatura}").format(omonimi=len(an.omonimi), spazzatura=len(an.spazzatura)))
+    print(_("AI summary: {righe} folders, ~{x} tokens (depth {profondita})").format(righe=len(an.righe), x=len(s.prompt()) // 4, profondita=an.profondita))
 
 
 def cmd_esclusioni(a):
@@ -450,30 +455,30 @@ def cmd_esclusioni(a):
     if a.aggiungi or a.togli or a.svuota or a.nascosti is not None or a.max_mb is not None:
         core.salva_esclusioni(e)
         e = core.esclusioni()
-        ok("esclusioni salvate (valgono per tutte le sessioni)")
-    titolo("esclusioni")
-    print("schemi: " + ("; ".join(e["schemi"]) or c(GREY, "nessuno")))
-    print(f"file nascosti (nome con il punto): {'esclusi' if e['nascosti'] else 'inclusi'}")
-    print(f"dimensione massima: {str(e['max_mb']) + ' MB' if e['max_mb'] else 'nessuna'}")
-    print(c(GREY, "schema senza / = nome di cartella o file ovunque (node_modules, *.tmp); con / = percorso "
-                  "dalla radice (Foto/2014, */Cache)"))
+        ok(_("exclusions saved (apply to all sessions)"))
+    titolo(_("exclusions"))
+    print(_("patterns:") + " " + ("; ".join(e["schemi"]) or c(GREY, _("none"))))
+    print(_("hidden files (name starting with dot): {x}").format(x=_("excluded") if e["nascosti"] else _("included")))
+    print(_("maximum size: {x}").format(x=str(e['max_mb']) + ' MB' if e['max_mb'] else _("none")))
+    print(c(GREY, _("pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root "
+                    "(Photos/2014, */Cache)")))
 
 
 def cmd_non_doppioni(a):
     if a.svuota:
-        ok(f"{core.togli_non_doppioni()} gruppi tornano a essere proposti")
+        ok(_("{togli_non_doppioni} groups will be suggested again").format(togli_non_doppioni=core.togli_non_doppioni()))
     elif a.togli:
-        ok(f"{core.togli_non_doppioni(a.togli)} gruppi tornano a essere proposti")
+        ok(_("{togli} groups will be suggested again").format(togli=core.togli_non_doppioni(a.togli)))
     elif a.segna:
         s = sessione_corrente(a)
         an = s.analisi()
         scelti = [g for g in an.gruppi if any(f.p in a.segna for f in g.files)]
         if not scelti:
-            errore("nessun gruppo di doppioni contiene questi percorsi")
+            errore(_("no duplicate groups contain these paths"))
             sys.exit(1)
-        ok(f"{core.segna_non_doppioni(scelti)} gruppi segnati: non verranno più proposti")
+        ok(_("{scelti} groups marked: they will no longer be suggested").format(scelti=core.segna_non_doppioni(scelti)))
     d = core.non_doppioni()
-    titolo(f"non sono doppioni ({len(d)})")
+    titolo(_("not duplicates ({d})").format(d=len(d)))
     for k, v in sorted(d.items(), key=lambda x: x[1].get("data", "")):
         print(f"{v.get('nome', '?')}  {c(GREY, k)}")
 
@@ -500,13 +505,13 @@ def cmd_ia(a):
     if getattr(a, "modelli", False) or getattr(a, "test", False):
         try:
             if a.modelli:
-                titolo("modelli gemini disponibili per la tua chiave")
+                titolo(_("gemini models available for your key"))
                 for mid, nome_m in core.modelli_gemini():
                     print(f"  {mid:<34} {c(GREY, nome_m)}")
             if a.test:
                 s = sessione_corrente(a, obbligatoria=False)
                 mod = a.modello or (s.d["ia"].get("modello_gemini") if s else "") or core.MODELLO_GEMINI
-                ok(f"test riuscito con {mod}: «{core.prova_gemini(mod)}»")
+                ok(_("test successful with {mod}: «{mod2}»").format(mod=mod, mod2=core.prova_gemini(mod)))
         except Errore as e:
             errore(str(e))
             sys.exit(1)
@@ -515,7 +520,7 @@ def cmd_ia(a):
     prompt = s.prompt()
     salvata = s.risposta_salvata()
     if salvata and not a.forza:
-        ok(f"risposta già in sessione ({salvata['provider']}, {salvata['quando'][:16]}): nessuna richiesta.")
+        ok(_("response already in session ({provider}, {x}): no request made.").format(provider=salvata['provider'], x=salvata['quando'][:16]))
         if a.riapplica:
             mostra_errori(s.applica_risposta(salvata["testo"], salvata["provider"]))
         return
@@ -523,16 +528,16 @@ def cmd_ia(a):
     if prov == "manuale":
         f = s.dir / "richiesta_ia.txt"
         core.scrivi_atomico(f, prompt)
-        titolo("richiesta per l'ia")
+        titolo(_("AI prompt"))
         if copia_appunti(prompt):
-            ok(f"richiesta copiata negli appunti ({len(prompt)} caratteri, ~{len(prompt) // 4} token)")
+            ok(_("prompt copied to clipboard ({prompt} characters, ~{x} tokens)").format(prompt=len(prompt), x=len(prompt) // 4))
         else:
-            print(f"apri e copia: {f}")
-        print("incollala in claude.ai o gemini.google.com, salva la risposta in un file e poi:\n"
-              "  tidy-my-cloud importa FILE      (oppure  importa -  e incolla, poi Ctrl+D)")
+            print(_("open and copy: {f}").format(f=f))
+        print(_("paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  "
+                "tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)"))
         return
-    titolo(f"richiesta a {prov}")
-    print(f"UNA richiesta, ~{len(prompt) // 4} token")
+    titolo(_("request to {prov}").format(prov=prov))
+    print(_("ONE request, ~{x} tokens").format(x=len(prompt) // 4))
     try:
         mod_g = s.d["ia"].get("modello_gemini")
         mod_g = core.MODELLO_GEMINI if not mod_g or mod_g in core.MODELLI_RITIRATI else mod_g
@@ -542,9 +547,9 @@ def cmd_ia(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"{len(s.d['regole'])} regole, {len(s.d['da_decidere'])} cartelle da decidere")
+    ok(_("{regole} rules, {da_decidere} folders to decide").format(regole=len(s.d['regole']), da_decidere=len(s.d['da_decidere'])))
     if s.d["note_ia"]:
-        print(c(CYA, "note IA: ") + s.d["note_ia"])
+        print(c(CYA, (_("AI notes:") + " ")) + s.d["note_ia"])
 
 
 def mostra_errori(err):
@@ -560,32 +565,32 @@ def cmd_importa(a):
     except Errore as e:
         errore(str(e))
         sys.exit(1)
-    ok(f"risposta importata: {len(s.d['regole'])} regole, {len(s.d['da_decidere'])} da decidere")
+    ok(_("response imported: {regole} rules, {da_decidere} to decide").format(regole=len(s.d['regole']), da_decidere=len(s.d['da_decidere'])))
 
 
 def cmd_piano(a):
     s = sessione_corrente(a)
     pl = s.piano()
     d = core.scrivi_report(s, pl)
-    titolo("piano")
-    print(f"da eliminare   {len(pl.elimina)} file, {c(YEL, human(pl.byte_liberati), True)}")
-    print(f"spostamenti    {len(pl.spostamenti)} cartelle, {pl.file_spostati} file")
-    print(f"rinomine       {len(pl.rinomina)}")
-    print("conflitti      " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
+    titolo(_("plan"))
+    print(_("to delete {elimina} files, {YEL}").format(elimina=len(pl.elimina), YEL=c(YEL, human(pl.byte_liberati), True)))
+    print(_("moves {spostamenti} folders, {file_spostati} files").format(spostamenti=len(pl.spostamenti), file_spostati=pl.file_spostati))
+    print(_("renames") + f"  {len(pl.rinomina)}")
+    print(_("conflicts") + "  " + (c(RED, str(len(pl.conflitti))) if pl.conflitti else "0"))
     for e in pl.errori:
         errore(e)
-    print(c(GREY, f"dettagli in {d}/  (per scegliere caso per caso: tidy-my-cloud gui)"))
+    print(c(GREY, _("details in {d}/  (to choose case by case: tidy-my-cloud gui)").format(d=d)))
 
 
 def cmd_esegui(a):
     s = sessione_corrente(a)
     if a.abbandona:
         core.abbandona_esecuzione(s)
-        ok("esecuzione interrotta dimenticata")
+        ok(_("interrupted run forgotten"))
         return
     eta = s.eta_inventario_giorni()
     if eta and eta >= 3:
-        avviso(f"l'inventario ha {eta} giorni: se hai cambiato file, rifai la scansione")
+        avviso(_("the inventory is {eta} days old: if you changed files, rescan").format(eta=eta))
     opz = {"doppioni": not a.no_doppioni, "spostamenti": not a.no_spostamenti, "vuote": a.vuote}
     prova = not a.davvero
     try:
@@ -596,26 +601,26 @@ def cmd_esegui(a):
             ex = s.d.get("esecuzione")
             ripresa = bool(ex and not ex.get("finita"))
             if not ripresa:
-                avviso(f"modifiche REALI. I file eliminati vanno nel {core.cestino_di(s)}.")
-                if input("Scrivi SI per procedere: ").strip() != "SI":
-                    errore("annullato")
+                avviso(_("REAL changes. Deleted files go to the {s}.").format(s=core.cestino_di(s)))
+                if not core.ha_scritto_si(input(_("Type {si} to proceed: ").format(si=core.SI))):
+                    errore(_("canceled"))
                     return
                 q = core.spazio_remote(s.remote)
                 if q:
                     s.d["quota_prima"] = q
             ex = core.inizia_esecuzione(s, opz)
             if ripresa:
-                avviso(f"riprendo l'esecuzione interrotta: {len(ex['fatti'])}/{len(ex['ops'])} già fatte")
+                avviso(_("resuming interrupted execution: {fatti}/{ops} already done").format(fatti=len(ex['fatti']), ops=len(ex['ops'])))
             ops, fatti = ex["ops"], ex["fatti"]
     except Errore as e:
         errore(str(e))
         sys.exit(1)
 
-    titolo("prova (dry-run)" if prova else "esecuzione")
+    titolo(_("test (dry-run)") if prova else _("run"))
     log = None if prova else s.dir / "esecuzione.log"
     for i, op in enumerate(ops, 1):
         if op["id"] in fatti:
-            print(c(GREY, f"[{i}/{len(ops)}] già fatto: {op['desc']}"))
+            print(c(GREY, _("[{i}/{ops}] already done: {desc}").format(i=i, ops=len(ops), desc=op['desc'])))
             continue
         print(c(CYA, f"[{i}/{len(ops)}] ") + op["desc"])
         if op.get("programma") == "locale":
@@ -631,19 +636,19 @@ def cmd_esegui(a):
                 core.segna_avviata(s)
             codice = core.esito_rclone(op, subprocess.run(core.comando_rclone(op, prova, log)).returncode)
         if codice != 0:
-            errore(f"operazione non riuscita (codice {codice}). Rilancia lo stesso comando per riprendere.")
+            errore(_("operation failed (code {codice}). Rerun the same command to resume.").format(codice=codice))
             sys.exit(1)
         if not prova:
             core.segna_fatta(s, op["id"])
     if prova:
-        ok("prova finita: nulla è stato modificato. Per eseguire: esegui --davvero")
+        ok(_("test finished: nothing was changed. To do it for real: esegui --davvero"))
     else:
         q = core.spazio_remote(s.remote)
         if q:
             s.d["quota_dopo"] = q
             s.salva()
-        ok(f"fatto. Log: {log}. Per annullare gli spostamenti: {core.nome_script_annulla(s)}")
-        avviso(f"controlla il risultato, poi svuota il {core.cestino_di(s)} per liberare spazio")
+        ok(_("done. Log: {log}. To undo the moves: {s}").format(log=log, s=core.nome_script_annulla(s)))
+        avviso(_("check the result, then empty the {s} to free up space").format(s=core.cestino_di(s)))
 
 
 def cmd_opzioni(a):
@@ -654,7 +659,7 @@ def cmd_gui(a):
     try:
         from . import gui
     except ImportError as e:
-        errore(f"interfaccia grafica non disponibile ({e}): installa python-pyqt6")
+        errore(_("graphical interface not available ({e}): please install python-pyqt6").format(e=e))
         sys.exit(1)
     sys.exit(gui.main(a.sessione))
 
@@ -663,15 +668,15 @@ def cmd_gui(a):
 
 def menu(a):
     voci = [
-        ("1", "scansiona", "inventario (rclone, sola lettura)"),
-        ("2", "analizza", "doppioni e riepilogo per l'IA"),
-        ("3", "ia", "una richiesta all'IA (o copia manuale)"),
-        ("4", "importa", "importa la risposta copiata dall'IA"),
-        ("5", "piano", "calcola il piano e i report"),
-        ("6", "prova", "esegui in prova (dry-run)"),
-        ("7", "esegui", "esegui davvero"),
-        ("g", "gui", "apri la finestra grafica"),
-        ("s", "sessioni", "elenco / cambia / nuova sessione"),
+        ("1", "scansiona", _("inventory (rclone, read-only)")),
+        ("2", "analizza", _("duplicates and summary for the AI")),
+        ("3", "ia", _("one request to the AI (or manual copy)")),
+        ("4", "importa", _("import the response copied from the AI")),
+        ("5", "piano", _("calculate the plan and reports")),
+        ("6", "prova", _("run as test (dry-run)")),
+        ("7", "esegui", _("execute for real")),
+        ("g", "gui", _("open the graphical window")),
+        ("s", "sessioni", _("list / change / new session")),
         ("q", "esci", ""),
     ]
     banner()
@@ -681,7 +686,7 @@ def menu(a):
         if s:
             stato(s)
         else:
-            avviso("nessuna sessione: premi s per crearne una")
+            avviso(_("no sessions: press s to create one"))
         print()
         for k, n, d in voci:
             print(f"  {c(YEL, k, True)} {c(CYA, n.ljust(10))} {c(GREY, d)}")
@@ -698,35 +703,35 @@ def menu(a):
             if scelta == "q":
                 return
             elif scelta == "1":
-                ns.rifai = s is not None and s.inv.exists() and input("Rifare la scansione? [s/N] ").lower() == "s"
+                ns.rifai = s is not None and s.inv.exists() and domanda_si_no(_("Scan again?"))
                 cmd_scansiona(ns)
             elif scelta == "2":
                 cmd_analizza(ns)
             elif scelta == "3":
-                p = input("IA: [m]anuale (gratis), [g]emini, [c]laude code? ").strip().lower()[:1]
+                p = input(_("AI: m = by hand (free), g = Gemini, c = Claude Code? ")).strip().lower()[:1]
                 ns.provider = {"g": "gemini", "c": "claude"}.get(p, "manuale")
                 cmd_ia(ns)
             elif scelta == "4":
-                print("Incolla la risposta e premi Ctrl+D:")
+                print(_("Paste the response and press Ctrl+D:"))
                 ns.file = "-"
                 cmd_importa(ns)
             elif scelta == "5":
                 cmd_piano(ns)
             elif scelta in ("6", "7"):
                 ns.davvero = scelta == "7"
-                ns.vuote = input("Rimuovere alla fine le cartelle vuote? [s/N] ").lower() == "s"
+                ns.vuote = domanda_si_no(_("Remove the empty folders at the end?"))
                 cmd_esegui(ns)
             elif scelta == "g":
                 cmd_gui(ns)
             elif scelta == "s":
                 cmd_sessioni(ns)
-                x = input("Nome da aprire, '+' per crearne una, Invio per tornare: ").strip()
+                x = input(_("Name to open, '+' to create one, ENTER to go back:") + " ").strip()
                 if x == "+":
-                    ns.nome = input("Nome nuova sessione: ")
+                    ns.nome = input(_("New session name:") + " ")
                     rem = core.elenco_remote()
                     for i, r in enumerate(rem, 1):
-                        print(f"  {i}) {r['etichetta']}" + (f"   (radice Cloud-sync: {r['radice']})" if r["radice"] else ""))
-                    x = input("Numero del cloud, oppure remote (OneDrive:Cartella) o cartella del PC (/home/…): ").strip()
+                        print(f"  {i}) {r['etichetta']}" + (("   " + _("(Cloud-sync root: {radice})").format(radice=r['radice'])) if r["radice"] else ""))
+                    x = input(_("Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):") + " ").strip()
                     ns.remote = rem[int(x) - 1]["remote"] if x.isdigit() and 0 < int(x) <= len(rem) else x
                     cmd_nuova(ns)
                     a.sessione = None
@@ -743,92 +748,97 @@ def menu(a):
 
 def main(argv=None):
     core.sistema.output_sicuro()
-    ap = argparse.ArgumentParser(prog="tidy-my-cloud", description=__doc__,
+    ap = argparse.ArgumentParser(prog="tidy-my-cloud", description=_("Tidy My Cloud from the terminal: single commands and interactive menu.\n"
+                                 "\n"
+                                 "  tidy-my-cloud                     interactive menu\n"
+                                 "  tidy-my-cloud gui                 open the graphical window\n"
+                                 "  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n"
+                                 "  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]"),
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sessione", help="nome della sessione (default: l'ultima usata)")
+    ap.add_argument("--sessione", help=_("session name (default: last used)"))
     ap.add_argument("--version", action="version", version=core.VERSIONE)
     sub = ap.add_subparsers(dest="cmd")
 
-    sub.add_parser("sessioni", help="elenca le sessioni").set_defaults(f=cmd_sessioni)
-    sub.add_parser("cloud", help="elenca i cloud configurati in rclone").set_defaults(f=cmd_cloud)
-    sub.add_parser("annulla", help="cartella del PC: rimette dov'erano i file spostati").set_defaults(f=cmd_annulla)
-    p = sub.add_parser("aggiorna", help="controlla e installa la versione nuova da GitHub")
-    p.add_argument("--controlla", action="store_true", help="controlla soltanto, senza installare")
+    sub.add_parser("sessioni", help=_("list sessions")).set_defaults(f=cmd_sessioni)
+    sub.add_parser("cloud", help=_("list clouds configured in rclone")).set_defaults(f=cmd_cloud)
+    sub.add_parser("annulla", help=_("PC folder: puts moved files back where they were")).set_defaults(f=cmd_annulla)
+    p = sub.add_parser("aggiorna", help=_("check and install the new version from GitHub"))
+    p.add_argument("--controlla", action="store_true", help=_("check only, without installing"))
     p.set_defaults(f=cmd_aggiorna)
-    p = sub.add_parser("nuova", help="crea una sessione")
+    p = sub.add_parser("nuova", help=_("create a session"))
     p.add_argument("nome")
-    p.add_argument("remote", help="es. OneDrive:  oppure  OneDrive:Cartella  oppure  /home/io/Documenti")
+    p.add_argument("remote", help=_("e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents"))
     p.set_defaults(f=cmd_nuova)
-    sub.add_parser("blocca", help="richiude le sessioni protette aperte").set_defaults(f=cmd_blocca)
-    p = sub.add_parser("usa", help="rende attiva una sessione")
+    sub.add_parser("blocca", help=_("lock open protected sessions")).set_defaults(f=cmd_blocca)
+    p = sub.add_parser("usa", help=_("make a session active"))
     p.add_argument("nome")
     p.set_defaults(f=cmd_usa)
-    p = sub.add_parser("scansiona", help="inventario con rclone (sola lettura)")
+    p = sub.add_parser("scansiona", help=_("inventory with rclone (read-only)"))
     p.add_argument("--rifai", action="store_true")
     p.add_argument("--cartella", action="append", metavar="PERCORSO",
-                   help="riscansiona solo questa cartella (ripetibile) e aggiorna l'inventario")
+                   help=_("rescan only this folder (repeatable) and update the inventory"))
     p.add_argument("--recupera", action="store_true",
-                   help="usa una scansione finita con avvisi (es. Vault personale) senza rifarla")
+                   help=_("use a completed scan with warnings (e.g. Personal Vault) without running it again"))
     p.add_argument("--hash", action="store_true",
-                   help="cartella del PC: completa il confronto dei file se era stato fermato")
+                   help=_("PC folder: complete file comparison if it was stopped"))
     p.set_defaults(f=cmd_scansiona)
-    p = sub.add_parser("analizza", help="doppioni e riepilogo per l'IA (locale)")
+    p = sub.add_parser("analizza", help=_("duplicates and summary for the AI (local)"))
     p.add_argument("--profondita", type=int)
     p.add_argument("--max-figli", type=int)
     p.add_argument("--min-dim", type=int)
     p.add_argument("--regola", dest="regola_copia", choices=list(core.REGOLE_COPIA),
-                   help="copia da tenere in automatico: " + "; ".join(f"{k} = {v}" for k, v in core.REGOLE_COPIA.items()))
+                   help=(_("copy to keep automatically:") + " ") + "; ".join(f"{k} = {v}" for k, v in core.REGOLE_COPIA.items()))
     p.add_argument("--nome-pulito", dest="nome_pulito", action="store_true", default=None,
-                   help="prima le copie senza «(1)», «Copia di», «- Copy» nel nome")
+                   help=_("copies without «(1)», «Copy of», «- Copy» in the name first"))
     p.add_argument("--no-nome-pulito", dest="nome_pulito", action="store_false")
     p.set_defaults(f=cmd_analizza)
-    p = sub.add_parser("esclusioni", help="cartelle e file da non considerare mai doppioni (tutte le sessioni)")
+    p = sub.add_parser("esclusioni", help=_("folders and files to never consider duplicates (all sessions)"))
     p.add_argument("--aggiungi", nargs="+", metavar="SCHEMA", help="es. node_modules *.tmp Foto/2014")
     p.add_argument("--togli", nargs="+", metavar="SCHEMA")
-    p.add_argument("--svuota", action="store_true", help="toglie tutti gli schemi")
-    p.add_argument("--nascosti", choices=["si", "no"], help="escludere i file e le cartelle che iniziano con il punto")
-    p.add_argument("--max-mb", type=int, help="escludi i file più grandi di N MB (0 = nessun limite)")
+    p.add_argument("--svuota", action="store_true", help=_("remove all patterns"))
+    p.add_argument("--nascosti", choices=["si", "no"], help=_("exclude files and folders starting with a dot"))
+    p.add_argument("--max-mb", type=int, help=_("exclude files larger than N MB (0 = no limit)"))
     p.set_defaults(f=cmd_esclusioni)
-    p = sub.add_parser("non-doppioni", help="gruppi da non proporre più (backup voluti), per tutte le sessioni")
-    p.add_argument("--segna", nargs="+", metavar="PERCORSO", help="segna i gruppi che contengono questi file")
+    p = sub.add_parser("non-doppioni", help=_("groups to no longer suggest (wanted backups), for all sessions"))
+    p.add_argument("--segna", nargs="+", metavar="PERCORSO", help=_("mark groups containing these files"))
     p.add_argument("--togli", nargs="+", metavar="CHIAVE")
     p.add_argument("--svuota", action="store_true")
     p.set_defaults(f=cmd_non_doppioni)
-    p = sub.add_parser("ia", help="UNA richiesta all'IA, o copia manuale")
+    p = sub.add_parser("ia", help=_("ONE request to the AI, or manual copy"))
     p.add_argument("--provider", choices=["manuale", "gemini", "claude"])
-    p.add_argument("--modello", help="modello Gemini (vedi --modelli)")
-    p.add_argument("--modelli", action="store_true", help="elenca i modelli Gemini usabili con la tua chiave")
-    p.add_argument("--test", action="store_true", help="prova chiave e modello Gemini con una richiesta minima")
-    p.add_argument("--forza", action="store_true", help="ignora la risposta già salvata")
-    p.add_argument("--riapplica", action="store_true", help="riapplica la risposta salvata")
+    p.add_argument("--modello", help=_("Gemini model (see --modelli)"))
+    p.add_argument("--modelli", action="store_true", help=_("list usable Gemini models with your key"))
+    p.add_argument("--test", action="store_true", help=_("test Gemini key and model with a minimal request"))
+    p.add_argument("--forza", action="store_true", help=_("ignore the already saved response"))
+    p.add_argument("--riapplica", action="store_true", help=_("reapply the saved response"))
     p.set_defaults(f=cmd_ia)
-    p = sub.add_parser("importa", help="importa la risposta dell'IA (file o - per incollare)")
+    p = sub.add_parser("importa", help=_("import the AI response (file or - to paste)"))
     p.add_argument("file")
     p.set_defaults(f=cmd_importa)
-    p = sub.add_parser("elimina", help="elimina subito dal cloud alcuni file dell'inventario (vanno nel cestino)")
+    p = sub.add_parser("elimina", help=_("delete some inventory files from the cloud immediately (they go to the trash)"))
     p.add_argument("percorsi", nargs="*")
-    p.add_argument("--da-file", help="file con un percorso per riga")
+    p.add_argument("--da-file", help=_("file with one path per line"))
     p.set_defaults(f=cmd_elimina)
-    sub.add_parser("piano", help="calcola il piano (nessuna modifica)").set_defaults(f=cmd_piano)
-    p = sub.add_parser("esegui", help="applica il piano (prova finché non metti --davvero)")
+    sub.add_parser("piano", help=_("calculate plan (no changes)")).set_defaults(f=cmd_piano)
+    p = sub.add_parser("esegui", help=_("apply the plan (only a test until you add --davvero)"))
     p.add_argument("--davvero", action="store_true")
-    p.add_argument("--vuote", action="store_true", help="alla fine rimuove le cartelle vuote")
+    p.add_argument("--vuote", action="store_true", help=_("remove empty folders at the end"))
     p.add_argument("--no-doppioni", action="store_true")
     p.add_argument("--no-spostamenti", action="store_true")
-    p.add_argument("--abbandona", action="store_true", help="dimentica un'esecuzione interrotta")
+    p.add_argument("--abbandona", action="store_true", help=_("forget an interrupted run"))
     p.set_defaults(f=cmd_esegui)
-    p = sub.add_parser("opzioni", help="impostazioni semplici in JSON; con id=valore le cambia (usato da Eraser Launcher)")
+    p = sub.add_parser("opzioni", help=_("simple JSON settings; with id=value changes them (used by Eraser Launcher)"))
     p.add_argument("cambi", nargs="*", metavar="id=valore")
-    p.add_argument("--su", metavar="FILE", help="scrive la risposta in un file")
+    p.add_argument("--su", metavar="FILE", help=_("write the response to a file"))
     p.set_defaults(f=cmd_opzioni)
-    sub.add_parser("gui", help="apre la finestra grafica").set_defaults(f=cmd_gui)
+    sub.add_parser("gui", help=_("open the graphical window")).set_defaults(f=cmd_gui)
 
     a = ap.parse_args(argv)
     if a.cmd == "opzioni":                      # l'uscita dev'essere solo JSON: niente messaggi
         core.migra_dal_vecchio_nome()
         a.f(a)
     for x in core.migra_dal_vecchio_nome():
-        ok(f"spostato dal vecchio nome: {x}")
+        ok(_("moved from old name: {x}").format(x=x))
     if not a.cmd:
         menu(a)
     else:

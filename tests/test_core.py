@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 TMP = tempfile.mkdtemp(prefix="tidymycloud-test-")
+os.environ.setdefault("ERASER_LINGUA", "it")
 os.environ["TMC_DATI"] = os.path.join(TMP, "dati")
 os.environ["TMC_CONF"] = os.path.join(TMP, "conf")
 os.environ["RCLONE_CONFIG"] = os.path.join(TMP, "rclone-vuoto.conf")   # mai i cloud veri

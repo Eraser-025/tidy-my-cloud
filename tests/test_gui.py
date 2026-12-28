@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+os.environ.setdefault("ERASER_LINGUA", "it")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 _TMP = tempfile.mkdtemp(prefix="tidymycloud-gui-")
 for _var, _nome in (("TMC_DATI", "dati"), ("TMC_CONF", "conf"), ("CAVEAU_APERTI", "aperti"),

@@ -1,0 +1,3089 @@
+{
+ "language": "ru",
+ "revision": 11,
+ "texts": {
+  "to open «{nome}» you need the password or the security key": [
+   "для открытия «{nome}» требуется пароль или ключ безопасности"
+  ],
+  "The item is protected and must be unlocked (password or key) before opening.": [
+   "Элемент защищен и должен быть разблокирован (паролем или ключом) перед открытием."
+  ],
+  "Locked": [
+   "Заблокировано"
+  ],
+  "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases": [
+   "Установщик Dokany не найден: скачайте его с github.com/dokan-dev/dokany/releases"
+  ],
+  "(code {returncode})": [
+   "({returncode}-код)"
+  ],
+  "(permission denied?)": [
+   "(доступ запрещен?)"
+  ],
+  "Dokany not installed": [
+   "Dokany не установлен"
+  ],
+  "cppcryptfs is missing": [
+   "отсутствует cppcryptfs"
+  ],
+  "cppcryptfs failed to start": [
+   "не удалось запустить cppcryptfs"
+  ],
+  "incorrect password": [
+   "неверный пароль"
+  ],
+  "no message": [
+   "нет сообщений"
+  ],
+  "{cosa} failed (cppcryptfs): {ultima}": [
+   "сбой {cosa} (cppcryptfs): {ultima}"
+  ],
+  "cppcryptfs opened the vault but is not responding": [
+   "cppcryptfs открыла хранилище, но не отвечает"
+  ],
+  "incorrect recovery key (or from another vault)": [
+   "неверный ключ восстановления (или от другого хранилища)"
+  ],
+  "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection": [
+   "отсутствует cppcryptfs (github.com/bailey27/cppcryptfs): требуется для защиты"
+  ],
+  "Dokany is missing, the driver required by cppcryptfs to open protected folders": [
+   "отсутствует Dokany — драйвер, необходимый cppcryptfs для открытия защищенных папок"
+  ],
+  "protection is only available on Linux and Windows": [
+   "защита доступна только в Linux и Windows"
+  ],
+  "gocryptfs is missing («gocryptfs» package): required for protection": [
+   "отсутствует gocryptfs (пакет «gocryptfs»): требуется для защиты"
+  ],
+  "FUSE is missing («fuse3» package): required to open protected folders": [
+   "отсутствует FUSE (пакет «fuse3»): требуется для открытия защищенных папок"
+  ],
+  "«script» is missing («util-linux» package): required to provide the password to gocryptfs": [
+   "отсутствует «script» (пакет «util-linux»): требуется для передачи пароля в gocryptfs"
+  ],
+  "no response in time (was the key touched?)": [
+   "нет ответа вовремя (ключ не касались?)"
+  ],
+  "touch the security key (it is blinking)": [
+   "коснитесь защитного ключа (он мигает)"
+  ],
+  "gocryptfs is requesting a PIN or password that was not provided:": [
+   "gocryptfs запрашивает PIN-код или пароль, которые не были предоставлены:"
+  ],
+  "incorrect key PIN (after too many attempts the key will lock)": [
+   "неверный PIN-код ключа (после слишком многих попыток ключ заблокируется)"
+  ],
+  "{cosa} failed (gocryptfs {codice}): {x}": [
+   "сбой {cosa} (gocryptfs {codice}): {x}"
+  ],
+  "no security key connected (YubiKey, Token2…): connect it and try again": [
+   "защитный ключ не подключен (YubiKey, Token2…): подключите его и повторите попытку"
+  ],
+  "the selected key is no longer connected: reconnect it and select it again": [
+   "выбранный ключ больше не подключен: переподключите его и выберите снова"
+  ],
+  "multiple security keys are connected: choose which one to use": [
+   "подключено несколько защитных ключей: выберите, какой использовать"
+  ],
+  "Which key to use? Number:": [
+   "Какой ключ использовать? Номер:"
+  ],
+  "no key selected: enter one of the numbers from the list": [
+   "ключ не выбран: введите один из номеров из списка"
+  ],
+  "the selected key is incorrect (the PIN was not sent to it: no attempt used)": [
+   "выбранный ключ неверный (PIN-код на него не отправлен: попытки не потрачены)"
+  ],
+  "unknown protection method: {metodo}": [
+   "неизвестный метод защиты: {metodo}"
+  ],
+  "the password must be at least 8 characters long": [
+   "пароль должен содержать не менее 8 символов"
+  ],
+  "the password cannot contain a line break": [
+   "пароль не может содержать разрыв строки"
+  ],
+  "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)": [
+   "в Windows защита поддерживается только с паролем (cppcryptfs не поддерживает защитные ключи)"
+  ],
+  "on Windows, the password cannot contain these characters: {strani}": [
+   "в Windows пароль не может содержать следующие символы: {strani}"
+  ],
+  "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)": [
+   "ключ восстановления должен состоять из 64 шестнадцатеричных цифр (8 групп по 8, через дефисы)"
+  ],
+  "vault creation": [
+   "создание хранилища"
+  ],
+  "the vault is missing: {cif} (drive disconnected or folder moved?)": [
+   "хранилище отсутствует: {cif} (диск отключен или папка перемещена?)"
+  ],
+  "the opening folder {mp} is not empty": [
+   "папка открытия {mp} не пуста"
+  ],
+  "it is protected with a security key: on Windows it only opens with the recovery key": [
+   "оно защищено защитным ключом: в Windows оно открывается только с помощью ключа восстановления"
+  ],
+  "the security key does not open this vault (is it the right one?)": [
+   "защитный ключ не открывает это хранилище (это тот самый ключ?)"
+  ],
+  "passwords can only be changed in password-protected vaults (for the key: «change method»)": [
+   "пароли можно менять только в хранилищах, защищенных паролем (для ключа: «сменить метод»)"
+  ],
+  "password change": [
+   "смена пароля"
+  ],
+  "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)": [
+   "недостаточно места в {p}: свободно {libero}, требуется примерно {serve} (вы можете выбрать другую папку для хранилища)"
+  ],
+  "operation cancelled: nothing changed": [
+   "операция отменена: ничего не изменилось"
+  ],
+  "{dst} already exists": [
+   "{dst} уже существует"
+  ],
+  "the copy of {src} does not match the original": [
+   "копия {src} не совпадает с оригиналом"
+  ],
+  "it is still in use: close programs that have its files open and try again": [
+   "файл все еще используется: закройте программы, открывшие его файлы, и повторите попытку"
+  ],
+  "«{nome}» is not protected": [
+   "«{nome}» не защищен"
+  ],
+  "«{nome}» is already protected": [
+   "«{nome}» уже защищен"
+  ],
+  "«{nome}» does not exist": [
+   "«{nome}» не существует"
+  ],
+  "a folder «{name}» already exists in the vault: {cif}": [
+   "папка «{name}» уже существует в хранилище: {cif}"
+  ],
+  "«{nome}» is not protected (or is not open)": [
+   "«{nome}» не защищен (или не открыт)"
+  ],
+  "only protected items can be hidden": [
+   "скрыть можно только защищенные элементы"
+  ],
+  "{dest} already exists": [
+   "{dest} уже существует"
+  ],
+  "the name «{nuovo}» is not available: choose another one": [
+   "имя «{nuovo}» недоступно: выберите другое"
+  ],
+  "Stop": [
+   "Остановить"
+  ],
+  "Stops without changing anything": [
+   "Остановка без изменения чего-либо"
+  ],
+  "copying and checking {nome}  ·  {fatti} of {totale}": [
+   "копирование и проверка {nome}  ·  {fatti} из {totale}"
+  ],
+  "stopping…": [
+   "остановка…"
+  ],
+  "choose the key…": [
+   "выберите ключ…"
+  ],
+  "no key connected: connect it and press ↻": [
+   "нет подключенного ключа: подключите его и нажмите ↻"
+  ],
+  "Password": [
+   "Пароль"
+  ],
+  "Security key (YubiKey, Token2…: touch + PIN)": [
+   "Защитный ключ (YubiKey, Token2…: касание + PIN)"
+  ],
+  "at least 8 characters": [
+   "не менее 8 символов"
+  ],
+  "repeat password": [
+   "повторите пароль"
+  ],
+  "Repeat": [
+   "Повторить"
+  ],
+  "Key": [
+   "Ключ"
+  ],
+  "Search for connected keys again": [
+   "Искать подключенные ключи снова"
+  ],
+  "Key FIDO2 PIN": [
+   "PIN-код FIDO2 ключа"
+  ],
+  "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.": [
+   "Требуется PIN-код FIDO2 ключа (настройте его с помощью Yubico Authenticator или приложения Token2). После нажатия «ОК» коснитесь ключа, когда он замигает, возможно, несколько раз. Для открытия потребуется ключ и его PIN-код."
+  ],
+  "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
+   "Скрыть из списка (открыть снова с помощью «Открыть скрытое…», введя точное имя)"
+  ],
+  "Cancel": [
+   "Отмена"
+  ],
+  "The password must have at least 8 characters.": [
+   "Пароль должен содержать не менее 8 символов."
+  ],
+  "The two passwords do not match.": [
+   "Пароли не совпадают."
+  ],
+  "Choose the key from the list (if it is not there, connect it and press ↻).": [
+   "Выберите ключ из списка (если его нет, подключите его и нажмите ↻)."
+  ],
+  "Type the key FIDO2 PIN (at least 4 characters).": [
+   "Введите PIN-код FIDO2 ключа (не менее 4 символов)."
+  ],
+  "Recovery key": [
+   "Ключ восстановления"
+  ],
+  "Recovery key · {nome}": [
+   "Ключ восстановления · {nome}"
+  ],
+  "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.": [
+   "gocryptfs не показала ключ восстановления: без пароля или защитного ключа его нельзя будет открыть снова."
+  ],
+  "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.": [
+   "Запишите его на бумаге и храните в надежном месте. Он открывает хранилище, даже если вы забудете пароль или потеряете защитный ключ. <b>Он больше не будет показан.</b> Любой, у кого он есть, сможет прочитать все данные: не сохраняйте его в текстовом файле."
+  ],
+  "⧉ Copy": [
+   "⧉ Копировать"
+  ],
+  "Copy to clipboard (to print it or save it in a password manager)": [
+   "Копировать в буфер обмена (чтобы распечатать или сохранить в менеджере паролей)"
+  ],
+  "I wrote down the recovery key in a safe place": [
+   "Я записал ключ восстановления в надежном месте"
+  ],
+  "Close": [
+   "Закрыть"
+  ],
+  "Protected": [
+   "Защищено"
+  ],
+  "It is encrypted.": [
+   "Оно зашифровано."
+  ],
+  "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.": [
+   "Оно защищено защитным ключом, который нельзя использовать в Windows: оно открывается ключом восстановления."
+  ],
+  "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.": [
+   "Выберите защитный ключ, которым вы его защитили, введите его PIN-код и нажмите «Открыть», а затем коснитесь его, когда он замигает."
+  ],
+  "Enter the password to open it.": [
+   "Введите пароль для открытия."
+  ],
+  "Key PIN": [
+   "PIN-код ключа"
+  ],
+  "password": [
+   "пароль"
+  ],
+  "I lost the key or the PIN: use the recovery key": [
+   "Я потерял ключ или PIN-код: использовать ключ восстановления"
+  ],
+  "I lost the password: use the recovery key": [
+   "Я потерял пароль: использовать ключ восстановления"
+  ],
+  "xxxxxxxx-xxxxxxxx-… (64 digits)": [
+   "xxxxxxxx-xxxxxxxx-… (64 цифры)"
+  ],
+  "🔓 Open": [
+   "🔓 Открыть"
+  ],
+  "Enter the PIN of the chosen key (at least 4 characters).": [
+   "Введите PIN-код выбранного ключа (не менее 4 символов)."
+  ],
+  "Opening": [
+   "Открытие"
+  ],
+  "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»": [
+   "Открыто с помощью ключа восстановления. Сразу задайте новый пароль или ключ в разделе «🔒 Защищено»"
+  ],
+  "(«Change method or key»).": [
+   "(«Сменить метод или ключ»)."
+  ],
+  "(«New recovery key…»).": [
+   "(«Новый ключ восстановления…»)."
+  ],
+  "Exact name:": [
+   "Точное имя:"
+  ],
+  "Open hidden": [
+   "Открыть скрытое"
+  ],
+  "Nothing hidden with this name.": [
+   "Ничего не найдено среди скрытых с таким именем."
+  ],
+  "Protected · {nome}": [
+   "Защищено · {nome}"
+  ],
+  "security key (FIDO2) + PIN": [
+   "защитный ключ (FIDO2) + PIN-код"
+  ],
+  "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
+   "● защищено с помощью {metodo}. Сейчас оно открыто (расшифровано только в памяти, для вас): оно закроется снова при закрытии программы, открытии другого хранилища или нажатии кнопки «Заблокировать сейчас»."
+  ],
+  "Encrypted vault": [
+   "Зашифрованное хранилище"
+  ],
+  "Closes it and makes it unreadable": [
+   "Закрывает его и делает нечитаемым"
+  ],
+  "🔒 Lock now": [
+   "🔒 Заблокировать сейчас"
+  ],
+  "Change password": [
+   "Изменить пароль"
+  ],
+  "Change method or key…": [
+   "Сменить метод или ключ…"
+  ],
+  "From password to security key (or vice versa), or another key": [
+   "С пароля на защитный ключ (или наоборот), либо другой ключ"
+  ],
+  "New recovery key…": [
+   "Новый ключ восстановления…"
+  ],
+  "Recreates the vault with a new password and a new recovery key": [
+   "Создает хранилище заново с новым паролем и новым ключом восстановления"
+  ],
+  "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.": [
+   "● скрыто: не отображается в списке; откройте его снова с помощью «Открыть скрытое…», введя точное имя."
+  ],
+  "Show in list": [
+   "Показать в списке"
+  ],
+  "🙈 Hide from list and close": [
+   "🙈 Скрыть из списка и закрыть"
+  ],
+  "No longer appears in the list: the exact name is required to reopen it": [
+   "Больше не отображается в списке: для повторного открытия требуется точное имя"
+  ],
+  "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
+   "При защите все содержимое его папки помещается в зашифрованную папку (хранилище, AES-256): без пароля или защитного ключа оно нечитаемо."
+  ],
+  "Vault folder": [
+   "Папка хранилища"
+  ],
+  "🔒 Protect…": [
+   "🔒 Защитить…"
+  ],
+  "Install Dokany…": [
+   "Установить Dokany…"
+  ],
+  "The driver required to open protected folders (requests administrator permission)": [
+   "Драйвер, необходимый для открытия защищенных папок (требуются права администратора)"
+  ],
+  "Unprotect…": [
+   "Снять защиту…"
+  ],
+  "Installing Dokany": [
+   "Установка Dokany"
+  ],
+  "Dokany installed: you can now protect.": [
+   "Dokany установлена: теперь вы можете защищать данные."
+  ],
+  "Please wait for the current operation to finish.": [
+   "Пожалуйста, дождитесь завершения текущей операции."
+  ],
+  "Choose how to open it from now on.": [
+   "Выберите, как открывать его в дальнейшем."
+  ],
+  "Protect": [
+   "Защитить"
+  ],
+  "Protecting": [
+   "Защита"
+  ],
+  "Not protected, nothing has changed:\n{e}": [
+   "Не защищено, ничего не изменилось:\n{e}"
+  ],
+  "Current password:": [
+   "Текущий пароль:"
+  ],
+  "New password": [
+   "Новый пароль"
+  ],
+  "Password changed. The recovery key remains the same.": [
+   "Пароль изменен. Ключ восстановления остался прежним."
+  ],
+  "Change method or key": [
+   "Изменить метод или ключ"
+  ],
+  "Recreate vault": [
+   "Пересоздать хранилище"
+  ],
+  "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.": [
+   "Хранилище будет пересоздано с использованием нового метода (все данные будут скопированы, а затем заменены): вы получите НОВЫЙ ключ восстановления, а старый перестанет работать."
+  ],
+  "Recreating vault": [
+   "Пересоздание хранилища"
+  ],
+  "Method not changed:\n{e}": [
+   "Метод не изменен:\n{e}"
+  ],
+  "Hide": [
+   "Скрыть"
+  ],
+  "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?": [
+   "«{nome}» исчезнет из списка и закроется. Чтобы открыть его снова: выберите «Открыть скрытое…» и введите ТОЧНОЕ имя (включая регистр букв), а затем пароль или ключ.\n\nЕсли вы забудете имя, программа больше не сможет найти его. Продолжить?"
+  ],
+  "Back in the list.": [
+   "Снова в списке."
+  ],
+  "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?": [
+   "Элемент вернется в распакованном виде в свою папку, а зашифрованное хранилище будет удалено. Продолжить?"
+  ],
+  "Unprotect": [
+   "Снять защиту"
+  ],
+  "Unprotecting": [
+   "Снятие защиты"
+  ],
+  "Protection not removed, nothing has changed:\n{e}": [
+   "Защита не снята, ничего не изменилось:\n{e}"
+  ],
+  "Back in the clear.": [
+   "Снова в распакованном виде."
+  ],
+  "duplicates · structure · minimal ai   v{VERSIONE}": [
+   "дубликаты · структура · минимальный ии   v{VERSIONE}"
+  ],
+  "The session «{nome}» is protected: open it from the window or a terminal.": [
+   "Сеанс «{nome}» защищен: откройте его из окна или терминала."
+  ],
+  "🔒 The session «{nome}» is protected": [
+   "🔒 Сеанс «{nome}» защищен"
+  ],
+  "PIN of the chosen key (then touch it when it flashes):": [
+   "PIN-код выбранного ключа (затем коснитесь его, когда он замигает):"
+  ],
+  "Password:": [
+   "Пароль:"
+  ],
+  "No session: create one with  tidy-my-cloud nuova NAME REMOTE:": [
+   "Нет сеанса: создайте его с помощью  tidy-my-cloud nuova NAME REMOTE:"
+  ],
+  "session": [
+   "сеанс"
+  ],
+  "({eta} days ago)": [
+   "({eta} дн. назад)"
+  ],
+  "inventory": [
+   "инвентарь"
+  ],
+  "{n} files, {spazio}": [
+   "{n} файлов, {spazio}"
+  ],
+  "not done yet": [
+   "еще не сделано"
+  ],
+  "duplicates": [
+   "дубликаты"
+  ],
+  "{gruppi} groups, {YEL} recoverable": [
+   "групп: {gruppi}, {YEL} можно восстановить"
+  ],
+  "AI response": [
+   "Ответ ИИ"
+  ],
+  "rules": [
+   "правила"
+  ],
+  "none": [
+   "нет"
+  ],
+  "present": [
+   "присутствует"
+  ],
+  "INTERRUPTED": [
+   "ПРЕРВАНО"
+  ],
+  "abandoned": [
+   "заброшено"
+  ],
+  "completed": [
+   "завершено"
+  ],
+  "run": [
+   "выполнение"
+  ],
+  "{fatti}/{ops} operations": [
+   "{fatti}/{ops} операций"
+  ],
+  "sessions": [
+   "сеансы"
+  ],
+  "(open)": [
+   "(открыто)"
+  ],
+  "folder: {cartella}": [
+   "папка: {cartella}"
+  ],
+  "For a cloud, use the script {s}": [
+   "Для облака используйте скрипт {s}"
+  ],
+  "Move every file back to where it was? Type {si}: ": [
+   "Вернуть каждый файл на прежнее место? Введите {si}: "
+  ],
+  "canceled": [
+   "отменено"
+  ],
+  "{rimessi} files put back, {problemi} issues. Run the scan again.": [
+   "Возвращено файлов: {rimessi}, проблем: {problemi}. Запустите сканирование снова."
+  ],
+  "updates": [
+   "обновления"
+  ],
+  "Tidy My Cloud is up to date ({installata})": [
+   "Tidy My Cloud обновлена ({installata})"
+  ],
+  "Version {ultima} is available (installed: {installata}):": [
+   "Доступна версия {ultima} (установлена: {installata}):"
+  ],
+  "Installer started: Tidy My Cloud will close and reopen updated.": [
+   "Установщик запущен: Tidy My Cloud закроется и откроется после обновления."
+  ],
+  "Updated: if the window was open, close and reopen it.": [
+   "Обновлено: если окно было открыто, закройте и заново откройте его."
+  ],
+  "clouds configured in rclone": [
+   "облака, настроенные в rclone"
+  ],
+  "(root in Cloud-sync:": [
+   "(корень в Cloud-sync:"
+  ],
+  "No cloud found (rclone config to add one)": [
+   "Облака не найдены (используйте rclone config для добавления)"
+  ],
+  "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents": [
+   "Папка ПК тоже подойдет, например: tidy-my-cloud nuova doc-clean /home/me/Documents"
+  ],
+  "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s": [
+   "\r{CYA} сравнение файлов одинакового размера: {f}/{tot} · прочитано: {b} · {x} с"
+  ],
+  "Comparison stopped: run 'scansiona --hash' again to complete it.": [
+   "Сравнение остановлено: запустите 'scansiona --hash' снова для завершения."
+  ],
+  "{n} files read to find duplicates": [
+   "Прочитано файлов для поиска дубликатов: {n}"
+  ],
+  "{impronte_riprese} fingerprints retrieved from memory": [
+   "Извлечено отпечатков из памяти: {impronte_riprese}"
+  ],
+  "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona": [
+   "Сеанс '{nome}' создан на {remote}. Теперь выполните: tidy-my-cloud scansiona"
+  ],
+  "active session: {nome}": [
+   "активный сеанс: {nome}"
+  ],
+  "protected sessions closed": [
+   "защищенные сеансы закрыты"
+  ],
+  "No complete scan to use: run it again with scansiona --rifai": [
+   "Нет завершенного сканирования: запустите его снова с помощью scansiona --rifai"
+  ],
+  "Used the already completed scan: {file} files": [
+   "Использовано уже завершенное сканирование: {file} файлов"
+  ],
+  "Inventory already present: using existing one (--rifai to redo it)": [
+   "Инвентарь уже существует: используется существующий (--rifai для повтора)"
+  ],
+  "rclone not found": [
+   "rclone не найден"
+  ],
+  "scan": [
+   "сканирование"
+  ],
+  "read-only: rclone lists files with their hash without downloading them": [
+   "только чтение: rclone перечисляет файлы с их хешем без скачивания"
+  ],
+  "\r{CYA} {n} files found  {x} s": [
+   "\r{CYA} найдено файлов: {n}  {x} с"
+  ],
+  "Scan interrupted": [
+   "Сканирование прервано"
+  ],
+  "Scan interrupted: rclone was closed": [
+   "Сканирование прервано: rclone был закрыт"
+  ],
+  "rclone exited with code {returncode}: {e}": [
+   "rclone завершил работу с кодом {returncode}: {e}"
+  ],
+  "{avvisi} unreadable folders skipped": [
+   "пропущено нечитаемых папок: {avvisi}"
+  ],
+  "(OneDrive Personal Vault is normal)": [
+   "(Личное хранилище OneDrive — это нормально)"
+  ],
+  "folder scan": [
+   "сканирование папки"
+  ],
+  "read-only: metadata only (name, size, date); no files are opened": [
+   "только чтение: только метаданные (имя, размер, дата); файлы не открываются"
+  ],
+  "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison": [
+   "файлов «только в сети» (OneDrive): {n_on} (никогда не открывались и не скачивались, исключены из сравнения)"
+  ],
+  "full scan required first": [
+   "сначала требуется полное сканирование"
+  ],
+  "(folder no longer exists)": [
+   "(папка больше не существует)"
+  ],
+  "{cart}: {prima} → {dopo} files": [
+   "{cart}: файлов {prima} → {dopo}"
+  ],
+  "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable": [
+   "инвентарь: файлов {file} · дубликатов: групп {gruppi}, можно восстановить {recuperabile}"
+  ],
+  "not in inventory: {p}": [
+   "нет в инвентаре: {p}"
+  ],
+  "no files to delete": [
+   "нет файлов для удаления"
+  ],
+  "immediate deletion": [
+   "немедленное удаление"
+  ],
+  "… and {x} more": [
+   "… и еще {x}"
+  ],
+  "{x} files will have NO copies left (they remain only in {s})": [
+   "У {x} файлов НЕ останется копий (они останутся только в {s})"
+  ],
+  "Delete {n} files from {remote} now? Type {si}: ": [
+   "Удалить файлы ({n}) из {remote} прямо сейчас? Введите {si}: "
+  ],
+  "{percorsi} files deleted (in {s}) and removed from inventory": [
+   "Удалено файлов (в {s}): {percorsi}, удалены из инвентаря"
+  ],
+  "analysis": [
+   "анализ"
+  ],
+  "files {totale_file}  ·  space {totale_byte}": [
+   "файлов {totale_file}  ·  пространство {totale_byte}"
+  ],
+  "duplicates {gruppi} groups  ·  recoverable {YEL}": [
+   "дубликаты: групп {gruppi}  ·  можно восстановить {YEL}"
+  ],
+  "{esclusi} files excluded": [
+   "исключено файлов: {esclusi}"
+  ],
+  "{ignorati} groups \"not duplicates\"": [
+   "групп «не дубликаты»: {ignorati}"
+  ],
+  "{collegati} hard links": [
+   "жесткие ссылки: {collegati}"
+  ],
+  "left out:": [
+   "оставлено вне:"
+  ],
+  "automatically kept copy: {x}": [
+   "автоматически сохраненная копия: {x}"
+  ],
+  ", name without \"(1)\" / \"Copy of\" first": [
+   ", имя без «(1)» / «Копия» в начале"
+  ],
+  "same name but different content {omonimi}  ·  junk files {spazzatura}": [
+   "одинаковое имя при разном содержимом: {omonimi}  ·  мусорные файлы: {spazzatura}"
+  ],
+  "AI summary: {righe} folders, ~{x} tokens (depth {profondita})": [
+   "Сводка ИИ: папок {righe}, ~{x} токенов (глубина {profondita})"
+  ],
+  "exclusions saved (apply to all sessions)": [
+   "исключения сохранены (применяются ко всем сеансам)"
+  ],
+  "exclusions": [
+   "исключения"
+  ],
+  "patterns:": [
+   "шаблоны:"
+  ],
+  "excluded": [
+   "исключено"
+  ],
+  "hidden files (name starting with dot): {x}": [
+   "скрытые файлы (имя начинается с точки): {x}"
+  ],
+  "included": [
+   "включено"
+  ],
+  "maximum size: {x}": [
+   "максимальный размер: {x}"
+  ],
+  "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)": [
+   "шаблон без / = имя папки или файла где угодно (node_modules, *.tmp); с / = путь от корня (Photos/2014, */Cache)"
+  ],
+  "{togli_non_doppioni} groups will be suggested again": [
+   "Группы будут предложены снова: {togli_non_doppioni}"
+  ],
+  "{togli} groups will be suggested again": [
+   "Группы будут предложены снова: {togli}"
+  ],
+  "no duplicate groups contain these paths": [
+   "ни одна группа дубликатов не содержит эти пути"
+  ],
+  "{scelti} groups marked: they will no longer be suggested": [
+   "Отмечено групп: {scelti}; они больше не будут предлагаться"
+  ],
+  "not duplicates ({d})": [
+   "не дубликаты ({d})"
+  ],
+  "gemini models available for your key": [
+   "модели gemini, доступные для вашего ключа"
+  ],
+  "test successful with {mod}: «{mod2}»": [
+   "тест успешен с {mod}: «{mod2}»"
+  ],
+  "response already in session ({provider}, {x}): no request made.": [
+   "ответ уже есть в сеансе ({provider}, {x}): запрос не выполнялся."
+  ],
+  "AI prompt": [
+   "промт для ИИ"
+  ],
+  "prompt copied to clipboard ({prompt} characters, ~{x} tokens)": [
+   "промт скопирован в буфер обмена (символов: {prompt}, ~{x} токенов)"
+  ],
+  "open and copy: {f}": [
+   "открыть и скопировать: {f}"
+  ],
+  "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)": [
+   "вставьте его в claude.ai или gemini.google.com, сохраните ответ в файл, а затем:\n  tidy-my-cloud importa FILE      (или  importa -  и вставьте, затем Ctrl+D)"
+  ],
+  "request to {prov}": [
+   "запрос к {prov}"
+  ],
+  "ONE request, ~{x} tokens": [
+   "ОДИН запрос, ~{x} токенов"
+  ],
+  "{regole} rules, {da_decidere} folders to decide": [
+   "правил: {regole}, папок для решения: {da_decidere}"
+  ],
+  "AI notes:": [
+   "Примечания ИИ:"
+  ],
+  "response imported: {regole} rules, {da_decidere} to decide": [
+   "ответ импортирован: правил: {regole}, к решению: {da_decidere}"
+  ],
+  "plan": [
+   "план"
+  ],
+  "to delete {elimina} files, {YEL}": [
+   "удалить файлов: {elimina}, {YEL}"
+  ],
+  "moves {spostamenti} folders, {file_spostati} files": [
+   "перемещения: папок {spostamenti}, файлов {file_spostati}"
+  ],
+  "renames": [
+   "переименования"
+  ],
+  "conflicts": [
+   "конфликты"
+  ],
+  "details in {d}/  (to choose case by case: tidy-my-cloud gui)": [
+   "подробности в {d}/  (для выбора каждого случая отдельно: tidy-my-cloud gui)"
+  ],
+  "interrupted run forgotten": [
+   "прерванное выполнение забыто"
+  ],
+  "the inventory is {eta} days old: if you changed files, rescan": [
+   "возраст инвентаря: {eta} дн.: если вы изменяли файлы, выполните сканирование снова"
+  ],
+  "REAL changes. Deleted files go to the {s}.": [
+   "РЕАЛЬНЫЕ изменения. Удаленные файлы отправляются в {s}."
+  ],
+  "Type {si} to proceed: ": [
+   "Введите {si} для продолжения: "
+  ],
+  "resuming interrupted execution: {fatti}/{ops} already done": [
+   "возобновление прерванного выполнения: уже выполнено {fatti}/{ops}"
+  ],
+  "test (dry-run)": [
+   "тест (сухой запуск)"
+  ],
+  "[{i}/{ops}] already done: {desc}": [
+   "[{i}/{ops}] уже сделано: {desc}"
+  ],
+  "operation failed (code {codice}). Rerun the same command to resume.": [
+   "сбой операции (код {codice}). Повторите ту же команду для возобновления."
+  ],
+  "test finished: nothing was changed. To do it for real: esegui --davvero": [
+   "тест завершен: ничего не изменено. Для выполнения по-настоящему: esegui --davvero"
+  ],
+  "done. Log: {log}. To undo the moves: {s}": [
+   "готово. Лог: {log}. Для отмены перемещений: {s}"
+  ],
+  "check the result, then empty the {s} to free up space": [
+   "проверьте результат, затем очистите {s}, чтобы освободить место"
+  ],
+  "graphical interface not available ({e}): please install python-pyqt6": [
+   "графический интерфейс недоступен ({e}): установите python-pyqt6"
+  ],
+  "inventory (rclone, read-only)": [
+   "инвентарь (rclone, только чтение)"
+  ],
+  "duplicates and summary for the AI": [
+   "дубликаты и сводка для ИИ"
+  ],
+  "one request to the AI (or manual copy)": [
+   "один запрос к ИИ (или копирование вручную)"
+  ],
+  "import the response copied from the AI": [
+   "импорт ответа, скопированного у ИИ"
+  ],
+  "calculate the plan and reports": [
+   "расчет плана и отчетов"
+  ],
+  "run as test (dry-run)": [
+   "запуск в тестовом режиме (dry-run)"
+  ],
+  "execute for real": [
+   "выполнить на самом деле"
+  ],
+  "open the graphical window": [
+   "открыть графическое окно"
+  ],
+  "list / change / new session": [
+   "список / изменить / новая сессия"
+  ],
+  "no sessions: press s to create one": [
+   "нет сессий: нажмите s, чтобы создать"
+  ],
+  "Scan again?": [
+   "Сканировать снова?"
+  ],
+  "AI: m = by hand (free), g = Gemini, c = Claude Code? ": [
+   "ИИ: m = вручную (бесплатно), g = Gemini, c = Claude Code? "
+  ],
+  "Paste the response and press Ctrl+D:": [
+   "Вставьте ответ и нажмите Ctrl+D:"
+  ],
+  "Remove the empty folders at the end?": [
+   "Удалить пустые папки в конце?"
+  ],
+  "Name to open, '+' to create one, ENTER to go back:": [
+   "Имя для открытия, '+' для создания, ENTER для возврата:"
+  ],
+  "New session name:": [
+   "Имя новой сессии:"
+  ],
+  "(Cloud-sync root: {radice})": [
+   "(Корень Cloud-sync: {radice})"
+  ],
+  "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):": [
+   "Номер облака, либо удаленный путь (OneDrive:Папка) или папка ПК (/home/…):"
+  ],
+  "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]": [
+   "Tidy My Cloud в терминале: отдельные команды и интерактивное меню.\n\n  tidy-my-cloud                     интерактивное меню\n  tidy-my-cloud gui                 открыть графическое окно\n  tidy-my-cloud nuova ИМЯ REMOTE   создать сессию (например, nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa ФАЙЛ | piano | esegui [--davvero]"
+  ],
+  "session name (default: last used)": [
+   "имя сессии (по умолчанию: последняя использованная)"
+  ],
+  "list sessions": [
+   "список сессий"
+  ],
+  "list clouds configured in rclone": [
+   "список облаков, настроенных в rclone"
+  ],
+  "PC folder: puts moved files back where they were": [
+   "папка ПК: возвращает перемещенные файлы на их прежние места"
+  ],
+  "check and install the new version from GitHub": [
+   "проверить и установить новую версию с GitHub"
+  ],
+  "check only, without installing": [
+   "только проверить, без установки"
+  ],
+  "create a session": [
+   "создать сессию"
+  ],
+  "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents": [
+   "напр. OneDrive:  или  OneDrive:Папка  или  /home/me/Documents"
+  ],
+  "lock open protected sessions": [
+   "заблокировать открытые защищенные сессии"
+  ],
+  "make a session active": [
+   "сделать сессию активной"
+  ],
+  "inventory with rclone (read-only)": [
+   "инвентаризация через rclone (только чтение)"
+  ],
+  "rescan only this folder (repeatable) and update the inventory": [
+   "пересканировать только эту папку (можно повторять) и обновить инвентарь"
+  ],
+  "use a completed scan with warnings (e.g. Personal Vault) without running it again": [
+   "использовать завершенное сканирование с предупреждениями (напр., Личный сейф) без повторного запуска"
+  ],
+  "PC folder: complete file comparison if it was stopped": [
+   "папка ПК: завершить сравнение файлов, если оно было остановлено"
+  ],
+  "duplicates and summary for the AI (local)": [
+   "дубликаты и сводка для ИИ (локально)"
+  ],
+  "copy to keep automatically:": [
+   "копия для автоматического сохранения:"
+  ],
+  "copies without «(1)», «Copy of», «- Copy» in the name first": [
+   "сначала копии без «(1)», «Копия», «- Copy» в названии"
+  ],
+  "folders and files to never consider duplicates (all sessions)": [
+   "папки и файлы, которые никогда не считать дубликатами (все сессии)"
+  ],
+  "remove all patterns": [
+   "удалить все шаблоны"
+  ],
+  "exclude files and folders starting with a dot": [
+   "исключать файлы и папки, начинающиеся с точки"
+  ],
+  "exclude files larger than N MB (0 = no limit)": [
+   "исключать файлы больше N МБ (0 = без ограничений)"
+  ],
+  "groups to no longer suggest (wanted backups), for all sessions": [
+   "группы, которые больше не предлагать (желаемые бэкапы), для всех сессий"
+  ],
+  "mark groups containing these files": [
+   "отметить группы, содержащие эти файлы"
+  ],
+  "ONE request to the AI, or manual copy": [
+   "ОДИН запрос к ИИ или ручное копирование"
+  ],
+  "Gemini model (see --modelli)": [
+   "Модель Gemini (см. --modelli)"
+  ],
+  "list usable Gemini models with your key": [
+   "список доступных моделей Gemini с твоим ключом"
+  ],
+  "test Gemini key and model with a minimal request": [
+   "тест ключа и модели Gemini минимальным запросом"
+  ],
+  "ignore the already saved response": [
+   "игнорировать уже сохраненный ответ"
+  ],
+  "reapply the saved response": [
+   "применить сохраненный ответ заново"
+  ],
+  "import the AI response (file or - to paste)": [
+   "импорт ответа ИИ (файл или - для вставки)"
+  ],
+  "delete some inventory files from the cloud immediately (they go to the trash)": [
+   "удалить некоторые файлы инвентаря из облака немедленно (они отправятся в корзину)"
+  ],
+  "file with one path per line": [
+   "файл с одним путем на строку"
+  ],
+  "calculate plan (no changes)": [
+   "рассчитать план (без изменений)"
+  ],
+  "apply the plan (only a test until you add --davvero)": [
+   "применить план (просто тест, пока не добавлено --davvero)"
+  ],
+  "remove empty folders at the end": [
+   "удалить пустые папки в конце"
+  ],
+  "forget an interrupted run": [
+   "забыть прерванный запуск"
+  ],
+  "simple JSON settings; with id=value changes them (used by Eraser Launcher)": [
+   "простые настройки в JSON; с id=значение изменяет их (используется Eraser Launcher)"
+  ],
+  "write the response to a file": [
+   "записать ответ в файл"
+  ],
+  "moved from old name: {x}": [
+   "перемещено из старого имени: {x}"
+  ],
+  "automatic startup": [
+   "автозапуск"
+  ],
+  "Old phones": [
+   "Старые телефоны"
+  ],
+  "Old PCs": [
+   "Старые ПК"
+  ],
+  "Tablet": [
+   "Планшет"
+  ],
+  "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n": [
+   "Я хочу получить упорядоченный архив со следующими разделами:\n- «Старые телефоны/[Модель]» (например, Старые телефоны/Nexus 5, Старые телефоны/Sony Ericsson K750i)\n- «Старые ПК/[Марка Модель]» (например, Старые ПК/Dell Inspiron, Старые ПК/Toshiba Satellite)\n- «Планшет/[Модель]»\nДля остального предложи несколько понятных категорий (например, Фото, Видео, Документы, Музыка, Проекты, ПО).\nНе разделяй резервные копии устройств: они остаются целыми в папке своей модели.\nЕсли непонятно, какому устройству принадлежит папка, помести её в «da_decidere».\n"
+  ],
+  "YES": [
+   "ДА"
+  ],
+  "invalid path: {p!r}": [
+   "неверный путь: {p!r}"
+  ],
+  "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.": [
+   "rclone не может удалить файл с символом переноса строки в имени: {x!r}. Переименуй его или убери из списка удалений."
+  ],
+  "local drive": [
+   "локальный диск"
+  ],
+  "encrypted": [
+   "зашифрованный"
+  ],
+  "union": [
+   "объединение"
+  ],
+  "rclone is missing": [
+   "отсутствует rclone"
+  ],
+  "rclone config failed": [
+   "ошибка настройки rclone"
+  ],
+  "OneDrive rejected all account drives (rclone issue #8695)": [
+   "OneDrive отклонил все диски аккаунта (проблема rclone #8695)"
+  ],
+  "rclone setup interrupted: too many questions": [
+   "настройка rclone прервана: слишком много вопросов"
+  ],
+  "cannot read {p}: {e}": [
+   "не удается прочитать {p}: {e}"
+  ],
+  "rclone did not respond in time": [
+   "rclone не ответил вовремя"
+  ],
+  "rclone cannot list {remote}:\n{x}": [
+   "rclone не может получить список {remote}:\n{x}"
+  ],
+  "PC folders are not scanned with rclone": [
+   "папки ПК не сканируются через rclone"
+  ],
+  "folder {radice} does not exist": [
+   "папка {radice} не существует"
+  ],
+  "scan stopped": [
+   "сканирование остановлено"
+  ],
+  "{x}{leggibile}: name with invalid characters, skipped": [
+   "{x}{leggibile}: имя содержит недопустимые символы, пропущено"
+  ],
+  "PC trash": [
+   "корзина ПК"
+  ],
+  "cloud trash": [
+   "облачная корзина"
+  ],
+  "{t} trash": [
+   "корзина {t}"
+  ],
+  "from PC": [
+   "с ПК"
+  ],
+  "from cloud": [
+   "из облака"
+  ],
+  "🔒 protected": [
+   "🔒 защищено"
+  ],
+  "empty session name": [
+   "пустое имя сессии"
+  ],
+  "choose a cloud or a PC folder": [
+   "выбери облако или папку ПК"
+  ],
+  "the folder {remote} does not exist": [
+   "папка {remote} не существует"
+  ],
+  "a session '{nome_s}' already exists": [
+   "сессия '{nome_s}' уже существует"
+  ],
+  "session '{nome_s}' not found": [
+   "сессия '{nome_s}' не найдена"
+  ],
+  "session '{nome_s}' is damaged and has no backup copy": [
+   "сессия '{nome_s}' повреждена и не имеет резервной копии"
+  ],
+  "the scan is not complete ({e}): run it again": [
+   "сканирование не завершено ({e}): запусти его снова"
+  ],
+  "the scan is not readable ({e})": [
+   "сканирование не читается ({e})"
+  ],
+  "there is an interrupted execution: resume or abandon it before changing the inventory": [
+   "есть прерванное выполнение: возобнови или отмени его перед изменением инвентаря"
+  ],
+  "for the entire root, use the full scan": [
+   "для всего корня используй полное сканирование"
+  ],
+  "the scan of «{cartella}» is not complete: try again": [
+   "сканирование «{cartella}» не завершено: попробуй снова"
+  ],
+  "online-only file: cannot read it": [
+   "файл только в сети: прочитать невозможно"
+  ],
+  "missing inventory: run the scan first": [
+   "нет инвентаря: сначала запусти сканирование"
+  ],
+  "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide": [
+   "«{cartella}»: ИИ хотел поместить ее в папку «da_decidere»; она остается на месте, среди папок для решения"
+  ],
+  "the response contains no valid rules: current rules remain unchanged.": [
+   "в ответе нет действующих правил: текущие правила остаются без изменений."
+  ],
+  "manual choice": [
+   "выбор вручную"
+  ],
+  "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.": [
+   "ты вставил ЗАПРОС, а не ответ ИИ: он содержит только пример схемы (\"da\": \"...\"). Пожалуйста, вставь JSON, возвращенный ИИ."
+  ],
+  "the AI response does not contain JSON": [
+   "ответ ИИ не содержит JSON"
+  ],
+  "invalid response JSON{x}": [
+   "неверный JSON ответа{x}"
+  ],
+  "(empty response)": [
+   "(пустой ответ)"
+  ],
+  "(model not available for your key: choose another one from the menu)": [
+   "(модель недоступна для твоего ключа: выбери другую в меню)"
+  ],
+  "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)": [
+   "(бесплатная квота исчерпана: попробуй позже, выбери «lite»-модель или используй ручное копирование)"
+  ],
+  "(request refused: incorrect key or text too long?)": [
+   "(запрос отклонен: неверный ключ или слишком длинный текст?)"
+  ],
+  "(invalid key)": [
+   "(неверный ключ)"
+  ],
+  "(invalid or unauthorized key)": [
+   "(неверный или неавторизованный ключ)"
+  ],
+  "(model overloaded right now: try again shortly or choose another one)": [
+   "(модель перегружена: попробуй чуть позже или выбери другую)"
+  ],
+  "Gemini HTTP {code}{hint}: {x}": [
+   "Gemini HTTP {code}{hint}: {x}"
+  ],
+  "Gemini API key is missing": [
+   "отсутствует ключ API Gemini"
+  ],
+  "Gemini unreachable: {e}": [
+   "Gemini недоступна: {e}"
+  ],
+  "Gemini response not readable": [
+   "ответ Gemini не читается"
+  ],
+  "Gemini response empty or unexpected: {x}": [
+   "ответ Gemini пуст или неожиданнен: {x}"
+  ],
+  "command 'claude' (Claude Code) not found": [
+   "команда 'claude' (Claude Code) не найдена"
+  ],
+  "Claude Code did not respond within 10 minutes": [
+   "Claude Code не ответил в течение 10 минут"
+  ],
+  "Claude Code failed: {x}": [
+   "сбой Claude Code: {x}"
+  ],
+  "discarded incomplete rule: {r}": [
+   "отброшено неполное правило: {r}"
+  ],
+  "discarded non-existent folder: {da}": [
+   "отброшена несуществующая папка: {da}"
+  ],
+  "duplicate rule for {da}: keeping the first one": [
+   "дублирующееся правило для {da}: оставляем первое"
+  ],
+  "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.": [
+   "«{da}» → «{a}»: пункт назначения находится внутри «{da2}», которая перемещается. Используй конечный путь напрямую."
+  ],
+  "duplicate: ALL copies deleted (your choice)": [
+   "дубликат: удалены ВСЕ копии (твой выбор)"
+  ],
+  "shallowest folder, then oldest": [
+   "самая вложенная папка, затем самая старая"
+  ],
+  "newest": [
+   "самая новая"
+  ],
+  "oldest": [
+   "самая старая"
+  ],
+  "shortest path": [
+   "самый короткий путь"
+  ],
+  "same name, chosen by you": [
+   "выбранный тезка"
+  ],
+  "identical, merged into the same folder": [
+   "идентичные, объединены в одну папку"
+  ],
+  "conflict: kept the other version": [
+   "конфликт: оставлена другая версия"
+  ],
+  "Move {elimina} files to the PC trash ({byte_liberati})": [
+   "Перенести {elimina} файлов в корзину ПК ({byte_liberati})"
+  ],
+  "Delete {elimina} files ({byte_liberati})": [
+   "Удалить {elimina} файлов ({byte_liberati})"
+  ],
+  "Rename {da} → {a}": [
+   "Переименовать {da} → {a}"
+  ],
+  "Move {da} → {a}": [
+   "Переместить {da} → {a}"
+  ],
+  "Remove empty folders": [
+   "Удалить пустые папки"
+  ],
+  "path outside the folder: {rel}": [
+   "путь вне папки: {rel}"
+  ],
+  "{x} files no longer existed (already deleted?)": [
+   "{x} файлов больше не существует (уже удалены?)"
+  ],
+  "{as_posix}: would go to the trash (test)": [
+   "{as_posix}: отправится в корзину (тест)"
+  ],
+  "test: {presenti} files would be moved to the {sess}": [
+   "тест: {presenti} файлов будет перемещено в {sess}"
+  ],
+  "in the {sess} {fatti}/{presenti} files": [
+   "в {sess} {fatti}/{presenti} файлов"
+  ],
+  "{x} → {x2} (test)": [
+   "{x} → {x2} (тест)"
+  ],
+  "{x} no longer exists: nothing to rename": [
+   "{x} больше не существует: нечего переименовывать"
+  ],
+  "{x} already exists: will not overwrite": [
+   "{x} уже существует: перезапись отменена"
+  ],
+  "{x} → {x2}: {e}": [
+   "{x} → {x2}: {e}"
+  ],
+  "renamed {x} → {x2}": [
+   "переименовано: {x} → {x2}"
+  ],
+  "{x} no longer exists: nothing to move": [
+   "{x} больше не существует: нечего перемещать"
+  ],
+  "{x} → {x2}: {e} (different drives? will not copy)": [
+   "{x} → {x2}: {e} (разные диски? копирование отменено)"
+  ],
+  "moved {x} → {x2}": [
+   "перемещено: {x} → {x2}"
+  ],
+  "{as_posix} already exists: will not overwrite": [
+   "{as_posix} уже существует: перезапись отменена"
+  ],
+  "(test)": [
+   "(тест)"
+  ],
+  "{x} merged with {x2}: {n} files": [
+   "{x} объединено с {x2}: {n} файлов"
+  ],
+  "would remove empty folders (test)": [
+   "пустые папки будут удалены (тест)"
+  ],
+  "removed {radice} empty folders": [
+   "удалено пустых папок: {radice}"
+  ],
+  "unknown operation: {azione}": [
+   "неизвестное действие: {azione}"
+  ],
+  "Undo the moves made by Tidy My Cloud: every file goes back where it was.": [
+   "Отменить перемещения, выполненные Tidy My Cloud: каждый файл вернется на свое место."
+  ],
+  "Deleted files are recovered from the {cestino}, not from here.": [
+   "Удаленные файлы восстанавливаются из {cestino}, а не отсюда."
+  ],
+  "nothing to undo (no moves performed in this session)": [
+   "нечего отменять (в этой сессии не было перемещений)"
+  ],
+  "{orig} already exists: leaving {fin} where it is": [
+   "{orig} уже существует: {fin} остается на своем месте"
+  ],
+  "«tidy-my-cloud annulla» (or the button Undo moves)": [
+   "«tidy-my-cloud annulla» (или кнопка «Отменить перемещения»)"
+  ],
+  "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files": [
+   "при перемещении без удаления {conflitti} имен будут заняты несколькими файлами (например, «{conflitti2}»): включите также удаление или переименуйте эти файлы"
+  ],
+  "the plan has conflicts or errors to resolve": [
+   "в плане есть конфликты или ошибки, требующие решения"
+  ],
+  "this session has already been executed: rescan before creating a new plan": [
+   "эта сессия уже выполнена: сделайте повторное сканирование перед созданием нового плана"
+  ],
+  "copy kept": [
+   "копия сохранена"
+  ],
+  "{x}{p}/  ({n} files, {b})\n": [
+   "{x}{p}/  ({n} файлов, {b})\n"
+  ],
+  "nothing was deleted: file check failed ({e})": [
+   "ничего не было удалено: проверка файлов не удалась ({e})"
+  ],
+  "\n  … and {x} more": [
+   "\n  … и еще {x}"
+  ],
+  "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}": [
+   "\n{perse} копий для сохранения больше не существует или они изменились после сканирования:\n{perse2}"
+  ],
+  "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}": [
+   "\nУдаляемые файлы {cambiati} были изменены после сканирования:\n{cambiati2}"
+  ],
+  "\n(rclone: {guasto})": [
+   "\n(rclone: {guasto})"
+  ],
+  "nothing was deleted.": [
+   "ничего не удалено."
+  ],
+  "\nRescan (if there is an interrupted execution, abandon it first).": [
+   "\nПовторите сканирование (если есть прерванное выполнение, сначала отмените его)."
+  ],
+  "no files selected": [
+   "файлы не выбраны"
+  ],
+  "there is an interrupted execution: resume or abandon it before deleting other files": [
+   "обнаружено прерванное выполнение: возобновите или отмените его перед удалением других файлов"
+  ],
+  "PROBLEMS ({problemi})": [
+   "ПРОБЛЕМЫ ({problemi})"
+  ],
+  "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.": [
+   "не все файлы отправились в корзину:\n{x}\n\nПовторите сканирование папки для обновления инвентаря."
+  ],
+  "in the trash": [
+   "в корзине"
+  ],
+  "FAILED (code {returncode})": [
+   "СБОЙ (код {returncode})"
+  ],
+  "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.": [
+   "rclone не удалось удалить (код {returncode}):\n{x}\n\nЕсли какие-то файлы все же были удалены, повторите сканирование папки."
+  ],
+  "{p} no longer exists (rescan that folder)": [
+   "{p} больше не существует (повторите сканирование этой папки)"
+  ],
+  "{p} is not in the PC OneDrive folder": [
+   "{p} не находится в папке OneDrive на ПК"
+  ],
+  "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).": [
+   "«{nome_r}:» смонтирован лишь частично ({montati}): этот путь находится вне смонтированной папки (в Cloud-sync: корень аккаунта)."
+  ],
+  "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.": [
+   "«{nome_r}:» не смонтирован на ПК: смонтируйте его с помощью Cloud-sync, чтобы открыть в файловом менеджере."
+  ],
+  "GitHub responded with error {code}": [
+   "GitHub ответил с ошибкой {code}"
+  ],
+  "GitHub unreachable: {e}": [
+   "GitHub недоступен: {e}"
+  ],
+  "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account": [
+   "репозиторий является приватным: установите Eraser Launcher (или GitHub CLI) и подключите свой аккаунт"
+  ],
+  "gh cannot read releases (organization invitation required):\n": [
+   "gh не может прочитать релизы (требуется приглашение в организацию):\n"
+  ],
+  "{nome_f} is missing from release {versione}": [
+   "В релизе {versione} отсутствует {nome_f}"
+  ],
+  "Download failed: {x}": [
+   "Ошибка скачивания: {x}"
+  ],
+  "{n} is missing from release": [
+   "{n} отсутствует в релизе"
+  ],
+  "Installer fingerprint does not match: update canceled": [
+   "Контрольная сумма установщика не совпадает: обновление отменено"
+  ],
+  "Updates require connected GitHub CLI (gh): gh auth login": [
+   "Для обновлений требуется подключенный GitHub CLI (gh): gh auth login"
+  ],
+  "GitHub did not respond in time": [
+   "GitHub не ответил вовремя"
+  ],
+  "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}": [
+   "Не удалось прочитать релизы для {REPO_ORG} (требуется приглашение в организацию и «gh auth login»):\n{x}"
+  ],
+  "GitHub unreachable or access denied («gh auth login» required):\n": [
+   "GitHub недоступен или в доступе отказано (требуется «gh auth login»):\n"
+  ],
+  "Windows version: it is updated with the installer": [
+   "Версия для Windows: обновляется с помощью установщика"
+  ],
+  "git pull failed:\n{x}": [
+   "Сбой git pull:\n{x}"
+  ],
+  "tidy-my-cloud-update is missing from the installed copy": [
+   "В установленной копии отсутствует tidy-my-cloud-update"
+  ],
+  "The update did not finish within 10 minutes": [
+   "Обновление не завершилось в течение 10 минут"
+  ],
+  "Update failed (code {returncode}):\n{x}": [
+   "Сбой обновления (код {returncode}):\n{x}"
+  ],
+  "check mark": [
+   "галочка"
+  ],
+  "full": [
+   "заполненный"
+  ],
+  "outline": [
+   "контур"
+  ],
+  "tidy": [
+   "навести порядок"
+  ],
+  "arrows": [
+   "стрелки"
+  ],
+  "circuit": [
+   "схема"
+  ],
+  "polygonal": [
+   "полигональный"
+  ],
+  "sparkles": [
+   "искры"
+  ],
+  "Language": [
+   "Язык"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Запускать при входе в систему (скрывать в трей)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ сворачивает в трей вместо закрытия"
+  ],
+  "Check for updates on startup": [
+   "Проверять обновления при запуске"
+  ],
+  "System window title bar (from next start)": [
+   "Заголовок окна системы (начиная со следующего запуска)"
+  ],
+  "Maximize / restore": [
+   "Развернуть / восстановить"
+  ],
+  "Minimize": [
+   "Свернуть"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: непредвиденная ошибка"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Что-то пошло не так, но {nome} остается открытым.\n\n{breve}\n\nПодробности в {registro}"
+  ],
+  "📂 Open Path": [
+   "📂 Открыть путь"
+  ],
+  "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
+   "Открыть в файловом менеджере (папка ПК или облако, смонтированное через Cloud-sync)"
+  ],
+  "SESSION  ·  REMOTE": [
+   "СЕССИЯ  ·  УДАЛЕННО"
+  ],
+  "○ NO SESSION": [
+   "○ НЕТ СЕССИИ"
+  ],
+  "● SAVED {salvato}": [
+   "● СОХРАНЕНО {salvato}"
+  ],
+  "Type {parola} to confirm:": [
+   "Введите {parola} для подтверждения:"
+  ],
+  "Confirm": [
+   "Подтвердить"
+  ],
+  "Sessions": [
+   "Сессии"
+  ],
+  "Saved sessions": [
+   "Сохраненные сессии"
+  ],
+  "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.": [
+   "Каждая сессия содержит инвентарь, ответы ИИ и все ваши выборы. Она сохраняется автоматически: вы можете закрыть ее в любой момент и продолжить отсюда."
+  ],
+  "Last modified": [
+   "Изменено"
+  ],
+  "Name": [
+   "Имя"
+  ],
+  "Remote": [
+   "Удаленно"
+  ],
+  "New session": [
+   "Новая сессия"
+  ],
+  "rclone cloud (e.g. OneDrive:) or PC folder (": [
+   "облако rclone (например, OneDrive:) или папка ПК ("
+  ],
+  "\nroot in Cloud-sync: {radice}": [
+   "\nкорень в Cloud-sync: {radice}"
+  ],
+  "📁 PC Folder…": [
+   "📁 Папка ПК…"
+  ],
+  "Work on a computer folder instead of a cloud": [
+   "Работа с папкой на компьютере вместо облака"
+  ],
+  "subfolder (empty = all)": [
+   "подпапка (пусто = все)"
+  ],
+  "Browse…": [
+   "Обзор…"
+  ],
+  "Choose the subfolder by browsing": [
+   "Выбрать подпапку через проводник"
+  ],
+  "Cloud or folder": [
+   "Облако или папка"
+  ],
+  "Subfolder": [
+   "Подпапка"
+  ],
+  "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.": [
+   "Облака — это те, что уже подключены в rclone (те же имена, что и в Cloud-sync). Для папки ПК удаленные файлы отправляются в системную корзину. OneDrive управляется полностью из облака без скачивания файлов: изменения появятся на ПК сами."
+  ],
+  "Create": [
+   "Создать"
+  ],
+  "Open selected": [
+   "Открыть выбранное"
+  ],
+  "Open hidden…": [
+   "Открыть скрытое…"
+  ],
+  "Opens a protected session removed from the list: exact name is required": [
+   "Открывает защищенную сессию, удаленную из списка: требуется точное имя"
+  ],
+  "Delete selected": [
+   "Удалить выбранное"
+  ],
+  "Check this OneDrive from the cloud: all the files, nothing downloaded": [
+   "Проверить этот OneDrive из облака: все файлы, без скачивания"
+  ],
+  "＋ Connect OneDrive…": [
+   "＋ Подключить OneDrive…"
+  ],
+  "Microsoft login in browser: then your OneDrive will appear here": [
+   "Вход Microsoft в браузере: после этого ваш OneDrive появится здесь"
+  ],
+  "rclone is required: please install it (e.g. via Cloud-sync or package manager).": [
+   "Требуется rclone: пожалуйста, установите его (например, через Cloud-sync или пакетный менеджер)."
+  ],
+  "Install rclone?": [
+   "Установить rclone?"
+  ],
+  "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.": [
+   "Для чтения OneDrive из облака требуется rclone (бесплатно, открытый исходный код). Установить его сейчас с помощью winget? Это займет минуту."
+  ],
+  "Connect OneDrive": [
+   "Подключить OneDrive"
+  ],
+  "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)": [
+   "Откроется браузер: войдите в свою учетную запись Microsoft и разрешите доступ для rclone. Затем вернитесь сюда. (У вас есть 10 минут.)"
+  ],
+  "OneDrive connected as «{nome_r}». Press Create to begin.": [
+   "OneDrive подключен как «{nome_r}». Нажмите «Создать», чтобы начать."
+  ],
+  "\n\nLogin address: {x}": [
+   "\n\nАдрес для входа: {x}"
+  ],
+  "Connection failed: {e}": [
+   "Сбой подключения: {e}"
+  ],
+  "Use Cloud-sync root: {radice}": [
+   "Использовать корень Cloud-sync: {radice}"
+  ],
+  "PC folder to reorganize": [
+   "Папка ПК для упорядочивания"
+  ],
+  "Please choose a cloud or a PC folder first.": [
+   "Сначала выберите облако или папку ПК."
+  ],
+  "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.": [
+   "Выберите облако rclone (например, OneDrive:) или папку ПК."
+  ],
+  "Unknown cloud": [
+   "Неизвестное облако"
+  ],
+  "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?": [
+   "«{x}:» отсутствует среди облаков, настроенных в rclone. Все равно создать сессию?"
+  ],
+  "Delete session": [
+   "Удалить сессию"
+  ],
+  "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.": [
+   "Удаление сессии «{n}» с этого ПК (инвентарь, ответы ИИ, выборы). Облако затронуто не будет."
+  ],
+  "It is protected: its encrypted vault will also be deleted.": [
+   "Она защищена: ее зашифрованное хранилище также будет удалено."
+  ],
+  "DELETE": [
+   "УДАЛИТЬ"
+  ],
+  "filter…": [
+   "фильтр…"
+  ],
+  "Select one or more folders (Ctrl/Shift for multiple):": [
+   "Выберите одну или несколько папок (Ctrl/Shift для выбора нескольких):"
+  ],
+  "Use these": [
+   "Использовать эти"
+  ],
+  "Choose folder": [
+   "Выбрать папку"
+  ],
+  "Double-click to enter a folder.": [
+   "Двойной щелчок для перехода в папку."
+  ],
+  "⬆ Up": [
+   "⬆ Вверх"
+  ],
+  "Use this folder": [
+   "Использовать эту папку"
+  ],
+  "(root)": [
+   "(корневой каталог)"
+  ],
+  "Destination": [
+   "Папка назначения"
+  ],
+  "Folder to move": [
+   "Перемещаемая папка"
+  ],
+  "{sorgenti} folders to move": [
+   "{sorgenti} папок для перемещения"
+  ],
+  "e.g. Old phones/Nexus 5": [
+   "например, Старые телефоны/Nexus 5"
+  ],
+  "Place INSIDE the destination keeping the folder name": [
+   "Поместить ВНУТРЬ папки назначения, сохранив исходное имя"
+  ],
+  "Suggestions:": [
+   "Варианты:"
+  ],
+  "Or choose a folder of the new structure (click = put it inside):": [
+   "Или выберите папку в новой структуре (щелчок = поместить внутрь):"
+  ],
+  "Apply": [
+   "Применить"
+  ],
+  "Options": [
+   "Параметры"
+  ],
+  "Icon": [
+   "Значок"
+  ],
+  "Language…": [
+   "Язык…"
+  ],
+  "Choose the language of the program, or add one": [
+   "Выберите язык программы или добавьте новый"
+  ],
+  "Behavior": [
+   "Поведение"
+  ],
+  "When I press X, send to tray instead of closing (running operations continue)": [
+   "При нажатии на X сворачивать в трей вместо закрытия (фоновые операции продолжаются)"
+  ],
+  "Start at system login (starts hidden in the tray)": [
+   "Запускать при входе в систему (в свернутом виде в трее)"
+  ],
+  "The system tray is not available in this session.": [
+   "Системный трей недоступен в этом сеансе."
+  ],
+  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
+   "Для реального выхода: меню трей → Выйти (или Ctrl+Q)."
+  ],
+  "Use system window title bar instead of themed buttons (takes effect from next start)": [
+   "Использовать системный заголовок окна вместо стилизованных кнопок (применится со следующего запуска)"
+  ],
+  "Updates": [
+   "Обновления"
+  ],
+  "Installed version: {VERSIONE}": [
+   "Установленная версия: {VERSIONE}"
+  ],
+  "↻ Check for updates": [
+   "↻ Проверить наличие обновлений"
+  ],
+  "Check on GitHub if there is a new version (does not modify anything)": [
+   "Проверить на GitHub наличие новой версии (ничего не изменяет)"
+  ],
+  "Install and restart": [
+   "Установить и перезапустить"
+  ],
+  "Download new commits and reinstall (without sudo); sessions and key remain": [
+   "Скачать новые коммиты и переустановить (без sudo); сеансы и ключ сохранятся"
+  ],
+  "Check for updates at startup (if a new version is available, ask to install it)": [
+   "Проверять обновления при запуске (если доступна новая версия, предлагать её установку)"
+  ],
+  "Save": [
+   "Сохранить"
+  ],
+  "Checking on GitHub…": [
+   "Проверка на GitHub…"
+  ],
+  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
+   "<span style='color:{GRN}'>✔ Tidy My Cloud обновлен до последней версии</span> (версия {installata})."
+  ],
+  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
+   "<span style='color:{YEL}'>Доступна версия {ultima}</span> (установлена: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
+  ],
+  "Install {ultima} and restart": [
+   "Установить {ultima} и перезапустить"
+  ],
+  "<span style='color:{RED}'>Check failed:</span> {e}": [
+   "<span style='color:{RED}'>Сбой проверки:</span> {e}"
+  ],
+  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
+   "Выполняется операция (сканирование, выполнение…): дождитесь завершения, затем обновите."
+  ],
+  "Updating…": [
+   "Обновление…"
+  ],
+  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
+   "<span style='color:{GRN}'>✔ Обновлено: Tidy My Cloud перезапускается…</span>"
+  ],
+  "<span style='color:{RED}'>Update failed:</span> {e}": [
+   "<span style='color:{RED}'>Ошибка обновления:</span> {e}"
+  ],
+  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
+   "<span style='color:{GRN}'>✔ Загружено: установка и перезапуск…</span>"
+  ],
+  "Exclusions": [
+   "Исключения"
+  ],
+  "Never consider": [
+   "Никогда не учитывать"
+  ],
+  "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.": [
+   "По одному шаблону на строку. Без «/» применяется к имени любой папки или файла где угодно (например, <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). С «/» задает путь от корня, включая все вложенное (например, <b>Photos/2014</b>, <b>*/Cache</b>). Без учета регистра; символы * и ? работают как в именах файлов."
+  ],
+  "Exclude hidden files and folders (names starting with a dot)": [
+   "Исключить скрытые файлы и папки (начинающиеся с точки)"
+  ],
+  "no limit": [
+   "без лимита"
+  ],
+  "Exclude files larger than": [
+   "Исключить файлы размером более"
+  ],
+  "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
+   "Исключенные файлы никогда не удаляются как дубликаты, омонимы или системный мусор; если в группе осталась всего одна копия, группа исчезает. Папки по-прежнему перемещаются вместе со структурой. Запрос к ИИ не меняется: сохраненный ответ остается действительным."
+  ],
+  "Not duplicates": [
+   "Не дубликаты"
+  ],
+  "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.": [
+   "Эти одинаковые файлы больше не предлагаются в качестве дубликатов ни в одном сеансе (например, бэкап, который вы намеренно хотите сохранить). Выберите некоторые из них, чтобы вернуть их."
+  ],
+  "Bring back selected": [
+   "Вернуть выбранные"
+  ],
+  "Bring back all": [
+   "Вернуть все"
+  ],
+  "Bring back all?": [
+   "Вернуть все?"
+  ],
+  "{count} groups will return to the proposed duplicates.": [
+   "Групп ({count}): вернуть в список предлагаемых дубликатов."
+  ],
+  "{n} month": [
+   "{n} месяц",
+   "{n} месяца",
+   "{n} месяцев"
+  ],
+  "{n} year": [
+   "{n} год",
+   "{n} года",
+   "{n} лет"
+  ],
+  "{n} d": [
+   "{n} д"
+  ],
+  "{n} h": [
+   "{n} ч"
+  ],
+  "{n} min": [
+   "{n} мин"
+  ],
+  "newer by {quanto}": [
+   "новее на {quanto}"
+  ],
+  "older by {quanto}": [
+   "старее на {quanto}"
+  ],
+  "SCAN": [
+   "СКАНИРОВАНИЕ"
+  ],
+  "Session": [
+   "Сеанс"
+  ],
+  "Sessions…": [
+   "Сеансы…"
+  ],
+  "🔒 Protected": [
+   "🔒 Защищено"
+  ],
+  "Protects the session with a password or security key (encrypted)": [
+   "Защита сеанса паролем или ключом безопасности (зашифровано)"
+  ],
+  "Cloud inventory": [
+   "Инвентаризация облака"
+  ],
+  "Files": [
+   "Файлы"
+  ],
+  "Space": [
+   "Место"
+  ],
+  "Cloud quota": [
+   "Квота облака"
+  ],
+  "Inventory": [
+   "Инвентаризация"
+  ],
+  "▶ Start scan": [
+   "▶ Начать сканирование"
+  ],
+  "■ Stop": [
+   "■ Стоп"
+  ],
+  "⇪ Use completed scan": [
+   "⇪ Использовать завершенное сканирование"
+  ],
+  "rclone finished but reported unreadable folders: use results anyway": [
+   "rclone завершил работу, но сообщил о нечитаемых папках: все равно использовать результаты"
+  ],
+  "▶ Complete file comparison": [
+   "▶ Полное сравнение файлов"
+  ],
+  "File comparison was stopped: resume it from where it left off": [
+   "Сравнение файлов было остановлено: возобновить с места остановки"
+  ],
+  "Update only specific folders": [
+   "Обновить только определенные папки"
+  ],
+  "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.": [
+   "Вы что-то изменили вручную? Пересканируйте только эти папки: их содержимое в инвентаризации будет заменено, а остальное и ваши выборы сохранятся. Также можно нажать правой кнопкой мыши по папкам в разделах «АНАЛИЗ» и «СТРУКТУРА»."
+  ],
+  "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
+   "папки через ;   например,  Photos/2014; Phone backup/Nexus 5"
+  ],
+  "Choose…": [
+   "Выберите…"
+  ],
+  "↻ Rescan folders": [
+   "↻ Пересканировать папки"
+  ],
+  "No open session.": [
+   "Нет открытого сеанса."
+  ],
+  "Folder inventory": [
+   "Инвентаризация папки"
+  ],
+  "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.": [
+   "Tidy My Cloud перечисляет файлы папки, ничего не изменяя. Затем программа читает <b>только файлы одинакового размера с другими</b>, чтобы проверить их идентичность (сначала несколько КБ, а весь файл — только при необходимости). Вы можете остановить и возобновить этот процесс."
+  ],
+  "DISK": [
+   "ДИСК"
+  ],
+  "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.": [
+   "rclone перечисляет все файлы с их хэшами <b>без их сканирования</b> и без каких-либо изменений. Для сотен гигабайт это может занять время: вы можете запустить процесс и закрыть окно — оно завершится в фоновом режиме."
+  ],
+  "CLOUD QUOTA": [
+   "КВОТА ОБЛАКА"
+  ],
+  "Last updated folders:": [
+   "Последние обновленные папки:"
+  ],
+  "{cartella} ({prima}→{dopo} files, {data})": [
+   "{cartella} ({prima}→{dopo} файлов, {data})"
+  ],
+  "{n} unreadable folder was skipped": [
+   "Пропущена {n} нечитаемая папка",
+   "Пропущено {n} нечитаемые папки",
+   "Пропущено {n} нечитаемых папок"
+  ],
+  "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.": [
+   "{cartelle} ({esempi}). Их содержимое не анализируется и не затрагивается."
+  ],
+  "OneDrive's «Personal Vault» is always closed for rclone: this is normal.": [
+   "Личная папка OneDrive («Personal Vault») для rclone всегда закрыта — это нормально."
+  ],
+  "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.": [
+   "<span style='color:{CYA}'>☁ Файлов ({quanti}), доступных «только в сети» (OneDrive, Файлы по требованию)</span>: они никогда не открываются во избежание сканирования, поэтому не участвуют в поиске дубликатов. Чтобы проверить весь OneDrive целиком, используйте кнопку <b>☁ OneDrive</b> при создании нового сеанса: чтение происходит из облака без скачивания файлов."
+  ],
+  "files in inventory": [
+   "файлов в инвентаре"
+  ],
+  "used": [
+   "занято"
+  ],
+  "TODAY": [
+   "СЕГОДНЯ"
+  ],
+  "{n} DAYS": [
+   "{n} ДНЕЙ"
+  ],
+  "↻ Rescan": [
+   "↻ Пересканировать"
+  ],
+  "TO DO": [
+   "К ВЫПОЛНЕНИЮ"
+  ],
+  "no inventory": [
+   "нет инвентаря"
+  ],
+  "{usati} of {totale}": [
+   "{usati} из {totale}"
+  ],
+  "rclone not found: it is needed for clouds (not for PC folders).": [
+   "rclone не найден: он необходим для облаков (для папок ПК не требуется)."
+  ],
+  "Rescan?": [
+   "Пересканировать?"
+  ],
+  "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.": [
+   "Текущий инвентарь будет заменен. Ваши выборы сохранятся; параметры для файлов или папок, которых больше нет, будут проигнорированы."
+  ],
+  "type or choose at least one folder": [
+   "введите или выберите хотя бы одну папку"
+  ],
+  "Run a full scan first.": [
+   "Сначала выполните полное сканирование."
+  ],
+  "There is an interrupted run: resume or abandon it first.": [
+   "Есть прерванный процесс: сначала возобновите или отмените его."
+  ],
+  "◢◤ rescanning «{c}»…": [
+   "◢◤ пересканирование «{c}»…"
+  ],
+  "scan of «{c}» interrupted": [
+   "сканирование «{c}» прервано"
+  ],
+  "(folder no longer present)": [
+   "(папка больше не существует)"
+  ],
+  "{c}: {prima} → {dopo} files": [
+   "{c}: {prima} → {dopo} файлов"
+  ],
+  "no folder updated": [
+   "нет обновленных папок"
+  ],
+  "■ comparison stopped ({n} files compared): resume it with the button": [
+   "■ сравнение остановлено (сравнено файлов: {n}): возобновите кнопкой"
+  ],
+  "comparison completed: {n} files read to find duplicates": [
+   "сравнение завершено: прочитано файлов ({n}) для поиска дубликатов"
+  ],
+  "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}": [
+   "◢◤ сравнение файлов одинакового размера: {fatti:,}/{totale:,} · прочитано: {byte} · {x:02d}:{x2:02d}"
+  ],
+  "Choose folders": [
+   "Выбрать папки"
+  ],
+  "◢◤ {n:,} files found · {x:02d}:{x2:02d}": [
+   "◢◤ найдено файлов: {n:,} · {x:02d}:{x2:02d}"
+  ],
+  "scan interrupted": [
+   "сканирование прервано"
+  ],
+  "scan failed (code {codice})": [
+   "сканирование не удалось (код {codice})"
+  ],
+  "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.": [
+   "Сканирование завершено и сохранено. Строки выше относятся только к папкам, к которым облако запрещает доступ ({nomi}): они пропущены, не анализировались и не затрагивались."
+  ],
+  "The OneDrive «Personal Vault» is always closed for rclone.": [
+   "Личное хранилище OneDrive («Personal Vault») всегда закрыто для rclone."
+  ],
+  "{n} unreadable folder": [
+   "{n} нечитаемая папка",
+   "{n} нечитаемые папки",
+   "{n} нечитаемых папок"
+  ],
+  "✔ scan completed": [
+   "✔ сканирование завершено"
+  ],
+  "ANALYSIS": [
+   "АНАЛИЗ"
+  ],
+  "Duplicate groups": [
+   "Группы дубликатов"
+  ],
+  "Junk": [
+   "Мусор"
+  ],
+  "Recoverable": [
+   "Восстанавливаемый объем"
+  ],
+  "Same name": [
+   "Одинаковые имена"
+  ],
+  "Folders (as the AI will see them)": [
+   "Папки (в виде, доступном для ИИ)"
+  ],
+  "Depth": [
+   "Глубина"
+  ],
+  "Subfolders per folder": [
+   "Подпапок в папке"
+  ],
+  "Duplicates of at least": [
+   "Дубликаты от"
+  ],
+  "Recalculate": [
+   "Пересчитать"
+  ],
+  "Greater depth = more accurate AI but longer request": [
+   "Большая глубина = точнее ИИ, но дольше запрос"
+  ],
+  "Folder": [
+   "Папка"
+  ],
+  "Hint": [
+   "Подсказка"
+  ],
+  "With copies": [
+   "С копиями"
+  ],
+  "Years": [
+   "Годы"
+  ],
+  "Run a scan first.": [
+   "Сначала запусти сканирование."
+  ],
+  "same content": [
+   "одинаковое содержимое"
+  ],
+  "eliminating duplicates": [
+   "удаление дубликатов"
+  ],
+  "but different content": [
+   "но разное содержимое"
+  ],
+  "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)": [
+   "Сводка ИИ: {righe} строк, глубина {profondita}, ~{x:,} токенов ({n:,} символов)"
+  ],
+  "AI": [
+   "ИИ"
+  ],
+  "AI instructions": [
+   "Инструкции для ИИ"
+  ],
+  "Restore defaults": [
+   "Сбросить настройки"
+  ],
+  "View full request": [
+   "Посмотреть весь запрос"
+  ],
+  "Response (manual copy)": [
+   "Ответ (ручное копирование)"
+  ],
+  "Paste the AI response here (the JSON) and press IMPORT": [
+   "Вставь ответ ИИ (JSON) сюда и нажми ИМПОРТ"
+  ],
+  "⇣ Import response": [
+   "⇣ Импортировать ответ"
+  ],
+  "Engine": [
+   "Движок"
+  ],
+  "Manual copy  ·  free (claude.ai / gemini.google.com)": [
+   "Ручное копирование · бесплатно (claude.ai / gemini.google.com)"
+  ],
+  "Gemini API  ·  free key, 1 request": [
+   "Gemini API · бесплатный ключ, 1 запрос"
+  ],
+  "Claude Code (Haiku)  ·  use Pro plan limit": [
+   "Claude Code (Haiku) · использовать лимит тарифа Pro"
+  ],
+  "Google AI Studio API key": [
+   "Ключ API Google AI Studio"
+  ],
+  "Models available for your key (list fetched from Google)": [
+   "Модели, доступные для твоего ключа (список получен от Google)"
+  ],
+  "Refresh model list from Google": [
+   "Обновить список моделей от Google"
+  ],
+  "Test": [
+   "Тест"
+  ],
+  "Test key and model with a minimal request (few tokens)": [
+   "Проверить ключ и модель минимальным запросом (мало токенов)"
+  ],
+  "Model": [
+   "Модель"
+  ],
+  "Request": [
+   "Запрос"
+  ],
+  "⧉ Copy request for AI": [
+   "⧉ Скопировать запрос для ИИ"
+  ],
+  "Copy text to clipboard to paste into an AI chat": [
+   "Скопировать текст в буфер обмена для вставки в чат с ИИ"
+  ],
+  "⚡ Send (1 request)": [
+   "⚡ Отправить (1 запрос)"
+  ],
+  "↺ Reapply saved response": [
+   "↺ Применить сохраненный ответ заново"
+  ],
+  "Reapply the last response without new requests": [
+   "Применить последний ответ без новых запросов"
+  ],
+  "Result": [
+   "Результат"
+  ],
+  "from GEMINI_API_KEY environment variable": [
+   "из переменной среды GEMINI_API_KEY"
+  ],
+  "saved to {CHIAVE_GEMINI} (readable only by you)": [
+   "сохранено в {CHIAVE_GEMINI} (доступно только тебе)"
+  ],
+  "no key saved": [
+   "ключ не сохранен"
+  ],
+  "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>": [
+   "<b>{righe}</b> папок · <b>~{x:,}</b> токенов<br>"
+  ],
+  "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.": [
+   "<span style='color:{GRN}'>✔ Ответ для этой сводки уже сохранен</span> ({provider}, {quando}): <b>повторный запрос не нужен</b>."
+  ],
+  "<span style='color:{DIM}'>No response saved for this summary.</span>": [
+   "<span style='color:{DIM}'>Для этой сводки нет сохраненных ответов.</span>"
+  ],
+  "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>": [
+   "<br><span style='color:{ORG}'>▲ Правила ИИ ({vecchie}) перемещают папки в «da_decidere/…» (будет создана папка с таким именем). Нажми <b>Применить заново</b>: они останутся на месте и попадут в список папок на усмотрение.</span>"
+  ],
+  "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>": [
+   "<br><span style='color:{ORG}'>Длинный запрос: при бесплатной учетной записи лучше уменьшить глубину в АНАЛИЗЕ.</span>"
+  ],
+  "AI Notes:\n": [
+   "Примечания ИИ:\n"
+  ],
+  "⚡ Send to Claude Code": [
+   "⚡ Отправить в Claude Code"
+  ],
+  "⚡ Send to Gemini (1 request)": [
+   "⚡ Отправить в Gemini (1 запрос)"
+  ],
+  "(not in key's list)": [
+   "(нет в списке ключа)"
+  ],
+  "<span style='color:{ORG}'>Enter the key to view models.</span>": [
+   "<span style='color:{ORG}'>Введите ключ, чтобы увидеть модели.</span>"
+  ],
+  "<span style='color:{DIM}'>⟳ reading model list…</span>": [
+   "<span style='color:{DIM}'>⟳ чтение списка моделей…</span>"
+  ],
+  "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.": [
+   "<span style='color:{ORG}'>Введи ключ</span>, затем выбери модель и нажми ✔ Тест."
+  ],
+  "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.": [
+   "<span style='color:{GRN}'>✔ Тест с {mod} пройден</span>: можно отправлять запрос."
+  ],
+  "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)": [
+   "<span style='color:{RED}'>✖ Тест с {mod} не пройден</span>: попробуй другую модель (подробности в РЕЗУЛЬТАТЕ)"
+  ],
+  "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.": [
+   "<span style='color:{ORG}'>Выбери модель и нажми ✔ Тест</span>: отправка станет доступна после успешного прохождения теста."
+  ],
+  "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>": [
+   "<br><span style='color:{RED}'>✖ список моделей не прочитан: {errore_elenco}</span>"
+  ],
+  "Please enter your Gemini (Google AI Studio) API key first.": [
+   "Сначала введи свой ключ API Gemini (Google AI Studio)."
+  ],
+  "<span style='color:{DIM}'>⟳ testing {mod}…</span>": [
+   "<span style='color:{DIM}'>⟳ тестирование {mod}…</span>"
+  ],
+  "Gemini test successful ({mod}: «{t}»)": [
+   "Тест Gemini успешен ({mod}: «{t}»)"
+  ],
+  "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».": [
+   "Тест для {mod} успешно пройден (ответ: «{t}»).\nТеперь можно нажать «Отправить в Gemini»."
+  ],
+  "Test for {mod} failed:\n{e}": [
+   "Тест для {mod} не пройден:\n{e}"
+  ],
+  "Gemini key removed": [
+   "Ключ Gemini удален"
+  ],
+  "Gemini key saved": [
+   "Ключ Gemini сохранен"
+  ],
+  "Complete Request": [
+   "Полный запрос"
+  ],
+  "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})": [
+   "Запрос скопирован в буфер обмена.\n\n1. Открой claude.ai или gemini.google.com (подойдет и бесплатная учетная запись)\n2. Вставь (Ctrl+V) и отправь\n3. Скопируй весь ответ и вставь его в поле ОТВЕТ слева\n4. Нажми ИМПОРТИРОВАТЬ ОТВЕТ\n\n(Запрос также сохранен в {x})"
+  ],
+  "request copied to the clipboard": [
+   "запрос скопирован в буфер обмена"
+  ],
+  "{e}\n\nThe response has been saved to risposta_non_valida.txt": [
+   "{e}\n\nОтвет был сохранен в risposta_non_valida.txt"
+  ],
+  "{regole} movement rules, {da_decidere} folders to decide.": [
+   "Правил перемещения: {regole}, папок на усмотрение: {da_decidere}."
+  ],
+  "AI Notes:": [
+   "Примечания ИИ:"
+  ],
+  "Discarded:": [
+   "Отброшено:"
+  ],
+  "Proceed with DUPLICATES and STRUCTURE to check and correct.": [
+   "Перейди к ДУБЛИКАТАМ и СТРУКТУРЕ для проверки и исправления."
+  ],
+  "Paste the AI response first.": [
+   "Сначала вставь ответ ИИ."
+  ],
+  "A response already exists for this summary. A new request consumes quota: do you really want to run it again?": [
+   "Для этой сводки уже существует ответ. Новый запрос расходует квоту: действительно хочешь запустить его снова?"
+  ],
+  "New request?": [
+   "Новый запрос?"
+  ],
+  "Click ✔ Test first: sending only starts with a tested key and model.": [
+   "Сначала нажми ✔ Тест: отправка возможна только после проверки ключа и модели."
+  ],
+  "⟳ request in progress to {prov}…": [
+   "⟳ идет запрос к {prov}…"
+  ],
+  "DUPLICATES": [
+   "ДУБЛИКАТЫ"
+  ],
+  "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)": [
+   "все папки — введи или выбери папку, чтобы увидеть только ее дубликаты (несколько папок разделяются точкой с запятой ;)"
+  ],
+  "all copies inside here": [
+   "все копии внутри этой папки"
+  ],
+  "at least one copy here": [
+   "хотя бы одна копия здесь"
+  ],
+  "copies here AND outside": [
+   "копии здесь И снаружи"
+  ],
+  "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere": [
+   "Какие группы показывать для выбранной папки:\n· хотя бы одна копия здесь: все файлы в папке, у которых есть дубликаты\n· все копии внутри этой папки: дубликаты внутри самой папки\n· копии здесь И снаружи: файлы папки, которые также существуют в других местах"
+  ],
+  "Remove filter: all folders": [
+   "Убрать фильтр: все папки"
+  ],
+  "Path": [
+   "Путь"
+  ],
+  "Keep copies HERE": [
+   "Оставить копии ЗДЕСЬ"
+  ],
+  "For each group shown, keeps one copy inside the folder and sends the others to the trash": [
+   "Для каждой отображаемой группы оставляет одну копию внутри папки, а остальные отправляет в корзину"
+  ],
+  "Keep copies OUTSIDE": [
+   "Оставить копии СНАРУЖИ"
+  ],
+  "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash": [
+   "Для каждой отображаемой группы, у которой есть копия и снаружи, оставляет внешнюю копию, а копии в этой папке отправляет в корзину"
+  ],
+  "Duplicates of which folders?": [
+   "Дубликаты каких папок?"
+  ],
+  "no group to apply it to": [
+   "нет групп для применения"
+  ],
+  "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "Групп: {n}; одна копия внутри «{cartelle}» будет сохранена, остальные отправятся в корзину при выполнении плана ({liberati}).\n\nСделанный вручную выбор в этих группах будет заменен."
+  ],
+  "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "Групп: {n}; одна копия вне «{cartelle}» будет сохранена, остальные отправятся в корзину при выполнении плана ({liberati}).\n\nСделанный вручную выбор в этих группах будет заменен."
+  ],
+  "Choice for all groups shown": [
+   "Выбор для всех отображаемых групп"
+  ],
+  "{cambiati} groups updated": [
+   "Обновлено групп: {cambiati}"
+  ],
+  "Which copy to keep when you do not choose (AI preferred folders always come first)": [
+   "Какую копию оставлять, если выбор не сделан вручную (предпочтительные папки ИИ всегда на первом месте)"
+  ],
+  "clean name first": [
+   "сначала чистое имя"
+  ],
+  "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name": [
+   "Среди идентичных копий отбрасывать те, в названии файла или папки которых есть «(1)», «Copia di», «- Copy», «_copia»"
+  ],
+  "Not duplicates…": [
+   "Не дубликаты…"
+  ],
+  "Groups you marked as «not duplicates»: you can bring them back": [
+   "Группы, помеченные как «не дубликаты»: их можно вернуть"
+  ],
+  "Keep automatically": [
+   "Сохранять автоматически"
+  ],
+  "Exclusions…": [
+   "Исключения…"
+  ],
+  "Folders and files never to consider (node_modules, .git, *.tmp, …)": [
+   "Папки и файлы, которые никогда не следует учитывать (node_modules, .git, *.tmp, …)"
+  ],
+  "filter by name or folder…": [
+   "фильтр по имени или папке…"
+  ],
+  "Choice": [
+   "Выбор"
+  ],
+  "Copies": [
+   "Копии"
+  ],
+  "Size": [
+   "Размер"
+  ],
+  "Waste": [
+   "Мусор"
+  ],
+  "Not duplicates: do not suggest them anymore (all sessions)": [
+   "Не дубликаты: больше не предлагать (все сеансы)"
+  ],
+  "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.": [
+   "Отметь копии, которые нужно ОСТАВИТЬ; остальные отправятся в корзину при выполнении плана. Снятие всех отметок (или выбор НИ ОДНОЙ КОПИИ) приведет к их удалению после подтверждения. Доступен множественный выбор и удаление правой кнопкой мыши."
+  ],
+  "Current path": [
+   "Текущий путь"
+  ],
+  "Difference": [
+   "Разница"
+  ],
+  "Keep": [
+   "Сохранить"
+  ],
+  "Modified": [
+   "Изменен"
+  ],
+  "Will end up in": [
+   "Попадет в"
+  ],
+  "Keep only selected": [
+   "Оставить только выбранную"
+  ],
+  "Keep all": [
+   "Оставить все"
+  ],
+  "Automatic": [
+   "Автоматически"
+  ],
+  "Return to automatic choice": [
+   "Вернуться к автоматическому выбору"
+  ],
+  "No copies": [
+   "Нет копий"
+  ],
+  "Delete all copies when running the plan (asks for confirmation)": [
+   "Удалить все копии при выполнении плана (требуется подтверждение)"
+  ],
+  "Do not suggest selected groups again in any session (e.g. an intentional backup)": [
+   "Больше не предлагать выбранные группы ни в одном сеансе (например, намеренная резервная копия)"
+  ],
+  "🗑 Delete now": [
+   "🗑 Удалить сейчас"
+  ],
+  "Delete the selected copies now (they go to the trash of the cloud or of the PC)": [
+   "Удалить выбранные копии сейчас (они отправятся в корзину облака или ПК)"
+  ],
+  "GROUPS": [
+   "ГРУППЫ"
+  ],
+  "{ignorati} non-duplicates": [
+   "не дубликатов: {ignorati}"
+  ],
+  "{dati} groups · {spreco} recoverable": [
+   "групп: {dati} · можно восстановить: {spreco}"
+  ],
+  "(out of {gruppi} total)": [
+   "(из {gruppi} всего)"
+  ],
+  "outside: {fuori}": [
+   "снаружи: {fuori}"
+  ],
+  "Non-duplicates ({non_doppioni})…": [
+   "Не дубликаты ({non_doppioni})…"
+  ],
+  "{dati} groups in this path · {spreco} recoverable": [
+   "групп в этом пути: {dati} · можно восстановить: {spreco}"
+  ],
+  "reference": [
+   "эталон"
+  ],
+  "different name": [
+   "другое имя"
+  ],
+  "same": [
+   "одинаковые"
+  ],
+  "trash": [
+   "корзина"
+  ],
+  "Comparison with «{p}»": [
+   "Сравнение с «{p}»"
+  ],
+  "The copy the others are compared with": [
+   "Копия, с которой сравниваются остальные"
+  ],
+  "Delete ALL copies?": [
+   "Удалить ВСЕ копии?"
+  ],
+  "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.": [
+   "Копий «{p}» не останется ({files} копий, {x}).\n\nЭто произойдет только после запуска плана; они отправятся в {sess}, откуда их можно восстановить до очистки корзины."
+  ],
+  ", clean name first": [
+   ", сначала чистое имя"
+  ],
+  "select one or more groups": [
+   "выберите одну или несколько групп"
+  ],
+  "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».": [
+   "Больше не предлагать как дубликаты ни в одной сессии: {quali}. Все копии останутся. Их можно вернуть через пункт «Не дубликаты…»."
+  ],
+  "{n} groups": [
+   "{n} групп"
+  ],
+  "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.": [
+   "Пары папок со множеством одинаковых файлов (например, дважды скопированный бэкап). Выбор здесь применяется ко всем общим файлам обеих папок."
+  ],
+  "Common files": [
+   "Общие файлы"
+  ],
+  "Common space": [
+   "Общее пространство"
+  ],
+  "Folder A": [
+   "Папка А"
+  ],
+  "Folder B": [
+   "Папка Б"
+  ],
+  "◀ Keep in A": [
+   "◀ Оставить в А"
+  ],
+  "Keep in B ▶": [
+   "Оставить в Б ▶"
+  ],
+  "Keep both": [
+   "Оставить оба"
+  ],
+  "📂 Open both folders": [
+   "📂 Открыть обе папки"
+  ],
+  "TWIN FOLDERS": [
+   "ПАПКИ-БЛИЗНЕЦЫ"
+  ],
+  "auto": [
+   "авто"
+  ],
+  "by hand": [
+   "вручную"
+  ],
+  "{sel} groups updated": [
+   "Обновлено групп: {sel}"
+  ],
+  "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).": [
+   "Одинаковые имена, но РАЗНОЕ содержимое (например, IMG_0001.jpg с двух телефонов). Обычно стоит сохранить все: выбирайте УДАЛЕНИЕ, только если версия действительно бесполезна (например, старая копия документа)."
+  ],
+  "Total space": [
+   "Всего места"
+  ],
+  "Versions": [
+   "Версии"
+  ],
+  "Delete": [
+   "Удалить"
+  ],
+  "SAME NAME": [
+   "ТЕ ЖЕ ИМЕНА"
+  ],
+  "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)": [
+   "Удалить бесполезные системные файлы (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, незавершенные загрузки)"
+  ],
+  "Uncheck the files you want to keep.": [
+   "Снимите галочки с файлов, которые хотите сохранить."
+  ],
+  "JUNK": [
+   "МУСОР"
+  ],
+  "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.": [
+   "Поиск любого файла в инвентаре (по имени или пути). Вы можете удалить его сразу (в корзину) или пересканировать его папку. Нажмите правую кнопку мыши для других действий."
+  ],
+  "words to search (all), e.g.  nexus dcim 2014  — Enter to search": [
+   "слова для поиска (все), например: nexus dcim 2014 — Нажмите Enter для поиска"
+  ],
+  "Search": [
+   "Поиск"
+  ],
+  "↻ Rescan folder": [
+   "↻ Пересканировать папку"
+  ],
+  "FIND FILES": [
+   "НАЙТИ ФАЙЛЫ"
+  ],
+  "(showing first 5000)": [
+   "(показаны первые 5000)"
+  ],
+  "{n} found": [
+   "Найдено: {n}"
+  ],
+  "GROUPS  {rowCount}": [
+   "ГРУППЫ  {rowCount}"
+  ],
+  "TWIN FOLDERS  {rowCount}": [
+   "ПАПКИ-БЛИЗНЕЦЫ  {rowCount}"
+  ],
+  "SAME NAME  {n_om}": [
+   "ТЕ ЖЕ ИМЕНА  {n_om}"
+  ],
+  "JUNK  {rowCount}": [
+   "МУСОР  {rowCount}"
+  ],
+  "STRUCTURE": [
+   "СТРУКТУРА"
+  ],
+  "Current folders → destination": [
+   "Текущие папки → назначение"
+  ],
+  "All": [
+   "Все"
+  ],
+  "To decide": [
+   "На усмотрение"
+  ],
+  "With rule": [
+   "С правилом"
+  ],
+  "Without rule": [
+   "Без правила"
+  ],
+  "search…": [
+   "поиск…"
+  ],
+  "Duplicates": [
+   "Дубликаты"
+  ],
+  "→ Destination": [
+   "→ Назначение"
+  ],
+  "Space occupied by files that have an identical copy elsewhere": [
+   "Место, занятое файлами, у которых есть идентичные копии в другом месте"
+  ],
+  "Choose destination…": [
+   "Выбрать назначение…"
+  ],
+  "Stay where it is": [
+   "Оставить на месте"
+  ],
+  "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift": [
+   "<span style='color:{CYA}'>■</span> предложение ИИ &nbsp; <span style='color:{YEL}'>■</span> твой выбор &nbsp; <span style='color:{MAG}'>■</span> на усмотрение (оставить на месте) · двойной клик для выбора · мультивыбор через Ctrl/Shift"
+  ],
+  "Use suggestion": [
+   "Использовать подсказку"
+  ],
+  "Apply the section given by the hint (e.g. Old PCs/[name])": [
+   "Применить раздел на основе подсказки (например, Old PCs/[name])"
+  ],
+  "⧉ Duplicates here": [
+   "⧉ Дубликаты здесь"
+  ],
+  "Opens DUPLICATES showing only the files of the selected folders": [
+   "Открывает ДУБЛИКАТЫ, показывая только файлы выбранных папок"
+  ],
+  "New structure (preview)": [
+   "Новая структура (предпросмотр)"
+  ],
+  "{conflitti} name conflicts: resolve them in CONFLICTS": [
+   "Конфликтов имен: {conflitti}. Разрешите их в КОНФЛИКТАХ"
+  ],
+  "suggestion from the hint": [
+   "подсказка"
+  ],
+  "{n} destinations applied": [
+   "Применено назначений: {n}"
+  ],
+  "TO CHOOSE": [
+   "ВЫБРАТЬ"
+  ],
+  "keep {p}": [
+   "оставить {p}"
+  ],
+  "rename": [
+   "переименовать"
+  ],
+  "ALL DELETED": [
+   "ВСЕ УДАЛЕНЫ"
+  ],
+  "keeps {n}": [
+   "оставляет {n}"
+  ],
+  "PC": [
+   "PC"
+  ],
+  "phone": [
+   "телефон"
+  ],
+  "tablet": [
+   "планшет"
+  ],
+  "CONFLICTS": [
+   "КОНФЛИКТЫ"
+  ],
+  "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).": [
+   "РАЗНЫЕ файлы, которые после перемещения окажутся в одном месте с одинаковым именем. Без вашего выбора выполнение будет заблокировано (rclone перезапишет файл)."
+  ],
+  "Final path": [
+   "Итоговый путь"
+  ],
+  "Rename all": [
+   "Переименовать все"
+  ],
+  "Adds (2), (3)… and keeps all versions": [
+   "Добавляет (2), (3)… и сохраняет все версии"
+  ],
+  "📂 Open versions": [
+   "📂 Открыть версии"
+  ],
+  "Keep all versions, renaming the others with (2), (3)…": [
+   "Сохранить все версии, переименовав остальные как (2), (3)…"
+  ],
+  "Keep only {p}   ({x}, {x2})": [
+   "Оставить только {p}   ({x}, {x2})"
+  ],
+  "RUN": [
+   "ЗАПУСТИТЬ"
+  ],
+  "▶ Resume": [
+   "▶ Продолжить"
+  ],
+  "Abandon": [
+   "Отменить"
+  ],
+  "Moves": [
+   "Перемещения"
+  ],
+  "To delete": [
+   "К удалению"
+  ],
+  "Conflicts": [
+   "Конфликты"
+  ],
+  "Renames": [
+   "Переименования"
+  ],
+  "Delete (duplicates, junk, chosen versions)": [
+   "Удалить (дубликаты, мусор, выбранные версии)"
+  ],
+  "Move and rename folders": [
+   "Перенести и переименовать папки"
+  ],
+  "Remove empty folders afterwards": [
+   "Затем удалить пустые папки"
+  ],
+  "▶ Test (dry-run)": [
+   "▶ Тест (имитация)"
+  ],
+  "rclone simulates everything: nothing is changed": [
+   "rclone симулирует все действия: ничто не изменяется"
+  ],
+  "Run for real": [
+   "Запустить по-настоящему"
+  ],
+  "↶ Undo moves": [
+   "↶ Вернуть перемещения"
+  ],
+  "Puts each moved or renamed file back where it was (deletions stay in the trash)": [
+   "Возвращает каждый перемещенный или переименованный файл на место (удаленные файлы остаются в корзине)"
+  ],
+  "Report…": [
+   "Отчет…"
+  ],
+  "Writes the plan CSVs and opens the folder": [
+   "Записывает CSV планы и открывает папку"
+  ],
+  "Session folder": [
+   "Папка сессии"
+  ],
+  "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).": [
+   "<b style='color:{MAG}'>ВЫПОЛНЕНИЕ ПРЕРВАНО</b> {iniziata}: выполнено операций: {fatti}/{ops}. Продолжить с прерванного места (завершенные будут пропущены)."
+  ],
+  "{n} files": [
+   "{n} файлов"
+  ],
+  "for conflicts": [
+   "для конфликтов"
+  ],
+  "to resolve": [
+   "для разрешения"
+  ],
+  "Session already executed: scan again": [
+   "Сессия уже выполнена: сделайте сканирование заново"
+  ],
+  "rclone not found: required for clouds.": [
+   "rclone не найден: необходим для работы с облаками."
+  ],
+  "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.": [
+   "\n\n⚠ Инвентарю {eta} дней: если вы изменяли файлы за это время, сначала запустите сканирование заново."
+  ],
+  "Check at least one operation to execute.": [
+   "Отметьте хотя бы одну операцию для выполнения."
+  ],
+  "{n} files are deleted ({spazio})": [
+   "Файлов к удалению: {n} ({spazio})"
+  ],
+  "{n} folders are moved": [
+   "Папок к перемещению: {n}"
+  ],
+  "empty folders are removed": [
+   "пустые папки будут удалены"
+  ],
+  "{n} files are duplicates of which you chose to keep NO copy: none will be left.": [
+   "Файлов-дубликатов, для которых вы решили НЕ сохранять ни одной копии: {n}. Не останется ни одной."
+  ],
+  "Real execution": [
+   "Реальное выполнение"
+  ],
+  "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.": [
+   "На {remote}:\n{cosa}\n\nУдаленные файлы отправляются в {cestino}: их можно восстановить оттуда до очистки корзины. Перемещения можно отменить с помощью {script}."
+  ],
+  "REAL EXECUTION": [
+   "РЕАЛЬНОЕ ВЫПОЛНЕНИЕ"
+  ],
+  "TEST (dry-run): nothing will be modified": [
+   "ТЕСТ (имитация): ничто не будет изменено"
+  ],
+  "{coda} operations": [
+   "Операций: {coda}"
+  ],
+  "Undo the moves?": [
+   "Отменить перемещения?"
+  ],
+  "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.": [
+   "Каждый перемещенный или переименованный файл вернется на свое место. Удаленные файлы останутся в {s} (их можно восстановить оттуда). После этого рекомендуется выполнить сканирование заново."
+  ],
+  ", {problemi} problems": [
+   ", проблем: {problemi}"
+  ],
+  "↶ {rimessi} files put back in place": [
+   "↶ Возвращено файлов на место: {rimessi}"
+  ],
+  ". Scan again before creating a new plan.": [
+   ". Просканируйте заново перед созданием нового плана."
+  ],
+  "<span style='color:{col}'>{testo}</span>": [
+   "<span style='color:{col}'>{testo}</span>"
+  ],
+  "checking that the copies to keep are still there…": [
+   "проверка наличия копий, которые нужно сохранить…"
+  ],
+  "■ stopped before deleting: you can resume": [
+   "■ остановлено перед удалением: вы можете продолжить"
+  ],
+  "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.": [
+   "В ходе операции возникли проблемы (код {codice}). Вы можете продолжить: завершенные операции останутся отмеченными."
+  ],
+  "■ Stopped: completed operations remain marked, you can resume": [
+   "■ Остановлено: завершенные операции остаются отмеченными, вы можете продолжить"
+  ],
+  "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.": [
+   "\n✔ ТЕСТ ЗАВЕРШЕН: ничто не было изменено. Проверьте выше, что именно произошло бы."
+  ],
+  "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.": [
+   "\n✔ ГОТОВО. Лог: {x}\nДля отмены перемещений: {sess}\nПроверьте результат, затем очистите {sess2}, чтобы реально освободить место."
+  ],
+  "Current quota: {x} used of {x2} (the trash counts until you empty it)": [
+   "Текущая квота: использовано {x} из {x2} (корзина учитывается до ее очистки)"
+  ],
+  "■ Stopping after the current operation…": [
+   "■ Остановка после текущей операции…"
+  ],
+  "■ Stopped. Completed operations remain marked: you can resume.": [
+   "■ Остановлено. Завершенные операции остаются отмеченными: можно продолжить."
+  ],
+  "Abandon execution": [
+   "Прервать выполнение"
+  ],
+  "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
+   "Прерванное выполнение сбрасывается. Если что-то уже было сделано, перед новым планом потребуется заново запустить сканирование."
+  ],
+  "Icon, tray, start with system": [
+   "Значок, трей, запуск с системой"
+  ],
+  "⚙ Options": [
+   "⚙ Параметры"
+  ],
+  "Show / hide": [
+   "Показать / скрыть"
+  ],
+  "Options…": [
+   "Параметры…"
+  ],
+  "Exit": [
+   "Выход"
+  ],
+  "Wait for the current operation to finish.": [
+   "Дождитесь окончания текущей операции."
+  ],
+  "There is an interrupted execution: you can resume it": [
+   "Обнаружено прерванное выполнение: вы можете возобновить его"
+  ],
+  "Open a session first.": [
+   "Сначала откройте сеанс."
+  ],
+  "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.": [
+   "Папки облака и ПК не изменяются: инвентаризация, ответы ИИ, выбор и журналы сеанса шифруются."
+  ],
+  "analyzing…": [
+   "анализ…"
+  ],
+  "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable": [
+   "анализ готов · групп дубликатов: {gruppi}, можно восстановить: {recuperabile}"
+  ],
+  "RESUME": [
+   "ВОЗОБНОВИТЬ"
+  ],
+  "BLOCKED": [
+   "ЗАБЛОКИРОВАНО"
+  ],
+  "DONE": [
+   "ГОТОВО"
+  ],
+  "READY": [
+   "ГОТОВО"
+  ],
+  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
+   "Доступна версия Tidy My Cloud {ultima} (установлена: {installata})."
+  ],
+  "\n\nWhat's new:\n{novita}": [
+   "\n\nЧто нового:\n{novita}"
+  ],
+  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
+   "\n\nОбновить сейчас? Tidy My Cloud перезапустится в том же сеансе."
+  ],
+  "Update": [
+   "Обновить"
+  ],
+  "Update available": [
+   "Доступно обновление"
+  ],
+  "options saved · does not start with the system": [
+   "параметры сохранены · не запускается вместе с системой"
+  ],
+  "options saved · starts with the system": [
+   "параметры сохранены · запускается вместе с системой"
+  ],
+  "opening only the first 20 of {percorsi}": [
+   "открываются только первые 20 из {percorsi}"
+  ],
+  "path not found": [
+   "путь не найден"
+  ],
+  "opened in file manager: {x}": [
+   "открыто в файловом менеджере: {x}"
+  ],
+  "{motivi} unreachable": [
+   "недоступно: {motivi}"
+  ],
+  "See the duplicates of this folder": [
+   "Посмотреть дубликаты этой папки"
+  ],
+  "See the duplicates of {n} folders": [
+   "Посмотреть дубликаты папок: {n}"
+  ],
+  "Scan this folder again": [
+   "Сказать эту папку снова"
+  ],
+  "Scan {n} folders again": [
+   "Сканировать папок повторно: {n}"
+  ],
+  "⧉ Copy path": [
+   "⧉ Копировать путь"
+  ],
+  "🗑 Delete now {sess} ({percorsi} files)": [
+   "🗑 Удалить сейчас {sess} (файлов: {percorsi})"
+  ],
+  "select one or more files first (Ctrl/Shift for multiple)": [
+   "сначала выберите один или несколько файлов (Ctrl/Shift для выбора нескольких)"
+  ],
+  "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).": [
+   "\n\n⚠ ВНИМАНИЕ: у {x} файлов вообще НЕ останется копий (они останутся только в {s}, пока вы его не очистите)."
+  ],
+  "Delete {s} now?": [
+   "Удалить {s} сейчас?"
+  ],
+  "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}": [
+   "Файлы ({percorsi}, всего {x}) будут СРАЗУ удалены из {remote} и исключены из инвентаря:\n\n{elenco}{extra}"
+  ],
+  "deleting {percorsi} files…": [
+   "удаление файлов ({percorsi})…"
+  ],
+  "{percorsi} files deleted (in {s}) · recalculating analysis…": [
+   "Файлов удалено: {percorsi} (в {s}) · пересчет анализа…"
+  ],
+  "invalid path: {strip}": [
+   "неверный путь: {strip}"
+  ],
+  "<span style='color:{CYA}'>▸</span> {t}": [
+   "<span style='color:{CYA}'>▸</span> {t}"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "Работает в трее: нажмите значок, чтобы открыть, или щелкните правой кнопкой мыши → Выход, чтобы закрыть."
+  ],
+  "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
+   "Выполняется операция. Закрытие прервет её; ваш выбор уже сохранен, и выполнение можно будет возобновить позже. Закрыть?"
+  ],
+  "Operation in Progress": [
+   "Выполняется операция"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Получить новые и исправленные переводы с GitHub"
+  ],
+  "Look for them now": [
+   "Проверить сейчас"
+  ],
+  "Add a language": [
+   "Добавить язык"
+  ],
+  "New language:": [
+   "Новый язык:"
+  ],
+  "Translated by:": [
+   "Переводит:"
+  ],
+  "Forget the key": [
+   "Забыть ключ"
+  ],
+  "Get one": [
+   "Получить"
+  ],
+  "Your key:": [
+   "Ваш ключ:"
+  ],
+  "Translate and add": [
+   "Перевести и добавить"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Тексты приложения отправляются в выбранный вами сервис с вашим ключом: все расходы за ваш счёт. Язык остаётся на этом компьютере."
+  ],
+  "Change the key…": [
+   "Изменить ключ…"
+  ],
+  "Enter the key…": [
+   "Введите ключ…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (тексты на английском: %2)"
+  ],
+  "Complete": [
+   "Дополнить"
+  ],
+  "Save to a file…": [
+   "Сохранить в файл…"
+  ],
+  "Remove": [
+   "Удалить"
+  ],
+  "The key is not valid.": [
+   "Ключ недействителен."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Служба перегружена: повторите попытку позже."
+  ],
+  "The credit is over.": [
+   "Кредит исчерпан."
+  ],
+  "The key is missing.": [
+   "Ключ отсутствует."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Достигнут лимит этого ключа: повторите попытку позже."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Не удалось выполнить: повторите попытку или воспользуйтесь другой службой."
+  ],
+  "No answer: check the connection.": [
+   "Нет ответа: проверьте подключение."
+  ],
+  "Working…": [
+   "Выполняется…"
+  ],
+  "Updated: %1": [
+   "Обновлено: %1"
+  ],
+  "The translations are up to date.": [
+   "Переводы актуальны."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "Добавлено: %1. Текстов на английском: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 готов: выберите его выше."
+  ],
+  "API key of %1:": [
+   "API-ключ для %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Ключ сохранен в связке ключей."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Связки ключей нет: ключ хранится в файле, который можете прочитать только вы."
+  ],
+  "Where should the language be saved?": [
+   "Где следует сохранить язык?"
+  ],
+  "Language saved.": [
+   "Язык сохранен."
+  ],
+  "Language of the system": [
+   "Язык системы"
+  ],
+  "Valid from the next time you open the program.": [
+   "Вступит в силу при следующем открытии программы."
+  ],
+  "The language was not saved:\n{e}": [
+   "Не удалось сохранить язык:\n{e}"
+  ],
+  "invalid value for {id}: {testo}": [
+   "недопустимое значение для {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "неизвестная опция: {a}"
+  ],
+  "rclone already present": [
+   "rclone уже установлен"
+  ],
+  "winget is missing: install rclone from https://rclone.org/downloads/": [
+   "отсутствует winget: установите rclone с https://rclone.org/downloads/"
+  ],
+  "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}": [
+   "winget завершил работу, но rclone.exe не найден. Закройте и заново откройте Tidy My Cloud (или перезагрузите ПК) и повторите попытку.\n\nПоследние строки вывода winget:\n{x}"
+  ],
+  "Windows Recycle Bin: error {codice} (batch of {blocco} files)": [
+   "Корзина Windows: ошибка {codice} (пакет из {blocco} файлов)"
+  ],
+  "the 'gio' command is missing (glib2 package): no files touched": [
+   "отсутствует команда 'gio' (пакет glib2): файлы не затронуты"
+  ]
+ }
+}

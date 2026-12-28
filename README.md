@@ -154,6 +154,13 @@ tidy-my-cloud gui
 
 Per le scelte caso per caso, cioè su gruppi, cartelle gemelle e conflitti, conviene la finestra.
 
+## Lingua del programma
+
+Il programma parte nella lingua del sistema, fra dieci: italiano, inglese, tedesco, francese, spagnolo, portoghese, russo,
+arabo, cinese e giapponese. Si cambia in OPZIONI → «🌐 Lingua…» e vale dalla prossima apertura. Dalla stessa finestra si
+aggiunge una lingua con la propria chiave e si scaricano le traduzioni corrette. L'IA risponde nella stessa lingua.
+I nomi dei comandi da terminale e le intestazioni dei file CSV restano in italiano.
+
 ## Sviluppo
 
 ```fish
@@ -161,7 +168,10 @@ python3 -B -m unittest discover -s tests -v   # dati finti, niente rete né clou
 ```
 
 Variabili utili per le prove: `TMC_DATI` e `TMC_CONF` (cartelle separate), `RCLONE_CONFIG`
-(un file vuoto, insieme a una cartella locale usata come remote) e `TMC_GEMINI_MODEL`.
+(un file vuoto, insieme a una cartella locale usata come remote), `TMC_GEMINI_MODEL` e `ERASER_LINGUA` (es. `de`).
+
+`languages.py`, `languages_qt.py`, `lang/` e `po/` vengono dal progetto Eraser Lingue; `lingua.py` e `lingua_qt.py`
+scelgono la lingua e mostrano la finestra.
 
 I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`tidymycloud/fonts/OFL-*.txt`).
 

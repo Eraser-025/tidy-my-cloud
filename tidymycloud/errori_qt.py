@@ -3,7 +3,7 @@
 Stesso file in Transcriber, Tidy My Cloud, Audio-Guida-Generator e Soul Spark (se si cambia, ricopiarlo).
 
 Perché serve: con PyQt6 un'eccezione non prevista in un pulsante chiude di colpo tutto il programma (abort), senza
-messaggi e perdendo il lavoro aperto.
+messaggi e perdendo il lavoro aperto. I testi sono in inglese: `errori_qt.traduci = _` li fa passare dalle traduzioni dell'app.
 """
 
 import sys
@@ -13,6 +13,14 @@ from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QApplication, QMessageBox
+
+
+def _(testo):
+    """La cambia l'app: errori_qt.traduci = la sua funzione delle traduzioni."""
+    return traduci(testo)
+
+
+traduci = str
 
 MASSIMO = 200_000           # byte del registro: oltre si tiene solo la parte nuova
 
@@ -33,13 +41,13 @@ def installa(nome, registro):
     visti, aperti = set(), set()          # aperti: senza un riferimento Python butterebbe via l'avviso
 
     def avvisa(breve, testo):
-        d = QMessageBox(QMessageBox.Icon.Warning, f"{nome}: errore imprevisto",
-                        f"Qualcosa non è andato, ma {nome} resta aperto.\n\n{breve}\n\nDettagli in {registro}",
+        d = QMessageBox(QMessageBox.Icon.Warning, _("{nome}: unexpected error").format(nome=nome),
+                        _("Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}").format(nome=nome, breve=breve, registro=registro),
                         QMessageBox.StandardButton.Ok, QApplication.activeWindow())
         d.setDetailedText(testo)
         d.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         aperti.add(d)
-        d.finished.connect(lambda _: aperti.discard(d))
+        d.finished.connect(lambda _x: aperti.discard(d))
         d.open()                                    # senza bloccare chi stava lavorando
 
     def gancio(tipo, valore, traccia):

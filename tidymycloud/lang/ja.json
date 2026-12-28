@@ -1,0 +1,3081 @@
+{
+ "language": "ja",
+ "revision": 11,
+ "texts": {
+  "to open «{nome}» you need the password or the security key": [
+   "「{nome}」を開くにはパスワードまたはセキュリティキーが必要です"
+  ],
+  "The item is protected and must be unlocked (password or key) before opening.": [
+   "このアイテムは保護されています。開く前にロックを解除 (パスワードまたはキー) する必要があります。"
+  ],
+  "Locked": [
+   "ロック中"
+  ],
+  "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases": [
+   "Dokany インストーラーが見つかりません: github.com/dokan-dev/dokany/releases からダウンロードしてください"
+  ],
+  "(code {returncode})": [
+   "({returncode})"
+  ],
+  "(permission denied?)": [
+   "(権限がありませんか？)"
+  ],
+  "Dokany not installed": [
+   "Dokanyがインストールされていません"
+  ],
+  "cppcryptfs is missing": [
+   "cppcryptfsが見つかりません"
+  ],
+  "cppcryptfs failed to start": [
+   "cppcryptfsの起動に失敗しました"
+  ],
+  "incorrect password": [
+   "パスワードが間違っています"
+  ],
+  "no message": [
+   "メッセージはありません"
+  ],
+  "{cosa} failed (cppcryptfs): {ultima}": [
+   "{cosa}に失敗しました (cppcryptfs): {ultima}"
+  ],
+  "cppcryptfs opened the vault but is not responding": [
+   "cppcryptfsはヴォールトを開きましたが応答しません"
+  ],
+  "incorrect recovery key (or from another vault)": [
+   "リカバリキーが間違っています（または別のヴォールトのものです）"
+  ],
+  "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection": [
+   "cppcryptfsが見つかりません (github.com/bailey27/cppcryptfs): 保護のために必要です"
+  ],
+  "Dokany is missing, the driver required by cppcryptfs to open protected folders": [
+   "Dokanyが見つかりません。これはcppcryptfsが保護されたフォルダを開くために必要なドライバです"
+  ],
+  "protection is only available on Linux and Windows": [
+   "保護機能はLinuxとWindowsでのみ利用可能です"
+  ],
+  "gocryptfs is missing («gocryptfs» package): required for protection": [
+   "gocryptfsが見つかりません（「gocryptfs」パッケージ）: 保護のために必要です"
+  ],
+  "FUSE is missing («fuse3» package): required to open protected folders": [
+   "FUSEが見つかりません（「fuse3」パッケージ）: 保護されたフォルダを開くために必要です"
+  ],
+  "«script» is missing («util-linux» package): required to provide the password to gocryptfs": [
+   "「script」が見つかりません（「util-linux」パッケージ）: gocryptfsにパスワードを渡すために必要です"
+  ],
+  "no response in time (was the key touched?)": [
+   "時間内に応答がありませんでした（キーに触れましたか？）"
+  ],
+  "touch the security key (it is blinking)": [
+   "セキュリティキーに触れてください（点滅しています）"
+  ],
+  "gocryptfs is requesting a PIN or password that was not provided:": [
+   "gocryptfsが提供されていないPINまたはパスワードを要求しています:"
+  ],
+  "incorrect key PIN (after too many attempts the key will lock)": [
+   "キーのPINが間違っています（試行回数が多すぎるとキーがロックされます）"
+  ],
+  "{cosa} failed (gocryptfs {codice}): {x}": [
+   "{cosa}に失敗しました (gocryptfs {codice}): {x}"
+  ],
+  "no security key connected (YubiKey, Token2…): connect it and try again": [
+   "セキュリティキーが接続されていません (YubiKey, Token2…): 接続してやり直してください"
+  ],
+  "the selected key is no longer connected: reconnect it and select it again": [
+   "選択したキーが接続されていません: 再接続してもう一度選択してください"
+  ],
+  "multiple security keys are connected: choose which one to use": [
+   "複数のセキュリティキーが接続されています: 使用するキーを選択してください"
+  ],
+  "Which key to use? Number:": [
+   "どのキーを使用しますか？ 番号:"
+  ],
+  "no key selected: enter one of the numbers from the list": [
+   "キーが選択されていません: リストから番号を入力してください"
+  ],
+  "the selected key is incorrect (the PIN was not sent to it: no attempt used)": [
+   "選択したキーが正しくありません（PINが送信されませんでした: 試行回数は消費されません）"
+  ],
+  "unknown protection method: {metodo}": [
+   "不明な保護方法: {metodo}"
+  ],
+  "the password must be at least 8 characters long": [
+   "パスワードは8文字以上である必要があります"
+  ],
+  "the password cannot contain a line break": [
+   "パスワードに改行を含めることはできません"
+  ],
+  "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)": [
+   "Windowsでは、パスワードでのみ保護がサポートされます（cppcryptfsはセキュリティキーをサポートしていません）"
+  ],
+  "on Windows, the password cannot contain these characters: {strani}": [
+   "Windowsでは、パスワードに次の文字を含めることはできません: {strani}"
+  ],
+  "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)": [
+   "リカバリキーは64桁の16進数（ハイフン付きの8文字×8グループ）である必要があります"
+  ],
+  "vault creation": [
+   "ヴォールトの作成"
+  ],
+  "the vault is missing: {cif} (drive disconnected or folder moved?)": [
+   "ヴォールトが見つかりません: {cif} (ドライブが切断されたか、フォルダが移動されましたか？)"
+  ],
+  "the opening folder {mp} is not empty": [
+   "開き先のフォルダ {mp} は空ではありません"
+  ],
+  "it is protected with a security key: on Windows it only opens with the recovery key": [
+   "セキュリティキーで保護されています: Windowsではリカバリキーでのみ開きます"
+  ],
+  "the security key does not open this vault (is it the right one?)": [
+   "セキュリティキーはこのヴォールトを開きません（正しいキーですか？）"
+  ],
+  "passwords can only be changed in password-protected vaults (for the key: «change method»)": [
+   "パスワードは、パスワードで保護されたヴォールトでのみ変更できます（キーの場合は「メソッドを変更」）"
+  ],
+  "password change": [
+   "パスワードの変更"
+  ],
+  "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)": [
+   "{p}の空き容量が不足しています: 空き容量 {libero}、約 {serve} 必要です（ヴォールト用に別のフォルダを選択できます）"
+  ],
+  "operation cancelled: nothing changed": [
+   "操作がキャンセルされました: 何も変更されていません"
+  ],
+  "{dst} already exists": [
+   "{dst} はすでに存在します"
+  ],
+  "the copy of {src} does not match the original": [
+   "{src} のコピーがオリジナルト一致しません"
+  ],
+  "it is still in use: close programs that have its files open and try again": [
+   "現在使用中です: そのファイルを開いているプログラムを閉じてからやり直してください"
+  ],
+  "«{nome}» is not protected": [
+   "「{nome}」は保護されていません"
+  ],
+  "«{nome}» is already protected": [
+   "「{nome}」はすでに保護されています"
+  ],
+  "«{nome}» does not exist": [
+   "「{nome}」は存在しません"
+  ],
+  "a folder «{name}» already exists in the vault: {cif}": [
+   "ヴォールト内にフォルダ「{name}」がすでに存在します: {cif}"
+  ],
+  "«{nome}» is not protected (or is not open)": [
+   "「{nome}」は保護されていません（または開いていません）"
+  ],
+  "only protected items can be hidden": [
+   "保護されたアイテムのみ非表示にできます"
+  ],
+  "{dest} already exists": [
+   "{dest} はすでに存在します"
+  ],
+  "the name «{nuovo}» is not available: choose another one": [
+   "名前「{nuovo}」は使用できません: 別の名前を選んでください"
+  ],
+  "Stop": [
+   "停止"
+  ],
+  "Stops without changing anything": [
+   "何も変更せずに停止します"
+  ],
+  "copying and checking {nome}  ·  {fatti} of {totale}": [
+   "{nome} をコピーして確認中  ·  {totale} 中 {fatti}"
+  ],
+  "stopping…": [
+   "停止中…"
+  ],
+  "choose the key…": [
+   "キーを選択…"
+  ],
+  "no key connected: connect it and press ↻": [
+   "キーが接続されていません: 接続して ↻ を押してください"
+  ],
+  "Password": [
+   "パスワード"
+  ],
+  "Security key (YubiKey, Token2…: touch + PIN)": [
+   "セキュリティキー (YubiKey, Token2…: タッチ + PIN)"
+  ],
+  "at least 8 characters": [
+   "8文字以上"
+  ],
+  "repeat password": [
+   "パスワードを再入力"
+  ],
+  "Repeat": [
+   "再入力"
+  ],
+  "Key": [
+   "キー"
+  ],
+  "Search for connected keys again": [
+   "接続されたキーを再検索"
+  ],
+  "Key FIDO2 PIN": [
+   "キー FIDO2 PIN"
+  ],
+  "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.": [
+   "キーのFIDO2 PINが必要です（Yubico AuthenticatorまたはToken2アプリで設定してください）。「OK」の depois、点滅したらキーに触れてください（複数回の場合もあります）。開くにはキーとそのPINが必要です。"
+  ],
+  "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
+   "リストから非表示にする（正確な名前を入力して「非表示を開く…」から再オープン）"
+  ],
+  "Cancel": [
+   "キャンセル"
+  ],
+  "The password must have at least 8 characters.": [
+   "パスワードは8文字以上である必要があります。"
+  ],
+  "The two passwords do not match.": [
+   "パスワードが一致しません。"
+  ],
+  "Choose the key from the list (if it is not there, connect it and press ↻).": [
+   "リストからキーを選択してください（見つからない場合は接続して ↻ を押してください）。"
+  ],
+  "Type the key FIDO2 PIN (at least 4 characters).": [
+   "キーのFIDO2 PINを入力してください（4文字以上）。"
+  ],
+  "Recovery key": [
+   "リカバリキー"
+  ],
+  "Recovery key · {nome}": [
+   "リカバリキー · {nome}"
+  ],
+  "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.": [
+   "gocryptfsがリカバリキーを表示しませんでした: パスワードまたはセキュリティキーがないと再オープンできません。"
+  ],
+  "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.": [
+   "紙に書き留めて安全な場所に保管してください。パスワードを忘れたり、セキュリティキーを紛失したりした場合でも開くことができます。<b>再表示されません。</b>持っている人は誰でもすべてを読むことができるため、プレーンテキストファイルとして保存しないでください。"
+  ],
+  "⧉ Copy": [
+   "⧉ コピー"
+  ],
+  "Copy to clipboard (to print it or save it in a password manager)": [
+   "クリップボードにコピー（印刷するか、パスワードマネージャーに保存するため）"
+  ],
+  "I wrote down the recovery key in a safe place": [
+   "リカバリキーを安全な場所に書き留めました"
+  ],
+  "Close": [
+   "閉じる"
+  ],
+  "Protected": [
+   "保護済み"
+  ],
+  "It is encrypted.": [
+   "暗号化されています。"
+  ],
+  "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.": [
+   "Windowsで使用できないセキュリティキーで保護されています: リカバリキーで開きます。"
+  ],
+  "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.": [
+   "保護に使用したセキュリティキーを選択し、PINを入力して「開く」を押してから、点滅したらタッチしてください。"
+  ],
+  "Enter the password to open it.": [
+   "開くためのパスワードを入力してください。"
+  ],
+  "Key PIN": [
+   "キーのPIN"
+  ],
+  "password": [
+   "パスワード"
+  ],
+  "I lost the key or the PIN: use the recovery key": [
+   "キーまたはPINを紛失しました: リカバリキーを使用する"
+  ],
+  "I lost the password: use the recovery key": [
+   "パスワードを紛失しました: リカバリキーを使用する"
+  ],
+  "xxxxxxxx-xxxxxxxx-… (64 digits)": [
+   "xxxxxxxx-xxxxxxxx-… (64桁)"
+  ],
+  "🔓 Open": [
+   "🔓 開く"
+  ],
+  "Enter the PIN of the chosen key (at least 4 characters).": [
+   "選択したキーのPINを入力してください（4文字以上）。"
+  ],
+  "Opening": [
+   "開くとき"
+  ],
+  "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»": [
+   "リカバリキーで開きました。「🔒 保護済み」からすぐに新しいパスワードまたはキーを設定してください"
+  ],
+  "(«Change method or key»).": [
+   "(「メソッドまたはキーを変更」)。"
+  ],
+  "(«New recovery key…»).": [
+   "(「新しいリカバリキー…」)。"
+  ],
+  "Exact name:": [
+   "正確な名前:"
+  ],
+  "Open hidden": [
+   "非表示を開く"
+  ],
+  "Nothing hidden with this name.": [
+   "この名前の非表示アイテムはありません。"
+  ],
+  "Protected · {nome}": [
+   "保護済み · {nome}"
+  ],
+  "security key (FIDO2) + PIN": [
+   "セキュリティキー (FIDO2) + PIN"
+  ],
+  "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
+   "● {metodo} で保護されています。現在開いています（メモリ内でのみ読み取り可能）: プログラムを閉じるか、別のファイルを開くか、「今すぐロック」を押すと再度閉じます。"
+  ],
+  "Encrypted vault": [
+   "暗号化されたヴォールト"
+  ],
+  "Closes it and makes it unreadable": [
+   "閉じて読み取り不可にします"
+  ],
+  "🔒 Lock now": [
+   "🔒 今すぐロック"
+  ],
+  "Change password": [
+   "パスワードを変更"
+  ],
+  "Change method or key…": [
+   "メソッドまたはキーを変更…"
+  ],
+  "From password to security key (or vice versa), or another key": [
+   "パスワードからセキュリティキーへ（またはその逆）、または別のキーへ変更"
+  ],
+  "New recovery key…": [
+   "新しいリカバリキー…"
+  ],
+  "Recreates the vault with a new password and a new recovery key": [
+   "新しいパスワードと新しいリカバリキーでヴォールトを再作成します"
+  ],
+  "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.": [
+   "● 非表示: リストに表示されません。正確な名前を入力して「非表示を開く…」から再オープンしてください。"
+  ],
+  "Show in list": [
+   "リストに表示"
+  ],
+  "🙈 Hide from list and close": [
+   "🙈 リストから非表示にして閉じる"
+  ],
+  "No longer appears in the list: the exact name is required to reopen it": [
+   "リストに表示されなくなります: 再オープンするには正確な名前が必要です"
+  ],
+  "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
+   "保護すると、そのフォルダ内のすべてが暗号化フォルダ（ヴォールト、AES-256）に移動します。パスワードやセキュリティキーがないと読み取れません。"
+  ],
+  "Vault folder": [
+   "ヴォールトフォルダ"
+  ],
+  "🔒 Protect…": [
+   "🔒 保護…"
+  ],
+  "Install Dokany…": [
+   "Dokanyをインストール…"
+  ],
+  "The driver required to open protected folders (requests administrator permission)": [
+   "保護されたフォルダを開くために必要なドライバ（管理者権限が必要です）"
+  ],
+  "Unprotect…": [
+   "保護を解除…"
+  ],
+  "Installing Dokany": [
+   "Dokanyをインストール中"
+  ],
+  "Dokany installed: you can now protect.": [
+   "Dokanyがインストールされました: 保護できるようになりました。"
+  ],
+  "Please wait for the current operation to finish.": [
+   "現在の操作が完了するまでお待ちください。"
+  ],
+  "Choose how to open it from now on.": [
+   "今後どのように開くかを選択してください。"
+  ],
+  "Protect": [
+   "保護"
+  ],
+  "Protecting": [
+   "保護中"
+  ],
+  "Not protected, nothing has changed:\n{e}": [
+   "保護されていません。何も変更されませんでした:\n{e}"
+  ],
+  "Current password:": [
+   "現在のパスワード:"
+  ],
+  "New password": [
+   "新しいパスワード"
+  ],
+  "Password changed. The recovery key remains the same.": [
+   "パスワードを変更しました。リカバリキーは変わりません。"
+  ],
+  "Change method or key": [
+   "方式またはキーを変更"
+  ],
+  "Recreate vault": [
+   "ボルトを再作成"
+  ],
+  "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.": [
+   "新しい方式でボルトが再作成されます（すべてコピーされてから置き換えられます）。新しいリカバリキーが発行され、古いキーは無効になります。"
+  ],
+  "Recreating vault": [
+   "ボルトを再作成中"
+  ],
+  "Method not changed:\n{e}": [
+   "方式は変更されませんでした:\n{e}"
+  ],
+  "Hide": [
+   "非表示"
+  ],
+  "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?": [
+   "「{nome}」が一覧から消え、閉じられます。再開するには、「非表示を開く…」で正確な名前（大文字小文字も区別）を入力し、パスワードまたはキーを入力してください。\n\n名前を忘れた場合、プログラムで見つけることはできなくなります。続行しますか？"
+  ],
+  "Back in the list.": [
+   "一覧に戻りました。"
+  ],
+  "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?": [
+   "暗号化が解除されてフォルダーに戻り、暗号化されたボルトは削除されます。続行しますか？"
+  ],
+  "Unprotect": [
+   "保護を解除"
+  ],
+  "Unprotecting": [
+   "保護を解除中"
+  ],
+  "Protection not removed, nothing has changed:\n{e}": [
+   "保護は解除されず、何も変更されませんでした:\n{e}"
+  ],
+  "Back in the clear.": [
+   "暗号化が解除されました。"
+  ],
+  "duplicates · structure · minimal ai   v{VERSIONE}": [
+   "重複 · 構造 · ミニマル AI   v{VERSIONE}"
+  ],
+  "The session «{nome}» is protected: open it from the window or a terminal.": [
+   "セッション「{nome}」は保護されています：ウィンドウまたは端末から開いてください。"
+  ],
+  "🔒 The session «{nome}» is protected": [
+   "🔒 セッション「{nome}」は保護されています"
+  ],
+  "PIN of the chosen key (then touch it when it flashes):": [
+   "選択したキーの PIN（点滅したらタッチしてください）："
+  ],
+  "Password:": [
+   "パスワード:"
+  ],
+  "No session: create one with  tidy-my-cloud nuova NAME REMOTE:": [
+   "セッションがありません。 tidy-my-cloud nuova NAME REMOTE で作成してください："
+  ],
+  "session": [
+   "セッション"
+  ],
+  "({eta} days ago)": [
+   "（{eta} 日前）"
+  ],
+  "inventory": [
+   "インベントリ"
+  ],
+  "{n} files, {spazio}": [
+   "{n} 個のファイル、{spazio}"
+  ],
+  "not done yet": [
+   "未完了"
+  ],
+  "duplicates": [
+   "重複"
+  ],
+  "{gruppi} groups, {YEL} recoverable": [
+   "{gruppi} グループ、{YEL} 回復可能"
+  ],
+  "AI response": [
+   "AI の応答"
+  ],
+  "rules": [
+   "ルール"
+  ],
+  "none": [
+   "なし"
+  ],
+  "present": [
+   "現在"
+  ],
+  "INTERRUPTED": [
+   "中断されました"
+  ],
+  "abandoned": [
+   "破棄されました"
+  ],
+  "completed": [
+   "完了しました"
+  ],
+  "run": [
+   "実行"
+  ],
+  "{fatti}/{ops} operations": [
+   "{fatti}/{ops} 操作"
+  ],
+  "sessions": [
+   "セッション"
+  ],
+  "(open)": [
+   "（開く）"
+  ],
+  "folder: {cartella}": [
+   "フォルダー：{cartella}"
+  ],
+  "For a cloud, use the script {s}": [
+   "クラウドの場合は、スクリプト {s} を使用してください"
+  ],
+  "Move every file back to where it was? Type {si}: ": [
+   "すべてのファイルを元の場所に戻しますか？{si} と入力してください："
+  ],
+  "canceled": [
+   "キャンセル済み"
+  ],
+  "{rimessi} files put back, {problemi} issues. Run the scan again.": [
+   "{rimessi} 個のファイルを元に戻しました、{problemi} 件の問題。もう一度スキャンを実行してください。"
+  ],
+  "updates": [
+   "アップデート"
+  ],
+  "Tidy My Cloud is up to date ({installata})": [
+   "Tidy My Cloud は最新です（{installata}）"
+  ],
+  "Version {ultima} is available (installed: {installata}):": [
+   "バージョン {ultima} が利用可能です（インストール済み：{installata}）："
+  ],
+  "Installer started: Tidy My Cloud will close and reopen updated.": [
+   "インストーラーが起動しました：Tidy My Cloud を閉じて、アップデートして再起動します。"
+  ],
+  "Updated: if the window was open, close and reopen it.": [
+   "アップデート完了：ウィンドウが開いていた場合は、閉じてから再度開いてください。"
+  ],
+  "clouds configured in rclone": [
+   "rclone に設定されたクラウド"
+  ],
+  "(root in Cloud-sync:": [
+   "（Cloud-sync 内のルート："
+  ],
+  "No cloud found (rclone config to add one)": [
+   "クラウドが見つかりません（rclone config で追加してください）"
+  ],
+  "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents": [
+   "PC のフォルダーも使用できます（例：tidy-my-cloud nuova doc-clean /home/me/Documents）"
+  ],
+  "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s": [
+   "\r{CYA} 同じサイズのファイルを比較中：{f}/{tot} · {b} 読み込み済み · {x} 秒"
+  ],
+  "Comparison stopped: run 'scansiona --hash' again to complete it.": [
+   "比較が停止しました：完了するには 'scansiona --hash' をもう一度実行してください。"
+  ],
+  "{n} files read to find duplicates": [
+   "重複を見つけるために {n} 個のファイルを読み込みました"
+  ],
+  "{impronte_riprese} fingerprints retrieved from memory": [
+   "メモリから {impronte_riprese} 個のフィンガープリントを取得しました"
+  ],
+  "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona": [
+   "セッション '{nome}' が {remote} 上に作成されました。次は：tidy-my-cloud scansiona"
+  ],
+  "active session: {nome}": [
+   "アクティブなセッション：{nome}"
+  ],
+  "protected sessions closed": [
+   "保護されたセッションが閉じられました"
+  ],
+  "No complete scan to use: run it again with scansiona --rifai": [
+   "使用できる完了したスキャンがありません：scansiona --rifai でやり直してください"
+  ],
+  "Used the already completed scan: {file} files": [
+   "完了済みのスキャンを使用しました：{file} 個のファイル"
+  ],
+  "Inventory already present: using existing one (--rifai to redo it)": [
+   "インベントリはすでに存在します：既存のものを使用します（やり直すには --rifai）"
+  ],
+  "rclone not found": [
+   "rclone が見つかりません"
+  ],
+  "scan": [
+   "スキャン"
+  ],
+  "read-only: rclone lists files with their hash without downloading them": [
+   "読み取り専用：rclone はファイルをダウンロードせずにハッシュ付きで一覧表示します"
+  ],
+  "\r{CYA} {n} files found  {x} s": [
+   "\r{CYA} {n} 個のファイルが見つかりました  {x} 秒"
+  ],
+  "Scan interrupted": [
+   "スキャンが中断されました"
+  ],
+  "Scan interrupted: rclone was closed": [
+   "スキャンが中断されました：rclone が閉じられました"
+  ],
+  "rclone exited with code {returncode}: {e}": [
+   "rclone がコード {returncode} で終了しました：{e}"
+  ],
+  "{avvisi} unreadable folders skipped": [
+   "{avvisi} 個の読み込み不可のフォルダーをスキップしました"
+  ],
+  "(OneDrive Personal Vault is normal)": [
+   "（OneDrive 個人用ヴォールトは正常です）"
+  ],
+  "folder scan": [
+   "フォルダーのスキャン"
+  ],
+  "read-only: metadata only (name, size, date); no files are opened": [
+   "読み取り専用：メタデータのみ（名前、サイズ、日付）；ファイルは一切開かれません"
+  ],
+  "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison": [
+   "{n_on} 個の「オンラインのみ」ファイル（OneDrive）：開いたりダウンロードされたりしたことはなく、比較から除外されます"
+  ],
+  "full scan required first": [
+   "最初に完全スキャンが必要です"
+  ],
+  "(folder no longer exists)": [
+   "（フォルダーはもう存在しません）"
+  ],
+  "{cart}: {prima} → {dopo} files": [
+   "{cart}：{prima} → {dopo} 個のファイル"
+  ],
+  "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable": [
+   "インベントリ：{file} 個のファイル · 重複 {gruppi} グループ、{recuperabile} 回復可能"
+  ],
+  "not in inventory: {p}": [
+   "インベントリにありません：{p}"
+  ],
+  "no files to delete": [
+   "削除するファイルはありません"
+  ],
+  "immediate deletion": [
+   "即時削除"
+  ],
+  "… and {x} more": [
+   "… および他 {x} 件"
+  ],
+  "{x} files will have NO copies left (they remain only in {s})": [
+   "{x} 個のファイルにはコピーが 1 つも残らなくなります（{s} のみに残ります）"
+  ],
+  "Delete {n} files from {remote} now? Type {si}: ": [
+   "{remote} から {n} 個のファイルを今すぐ削除しますか？{si} と入力してください："
+  ],
+  "{percorsi} files deleted (in {s}) and removed from inventory": [
+   "{percorsi} 個のファイルを削除し（{s} 内）、インベントリから削除しました"
+  ],
+  "analysis": [
+   "分析"
+  ],
+  "files {totale_file}  ·  space {totale_byte}": [
+   "ファイル {totale_file}  ·  容量 {totale_byte}"
+  ],
+  "duplicates {gruppi} groups  ·  recoverable {YEL}": [
+   "重複 {gruppi} グループ  ·  回復可能 {YEL}"
+  ],
+  "{esclusi} files excluded": [
+   "{esclusi} 個のファイルが除外されました"
+  ],
+  "{ignorati} groups \"not duplicates\"": [
+   "{ignorati} グループは「重複ではありません」"
+  ],
+  "{collegati} hard links": [
+   "{collegati} 個のハードリンク"
+  ],
+  "left out:": [
+   "除外されたもの："
+  ],
+  "automatically kept copy: {x}": [
+   "自動的に保持されたコピー：{x}"
+  ],
+  ", name without \"(1)\" / \"Copy of\" first": [
+   "、最初に「(1)」/「コピー」を含まない名前"
+  ],
+  "same name but different content {omonimi}  ·  junk files {spazzatura}": [
+   "名前は同じだが内容が異なる {omonimi}  ·  ジャンクファイル {spazzatura}"
+  ],
+  "AI summary: {righe} folders, ~{x} tokens (depth {profondita})": [
+   "AI の要約：{righe} 個のフォルダー、~{x} トークン（深度 {profondita}）"
+  ],
+  "exclusions saved (apply to all sessions)": [
+   "除外設定が保存されました（すべてのセッションに適用されます）"
+  ],
+  "exclusions": [
+   "除外"
+  ],
+  "patterns:": [
+   "パターン："
+  ],
+  "excluded": [
+   "除外済み"
+  ],
+  "hidden files (name starting with dot): {x}": [
+   "隠しファイル（ドットで始まる名前）：{x}"
+  ],
+  "included": [
+   "含まれる"
+  ],
+  "maximum size: {x}": [
+   "最大サイズ：{x}"
+  ],
+  "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)": [
+   "/ なしのパターン = どこでもフォルダーまたはファイル名（node_modules, *.tmp）；/ あり = ルートからのパス（Photos/2014, */Cache）"
+  ],
+  "{togli_non_doppioni} groups will be suggested again": [
+   "{togli_non_doppioni} グループが再度提案されます"
+  ],
+  "{togli} groups will be suggested again": [
+   "{togli} グループが再度提案されます"
+  ],
+  "no duplicate groups contain these paths": [
+   "これらのパスを含む重複グループはありません"
+  ],
+  "{scelti} groups marked: they will no longer be suggested": [
+   "{scelti} グループマークされました：今後は提案されません"
+  ],
+  "not duplicates ({d})": [
+   "重複ではありません（{d}）"
+  ],
+  "gemini models available for your key": [
+   "お使いのキーで使用可能な gemini モデル"
+  ],
+  "test successful with {mod}: «{mod2}»": [
+   "{mod} でテスト成功：「{mod2}」"
+  ],
+  "response already in session ({provider}, {x}): no request made.": [
+   "応答はすでにセッション内にあります（{provider}, {x}）：リクエストは行われません。"
+  ],
+  "AI prompt": [
+   "AI プロンプト"
+  ],
+  "prompt copied to clipboard ({prompt} characters, ~{x} tokens)": [
+   "プロンプトをクリップボードにコピーしました（{prompt} 文字、~{x} トークン）"
+  ],
+  "open and copy: {f}": [
+   "開いてコピー：{f}"
+  ],
+  "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)": [
+   "claude.ai または gemini.google.com に貼り付け、応答をファイルに保存してから次を実行してください：\n  tidy-my-cloud importa FILE      （または  importa -  で貼り付け、Ctrl+D を押す）"
+  ],
+  "request to {prov}": [
+   "{prov} へのリクエスト"
+  ],
+  "ONE request, ~{x} tokens": [
+   "1 回のリクエスト、~{x} トークン"
+  ],
+  "{regole} rules, {da_decidere} folders to decide": [
+   "{regole} 個のルール、{da_decidere} 個の決定すべきフォルダー"
+  ],
+  "AI notes:": [
+   "AI のメモ："
+  ],
+  "response imported: {regole} rules, {da_decidere} to decide": [
+   "応答をインポートしました：{regole} 個のルール、{da_decidere} 個の決定すべき項目"
+  ],
+  "plan": [
+   "プラン"
+  ],
+  "to delete {elimina} files, {YEL}": [
+   "削除対象   {elimina} 個のファイル、{YEL}"
+  ],
+  "moves {spostamenti} folders, {file_spostati} files": [
+   "移動  {spostamenti} 個のフォルダー、{file_spostati} 個のファイル"
+  ],
+  "renames": [
+   "名前の変更"
+  ],
+  "conflicts": [
+   "競合"
+  ],
+  "details in {d}/  (to choose case by case: tidy-my-cloud gui)": [
+   "{d}/ の詳細（個別に選択するには：tidy-my-cloud gui）"
+  ],
+  "interrupted run forgotten": [
+   "中断された実行は破棄されました"
+  ],
+  "the inventory is {eta} days old: if you changed files, rescan": [
+   "インベントリは {eta} 日前のものです：ファイルを変更した場合は、再スキャンしてください"
+  ],
+  "REAL changes. Deleted files go to the {s}.": [
+   "実際の変更。削除されたファイルは {s} に移動します。"
+  ],
+  "Type {si} to proceed: ": [
+   "続行するには {si} と入力してください："
+  ],
+  "resuming interrupted execution: {fatti}/{ops} already done": [
+   "中断された実行を再開しています：{fatti}/{ops} 完了済み"
+  ],
+  "test (dry-run)": [
+   "テスト（ドライラン）"
+  ],
+  "[{i}/{ops}] already done: {desc}": [
+   "[{i}/{ops}] 完了済み：{desc}"
+  ],
+  "operation failed (code {codice}). Rerun the same command to resume.": [
+   "操作に失敗しました（コード {codice}）。再開するには同じコマンドをもう一度実行してください。"
+  ],
+  "test finished: nothing was changed. To do it for real: esegui --davvero": [
+   "テスト終了：何も変更されませんでした。実際に実行するには：esegui --davvero"
+  ],
+  "done. Log: {log}. To undo the moves: {s}": [
+   "完了しました。ログ：{log}。移動を元に戻すには：{s}"
+  ],
+  "check the result, then empty the {s} to free up space": [
+   "結果を確認してから、スペースを空けるために {s} を空にしてください"
+  ],
+  "graphical interface not available ({e}): please install python-pyqt6": [
+   "グラフィカルインターフェイスが利用できません（{e}）：python-pyqt6 をインストールしてください"
+  ],
+  "inventory (rclone, read-only)": [
+   "インベントリ (rclone、読み取り専用)"
+  ],
+  "duplicates and summary for the AI": [
+   "AI 用の重複ファイルとサマリー"
+  ],
+  "one request to the AI (or manual copy)": [
+   "AI への 1 回のリクエスト (または手動コピー)"
+  ],
+  "import the response copied from the AI": [
+   "AI からコピーしたレスポンスをインポート"
+  ],
+  "calculate the plan and reports": [
+   "プランとレポートの計算"
+  ],
+  "run as test (dry-run)": [
+   "テストとして実行 (ドライラン)"
+  ],
+  "execute for real": [
+   "実際に実行"
+  ],
+  "open the graphical window": [
+   "グラフィカルウィンドウを開く"
+  ],
+  "list / change / new session": [
+   "一覧 / 変更 / 新規セッション"
+  ],
+  "no sessions: press s to create one": [
+   "セッションがありません: s を押して作成してください"
+  ],
+  "Scan again?": [
+   "もう一度スキャンしますか？"
+  ],
+  "AI: m = by hand (free), g = Gemini, c = Claude Code? ": [
+   "AI: m = 手動 (無料)、g = Gemini、c = Claude Code？"
+  ],
+  "Paste the response and press Ctrl+D:": [
+   "レスポンスを貼り付けて Ctrl+D を押してください:"
+  ],
+  "Remove the empty folders at the end?": [
+   "最後に空のフォルダーを削除しますか？"
+  ],
+  "Name to open, '+' to create one, ENTER to go back:": [
+   "開く名前、作成するには「+」、戻るには ENTER:"
+  ],
+  "New session name:": [
+   "新しいセッション名:"
+  ],
+  "(Cloud-sync root: {radice})": [
+   "(Cloud-sync ルート: {radice})"
+  ],
+  "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):": [
+   "クラウド番号、またはリモート (OneDrive:Folder) もしくは PC フォルダー (/home/…) ="
+  ],
+  "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]": [
+   "ターミナル版 Tidy My Cloud：個別コマンドと対話メニュー。\n\n  tidy-my-cloud                     対話メニュー\n  tidy-my-cloud gui                 ウィンドウを開く\n  tidy-my-cloud nuova 名前 REMOTE   セッションを作成（例：nuova cleanup OneDrive:）\n  tidy-my-cloud scansiona | analizza | ia | importa ファイル | piano | esegui [--davvero]"
+  ],
+  "session name (default: last used)": [
+   "セッション名 (デフォルト: 最後に使用したもの)"
+  ],
+  "list sessions": [
+   "セッションの一覧"
+  ],
+  "list clouds configured in rclone": [
+   "rclone で設定されたクラウドの一覧"
+  ],
+  "PC folder: puts moved files back where they were": [
+   "PC フォルダー: 移動したファイルを元の場所に戻す"
+  ],
+  "check and install the new version from GitHub": [
+   "GitHub から新しいバージョンを確認してインストール"
+  ],
+  "check only, without installing": [
+   "インストールせずに確認のみ"
+  ],
+  "create a session": [
+   "セッションを作成"
+  ],
+  "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents": [
+   "例: OneDrive:  または  OneDrive:Folder  または  /home/me/Documents"
+  ],
+  "lock open protected sessions": [
+   "開いている保護されたセッションをロック"
+  ],
+  "make a session active": [
+   "セッションをアクティブにする"
+  ],
+  "inventory with rclone (read-only)": [
+   "rclone によるインベントリ (読み取り専用)"
+  ],
+  "rescan only this folder (repeatable) and update the inventory": [
+   "このフォルダーのみを再スキャンして (繰り返し可能) インベントリを更新"
+  ],
+  "use a completed scan with warnings (e.g. Personal Vault) without running it again": [
+   "やり直さずに、警告付きで完了したスキャン (例: Personal Vault) を使用する"
+  ],
+  "PC folder: complete file comparison if it was stopped": [
+   "PC フォルダー: 途中で停止していた場合はファイルの比較を完了する"
+  ],
+  "duplicates and summary for the AI (local)": [
+   "AI 用の重複ファイルとサマリー (ローカル)"
+  ],
+  "copy to keep automatically:": [
+   "自動的に保持するコピー:"
+  ],
+  "copies without «(1)», «Copy of», «- Copy» in the name first": [
+   "名前の先頭にある「(1)」、「Copy of」、「- Copy」を含まないコピーを優先"
+  ],
+  "folders and files to never consider duplicates (all sessions)": [
+   "重複として絶対にみなさないフォルダーとファイル (すべてのセッション)"
+  ],
+  "remove all patterns": [
+   "すべてのパターンを削除"
+  ],
+  "exclude files and folders starting with a dot": [
+   "ドットで始まるファイルとフォルダーを除外"
+  ],
+  "exclude files larger than N MB (0 = no limit)": [
+   "N MB より大きいファイルを除外 (0 = 制限なし)"
+  ],
+  "groups to no longer suggest (wanted backups), for all sessions": [
+   "今後提案しないグループ (必要なバックアップ)、すべてのセッション用"
+  ],
+  "mark groups containing these files": [
+   "これらのファイルを含むグループにマークを付ける"
+  ],
+  "ONE request to the AI, or manual copy": [
+   "AI への 1 回のリクエスト、または手動コピー"
+  ],
+  "Gemini model (see --modelli)": [
+   "Gemini モデル (--modelli を参照)"
+  ],
+  "list usable Gemini models with your key": [
+   "お使いのキーで使用可能な Gemini モデルの一覧を表示"
+  ],
+  "test Gemini key and model with a minimal request": [
+   "最小限のリクエストで Gemini のキーとモデルをテスト"
+  ],
+  "ignore the already saved response": [
+   "すでに保存されているレスポンスを無視"
+  ],
+  "reapply the saved response": [
+   "保存されたレスポンスを再適用"
+  ],
+  "import the AI response (file or - to paste)": [
+   "AI のレスポンスをインポート (ファイルまたは貼り付け用 -)"
+  ],
+  "delete some inventory files from the cloud immediately (they go to the trash)": [
+   "クラウドから一部のインベントリファイルを即座に削除 (ゴミ箱に移動)"
+  ],
+  "file with one path per line": [
+   "1 行に 1 つのパスが記載されたファイル"
+  ],
+  "calculate plan (no changes)": [
+   "プランの計算 (変更なし)"
+  ],
+  "apply the plan (only a test until you add --davvero)": [
+   "プランの適用 (--davvero を追加するまではテストのみ)"
+  ],
+  "remove empty folders at the end": [
+   "最後に空のフォルダーを削除"
+  ],
+  "forget an interrupted run": [
+   "中断された実行を破棄"
+  ],
+  "simple JSON settings; with id=value changes them (used by Eraser Launcher)": [
+   "シンプルな JSON 設定。id=value で変更 (Eraser Launcher が使用)"
+  ],
+  "write the response to a file": [
+   "応答をファイルに書き込む"
+  ],
+  "moved from old name: {x}": [
+   "古い名前から移動: {x}"
+  ],
+  "automatic startup": [
+   "自動起動"
+  ],
+  "Old phones": [
+   "古い携帯電話"
+  ],
+  "Old PCs": [
+   "古い PC"
+  ],
+  "Tablet": [
+   "タブレット"
+  ],
+  "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n": [
+   "整理されたアーカイブを作成し、以下のセクションに分類してください。\n- \"古い携帯電話/[Model]\" (例: 古い携帯電話/Nexus 5、古い携帯電話/Sony Ericsson K750i)\n- \"古い PC/[Brand Model]\" (例: 古い PC/Dell Inspiron、古い PC/Toshiba Satellite)\n- \"タブレット/[Model]\"\nその他のファイルについては、分かりやすいカテゴリをいくつか提案してください (例: Photos、Videos、Documents、Music、Projects、Software)。\nデバイスのバックアップは分割せず、モデルごとにそのまま保持してください。\nどのデバイスに属するフォルダか不明な場合は、「da_decidere」に入れてください。\n"
+  ],
+  "YES": [
+   "はい"
+  ],
+  "invalid path: {p!r}": [
+   "無効なパス: {p!r}"
+  ],
+  "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.": [
+   "rclone は名前に改行を含むファイルを削除できません: {x!r}。名前を変更するか、削除対象から外してください。"
+  ],
+  "local drive": [
+   "ローカルドライブ"
+  ],
+  "encrypted": [
+   "暗号化"
+  ],
+  "union": [
+   "結合"
+  ],
+  "rclone is missing": [
+   "rclone が見つかりません"
+  ],
+  "rclone config failed": [
+   "rclone の設定に失敗しました"
+  ],
+  "OneDrive rejected all account drives (rclone issue #8695)": [
+   "OneDrive がすべてのアカウントドライブを拒否しました (rclone issue #8695)"
+  ],
+  "rclone setup interrupted: too many questions": [
+   "rclone のセットアップが中断されました: 質問が多すぎます"
+  ],
+  "cannot read {p}: {e}": [
+   "{p} を読み込めません: {e}"
+  ],
+  "rclone did not respond in time": [
+   "rclone が時間内に応答しませんでした"
+  ],
+  "rclone cannot list {remote}:\n{x}": [
+   "rclone は {remote} を一覧表示できません:\n{x}"
+  ],
+  "PC folders are not scanned with rclone": [
+   "PC フォルダーは rclone でスキャンされません"
+  ],
+  "folder {radice} does not exist": [
+   "フォルダー {radice} は存在しません"
+  ],
+  "scan stopped": [
+   "スキャンが停止しました"
+  ],
+  "{x}{leggibile}: name with invalid characters, skipped": [
+   "{x}{leggibile}: 無効な文字が含まれているため、スキップされました"
+  ],
+  "PC trash": [
+   "PC のゴミ箱"
+  ],
+  "cloud trash": [
+   "クラウドのゴミ箱"
+  ],
+  "{t} trash": [
+   "{t} のゴミ箱"
+  ],
+  "from PC": [
+   "PC から"
+  ],
+  "from cloud": [
+   "クラウドから"
+  ],
+  "🔒 protected": [
+   "🔒 保護済み"
+  ],
+  "empty session name": [
+   "セッション名が空です"
+  ],
+  "choose a cloud or a PC folder": [
+   "クラウドまたは PC フォルダーを選択してください"
+  ],
+  "the folder {remote} does not exist": [
+   "フォルダー {remote} は存在しません"
+  ],
+  "a session '{nome_s}' already exists": [
+   "セッション '{nome_s}' はすでに存在します"
+  ],
+  "session '{nome_s}' not found": [
+   "セッション '{nome_s}' が見つかりません"
+  ],
+  "session '{nome_s}' is damaged and has no backup copy": [
+   "セッション '{nome_s}' が破損しており、バックアップコピーがありません"
+  ],
+  "the scan is not complete ({e}): run it again": [
+   "スキャンが完了していません ({e}): もう一度実行してください"
+  ],
+  "the scan is not readable ({e})": [
+   "スキャンを読み込めません ({e})"
+  ],
+  "there is an interrupted execution: resume or abandon it before changing the inventory": [
+   "中断された実行があります: インベントリを変更する前に再開するか破棄してください"
+  ],
+  "for the entire root, use the full scan": [
+   "ルート全体に対しては、フルスキャンを使用してください"
+  ],
+  "the scan of «{cartella}» is not complete: try again": [
+   "「{cartella}」のスキャンが完了していません: もう一度お試しください"
+  ],
+  "online-only file: cannot read it": [
+   "オンライン専用ファイル: 読み込めません"
+  ],
+  "missing inventory: run the scan first": [
+   "インベントリがありません: まずスキャンを実行してください"
+  ],
+  "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide": [
+   "「{cartella}」: AI は「da_decidere」フォルダーに入れたがっていましたが、そのまま決定待ちのフォルダーに残ります"
+  ],
+  "the response contains no valid rules: current rules remain unchanged.": [
+   "レスポンスに有効なルールが含まれていません: 現在のルールは変更されません。"
+  ],
+  "manual choice": [
+   "手動選択"
+  ],
+  "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.": [
+   "AI のレスポンスではなく、リクエストを貼り付けました。サンプルスキーマ (\"da\": \"...\") のみが含まれています。AI が返した JSON を貼り付けてください。"
+  ],
+  "the AI response does not contain JSON": [
+   "AI のレスポンスに JSON が含まれていません"
+  ],
+  "invalid response JSON{x}": [
+   "無効なレスポンス JSON{x}"
+  ],
+  "(empty response)": [
+   "（空の応答）"
+  ],
+  "(model not available for your key: choose another one from the menu)": [
+   "（お使いのキーで使用できるモデルではありません: メニューから別のモデルを選択してください）"
+  ],
+  "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)": [
+   "（無料枠が上限に達しました: 後でやり直すか、「lite」モデルを選択するか、手動コピーを使用してください）"
+  ],
+  "(request refused: incorrect key or text too long?)": [
+   "(リクエストが拒否されました: キーが間違っているか、テキストが長すぎますか？)"
+  ],
+  "(invalid key)": [
+   "（無効なキー）"
+  ],
+  "(invalid or unauthorized key)": [
+   "（無効または権限のないキー）"
+  ],
+  "(model overloaded right now: try again shortly or choose another one)": [
+   "(現在モデルが混雑しています: 少し待ってから再試行するか、別のモデルを選択してください)"
+  ],
+  "Gemini HTTP {code}{hint}: {x}": [
+   "Gemini HTTP {code}{hint}: {x}"
+  ],
+  "Gemini API key is missing": [
+   "Gemini API キーがありません"
+  ],
+  "Gemini unreachable: {e}": [
+   "Geminiに接続できません: {e}"
+  ],
+  "Gemini response not readable": [
+   "Gemini のレスポンスを読み込めません"
+  ],
+  "Gemini response empty or unexpected: {x}": [
+   "Geminiの応答が空か、予期しない内容です: {x}"
+  ],
+  "command 'claude' (Claude Code) not found": [
+   "コマンド 'claude' (Claude Code) が見つかりません"
+  ],
+  "Claude Code did not respond within 10 minutes": [
+   "Claude Code が 10 分以内に応答しませんでした"
+  ],
+  "Claude Code failed: {x}": [
+   "Claude Codeの処理に失敗しました: {x}"
+  ],
+  "discarded incomplete rule: {r}": [
+   "不完全なルールを破棄しました: {r}"
+  ],
+  "discarded non-existent folder: {da}": [
+   "存在しないフォルダーを破棄しました: {da}"
+  ],
+  "duplicate rule for {da}: keeping the first one": [
+   "{da} の重複ルール: 1番目を維持します"
+  ],
+  "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.": [
+   "「{da}」→「{a}」: 移動中の「{da2}」の中に移動先があります。最終的なパスを直接使用してください。"
+  ],
+  "duplicate: ALL copies deleted (your choice)": [
+   "重複: すべてのコピーが削除されました (ユーザーの選択)"
+  ],
+  "shallowest folder, then oldest": [
+   "最も浅いフォルダー、次に最も古いもの"
+  ],
+  "newest": [
+   "最も新しいもの"
+  ],
+  "oldest": [
+   "最も古いもの"
+  ],
+  "shortest path": [
+   "最も短いパス"
+  ],
+  "same name, chosen by you": [
+   "選択された同名ファイル"
+  ],
+  "identical, merged into the same folder": [
+   "同一、同じフォルダーに統合"
+  ],
+  "conflict: kept the other version": [
+   "競合: もう一方のバージョンを保持しました"
+  ],
+  "Move {elimina} files to the PC trash ({byte_liberati})": [
+   "{elimina} 個のファイルを PC のゴミ箱に移動 ({byte_liberati})"
+  ],
+  "Delete {elimina} files ({byte_liberati})": [
+   "{elimina} 個のファイルを削除 ({byte_liberati})"
+  ],
+  "Rename {da} → {a}": [
+   "{da} → {a} に名前を変更"
+  ],
+  "Move {da} → {a}": [
+   "{da} → {a} に移動"
+  ],
+  "Remove empty folders": [
+   "空のフォルダを削除"
+  ],
+  "path outside the folder: {rel}": [
+   "フォルダ外のパス: {rel}"
+  ],
+  "{x} files no longer existed (already deleted?)": [
+   "{x} 個のファイルは既に存在しません (削除済みですか？)"
+  ],
+  "{as_posix}: would go to the trash (test)": [
+   "{as_posix}: ゴミ箱に移動されます (テスト)"
+  ],
+  "test: {presenti} files would be moved to the {sess}": [
+   "テスト: {presenti} 個のファイルが {sess} に移動されます"
+  ],
+  "in the {sess} {fatti}/{presenti} files": [
+   "{sess} 内の {fatti}/{presenti} 個のファイル"
+  ],
+  "{x} → {x2} (test)": [
+   "{x} → {x2} (テスト)"
+  ],
+  "{x} no longer exists: nothing to rename": [
+   "{x} は存在しません: リネームするものはありません"
+  ],
+  "{x} already exists: will not overwrite": [
+   "{x} は既に存在します: 上書きしません"
+  ],
+  "{x} → {x2}: {e}": [
+   "{x} → {x2}: {e}"
+  ],
+  "renamed {x} → {x2}": [
+   "{x} を {x2} にリネームしました"
+  ],
+  "{x} no longer exists: nothing to move": [
+   "{x} は存在しません: 移動するものはありません"
+  ],
+  "{x} → {x2}: {e} (different drives? will not copy)": [
+   "{x} → {x2}: {e} (ドライブが異なりますか？コピーしません)"
+  ],
+  "moved {x} → {x2}": [
+   "{x} を {x2} に移動しました"
+  ],
+  "{as_posix} already exists: will not overwrite": [
+   "{as_posix} は既に存在します: 上書きしません"
+  ],
+  "(test)": [
+   "(テスト)"
+  ],
+  "{x} merged with {x2}: {n} files": [
+   "{x} を {x2} と統合しました: {n} 個のファイル"
+  ],
+  "would remove empty folders (test)": [
+   "空のフォルダを削除します (テスト)"
+  ],
+  "removed {radice} empty folders": [
+   "{radice} 個の空のフォルダを削除しました"
+  ],
+  "unknown operation: {azione}": [
+   "不明な操作: {azione}"
+  ],
+  "Undo the moves made by Tidy My Cloud: every file goes back where it was.": [
+   "Tidy My Cloud による移動を元に戻します。すべてのファイルが元の場所に戻ります。"
+  ],
+  "Deleted files are recovered from the {cestino}, not from here.": [
+   "削除されたファイルはここからではなく、{cestino} から復元します。"
+  ],
+  "nothing to undo (no moves performed in this session)": [
+   "元に戻すものはありません (このセッションで移動は実行されていません)"
+  ],
+  "{orig} already exists: leaving {fin} where it is": [
+   "{orig} は既に存在します: {fin} はそのままにしておきます"
+  ],
+  "«tidy-my-cloud annulla» (or the button Undo moves)": [
+   "「tidy-my-cloud annulla」 (または「移動を元に戻す」ボタン)"
+  ],
+  "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files": [
+   "削除せずに移動する場合、{conflitti} 個の名前が複数のファイルによって競合します (例: 「{conflitti2}」): 削除も有効にするか、それらのファイルの名前を変更してください"
+  ],
+  "the plan has conflicts or errors to resolve": [
+   "プランに解決すべき競合またはエラーがあります"
+  ],
+  "this session has already been executed: rescan before creating a new plan": [
+   "このセッションは既に実行されています: 新しいプランを作成する前に再スキャンしてください"
+  ],
+  "copy kept": [
+   "コピーを保持"
+  ],
+  "{x}{p}/  ({n} files, {b})\n": [
+   "{x}{p}/  ({n} ファイル, {b})\n"
+  ],
+  "nothing was deleted: file check failed ({e})": [
+   "何も削除されませんでした: ファイルチェックに失敗しました ({e})"
+  ],
+  "\n  … and {x} more": [
+   "\n  … および他 {x} 件"
+  ],
+  "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}": [
+   "\n保持する {perse} 個のコピーが存在しないか、スキャン後に変更されています:\n{perse2}"
+  ],
+  "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}": [
+   "\n削除する {cambiati} 個のファイルがスキャン後に変更されています:\n{cambiati2}"
+  ],
+  "\n(rclone: {guasto})": [
+   "\n(rclone: {guasto})"
+  ],
+  "nothing was deleted.": [
+   "何も削除されませんでした。"
+  ],
+  "\nRescan (if there is an interrupted execution, abandon it first).": [
+   "\n再スキャンしてください (中断された実行がある場合は、まず破棄してください)。"
+  ],
+  "no files selected": [
+   "ファイルが選択されていません"
+  ],
+  "there is an interrupted execution: resume or abandon it before deleting other files": [
+   "中断された実行があります: 他のファイルを削除する前に、再開するか破棄してください"
+  ],
+  "PROBLEMS ({problemi})": [
+   "問題 ({problemi})"
+  ],
+  "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.": [
+   "すべてのファイルがゴミ箱に移動したわけではありません:\n{x}\n\nフォルダを再スキャンしてインデックスを更新してください。"
+  ],
+  "in the trash": [
+   "ゴミ箱内"
+  ],
+  "FAILED (code {returncode})": [
+   "失敗 (コード {returncode})"
+  ],
+  "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.": [
+   "rclone による削除に失敗しました (コード {returncode}):\n{x}\n\n一部のファイルがすでに削除されている場合は、フォルダを再スキャンしてください。"
+  ],
+  "{p} no longer exists (rescan that folder)": [
+   "{p} が存在しません (そのフォルダを再スキャンしてください)"
+  ],
+  "{p} is not in the PC OneDrive folder": [
+   "{p} は PC の OneDrive フォルダ内にありません"
+  ],
+  "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).": [
+   "「{nome_r}:」は部分的にのみマウントされています ({montati}): このパスはマウントされたフォルダの外にあります (Cloud-sync: アカウントのルート)。"
+  ],
+  "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.": [
+   "「{nome_r}:」は PC にマウントされていません: ファイルマネージャで開くには Cloud-sync でマウントしてください。"
+  ],
+  "GitHub responded with error {code}": [
+   "GitHub がエラー {code} で応答しました"
+  ],
+  "GitHub unreachable: {e}": [
+   "GitHub に接続できません: {e}"
+  ],
+  "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account": [
+   "リポジトリが非公開です: Eraser Launcher (または GitHub CLI) をインストールしてアカウントを接続してください"
+  ],
+  "gh cannot read releases (organization invitation required):\n": [
+   "gh がリリースを読み取れません (組織への招待が必要です):\n"
+  ],
+  "{nome_f} is missing from release {versione}": [
+   "リリース {versione} に {nome_f} がありません"
+  ],
+  "Download failed: {x}": [
+   "ダウンロード失敗: {x}"
+  ],
+  "{n} is missing from release": [
+   "リリースに {n} がありません"
+  ],
+  "Installer fingerprint does not match: update canceled": [
+   "インストーラのフィンガープリントが一致しません: アップデートがキャンセルされました"
+  ],
+  "Updates require connected GitHub CLI (gh): gh auth login": [
+   "アップデートには接続された GitHub CLI (gh) が必要です: gh auth login"
+  ],
+  "GitHub did not respond in time": [
+   "GitHubから時間内に応答がありませんでした"
+  ],
+  "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}": [
+   "{REPO_ORG} からリリースを読み取れません (組織への招待と「gh auth login」が必要です):\n{x}"
+  ],
+  "GitHub unreachable or access denied («gh auth login» required):\n": [
+   "GitHubにアクセスできないか、アクセスが拒否されました («gh auth login» が必要です):\n"
+  ],
+  "Windows version: it is updated with the installer": [
+   "Windows バージョン: インストーラで更新されます"
+  ],
+  "git pull failed:\n{x}": [
+   "git pull 失敗:\n{x}"
+  ],
+  "tidy-my-cloud-update is missing from the installed copy": [
+   "インストールされたコピーに tidy-my-cloud-update がありません"
+  ],
+  "The update did not finish within 10 minutes": [
+   "アップデートが 10 分以内に終了しませんでした"
+  ],
+  "Update failed (code {returncode}):\n{x}": [
+   "アップデート失敗 (コード {returncode}):\n{x}"
+  ],
+  "check mark": [
+   "チェックマーク"
+  ],
+  "full": [
+   "塗りつぶし"
+  ],
+  "outline": [
+   "アウトライン"
+  ],
+  "tidy": [
+   "整理"
+  ],
+  "arrows": [
+   "矢印"
+  ],
+  "circuit": [
+   "回路"
+  ],
+  "polygonal": [
+   "多角形"
+  ],
+  "sparkles": [
+   "きらめき"
+  ],
+  "Language": [
+   "言語"
+  ],
+  "Start at system login (hidden in tray)": [
+   "システムログイン時に起動 (トレイに非表示)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ で閉じずにトレイに隠す"
+  ],
+  "Check for updates on startup": [
+   "起動時にアップデートを確認"
+  ],
+  "System window title bar (from next start)": [
+   "システムのウィンドウタイトルバー（次回起動時から）"
+  ],
+  "Maximize / restore": [
+   "最大化 / 元に戻す"
+  ],
+  "Minimize": [
+   "最小化"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: 予期せぬエラー"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "問題が発生しましたが、{nome} は開いたままになります。\n\n{breve}\n\n詳細は {registro} を確認してください"
+  ],
+  "📂 Open Path": [
+   "📂 パスを開く"
+  ],
+  "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
+   "ファイルマネージャで開く (PC フォルダまたは Cloud-sync でマウントされたクラウド)"
+  ],
+  "SESSION  ·  REMOTE": [
+   "セッション · リモート"
+  ],
+  "○ NO SESSION": [
+   "○ セッションなし"
+  ],
+  "● SAVED {salvato}": [
+   "● 保存済み {salvato}"
+  ],
+  "Type {parola} to confirm:": [
+   "確認のため {parola} と入力:"
+  ],
+  "Confirm": [
+   "確認"
+  ],
+  "Sessions": [
+   "セッション"
+  ],
+  "Saved sessions": [
+   "保存されたセッション"
+  ],
+  "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.": [
+   "各セッションには、インデックス、AI の応答、およびすべての選択内容が含まれています。自動的に保存されるため、いつでも閉じることができ、ここから再開できます。"
+  ],
+  "Last modified": [
+   "最終更新"
+  ],
+  "Name": [
+   "名前"
+  ],
+  "Remote": [
+   "リモート"
+  ],
+  "New session": [
+   "新規セッション"
+  ],
+  "rclone cloud (e.g. OneDrive:) or PC folder (": [
+   "rclone クラウド (例: OneDrive:) または PC フォルダ ("
+  ],
+  "\nroot in Cloud-sync: {radice}": [
+   "\nCloud-sync のルート: {radice}"
+  ],
+  "📁 PC Folder…": [
+   "📁 PC フォルダ…"
+  ],
+  "Work on a computer folder instead of a cloud": [
+   "クラウドの代わりにコンピュータのフォルダで作業する"
+  ],
+  "subfolder (empty = all)": [
+   "サブフォルダ (空 = すべて)"
+  ],
+  "Browse…": [
+   "参照…"
+  ],
+  "Choose the subfolder by browsing": [
+   "参照してサブフォルダを選択"
+  ],
+  "Cloud or folder": [
+   "クラウドまたはフォルダ"
+  ],
+  "Subfolder": [
+   "サブフォルダ"
+  ],
+  "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.": [
+   "クラウドは rclone に既に接続されているものです (Cloud-sync と同じ名前)。PC フォルダの場合、削除されたファイルはシステムのゴミ箱に移動します。OneDrive は何もダウンロードせずにクラウドから完全に制御されます。変更は後で自動的に PC に反映されます。"
+  ],
+  "Create": [
+   "作成"
+  ],
+  "Open selected": [
+   "選択項目を開く"
+  ],
+  "Open hidden…": [
+   "非表示を開く…"
+  ],
+  "Opens a protected session removed from the list: exact name is required": [
+   "リストから削除された保護されたセッションを開きます: 正確な名前が必要です"
+  ],
+  "Delete selected": [
+   "選択項目を削除"
+  ],
+  "Check this OneDrive from the cloud: all the files, nothing downloaded": [
+   "クラウドからこの OneDrive を確認: すべてのファイル、ダウンロードなし"
+  ],
+  "＋ Connect OneDrive…": [
+   "＋ OneDrive を接続…"
+  ],
+  "Microsoft login in browser: then your OneDrive will appear here": [
+   "ブラウザでの Microsoft ログイン: その後、ここに OneDrive が表示されます"
+  ],
+  "rclone is required: please install it (e.g. via Cloud-sync or package manager).": [
+   "rclone が必要です: インストールしてください (Cloud-sync やパッケージマネージャなど経由)。"
+  ],
+  "Install rclone?": [
+   "rclone をインストールしますか？"
+  ],
+  "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.": [
+   "クラウドから OneDrive を読み取るには、rclone (無料、オープンソース) が必要です。今すぐ winget でインストールしますか？ 1 分ほどかかります。"
+  ],
+  "Connect OneDrive": [
+   "OneDrive を接続"
+  ],
+  "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)": [
+   "ブラウザが開きます: Microsoft アカウントでサインインし、rclone へのアクセスを許可してください。その後ここに戻ります。(制限時間は 10 分です。)"
+  ],
+  "OneDrive connected as «{nome_r}». Press Create to begin.": [
+   "OneDrive が「{nome_r}」として接続されました。「作成」を押して開始します。"
+  ],
+  "\n\nLogin address: {x}": [
+   "\n\nログインアドレス: {x}"
+  ],
+  "Connection failed: {e}": [
+   "接続失敗: {e}"
+  ],
+  "Use Cloud-sync root: {radice}": [
+   "Cloud-sync のルートを使用: {radice}"
+  ],
+  "PC folder to reorganize": [
+   "整理する PC フォルダ"
+  ],
+  "Please choose a cloud or a PC folder first.": [
+   "最初にクラウドまたは PC フォルダを選択してください。"
+  ],
+  "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.": [
+   "rclone クラウド (例: OneDrive:) または PC フォルダを選択してください。"
+  ],
+  "Unknown cloud": [
+   "不明なクラウド"
+  ],
+  "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?": [
+   "「{x}:」は rclone に設定されているクラウドの中にありません。それでもセッションを作成しますか？"
+  ],
+  "Delete session": [
+   "セッションを削除"
+  ],
+  "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.": [
+   "この PC からセッション「{n}」を削除しています (インデックス、AI の応答、選択内容)。クラウドは変更されません。"
+  ],
+  "It is protected: its encrypted vault will also be deleted.": [
+   "保護されています: 暗号化された保管庫も削除されます。"
+  ],
+  "DELETE": [
+   "削除"
+  ],
+  "filter…": [
+   "フィルター…"
+  ],
+  "Select one or more folders (Ctrl/Shift for multiple):": [
+   "1 つまたは複数のフォルダを選択 (複数選択は Ctrl/Shift):"
+  ],
+  "Use these": [
+   "これを使用"
+  ],
+  "Choose folder": [
+   "フォルダを選択"
+  ],
+  "Double-click to enter a folder.": [
+   "ダブルクリックしてフォルダーを開きます。"
+  ],
+  "⬆ Up": [
+   "⬆ 上へ"
+  ],
+  "Use this folder": [
+   "このフォルダーを使用"
+  ],
+  "(root)": [
+   "(ルート)"
+  ],
+  "Destination": [
+   "宛先"
+  ],
+  "Folder to move": [
+   "移動するフォルダー"
+  ],
+  "{sorgenti} folders to move": [
+   "{sorgenti} 個のフォルダーを移動"
+  ],
+  "e.g. Old phones/Nexus 5": [
+   "例: 古いスマホ/Nexus 5"
+  ],
+  "Place INSIDE the destination keeping the folder name": [
+   "フォルダー名を維持して宛先の「内側」に配置"
+  ],
+  "Suggestions:": [
+   "候補:"
+  ],
+  "Or choose a folder of the new structure (click = put it inside):": [
+   "または新しい構造のフォルダーを選択 (クリック = 中に配置):"
+  ],
+  "Apply": [
+   "適用"
+  ],
+  "Options": [
+   "Options"
+  ],
+  "Icon": [
+   "アイコン"
+  ],
+  "Language…": [
+   "言語…"
+  ],
+  "Choose the language of the program, or add one": [
+   "プログラムの言語を選択するか、追加する"
+  ],
+  "Behavior": [
+   "動作"
+  ],
+  "When I press X, send to tray instead of closing (running operations continue)": [
+   "Xボタンを押したとき、終了する代わりにトレイに格納する (実行中の操作は継続)"
+  ],
+  "Start at system login (starts hidden in the tray)": [
+   "システムのログイン時に起動 (トレイに隠して起動)"
+  ],
+  "The system tray is not available in this session.": [
+   "このセッションではシステムトレイを利用できません。"
+  ],
+  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
+   "完全に終了するには: トレイメニュー → 終了 (または Ctrl+Q)。"
+  ],
+  "Use system window title bar instead of themed buttons (takes effect from next start)": [
+   "テーマ付きボタンの代わりにシステムのウィンドウタイトルバーを使用 (次回起動時に適用)"
+  ],
+  "Updates": [
+   "アップデート"
+  ],
+  "Installed version: {VERSIONE}": [
+   "インストール済みバージョン: {VERSIONE}"
+  ],
+  "↻ Check for updates": [
+   "↻ 更新を確認"
+  ],
+  "Check on GitHub if there is a new version (does not modify anything)": [
+   "GitHubで新しいバージョンがないか確認する (何も変更されません)"
+  ],
+  "Install and restart": [
+   "インストールして再起動"
+  ],
+  "Download new commits and reinstall (without sudo); sessions and key remain": [
+   "新しいコミットをダウンロードして再インストール (sudoなし); セッションとキーは保持されます"
+  ],
+  "Check for updates at startup (if a new version is available, ask to install it)": [
+   "起動時に更新を確認 (新しいバージョンがある場合はインストールの確認を表示)"
+  ],
+  "Save": [
+   "保存"
+  ],
+  "Checking on GitHub…": [
+   "GitHubを確認中…"
+  ],
+  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
+   "<span style='color:{GRN}'>✔ Tidy My Cloud は最新です</span> (バージョン {installata})。"
+  ],
+  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
+   "<span style='color:{YEL}'>バージョン {ultima} が利用可能</span> (インストール済み: {installata})。<br><span style='color:{DIM}'>{novita}</span>"
+  ],
+  "Install {ultima} and restart": [
+   "{ultima} をインストールして再起動"
+  ],
+  "<span style='color:{RED}'>Check failed:</span> {e}": [
+   "<span style='color:{RED}'>確認に失敗しました:</span> {e}"
+  ],
+  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
+   "操作が進行中です (スキャン、実行など)。完了してから更新してください。"
+  ],
+  "Updating…": [
+   "アップデート中…"
+  ],
+  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
+   "<span style='color:{GRN}'>✔ 更新完了: Tidy My Cloud を再起動しています…</span>"
+  ],
+  "<span style='color:{RED}'>Update failed:</span> {e}": [
+   "<span style='color:{RED}'>更新に失敗しました:</span> {e}"
+  ],
+  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
+   "<span style='color:{GRN}'>✔ ダウンロード完了: インストールして再開しています…</span>"
+  ],
+  "Exclusions": [
+   "除外"
+  ],
+  "Never consider": [
+   "対象外にする"
+  ],
+  "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.": [
+   "1行に1つのパターン。«/» なしの場合、場所を問わず任意のフォルダー名またはファイル名に一致します (例: <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>)。«/» 付きの場合、内部のすべてを含むルートからのパスになります (例: <b>Photos/2014</b>, <b>*/Cache</b>)。大文字と小文字は区別されません。* と ? はファイル名と同様に機能します。"
+  ],
+  "Exclude hidden files and folders (names starting with a dot)": [
+   "隠しファイルと隠しフォルダーを除外する (ドットで始まる名前)"
+  ],
+  "no limit": [
+   "制限なし"
+  ],
+  "Exclude files larger than": [
+   "次のサイズを超えるファイルを除外"
+  ],
+  "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
+   "除外されたファイルは、重複、同名ファイル、ジャンクファイルとして削除されることはありません。グループ内に1つのコピーしか残らない場合、そのグループは消去されます。フォルダーは構造を維持したまま移動されます。AIへのリクエストは変更されず、保存された応答は有効なまま保持されます。"
+  ],
+  "Not duplicates": [
+   "重複ではない"
+  ],
+  "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.": [
+   "これらの同一ファイルは、どのセッションでも重複として提案されなくなります (例: 意図的に保持したいバックアップ)。復元するにはいくつか選択してください。"
+  ],
+  "Bring back selected": [
+   "選択項目を元に戻す"
+  ],
+  "Bring back all": [
+   "すべて元に戻す"
+  ],
+  "Bring back all?": [
+   "すべて元に戻しますか？"
+  ],
+  "{count} groups will return to the proposed duplicates.": [
+   "{count} 個のグループが提案された重複のリストに戻ります。"
+  ],
+  "{n} month": [
+   "{n} ヶ月"
+  ],
+  "{n} year": [
+   "{n} 年"
+  ],
+  "{n} d": [
+   "{n} 日"
+  ],
+  "{n} h": [
+   "{n} 時間"
+  ],
+  "{n} min": [
+   "{n} 分"
+  ],
+  "newer by {quanto}": [
+   "{quanto} 新しい"
+  ],
+  "older by {quanto}": [
+   "{quanto} 古い"
+  ],
+  "SCAN": [
+   "スキャン"
+  ],
+  "Session": [
+   "セッション"
+  ],
+  "Sessions…": [
+   "セッション…"
+  ],
+  "🔒 Protected": [
+   "🔒 保護済み"
+  ],
+  "Protects the session with a password or security key (encrypted)": [
+   "パスワードまたはセキュリティキーでセッションを保護する (暗号化)"
+  ],
+  "Cloud inventory": [
+   "クラウドインベントリ"
+  ],
+  "Files": [
+   "ファイル"
+  ],
+  "Space": [
+   "容量"
+  ],
+  "Cloud quota": [
+   "クラウド容量"
+  ],
+  "Inventory": [
+   "インベントリ"
+  ],
+  "▶ Start scan": [
+   "▶ スキャンを開始"
+  ],
+  "■ Stop": [
+   "■ 停止"
+  ],
+  "⇪ Use completed scan": [
+   "⇪ 完了したスキャンを使用"
+  ],
+  "rclone finished but reported unreadable folders: use results anyway": [
+   "rclone が終了しましたが、読み取り不可のフォルダーが報告されました: それでも結果を使用します"
+  ],
+  "▶ Complete file comparison": [
+   "▶ ファイルの比較を完了"
+  ],
+  "File comparison was stopped: resume it from where it left off": [
+   "ファイル比較が停止されました: 中断した場所から再開します"
+  ],
+  "Update only specific folders": [
+   "特定のフォルダーのみを更新"
+  ],
+  "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.": [
+   "手動で何かを変更しましたか？ 指定したフォルダーのみを再スキャンします: インベントリ内のそれらのコンテンツは置き換えられ、残りの部分や選択内容は保持されます。「分析」および「構造」内のフォルダーを右クリックすることもできます。"
+  ],
+  "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
+   "「;」で区切られたフォルダー  例: Photos/2014; Phone backup/Nexus 5"
+  ],
+  "Choose…": [
+   "選択…"
+  ],
+  "↻ Rescan folders": [
+   "↻ フォルダーを再スキャン"
+  ],
+  "No open session.": [
+   "開いているセッションはありません。"
+  ],
+  "Folder inventory": [
+   "フォルダーインベントリ"
+  ],
+  "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.": [
+   "Tidy My Cloud は何も変更せずにフォルダー内のファイルを一覧表示します。その後、<b>別のファイルと同じサイズを持つファイルのみを読み取って</b>同一かどうかを確認します (最初は数KB、必要な場合のみファイル全体を読み込みます)。このプロセスは一時停止および再開できます。"
+  ],
+  "DISK": [
+   "ディスク"
+  ],
+  "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.": [
+   "rcloneは、ファイルをダウンロードしたり変更したりすることなく、すべてのファイルとハッシュを<b>ダウンロードせずに</b>一覧表示します。数百GBある場合は時間がかかることがあります。そのまま実行したままにして、完了してからウィンドウを閉じてください。"
+  ],
+  "CLOUD QUOTA": [
+   "クラウド容量"
+  ],
+  "Last updated folders:": [
+   "最後に更新されたフォルダー:"
+  ],
+  "{cartella} ({prima}→{dopo} files, {data})": [
+   "{cartella} ({prima}→{dopo} ファイル, {data})"
+  ],
+  "{n} unreadable folder was skipped": [
+   "{n} 個の読み取り不可フォルダーがスキップされました"
+  ],
+  "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.": [
+   "{cartelle} ({esempi})。これらに含まれるコンテンツは分析も変更もされません。"
+  ],
+  "OneDrive's «Personal Vault» is always closed for rclone: this is normal.": [
+   "OneDrive の「個人用ファイル保管庫」は rclone に対して常に閉じられています: これは正常な動作です。"
+  ],
+  "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.": [
+   "<span style='color:{CYA}'>☁ {quanti} 個のファイルが「オンラインのみ」(OneDrive, オンデマンドファイル) です</span>: ダウンロードを防ぐため開かれることがなく、重複比較の対象外となります。OneDrive 全体を一度に確認するには、新しいセッションで <b>☁ OneDrive</b> ボタンを使用してください。何もダウンロードせずにクラウドから直接読み取ります。"
+  ],
+  "files in inventory": [
+   "インベントリ内のファイル"
+  ],
+  "used": [
+   "使用済み"
+  ],
+  "TODAY": [
+   "今日"
+  ],
+  "{n} DAYS": [
+   "{n} 日"
+  ],
+  "↻ Rescan": [
+   "↻ 再スキャン"
+  ],
+  "TO DO": [
+   "タスク"
+  ],
+  "no inventory": [
+   "インベントリなし"
+  ],
+  "{usati} of {totale}": [
+   "{totale} 中 {usati}"
+  ],
+  "rclone not found: it is needed for clouds (not for PC folders).": [
+   "rclone が見つかりません: クラウドに必要です (PCのフォルダーには不要です)。"
+  ],
+  "Rescan?": [
+   "再スキャンしますか？"
+  ],
+  "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.": [
+   "現在のインベントリが置き換えられます。選択内容は保存されたままになりますが、存在しなくなったファイルやフォルダーに対する選択は無視されます。"
+  ],
+  "type or choose at least one folder": [
+   "少なくとも1つのフォルダーを入力または選択してください"
+  ],
+  "Run a full scan first.": [
+   "最初にフルスキャンを実行してください。"
+  ],
+  "There is an interrupted run: resume or abandon it first.": [
+   "中断された実行があります: まずそれを再開するか破棄してください。"
+  ],
+  "◢◤ rescanning «{c}»…": [
+   "◢◤ «{c}» を再スキャン中…"
+  ],
+  "scan of «{c}» interrupted": [
+   "«{c}» のスキャンが中断されました"
+  ],
+  "(folder no longer present)": [
+   "(フォルダーは存在しません)"
+  ],
+  "{c}: {prima} → {dopo} files": [
+   "{c}: {prima} → {dopo} ファイル"
+  ],
+  "no folder updated": [
+   "更新されたフォルダーはありません"
+  ],
+  "■ comparison stopped ({n} files compared): resume it with the button": [
+   "■ 比較が停止されました ({n} ファイルを比較済み): ボタンで再開してください"
+  ],
+  "comparison completed: {n} files read to find duplicates": [
+   "比較完了: 重複を検索するために {n} 個のファイルを読み込みました"
+  ],
+  "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}": [
+   "◢◤ 同じサイズのファイルを比較中: {fatti:,}/{totale:,} · {byte} 読み込み済み · {x:02d}:{x2:02d}"
+  ],
+  "Choose folders": [
+   "フォルダーを選択"
+  ],
+  "◢◤ {n:,} files found · {x:02d}:{x2:02d}": [
+   "◢◤ {n:,} 個のファイルが見つかりました · {x:02d}:{x2:02d}"
+  ],
+  "scan interrupted": [
+   "スキャンが中断されました"
+  ],
+  "scan failed (code {codice})": [
+   "スキャンに失敗しました (コード {codice})"
+  ],
+  "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.": [
+   "スキャンが完了し保存されました。上記の行は、クラウドの読み取りが許可されていないフォルダー ({nomi}) に関するものです: スキップされ、分析されず、変更されることもありません。"
+  ],
+  "The OneDrive «Personal Vault» is always closed for rclone.": [
+   "OneDrive の「個人用ファイル保管庫」は rclone に対して常に閉じられています。"
+  ],
+  "{n} unreadable folder": [
+   "{n} 個の読み取り不可フォルダー"
+  ],
+  "✔ scan completed": [
+   "✔ スキャン完了"
+  ],
+  "ANALYSIS": [
+   "分析"
+  ],
+  "Duplicate groups": [
+   "重複グループ"
+  ],
+  "Junk": [
+   "ジャンク"
+  ],
+  "Recoverable": [
+   "復元可能"
+  ],
+  "Same name": [
+   "同名ファイル"
+  ],
+  "Folders (as the AI will see them)": [
+   "フォルダー (AIが認識する形式)"
+  ],
+  "Depth": [
+   "深度"
+  ],
+  "Subfolders per folder": [
+   "フォルダーあたりのサブフォルダー数"
+  ],
+  "Duplicates of at least": [
+   "重複の最小サイズ"
+  ],
+  "Recalculate": [
+   "再計算"
+  ],
+  "Greater depth = more accurate AI but longer request": [
+   "深度が深いほど = AIの精度が上がりますが処理時間が長くなります"
+  ],
+  "Folder": [
+   "フォルダー"
+  ],
+  "Hint": [
+   "ヒント"
+  ],
+  "With copies": [
+   "コピー付き"
+  ],
+  "Years": [
+   "年"
+  ],
+  "Run a scan first.": [
+   "最初にスキャンを実行してください。"
+  ],
+  "same content": [
+   "同じ内容"
+  ],
+  "eliminating duplicates": [
+   "重複を削除中"
+  ],
+  "but different content": [
+   "内容は異なります"
+  ],
+  "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)": [
+   "AI要約: {righe}行、深度{profondita}、~{x:,}トークン ({n:,}文字)"
+  ],
+  "AI": [
+   "AI"
+  ],
+  "AI instructions": [
+   "AIの指示"
+  ],
+  "Restore defaults": [
+   "デフォルトに戻す"
+  ],
+  "View full request": [
+   "リクエスト全体を表示"
+  ],
+  "Response (manual copy)": [
+   "応答（手動コピー）"
+  ],
+  "Paste the AI response here (the JSON) and press IMPORT": [
+   "AIの応答（JSON）をここに貼り付け、インポートを押してください"
+  ],
+  "⇣ Import response": [
+   "⇣ 応答をインポート"
+  ],
+  "Engine": [
+   "エンジン"
+  ],
+  "Manual copy  ·  free (claude.ai / gemini.google.com)": [
+   "手動コピー · 無料 (claude.ai / gemini.google.com)"
+  ],
+  "Gemini API  ·  free key, 1 request": [
+   "Gemini API · 無料キー、1リクエスト"
+  ],
+  "Claude Code (Haiku)  ·  use Pro plan limit": [
+   "Claude Code (Haiku) · Proプランの制限を使用"
+  ],
+  "Google AI Studio API key": [
+   "Google AI Studio APIキー"
+  ],
+  "Models available for your key (list fetched from Google)": [
+   "キーで使用可能なモデル（Googleから取得したリスト）"
+  ],
+  "Refresh model list from Google": [
+   "Googleからモデルリストを再読み込み"
+  ],
+  "Test": [
+   "テスト"
+  ],
+  "Test key and model with a minimal request (few tokens)": [
+   "最小限のリクエスト（少数のトークン）でキーとモデルをテストする"
+  ],
+  "Model": [
+   "モデル"
+  ],
+  "Request": [
+   "リクエスト"
+  ],
+  "⧉ Copy request for AI": [
+   "⧉ AI用リクエストをコピー"
+  ],
+  "Copy text to clipboard to paste into an AI chat": [
+   "AIチャットに貼り付けるテキストをクリップボードにコピーします"
+  ],
+  "⚡ Send (1 request)": [
+   "⚡ 送信 (1リクエスト)"
+  ],
+  "↺ Reapply saved response": [
+   "↺ 保存された応答を再適用"
+  ],
+  "Reapply the last response without new requests": [
+   "新しいリクエストなしで最後の応答を再適用する"
+  ],
+  "Result": [
+   "結果"
+  ],
+  "from GEMINI_API_KEY environment variable": [
+   "GEMINI_API_KEY環境変数から"
+  ],
+  "saved to {CHIAVE_GEMINI} (readable only by you)": [
+   "{CHIAVE_GEMINI}に保存されました（自分のみ読み取り可能）"
+  ],
+  "no key saved": [
+   "保存されたキーはありません"
+  ],
+  "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>": [
+   "<b>{righe}</b>個のフォルダー · <b>~{x:,}</b>トークン<br>"
+  ],
+  "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.": [
+   "<span style='color:{GRN}'>✔ この要約の応答は既に保存されています</span> ({provider}, {quando}): <b>別のリクエストは必要ありません</b>。"
+  ],
+  "<span style='color:{DIM}'>No response saved for this summary.</span>": [
+   "<span style='color:{DIM}'>この要約に対する応答は保存されていません。</span>"
+  ],
+  "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>": [
+   "<br><span style='color:{ORG}'>▲ {vecchie}件のAIルールがフォルダーを「da_decidere/…」に移動します（その名前のフォルダーが作成されます）。<b>再適用</b>を押すと、そのまま移動せず保留対象になります。</span>"
+  ],
+  "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>": [
+   "<br><span style='color:{ORG}'>長いリクエスト: 無料アカウントの場合は、分析の深度を下げることをお勧めします。</span>"
+  ],
+  "AI Notes:\n": [
+   "AIノート:\n"
+  ],
+  "⚡ Send to Claude Code": [
+   "⚡ Claude Codeに送信"
+  ],
+  "⚡ Send to Gemini (1 request)": [
+   "⚡ Geminiに送信 (1リクエスト)"
+  ],
+  "(not in key's list)": [
+   "（キーのリストにありません）"
+  ],
+  "<span style='color:{ORG}'>Enter the key to view models.</span>": [
+   "<span style='color:{ORG}'>モデルを表示するにはキーを入力してください。</span>"
+  ],
+  "<span style='color:{DIM}'>⟳ reading model list…</span>": [
+   "<span style='color:{DIM}'>⟳ モデルリストを読み込んでいます…</span>"
+  ],
+  "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.": [
+   "<span style='color:{ORG}'>キーを入力</span>し、モデルを選択して ✔ テスト を押してください。"
+  ],
+  "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.": [
+   "<span style='color:{GRN}'>✔ {mod}でのテストに成功しました</span>: リクエストを送信できます。"
+  ],
+  "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)": [
+   "<span style='color:{RED}'>✖ {mod}でのテストに失敗しました</span>: 別のモデルをお試しください（詳細は結果を参照）"
+  ],
+  "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.": [
+   "<span style='color:{ORG}'>モデルを選択して「✔ テスト」を押してください</span>: テストが成功すると送信が有効になります。"
+  ],
+  "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>": [
+   "<br><span style='color:{RED}'>✖ モデルリストを読み込めませんでした: {errore_elenco}</span>"
+  ],
+  "Please enter your Gemini (Google AI Studio) API key first.": [
+   "最初にGemini (Google AI Studio) APIキーを入力してください。"
+  ],
+  "<span style='color:{DIM}'>⟳ testing {mod}…</span>": [
+   "<span style='color:{DIM}'>⟳ {mod}をテスト中…</span>"
+  ],
+  "Gemini test successful ({mod}: «{t}»)": [
+   "Geminiテスト成功 ({mod}: «{t}»)"
+  ],
+  "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».": [
+   "{mod}のテストに成功しました（応答: 「{t}」）。\n「Geminiに送信」を押せるようになりました。"
+  ],
+  "Test for {mod} failed:\n{e}": [
+   "{mod}のテストに失敗しました:\n{e}"
+  ],
+  "Gemini key removed": [
+   "Geminiキーが削除されました"
+  ],
+  "Gemini key saved": [
+   "Geminiキーが保存されました"
+  ],
+  "Complete Request": [
+   "完全なリクエスト"
+  ],
+  "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})": [
+   "リクエストがクリップボードにコピーされました。\n\n1. claude.aiまたはgemini.google.comを開きます（無料アカウントでも可）\n2. 貼り付けて（Ctrl+V）送信します\n3. 応答全体をコピーし、左側の「応答」ボックスに貼り付けます\n4. 「応答をインポート」をクリックします\n\n（リクエストは{x}にも保存されています）"
+  ],
+  "request copied to the clipboard": [
+   "リクエストがクリップボードにコピーされました"
+  ],
+  "{e}\n\nThe response has been saved to risposta_non_valida.txt": [
+   "{e}\n\n応答はrisposta_non_valida.txtに保存されました"
+  ],
+  "{regole} movement rules, {da_decidere} folders to decide.": [
+   "{regole}件の移動ルール、{da_decidere}件の保留フォルダー。"
+  ],
+  "AI Notes:": [
+   "AIノート:"
+  ],
+  "Discarded:": [
+   "破棄済み:"
+  ],
+  "Proceed with DUPLICATES and STRUCTURE to check and correct.": [
+   "確認と修正のため、「重複」と「構造」に進みます。"
+  ],
+  "Paste the AI response first.": [
+   "最初にAIの応答を貼り付けてください。"
+  ],
+  "A response already exists for this summary. A new request consumes quota: do you really want to run it again?": [
+   "この要約の応答は既に存在します。新しいリクエストはクォータを消費します。本当にやり直しますか？"
+  ],
+  "New request?": [
+   "新しいリクエストですか？"
+  ],
+  "Click ✔ Test first: sending only starts with a tested key and model.": [
+   "最初に「✔ テスト」をクリックしてください。送信は、キーとモデルのテストが成功した場合のみ開始されます。"
+  ],
+  "⟳ request in progress to {prov}…": [
+   "⟳ {prov}へリクエスト送信中…"
+  ],
+  "DUPLICATES": [
+   "重複"
+  ],
+  "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)": [
+   "すべてのフォルダー — フォルダーを入力または選択して重複のみを表示（複数のフォルダーは ; で区切る）"
+  ],
+  "all copies inside here": [
+   "ここにあるすべてのコピー"
+  ],
+  "at least one copy here": [
+   "ここにある少なくとも1つのコピー"
+  ],
+  "copies here AND outside": [
+   "ここ「および」外にあるコピー"
+  ],
+  "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere": [
+   "選択したフォルダーに対してどのグループを表示するか:\n· ここにある少なくとも1つのコピー: 重複があるフォルダー内のすべてのファイル\n· ここにあるすべてのコピー: フォルダー内の重複\n· ここ「および」外にあるコピー: 他の場所にも存在するフォルダー内のファイル"
+  ],
+  "Remove filter: all folders": [
+   "フィルターを解除: すべてのフォルダー"
+  ],
+  "Path": [
+   "パス"
+  ],
+  "Keep copies HERE": [
+   "コピーをここに保持"
+  ],
+  "For each group shown, keeps one copy inside the folder and sends the others to the trash": [
+   "表示されているグループごとに、フォルダー内に1つのコピーを保持し、残りをゴミ箱に移動します"
+  ],
+  "Keep copies OUTSIDE": [
+   "コピーを外に保持"
+  ],
+  "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash": [
+   "外にもコピーがある表示中のグループごとに、外側のコピーを保持し、このフォルダー内のコピーをゴミ箱に移動します"
+  ],
+  "Duplicates of which folders?": [
+   "どのフォルダーの重複ですか？"
+  ],
+  "no group to apply it to": [
+   "適用するグループがありません"
+  ],
+  "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n}個のグループ: 「{cartelle}」内に1つのコピーを保持し、残りはプラン実行時にゴミ箱に移動します（{liberati}）。\n\nこれらのグループで行った手動の選択は上書きされます。"
+  ],
+  "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n}個のグループ: 「{cartelle}」の外に1つのコピーを保持し、残りはプラン実行時にゴミ箱に移動します（{liberati}）。\n\nこれらのグループで行った手動の選択は上書きされます。"
+  ],
+  "Choice for all groups shown": [
+   "表示されているすべてのグループの選択"
+  ],
+  "{cambiati} groups updated": [
+   "{cambiati}個のグループが更新されました"
+  ],
+  "Which copy to keep when you do not choose (AI preferred folders always come first)": [
+   "選択しなかった場合に保持するコピー（AIが優先したフォルダーが常に優先されます）"
+  ],
+  "clean name first": [
+   "きれいな名前を優先"
+  ],
+  "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name": [
+   "同一のコピーのうち、ファイル名またはフォルダー名に「(1)」、「Copy of」、「- Copy」、「_copia」が含まれるものを除外する"
+  ],
+  "Not duplicates…": [
+   "重複ではありません…"
+  ],
+  "Groups you marked as «not duplicates»: you can bring them back": [
+   "「重複ではない」とマークしたグループ: 復元できます"
+  ],
+  "Keep automatically": [
+   "自動的に保持"
+  ],
+  "Exclusions…": [
+   "除外…"
+  ],
+  "Folders and files never to consider (node_modules, .git, *.tmp, …)": [
+   "対象外とするフォルダーとファイル (node_modules, .git, *.tmp, …)"
+  ],
+  "filter by name or folder…": [
+   "名前またはフォルダーでフィルター…"
+  ],
+  "Choice": [
+   "選択"
+  ],
+  "Copies": [
+   "コピー"
+  ],
+  "Size": [
+   "サイズ"
+  ],
+  "Waste": [
+   "無駄"
+  ],
+  "Not duplicates: do not suggest them anymore (all sessions)": [
+   "重複ではない: 今後提案しない（すべてのセッション）"
+  ],
+  "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.": [
+   "保持するコピーにチェックを入れてください。残りはプランを実行したときにゴミ箱に移動します。すべてのチェックを外す（または「コピーなし」にする）と、確認後にすべて削除されます。複数選択して右クリックするとすぐに削除できます。"
+  ],
+  "Current path": [
+   "現在のパス"
+  ],
+  "Difference": [
+   "差異"
+  ],
+  "Keep": [
+   "保持"
+  ],
+  "Modified": [
+   "更新日時"
+  ],
+  "Will end up in": [
+   "移動先"
+  ],
+  "Keep only selected": [
+   "選択した項目のみ保持"
+  ],
+  "Keep all": [
+   "すべて保持"
+  ],
+  "Automatic": [
+   "自動"
+  ],
+  "Return to automatic choice": [
+   "自動選択に戻す"
+  ],
+  "No copies": [
+   "コピーなし"
+  ],
+  "Delete all copies when running the plan (asks for confirmation)": [
+   "プラン実行時にすべてのコピーを削除する（確認を求める）"
+  ],
+  "Do not suggest selected groups again in any session (e.g. an intentional backup)": [
+   "どのセッションでも選択したグループを再び提案しない（意図したバックアップなど）"
+  ],
+  "🗑 Delete now": [
+   "🗑 今すぐ削除"
+  ],
+  "Delete the selected copies now (they go to the trash of the cloud or of the PC)": [
+   "選択したコピーを今すぐ削除する（クラウドまたはPCのゴミ箱に移動します）"
+  ],
+  "GROUPS": [
+   "グループ"
+  ],
+  "{ignorati} non-duplicates": [
+   "{ignorati}件の非重複"
+  ],
+  "{dati} groups · {spreco} recoverable": [
+   "{dati}個のグループ · {spreco}回収可能"
+  ],
+  "(out of {gruppi} total)": [
+   "（総数 {gruppi}件中）"
+  ],
+  "outside: {fuori}": [
+   "外部: {fuori}"
+  ],
+  "Non-duplicates ({non_doppioni})…": [
+   "非重複 ({non_doppioni})…"
+  ],
+  "{dati} groups in this path · {spreco} recoverable": [
+   "このパスの{dati}個のグループ · {spreco}回収可能"
+  ],
+  "reference": [
+   "参照"
+  ],
+  "different name": [
+   "異なる名前"
+  ],
+  "same": [
+   "同じ"
+  ],
+  "trash": [
+   "ゴミ箱"
+  ],
+  "Comparison with «{p}»": [
+   "「{p}」との比較"
+  ],
+  "The copy the others are compared with": [
+   "他と比較される基準となるコピー"
+  ],
+  "Delete ALL copies?": [
+   "すべてのコピーを削除しますか？"
+  ],
+  "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.": [
+   "「{p}」のコピーは1つも残りません（{files} 個のコピー、{x}）。\n\nこれはプランを実行したときにのみ発生します。ファイルは {sess} に移動され、ゴミ箱を空にするまで復元可能です。"
+  ],
+  ", clean name first": [
+   "、名前を先に整理"
+  ],
+  "select one or more groups": [
+   "1つ以上のグループを選択"
+  ],
+  "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».": [
+   "どのセッションでも、今後重複として提案されません: {quali}。すべてのコピーが保持されます。「重複ではない…」から元に戻すことができます。"
+  ],
+  "{n} groups": [
+   "{n} グループ"
+  ],
+  "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.": [
+   "多くの同一ファイルを含むフォルダーのペア（例：2回コピーされたバックアップ）。ここでの選択は、両方に共通するすべてのファイルに適用されます。"
+  ],
+  "Common files": [
+   "共通ファイル"
+  ],
+  "Common space": [
+   "共通スペース"
+  ],
+  "Folder A": [
+   "フォルダー A"
+  ],
+  "Folder B": [
+   "フォルダー B"
+  ],
+  "◀ Keep in A": [
+   "◀ Aに残す"
+  ],
+  "Keep in B ▶": [
+   "Bに残す ▶"
+  ],
+  "Keep both": [
+   "両方残す"
+  ],
+  "📂 Open both folders": [
+   "📂 両方のフォルダーを開く"
+  ],
+  "TWIN FOLDERS": [
+   "ツインフォルダー"
+  ],
+  "auto": [
+   "自動"
+  ],
+  "by hand": [
+   "手動"
+  ],
+  "{sel} groups updated": [
+   "{sel} グループが更新されました"
+  ],
+  "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).": [
+   "名前は同じですが、コンテンツが異なります（例：2台の携帯電話からのIMG_0001.jpg）。通常はすべて残す必要があります：バージョンが本当に不要な場合（例：古い書類のコピー）のみ、削除をチェックしてください。"
+  ],
+  "Total space": [
+   "合計スペース"
+  ],
+  "Versions": [
+   "バージョン"
+  ],
+  "Delete": [
+   "削除"
+  ],
+  "SAME NAME": [
+   "同名ファイル"
+  ],
+  "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)": [
+   "不要なシステムファイルを削除（Thumbs.db、desktop.ini、.DS_Store、~$…、.tmp、不完全なダウンロード）"
+  ],
+  "Uncheck the files you want to keep.": [
+   "残したいファイルのチェックを外してください。"
+  ],
+  "JUNK": [
+   "ジャンク"
+  ],
+  "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.": [
+   "インベントリ内の任意のファイルを検索（名前またはパス）。すぐに削除（ゴミ箱へ）するか、そのフォルダーを再スキャンできます。右クリックで操作を表示します。"
+  ],
+  "words to search (all), e.g.  nexus dcim 2014  — Enter to search": [
+   "検索ワード（すべて）、例：nexus dcim 2014 — Enterで検索"
+  ],
+  "Search": [
+   "検索"
+  ],
+  "↻ Rescan folder": [
+   "↻ フォルダーを再スキャン"
+  ],
+  "FIND FILES": [
+   "ファイルを検索"
+  ],
+  "(showing first 5000)": [
+   "（最初の5000件を表示中）"
+  ],
+  "{n} found": [
+   "{n} 件見つかりました"
+  ],
+  "GROUPS  {rowCount}": [
+   "グループ  {rowCount}"
+  ],
+  "TWIN FOLDERS  {rowCount}": [
+   "ツインフォルダー  {rowCount}"
+  ],
+  "SAME NAME  {n_om}": [
+   "同名ファイル  {n_om}"
+  ],
+  "JUNK  {rowCount}": [
+   "ジャンク  {rowCount}"
+  ],
+  "STRUCTURE": [
+   "構造"
+  ],
+  "Current folders → destination": [
+   "現在のフォルダー → 宛先"
+  ],
+  "All": [
+   "すべて"
+  ],
+  "To decide": [
+   "未決定"
+  ],
+  "With rule": [
+   "ルールあり"
+  ],
+  "Without rule": [
+   "ルールなし"
+  ],
+  "search…": [
+   "検索…"
+  ],
+  "Duplicates": [
+   "重複"
+  ],
+  "→ Destination": [
+   "→ 宛先"
+  ],
+  "Space occupied by files that have an identical copy elsewhere": [
+   "他の場所にも同一のコピーがあるファイルが占める容量"
+  ],
+  "Choose destination…": [
+   "宛先を選択…"
+  ],
+  "Stay where it is": [
+   "そのままにする"
+  ],
+  "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift": [
+   "<span style='color:{CYA}'>■</span> AIの提案 &nbsp; <span style='color:{YEL}'>■</span> あなたの選択 &nbsp; <span style='color:{MAG}'>■</span> 未決定（そのままにする） · ダブルクリックで選択 · Ctrl/Shiftで複数選択"
+  ],
+  "Use suggestion": [
+   "提案を使用"
+  ],
+  "Apply the section given by the hint (e.g. Old PCs/[name])": [
+   "ヒントで指定されたセクションを適用します (例: Old PCs/[name])"
+  ],
+  "⧉ Duplicates here": [
+   "⧉ ここにある重複"
+  ],
+  "Opens DUPLICATES showing only the files of the selected folders": [
+   "選択したフォルダーのファイルのみを表示して「重複」を開きます"
+  ],
+  "New structure (preview)": [
+   "新しい構造（プレビュー）"
+  ],
+  "{conflitti} name conflicts: resolve them in CONFLICTS": [
+   "{conflitti}件の名前の競合：「競合」で解決してください"
+  ],
+  "suggestion from the hint": [
+   "ヒントからの提案"
+  ],
+  "{n} destinations applied": [
+   "{n}件の宛先が適用されました"
+  ],
+  "TO CHOOSE": [
+   "選択"
+  ],
+  "keep {p}": [
+   "{p}を保持"
+  ],
+  "rename": [
+   "名前の変更"
+  ],
+  "ALL DELETED": [
+   "すべて削除済み"
+  ],
+  "keeps {n}": [
+   "{n}を保持"
+  ],
+  "PC": [
+   "PC"
+  ],
+  "phone": [
+   "スマートフォン"
+  ],
+  "tablet": [
+   "タブレット"
+  ],
+  "CONFLICTS": [
+   "競合"
+  ],
+  "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).": [
+   "移動後に同じ場所、同じ名前になってしまう異なるファイル。選択しないと、実行がブロックされます（rcloneがファイルを上書きしてしまいます）。"
+  ],
+  "Final path": [
+   "最終パス"
+  ],
+  "Rename all": [
+   "すべて名前を変更"
+  ],
+  "Adds (2), (3)… and keeps all versions": [
+   "(2)、(3)…を追加してすべてのバージョンを保持"
+  ],
+  "📂 Open versions": [
+   "📂 バージョンを開く"
+  ],
+  "Keep all versions, renaming the others with (2), (3)…": [
+   "すべてのバージョンを保持し、他のファイルの名前を(2)、(3)…に変更します"
+  ],
+  "Keep only {p}   ({x}, {x2})": [
+   "{p} のみ保持   ({x}, {x2})"
+  ],
+  "RUN": [
+   "実行"
+  ],
+  "▶ Resume": [
+   "▶ Resume"
+  ],
+  "Abandon": [
+   "中止"
+  ],
+  "Moves": [
+   "移動"
+  ],
+  "To delete": [
+   "削除対象"
+  ],
+  "Conflicts": [
+   "競合"
+  ],
+  "Renames": [
+   "名前の変更"
+  ],
+  "Delete (duplicates, junk, chosen versions)": [
+   "削除（重複、ジャンク、選択したバージョン）"
+  ],
+  "Move and rename folders": [
+   "フォルダーの移動と名前の変更"
+  ],
+  "Remove empty folders afterwards": [
+   "後で空のフォルダーを削除"
+  ],
+  "▶ Test (dry-run)": [
+   "▶ テスト（ドライラン）"
+  ],
+  "rclone simulates everything: nothing is changed": [
+   "rcloneがすべてをシミュレートします：何も変更されません"
+  ],
+  "Run for real": [
+   "実際に実行"
+  ],
+  "↶ Undo moves": [
+   "↶ 移動を元に戻す"
+  ],
+  "Puts each moved or renamed file back where it was (deletions stay in the trash)": [
+   "移動または名前変更されたファイルを元の場所に戻します（削除されたファイルはゴミ箱に残ります）"
+  ],
+  "Report…": [
+   "レポート…"
+  ],
+  "Writes the plan CSVs and opens the folder": [
+   "プランのCSVを作成し、フォルダーを開きます"
+  ],
+  "Session folder": [
+   "セッションフォルダー"
+  ],
+  "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).": [
+   "{iniziata}に<b style='color:{MAG}'>実行が中断されました</b>：{fatti}/{ops}件の操作が完了しました。中断したところから再開します（完了したものはスキップされます）。"
+  ],
+  "{n} files": [
+   "{n} ファイル"
+  ],
+  "for conflicts": [
+   "競合のため"
+  ],
+  "to resolve": [
+   "未解決"
+  ],
+  "Session already executed: scan again": [
+   "実行済みのセッションです：もう一度スキャンしてください"
+  ],
+  "rclone not found: required for clouds.": [
+   "rcloneが見つかりません：クラウドに必要です。"
+  ],
+  "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.": [
+   "\n\n⚠ インベントリが作成されてから{eta}日経過しています：その間にファイルを変更した場合は、最初に再スキャンしてください。"
+  ],
+  "Check at least one operation to execute.": [
+   "実行する操作を少なくとも1つ選択してください。"
+  ],
+  "{n} files are deleted ({spazio})": [
+   "{n}個のファイルが削除されます（{spazio}）"
+  ],
+  "{n} folders are moved": [
+   "{n}個のフォルダーが移動されます"
+  ],
+  "empty folders are removed": [
+   "空のフォルダーが削除されます"
+  ],
+  "{n} files are duplicates of which you chose to keep NO copy: none will be left.": [
+   "{n}個のファイルは、コピーを1つも残さないように選択した重複ファイルです：1つも残りません。"
+  ],
+  "Real execution": [
+   "実際の実行"
+  ],
+  "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.": [
+   "{remote}上:\n{cosa}\n\n削除されたファイルは{cestino}に移動されます：空にするまでそこから復元できます。移動は{script}で元に戻すことができます。"
+  ],
+  "REAL EXECUTION": [
+   "実際の実行"
+  ],
+  "TEST (dry-run): nothing will be modified": [
+   "テスト（ドライラン）：何も変更されません"
+  ],
+  "{coda} operations": [
+   "{coda}件の操作"
+  ],
+  "Undo the moves?": [
+   "移動を元に戻しますか？"
+  ],
+  "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.": [
+   "移動または名前変更されたすべてのファイルが元の場所に戻ります。削除されたファイルは{s}に残ります（そこから復元可能です）。後でもう一度スキャンすることをお勧めします。"
+  ],
+  ", {problemi} problems": [
+   "、{problemi}件の問題"
+  ],
+  "↶ {rimessi} files put back in place": [
+   "↶ {rimessi}個のファイルが元の場所に戻されました"
+  ],
+  ". Scan again before creating a new plan.": [
+   "。新しいプランを作成する前に、再度スキャンしてください。"
+  ],
+  "<span style='color:{col}'>{testo}</span>": [
+   "<span style='color:{col}'>{testo}</span>"
+  ],
+  "checking that the copies to keep are still there…": [
+   "保持するコピーがまだ存在するか確認中…"
+  ],
+  "■ stopped before deleting: you can resume": [
+   "■ 削除の前に停止しました：再開できます"
+  ],
+  "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.": [
+   "操作中に問題が発生しました（コード {codice}）。再開できます：完了した操作はマークされたままになります。"
+  ],
+  "■ Stopped: completed operations remain marked, you can resume": [
+   "■ 停止しました：完了した操作はマークされたままになります。再開できます"
+  ],
+  "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.": [
+   "\n✔ テスト完了：何も変更されませんでした。何が行われるかについては上記を確認してください。"
+  ],
+  "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.": [
+   "\n✔ 完了しました。ログ：{x}\n移動を元に戻すには：{sess}\n結果を確認し、{sess2}を空にして実際に容量を空けてください。"
+  ],
+  "Current quota: {x} used of {x2} (the trash counts until you empty it)": [
+   "現在のクォータ：{x2}中 {x} 使用中（ゴミ箱を空にするまでカウントされます）"
+  ],
+  "■ Stopping after the current operation…": [
+   "■ 現在の操作の後に停止します…"
+  ],
+  "■ Stopped. Completed operations remain marked: you can resume.": [
+   "■ 停止しました。完了した操作はマークされたままになります：再開できます。"
+  ],
+  "Abandon execution": [
+   "実行を中止"
+  ],
+  "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
+   "中断された実行を破棄します。すでに実行された操作がある場合は、新しいプランの前に再スキャンが必要です。"
+  ],
+  "Icon, tray, start with system": [
+   "アイコン、トレイ、システム起動時に開始"
+  ],
+  "⚙ Options": [
+   "⚙ オプション"
+  ],
+  "Show / hide": [
+   "表示 / 非表示"
+  ],
+  "Options…": [
+   "オプション…"
+  ],
+  "Exit": [
+   "終了"
+  ],
+  "Wait for the current operation to finish.": [
+   "現在実行中の操作が完了するまでお待ちください。"
+  ],
+  "There is an interrupted execution: you can resume it": [
+   "中断された処理があります。再開できます"
+  ],
+  "Open a session first.": [
+   "最初にセッションを開いてください。"
+  ],
+  "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.": [
+   "クラウドおよびPCのフォルダは変更されません。インベントリ、AIの応答、選択内容、セッションログは暗号化されます。"
+  ],
+  "analyzing…": [
+   "分析中…"
+  ],
+  "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable": [
+   "分析の準備完了 · 重複グループ {gruppi}件、復元可能 {recuperabile}"
+  ],
+  "RESUME": [
+   "再開"
+  ],
+  "BLOCKED": [
+   "ブロック中"
+  ],
+  "DONE": [
+   "完了"
+  ],
+  "READY": [
+   "準備完了"
+  ],
+  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
+   "Tidy My Cloud {ultima} が利用可能です（インストール済み: {installata}）。"
+  ],
+  "\n\nWhat's new:\n{novita}": [
+   "\n\n新機能:\n{novita}"
+  ],
+  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
+   "\n\n今すぐアップデートしますか？ Tidy My Cloud は同じセッションで再起動します。"
+  ],
+  "Update": [
+   "アップデート"
+  ],
+  "Update available": [
+   "アップデートがあります"
+  ],
+  "options saved · does not start with the system": [
+   "オプションを保存しました · システム起動時に開始しません"
+  ],
+  "options saved · starts with the system": [
+   "オプションを保存しました · システム起動時に開始"
+  ],
+  "opening only the first 20 of {percorsi}": [
+   "{percorsi} 件中最初の20件のみを開いています"
+  ],
+  "path not found": [
+   "パスが見つかりません"
+  ],
+  "opened in file manager: {x}": [
+   "ファイルマネージャーで開きました: {x}"
+  ],
+  "{motivi} unreachable": [
+   "{motivi} にアクセスできません"
+  ],
+  "See the duplicates of this folder": [
+   "このフォルダの重複を表示"
+  ],
+  "See the duplicates of {n} folders": [
+   "{n} 個のフォルダの重複を表示"
+  ],
+  "Scan this folder again": [
+   "このフォルダを再スキャン"
+  ],
+  "Scan {n} folders again": [
+   "{n} 個のフォルダを再スキャン"
+  ],
+  "⧉ Copy path": [
+   "⧉ パスをコピー"
+  ],
+  "🗑 Delete now {sess} ({percorsi} files)": [
+   "🗑 今すぐ削除 {sess}（{percorsi} ファイル）"
+  ],
+  "select one or more files first (Ctrl/Shift for multiple)": [
+   "最初に1つ以上のファイルを選択してください（複数の場合はCtrl/Shiftキーを使用）"
+  ],
+  "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).": [
+   "\n\n⚠ 警告: {x} 個のファイルにはコピーが一切なくなります（ゴミ箱を空にするまで {s} のみに残ります）。"
+  ],
+  "Delete {s} now?": [
+   "{s} を今すぐ削除しますか？"
+  ],
+  "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}": [
+   "{percorsi} 個のファイル（{x}）は {remote} から直ちに削除され、インベントリから削除されます:\n\n{elenco}{extra}"
+  ],
+  "deleting {percorsi} files…": [
+   "{percorsi} 個のファイルを削除中…"
+  ],
+  "{percorsi} files deleted (in {s}) · recalculating analysis…": [
+   "{percorsi} 個のファイルを削除しました（{s} 内）· 分析を再計算中…"
+  ],
+  "invalid path: {strip}": [
+   "無効なパス: {strip}"
+  ],
+  "<span style='color:{CYA}'>▸</span> {t}": [
+   "<span style='color:{CYA}'>▸</span> {t}"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "トレイで実行中: アイコンをクリックして再開、右クリック → 終了 で閉じます。"
+  ],
+  "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
+   "操作が実行中です。閉じると中断されます。選択内容は既に保存されているため、後で実行を再開できます。閉じますか？"
+  ],
+  "Operation in Progress": [
+   "操作が進行中"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "GitHubから新しい修正された翻訳を取得する"
+  ],
+  "Look for them now": [
+   "今すぐ確認する"
+  ],
+  "Add a language": [
+   "言語を追加"
+  ],
+  "New language:": [
+   "新しい言語:"
+  ],
+  "Translated by:": [
+   "翻訳者:"
+  ],
+  "Forget the key": [
+   "キーを忘れる"
+  ],
+  "Get one": [
+   "取得する"
+  ],
+  "Your key:": [
+   "あなたのキー:"
+  ],
+  "Translate and add": [
+   "翻訳して追加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "アプリのテキストは、お使いのキーを使用して選択したサービスに送信されます。費用は自己負担となります。言語はこのコンピューター上に保持されます。"
+  ],
+  "Change the key…": [
+   "キーを変更…"
+  ],
+  "Enter the key…": [
+   "キーを入力…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (英語テキスト: %2)"
+  ],
+  "Complete": [
+   "残りを翻訳"
+  ],
+  "Save to a file…": [
+   "ファイルに保存…"
+  ],
+  "Remove": [
+   "削除"
+  ],
+  "The key is not valid.": [
+   "キーが無効です。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "サービスが混雑しています。しばらくしてからもう一度お試しください。"
+  ],
+  "The credit is over.": [
+   "クレジットが終了しました。"
+  ],
+  "The key is missing.": [
+   "キーがありません。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "このキーの制限に達しました。後で再度お試しください。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "機能しませんでした。もう一度試すか、別のサービスを使用してください。"
+  ],
+  "No answer: check the connection.": [
+   "応答がありません。接続を確認してください。"
+  ],
+  "Working…": [
+   "処理中…"
+  ],
+  "Updated: %1": [
+   "更新日: %1"
+  ],
+  "The translations are up to date.": [
+   "翻訳は最新の状態です。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 が追加されました。まだ英語のテキスト: %2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 の準備ができました: 上から選択してください。"
+  ],
+  "API key of %1:": [
+   "%1 のAPIキー:"
+  ],
+  "Key saved in the keyring.": [
+   "キーがキーリングに保存されました。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "キーリングがありません。キーはあなただけが読み取れるファイルに保存されます。"
+  ],
+  "Where should the language be saved?": [
+   "言語をどこに保存しますか？"
+  ],
+  "Language saved.": [
+   "言語が保存されました。"
+  ],
+  "Language of the system": [
+   "システムの言語"
+  ],
+  "Valid from the next time you open the program.": [
+   "プログラムを次回起動したときから有効になります。"
+  ],
+  "The language was not saved:\n{e}": [
+   "言語が保存されませんでした:\n{e}"
+  ],
+  "invalid value for {id}: {testo}": [
+   "{id} の値が無効です: {testo}"
+  ],
+  "unknown option: {a}": [
+   "不明なオプション: {a}"
+  ],
+  "rclone already present": [
+   "rclone は既に存在しています"
+  ],
+  "winget is missing: install rclone from https://rclone.org/downloads/": [
+   "winget がありません: https://rclone.org/downloads/ から rclone をインストールしてください"
+  ],
+  "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}": [
+   "winget は終了しましたが、rclone.exe が見つかりません。Tidy My Cloud を閉じて再度開くか（またはPCを再起動して）、もう一度やり直してください。\n\nwinget の最後の行:\n{x}"
+  ],
+  "Windows Recycle Bin: error {codice} (batch of {blocco} files)": [
+   "Windows ごみ箱: エラー {codice}（{blocco} ファイルのバッチ）"
+  ],
+  "the 'gio' command is missing (glib2 package): no files touched": [
+   "'gio' コマンドがありません（glib2 パッケージ）: ファイルは変更されていません"
+  ]
+ }
+}

@@ -33,14 +33,16 @@ class Opzioni(unittest.TestCase):
 
     def test_legge_e_cambia(self):
         prima = self.valori()
-        self.assertEqual(set(prima), {"avvio", "chiudi_in_tray", "cerca_aggiornamenti", "barra_sistema"})
+        self.assertEqual(set(prima), {"lingua", "avvio", "chiudi_in_tray", "cerca_aggiornamenti", "barra_sistema"})
         self.assertFalse(prima["avvio"])
-        for chiave, valore in prima.items():
+        for chiave, valore in [x for x in prima.items() if x[0] != "lingua"]:
             nuovo = not valore
             atteso = {**prima, chiave: nuovo}
             self.assertEqual(self.valori(f"{chiave}={str(nuovo).lower()}"), atteso)
             self.assertEqual(self.valori(), atteso)                    # resta scritto
             self.assertEqual(self.valori(f"{chiave}={str(valore).lower()}"), prima)
+        self.assertEqual(self.valori("lingua=de")["lingua"], "de")
+        self.assertEqual(self.valori("lingua="), prima)
 
     def test_avvio(self):
         self.valori("avvio=true")

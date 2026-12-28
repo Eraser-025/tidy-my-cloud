@@ -1,0 +1,3085 @@
+{
+ "language": "de",
+ "revision": 11,
+ "texts": {
+  "to open «{nome}» you need the password or the security key": [
+   "um «{nome}» zu öffnen, benötigst du das Passwort oder den Sicherheitsschlüssel"
+  ],
+  "The item is protected and must be unlocked (password or key) before opening.": [
+   "Das Element ist geschützt und muss vor dem Öffnen entsperrt werden (Passwort oder Schlüssel)."
+  ],
+  "Locked": [
+   "Gesperrt"
+  ],
+  "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases": [
+   "Dokany-Installer nicht gefunden: Lade ihn von github.com/dokan-dev/dokany/releases herunter"
+  ],
+  "(code {returncode})": [
+   "(Code {returncode})"
+  ],
+  "(permission denied?)": [
+   "(Zugriff verweigert?)"
+  ],
+  "Dokany not installed": [
+   "Dokany nicht installiert"
+  ],
+  "cppcryptfs is missing": [
+   "cppcryptfs fehlt"
+  ],
+  "cppcryptfs failed to start": [
+   "cppcryptfs konnte nicht gestartet werden"
+  ],
+  "incorrect password": [
+   "Falsches Passwort"
+  ],
+  "no message": [
+   "Keine Nachricht"
+  ],
+  "{cosa} failed (cppcryptfs): {ultima}": [
+   "{cosa} fehlgeschlagen (cppcryptfs): {ultima}"
+  ],
+  "cppcryptfs opened the vault but is not responding": [
+   "cppcryptfs hat den Tresor geöffnet, antwortet aber nicht"
+  ],
+  "incorrect recovery key (or from another vault)": [
+   "Falscher Wiederherstellungsschlüssel (oder von einem anderen Tresor)"
+  ],
+  "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection": [
+   "cppcryptfs fehlt (github.com/bailey27/cppcryptfs): für den Schutz erforderlich"
+  ],
+  "Dokany is missing, the driver required by cppcryptfs to open protected folders": [
+   "Dokany fehlt, der von cppcryptfs benötigte Treiber zum Öffnen geschützter Ordner"
+  ],
+  "protection is only available on Linux and Windows": [
+   "Schutz ist nur unter Linux und Windows verfügbar"
+  ],
+  "gocryptfs is missing («gocryptfs» package): required for protection": [
+   "gocryptfs fehlt (Paket „gocryptfs“): für den Schutz erforderlich"
+  ],
+  "FUSE is missing («fuse3» package): required to open protected folders": [
+   "FUSE fehlt (Paket „fuse3“): zum Öffnen geschützter Ordner erforderlich"
+  ],
+  "«script» is missing («util-linux» package): required to provide the password to gocryptfs": [
+   "„script“ fehlt (Paket „util-linux“): erforderlich, um gocryptfs das Passwort zu übergeben"
+  ],
+  "no response in time (was the key touched?)": [
+   "Keine Antwort rechtzeitig (wurde der Schlüssel berührt?)"
+  ],
+  "touch the security key (it is blinking)": [
+   "Sicherheitsschlüssel berühren (er blinkt)"
+  ],
+  "gocryptfs is requesting a PIN or password that was not provided:": [
+   "gocryptfs fordert eine PIN oder ein Passwort an, die bzw. das nicht angegeben wurde:"
+  ],
+  "incorrect key PIN (after too many attempts the key will lock)": [
+   "Falsche Schlüssel-PIN (nach zu vielen Versuchen wird der Schlüssel gesperrt)"
+  ],
+  "{cosa} failed (gocryptfs {codice}): {x}": [
+   "{cosa} fehlgeschlagen (gocryptfs {codice}): {x}"
+  ],
+  "no security key connected (YubiKey, Token2…): connect it and try again": [
+   "Kein Sicherheitsschlüssel verbunden (YubiKey, Token2…): verbinde ihn und versuche es erneut"
+  ],
+  "the selected key is no longer connected: reconnect it and select it again": [
+   "Der ausgewählte Schlüssel ist nicht mehr verbunden: verbinde ihn erneut und wähle ihn aus"
+  ],
+  "multiple security keys are connected: choose which one to use": [
+   "Mehrere Sicherheitsschlüssel verbunden: wähle aus, welcher verwendet werden soll"
+  ],
+  "Which key to use? Number:": [
+   "Welchen Schlüssel verwenden? Nummer:"
+  ],
+  "no key selected: enter one of the numbers from the list": [
+   "Kein Schlüssel ausgewählt: gib eine der Nummern aus der Liste ein"
+  ],
+  "the selected key is incorrect (the PIN was not sent to it: no attempt used)": [
+   "Der ausgewählte Schlüssel ist falsch (die PIN wurde nicht gesendet: kein Versuch verbraucht)"
+  ],
+  "unknown protection method: {metodo}": [
+   "Unbekannte Schutzk2-Methode: {metodo}"
+  ],
+  "the password must be at least 8 characters long": [
+   "Das Passwort muss mindestens 8 Zeichen lang sein"
+  ],
+  "the password cannot contain a line break": [
+   "Das Passwort darf keinen Zeilenumbruch enthalten"
+  ],
+  "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)": [
+   "Unter Windows wird Schutz nur mit einem Passwort unterstützt (cppcryptfs unterstützt keine Sicherheitsschlüssel)"
+  ],
+  "on Windows, the password cannot contain these characters: {strani}": [
+   "Unter Windows darf das Passwort diese Zeichen nicht enthalten: {strani}"
+  ],
+  "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)": [
+   "Der Wiederherstellungsschlüssel muss aus 64 Hexadezimalziffern bestehen (8 Gruppen zu je 8 mit Bindestrichen)"
+  ],
+  "vault creation": [
+   "Tresorerstellung"
+  ],
+  "the vault is missing: {cif} (drive disconnected or folder moved?)": [
+   "Der Tresor fehlt: {cif} (Laufwerk getrennt oder Ordner verschoben?)"
+  ],
+  "the opening folder {mp} is not empty": [
+   "Der Zielordner {mp} ist nicht leer"
+  ],
+  "it is protected with a security key: on Windows it only opens with the recovery key": [
+   "Es ist durch einen Sicherheitsschlüssel geschützt: unter Windows lässt es sich nur mit dem Wiederherstellungsschlüssel öffnen"
+  ],
+  "the security key does not open this vault (is it the right one?)": [
+   "Der Sicherheitsschlüssel öffnet diesen Tresor nicht (ist es der richtige?)"
+  ],
+  "passwords can only be changed in password-protected vaults (for the key: «change method»)": [
+   "Passwörter können nur in passwortgeschützten Tresoren geändert werden (für den Schlüssel: „Methode ändern“)"
+  ],
+  "password change": [
+   "Passwortänderung"
+  ],
+  "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)": [
+   "Nicht genügend Speicherplatz in {p}: {libero} frei, ca. {serve} benötigt (du kannst einen anderen Ordner für den Tresor wählen)"
+  ],
+  "operation cancelled: nothing changed": [
+   "Vorgang abgebrochen: nichts wurde geändert"
+  ],
+  "{dst} already exists": [
+   "{dst} existiert bereits"
+  ],
+  "the copy of {src} does not match the original": [
+   "Die Kopie von {src} stimmt nicht mit dem Original überein"
+  ],
+  "it is still in use: close programs that have its files open and try again": [
+   "Es wird noch verwendet: schließe Programme, die seine Dateien geöffnet haben, und versuche es erneut"
+  ],
+  "«{nome}» is not protected": [
+   "„{nome}“ ist nicht geschützt"
+  ],
+  "«{nome}» is already protected": [
+   "„{nome}“ ist bereits geschützt"
+  ],
+  "«{nome}» does not exist": [
+   "„{nome}“ existiert nicht"
+  ],
+  "a folder «{name}» already exists in the vault: {cif}": [
+   "Ein Ordner „{name}“ existiert bereits im Tresor: {cif}"
+  ],
+  "«{nome}» is not protected (or is not open)": [
+   "„{nome}“ ist nicht geschützt (oder nicht geöffnet)"
+  ],
+  "only protected items can be hidden": [
+   "Nur geschützte Elemente können ausgeblendet werden"
+  ],
+  "{dest} already exists": [
+   "{dest} existiert bereits"
+  ],
+  "the name «{nuovo}» is not available: choose another one": [
+   "Der Name „{nuovo}“ ist nicht verfügbar: wähle einen anderen"
+  ],
+  "Stop": [
+   "Stoppen"
+  ],
+  "Stops without changing anything": [
+   "Hält an, ohne etwas zu ändern"
+  ],
+  "copying and checking {nome}  ·  {fatti} of {totale}": [
+   "Kopieren und Prüfen von {nome}  ·  {fatti} von {totale}"
+  ],
+  "stopping…": [
+   "halte an…"
+  ],
+  "choose the key…": [
+   "Schlüssel auswählen…"
+  ],
+  "no key connected: connect it and press ↻": [
+   "Kein Schlüssel verbunden: verbinde ihn und drücke ↻"
+  ],
+  "Password": [
+   "Passwort"
+  ],
+  "Security key (YubiKey, Token2…: touch + PIN)": [
+   "Sicherheitsschlüssel (YubiKey, Token2…: Berührung + PIN)"
+  ],
+  "at least 8 characters": [
+   "mindestens 8 Zeichen"
+  ],
+  "repeat password": [
+   "Passwort wiederholen"
+  ],
+  "Repeat": [
+   "Wiederholen"
+  ],
+  "Key": [
+   "Schlüssel"
+  ],
+  "Search for connected keys again": [
+   "Erneut nach verbundenen Schlüsseln suchen"
+  ],
+  "Key FIDO2 PIN": [
+   "Schlüssel-FIDO2-PIN"
+  ],
+  "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.": [
+   "Die FIDO2-PIN des Schlüssels ist erforderlich (wird mit Yubico Authenticator oder der Token2-App eingerichtet). Berühre nach „OK“ den Schlüssel, wenn er blinkt, auch mehrmals. Zum Öffnen sind der Schlüssel und seine PIN erforderlich."
+  ],
+  "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
+   "Aus der Liste ausblenden (mit „Versteckte öffnen…“ durch Eingabe des exakten Namens wieder öffnen)"
+  ],
+  "Cancel": [
+   "Abbrechen"
+  ],
+  "The password must have at least 8 characters.": [
+   "Das Passwort muss mindestens 8 Zeichen lang sein."
+  ],
+  "The two passwords do not match.": [
+   "Die beiden Passwörter stimmen nicht überein."
+  ],
+  "Choose the key from the list (if it is not there, connect it and press ↻).": [
+   "Wähle den Schlüssel aus der Liste aus (falls er nicht da ist, verbinde ihn und drücke ↻)."
+  ],
+  "Type the key FIDO2 PIN (at least 4 characters).": [
+   "Gib die FIDO2-PIN des Schlüssels ein (mindestens 4 Zeichen)."
+  ],
+  "Recovery key": [
+   "Wiederherstellungsschlüssel"
+  ],
+  "Recovery key · {nome}": [
+   "Wiederherstellungsschlüssel · {nome}"
+  ],
+  "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.": [
+   "gocryptfs hat den Wiederherstellungsschlüssel nicht angezeigt: Ohne Passwort oder Sicherheitsschlüssel kann er nicht wieder geöffnet werden."
+  ],
+  "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.": [
+   "Schreibe ihn auf Papier und bewahre ihn an einem sicheren Ort auf. Er öffnet den Tresor auch dann, wenn du das Passwort vergisst oder den Sicherheitsschlüssel verlierst. <b>Er wird nicht noch einmal angezeigt.</b> Wer ihn besitzt, kann alles lesen: speichere ihn nicht in einer einfachen Textdatei."
+  ],
+  "⧉ Copy": [
+   "⧉ Kopieren"
+  ],
+  "Copy to clipboard (to print it or save it in a password manager)": [
+   "In die Zwischenablage kopieren (zum Ausdrucken oder Speichern in einem Passwort-Manager)"
+  ],
+  "I wrote down the recovery key in a safe place": [
+   "Ich habe den Wiederherstellungsschlüssel an einem sicheren Ort aufgeschrieben"
+  ],
+  "Close": [
+   "Schließen"
+  ],
+  "Protected": [
+   "Geschützt"
+  ],
+  "It is encrypted.": [
+   "Es ist verschlüsselt."
+  ],
+  "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.": [
+   "Es ist mit einem Sicherheitsschlüssel geschützt, der unter Windows nicht verwendet werden kann: Es wird mit dem Wiederherstellungsschlüssel geöffnet."
+  ],
+  "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.": [
+   "Wähle den Sicherheitsschlüssel aus, mit dem du es geschützt hast, gib seine PIN ein und drücke „Öffnen“: berühre ihn dann, wenn er blinkt."
+  ],
+  "Enter the password to open it.": [
+   "Gib das Passwort ein, um es zu öffnen."
+  ],
+  "Key PIN": [
+   "Schlüssel-PIN"
+  ],
+  "password": [
+   "Passwort"
+  ],
+  "I lost the key or the PIN: use the recovery key": [
+   "Ich habe den Schlüssel oder die PIN verloren: Wiederherstellungsschlüssel verwenden"
+  ],
+  "I lost the password: use the recovery key": [
+   "Ich habe das Passwort verloren: Wiederherstellungsschlüssel verwenden"
+  ],
+  "xxxxxxxx-xxxxxxxx-… (64 digits)": [
+   "xxxxxxxx-xxxxxxxx-… (64 Ziffern)"
+  ],
+  "🔓 Open": [
+   "🔓 Öffnen"
+  ],
+  "Enter the PIN of the chosen key (at least 4 characters).": [
+   "Gib die PIN des ausgewählten Schlüssels ein (mindestens 4 Zeichen)."
+  ],
+  "Opening": [
+   "Öffnen"
+  ],
+  "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»": [
+   "Mit dem Wiederherstellungsschlüssel geöffnet. Setze sofort ein neues Passwort oder einen neuen Schlüssel unter „🔒 Geschützt“"
+  ],
+  "(«Change method or key»).": [
+   "(„Methode oder Schlüssel ändern“)."
+  ],
+  "(«New recovery key…»).": [
+   "(„Neuer Wiederherstellungsschlüssel…“)."
+  ],
+  "Exact name:": [
+   "Exakter Name:"
+  ],
+  "Open hidden": [
+   "Versteckte öffnen"
+  ],
+  "Nothing hidden with this name.": [
+   "Nichts mit diesem Namen versteckt."
+  ],
+  "Protected · {nome}": [
+   "Geschützt · {nome}"
+  ],
+  "security key (FIDO2) + PIN": [
+   "Sicherheitsschlüssel (FIDO2) + PIN"
+  ],
+  "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
+   "● geschützt mit {metodo}. Es ist jetzt geöffnet (nur im Arbeitsspeicher für dich lesbar): Es schließt sich wieder, wenn du das Programm schließt, ein anderes öffnest oder auf „Jetzt sperren“ klickst."
+  ],
+  "Encrypted vault": [
+   "Verschlüsselter Tresor"
+  ],
+  "Closes it and makes it unreadable": [
+   "Schließt ihn und macht ihn unlesbar"
+  ],
+  "🔒 Lock now": [
+   "🔒 Jetzt sperren"
+  ],
+  "Change password": [
+   "Passwort ändern"
+  ],
+  "Change method or key…": [
+   "Methode oder Schlüssel ändern…"
+  ],
+  "From password to security key (or vice versa), or another key": [
+   "Von Passwort zu Sicherheitsschlüssel (oder umgekehrt) oder ein anderer Schlüssel"
+  ],
+  "New recovery key…": [
+   "Neuer Wiederherstellungsschlüssel…"
+  ],
+  "Recreates the vault with a new password and a new recovery key": [
+   "Erstellt den Tresor mit einem neuen Passwort und einem neuen Wiederherstellungsschlüssel neu"
+  ],
+  "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.": [
+   "● versteckt: erscheint nicht in der Liste; öffne es mit „Versteckte öffnen…“ durch Eingabe des exakten Namens."
+  ],
+  "Show in list": [
+   "In Liste anzeigen"
+  ],
+  "🙈 Hide from list and close": [
+   "🙈 Aus Liste ausblenden und schließen"
+  ],
+  "No longer appears in the list: the exact name is required to reopen it": [
+   "Erscheint nicht mehr in der Liste: Zum erneuten Öffnen ist der exakte Name erforderlich"
+  ],
+  "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
+   "Durch den Schutz landet alles in seinem Ordner in einem verschlüsselten Ordner (dem Tresor, AES-256): Ohne Passwort oder Sicherheitsschlüssel ist er unlesbar."
+  ],
+  "Vault folder": [
+   "Tresor-Ordner"
+  ],
+  "🔒 Protect…": [
+   "🔒 Schützen…"
+  ],
+  "Install Dokany…": [
+   "Dokany installieren…"
+  ],
+  "The driver required to open protected folders (requests administrator permission)": [
+   "Der zum Öffnen geschützter Ordner erforderliche Treiber (erfordert Administratorrechte)"
+  ],
+  "Unprotect…": [
+   "Schutz aufheben…"
+  ],
+  "Installing Dokany": [
+   "Installiere Dokany"
+  ],
+  "Dokany installed: you can now protect.": [
+   "Dokany installiert: Du kannst jetzt schützen."
+  ],
+  "Please wait for the current operation to finish.": [
+   "Bitte warte, bis der aktuelle Vorgang abgeschlossen ist."
+  ],
+  "Choose how to open it from now on.": [
+   "Wähle aus, wie es von nun an geöffnet werden soll."
+  ],
+  "Protect": [
+   "Schützen"
+  ],
+  "Protecting": [
+   "Schütze"
+  ],
+  "Not protected, nothing has changed:\n{e}": [
+   "Nicht geschützt, nichts wurde geändert:\n{e}"
+  ],
+  "Current password:": [
+   "Aktuelles Passwort:"
+  ],
+  "New password": [
+   "Neues Passwort"
+  ],
+  "Password changed. The recovery key remains the same.": [
+   "Passwort geändert. Der Wiederherstellungsschlüssel bleibt derselbe."
+  ],
+  "Change method or key": [
+   "Methode oder Schlüssel ändern"
+  ],
+  "Recreate vault": [
+   "Tresor neu erstellen"
+  ],
+  "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.": [
+   "Der Tresor wird mit der neuen Methode neu erstellt (alles wird kopiert und dann ausgetauscht): Du erhältst einen NEUEN Wiederherstellungsschlüssel, und der alte funktioniert nicht mehr."
+  ],
+  "Recreating vault": [
+   "Tresor wird neu erstellt"
+  ],
+  "Method not changed:\n{e}": [
+   "Methode nicht geändert:\n{e}"
+  ],
+  "Hide": [
+   "Ausblenden"
+  ],
+  "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?": [
+   "«{nome}» verschwindet aus der Liste und wird geschlossen. Zum erneuten Öffnen: „Ausgeblendete öffnen…“ und den EXAKTEN Namen (einschließlich Großbuchstaben) eingeben, gefolgt von Passwort oder Schlüssel.\n\nWenn du den Namen vergisst, findet das Programm ihn nicht mehr. Fortfahren?"
+  ],
+  "Back in the list.": [
+   "Wieder in der Liste."
+  ],
+  "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?": [
+   "Er wird unverschlüsselt in seinen Ordner zurückgebracht, und der verschlüsselte Tresor wird gelöscht. Fortfahren?"
+  ],
+  "Unprotect": [
+   "Schutz aufheben"
+  ],
+  "Unprotecting": [
+   "Schutz wird aufgehoben"
+  ],
+  "Protection not removed, nothing has changed:\n{e}": [
+   "Schutz nicht aufgehoben, nichts hat sich geändert:\n{e}"
+  ],
+  "Back in the clear.": [
+   "Wieder im Klartext."
+  ],
+  "duplicates · structure · minimal ai   v{VERSIONE}": [
+   "Dubletten · Struktur · Minimal-KI   v{VERSIONE}"
+  ],
+  "The session «{nome}» is protected: open it from the window or a terminal.": [
+   "Die Sitzung „{nome}“ ist geschützt: Öffne sie über das Fenster oder ein Terminal."
+  ],
+  "🔒 The session «{nome}» is protected": [
+   "🔒 Die Sitzung „{nome}“ ist geschützt"
+  ],
+  "PIN of the chosen key (then touch it when it flashes):": [
+   "PIN des gewählten Schlüssels (berühre ihn dann, wenn er blinkt):"
+  ],
+  "Password:": [
+   "Passwort:"
+  ],
+  "No session: create one with  tidy-my-cloud nuova NAME REMOTE:": [
+   "Keine Sitzung: Erstelle eine mit  tidy-my-cloud nuova NAME REMOTE:"
+  ],
+  "session": [
+   "Sitzung"
+  ],
+  "({eta} days ago)": [
+   "(vor {eta} Tagen)"
+  ],
+  "inventory": [
+   "Bestand"
+  ],
+  "{n} files, {spazio}": [
+   "{n} Dateien, {spazio}"
+  ],
+  "not done yet": [
+   "noch nicht erledigt"
+  ],
+  "duplicates": [
+   "Dubletten"
+  ],
+  "{gruppi} groups, {YEL} recoverable": [
+   "{gruppi} Gruppen, {YEL} wiederherstellbar"
+  ],
+  "AI response": [
+   "KI-Antwort"
+  ],
+  "rules": [
+   "Regeln"
+  ],
+  "none": [
+   "keine"
+  ],
+  "present": [
+   "vorhanden"
+  ],
+  "INTERRUPTED": [
+   "UNTERBROCHEN"
+  ],
+  "abandoned": [
+   "abgebrochen"
+  ],
+  "completed": [
+   "abgeschlossen"
+  ],
+  "run": [
+   "Ausführen"
+  ],
+  "{fatti}/{ops} operations": [
+   "{fatti}/{ops} Operationen"
+  ],
+  "sessions": [
+   "Sitzungen"
+  ],
+  "(open)": [
+   "(geöffnet)"
+  ],
+  "folder: {cartella}": [
+   "Ordner: {cartella}"
+  ],
+  "For a cloud, use the script {s}": [
+   "Für eine Cloud verwende das Skript {s}"
+  ],
+  "Move every file back to where it was? Type {si}: ": [
+   "Jede Datei an ihren Ursprungsort zurückverschieben? Tippe {si}: "
+  ],
+  "canceled": [
+   "abgebrochen"
+  ],
+  "{rimessi} files put back, {problemi} issues. Run the scan again.": [
+   "{rimessi} Dateien zurückverschoben, {problemi} Probleme. Führe den Scan erneut aus."
+  ],
+  "updates": [
+   "Aktualisierungen"
+  ],
+  "Tidy My Cloud is up to date ({installata})": [
+   "Tidy My Cloud ist aktuell ({installata})"
+  ],
+  "Version {ultima} is available (installed: {installata}):": [
+   "Version {ultima} ist verfügbar (installiert: {installata}):"
+  ],
+  "Installer started: Tidy My Cloud will close and reopen updated.": [
+   "Installationsprogramm gestartet: Tidy My Cloud wird geschlossen und aktualisiert neu geöffnet."
+  ],
+  "Updated: if the window was open, close and reopen it.": [
+   "Aktualisiert: Falls das Fenster geöffnet war, schließe es und öffne es erneut."
+  ],
+  "clouds configured in rclone": [
+   "in rclone konfigurierte Clouds"
+  ],
+  "(root in Cloud-sync:": [
+   "(Stammverzeichnis in Cloud-sync:"
+  ],
+  "No cloud found (rclone config to add one)": [
+   "Keine Cloud gefunden (rclone config zum Hinzufügen)"
+  ],
+  "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents": [
+   "Ein PC-Ordner funktioniert ebenfalls, z. B.: tidy-my-cloud nuova doc-clean /home/me/Documents"
+  ],
+  "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s": [
+   "\r{CYA} Dateien gleicher Größe werden verglichen: {f}/{tot} · {b} gelesen · {x} s"
+  ],
+  "Comparison stopped: run 'scansiona --hash' again to complete it.": [
+   "Vergleich angehalten: Führe 'scansiona --hash' erneut aus, um ihn abzuschließen."
+  ],
+  "{n} files read to find duplicates": [
+   "{n} Dateien gelesen, um Dubletten zu finden"
+  ],
+  "{impronte_riprese} fingerprints retrieved from memory": [
+   "{impronte_riprese} Fingerabdrücke aus dem Speicher abgerufen"
+  ],
+  "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona": [
+   "Sitzung „{nome}“ auf {remote} erstellt. Jetzt: tidy-my-cloud scansiona"
+  ],
+  "active session: {nome}": [
+   "aktive Sitzung: {nome}"
+  ],
+  "protected sessions closed": [
+   "geschützte Sitzungen geschlossen"
+  ],
+  "No complete scan to use: run it again with scansiona --rifai": [
+   "Kein vollständiger Scan verfügbar: Führe ihn mit scansiona --rifai erneut aus"
+  ],
+  "Used the already completed scan: {file} files": [
+   "Bereits abgeschlossener Scan verwendet: {file} Dateien"
+  ],
+  "Inventory already present: using existing one (--rifai to redo it)": [
+   "Bestand bereits vorhanden: Vorhandener wird verwendet (--rifai zum Wiederholen)"
+  ],
+  "rclone not found": [
+   "rclone nicht gefunden"
+  ],
+  "scan": [
+   "Scan"
+  ],
+  "read-only: rclone lists files with their hash without downloading them": [
+   "Schreibgeschützt: rclone listet Dateien mit ihrem Hash auf, ohne sie herunterzuladen"
+  ],
+  "\r{CYA} {n} files found  {x} s": [
+   "\r{CYA} {n} Dateien gefunden  {x} s"
+  ],
+  "Scan interrupted": [
+   "Scan unterbrochen"
+  ],
+  "Scan interrupted: rclone was closed": [
+   "Scan unterbrochen: rclone wurde geschlossen"
+  ],
+  "rclone exited with code {returncode}: {e}": [
+   "rclone wurde mit Code {returncode} beendet: {e}"
+  ],
+  "{avvisi} unreadable folders skipped": [
+   "{avvisi} nicht lesbare Ordner übersprungen"
+  ],
+  "(OneDrive Personal Vault is normal)": [
+   "(Der persönliche Tresor von OneDrive ist normal)"
+  ],
+  "folder scan": [
+   "Ordner-Scan"
+  ],
+  "read-only: metadata only (name, size, date); no files are opened": [
+   "Schreibgeschützt: Nur Metadaten (Name, Größe, Datum); es werden keine Dateien geöffnet"
+  ],
+  "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison": [
+   "{n_on} „Nur-Online“-Dateien (OneDrive): Nie geöffnet oder heruntergeladen, vom Vergleich ausgeschlossen"
+  ],
+  "full scan required first": [
+   "Vollständiger Scan zuerst erforderlich"
+  ],
+  "(folder no longer exists)": [
+   "(Ordner existiert nicht mehr)"
+  ],
+  "{cart}: {prima} → {dopo} files": [
+   "{cart}: {prima} → {dopo} Dateien"
+  ],
+  "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable": [
+   "Bestand: {file} Dateien · Dubletten {gruppi} Gruppen, {recuperabile} wiederherstellbar"
+  ],
+  "not in inventory: {p}": [
+   "nicht im Bestand: {p}"
+  ],
+  "no files to delete": [
+   "keine Dateien zum Löschen"
+  ],
+  "immediate deletion": [
+   "Sofortiges Löschen"
+  ],
+  "… and {x} more": [
+   "… und {x} weitere"
+  ],
+  "{x} files will have NO copies left (they remain only in {s})": [
+   "{x} Dateien haben KEINE Kopien mehr übrig (sie bleiben nur in {s})"
+  ],
+  "Delete {n} files from {remote} now? Type {si}: ": [
+   "{n} Dateien jetzt von {remote} löschen? Tippe {si}: "
+  ],
+  "{percorsi} files deleted (in {s}) and removed from inventory": [
+   "{percorsi} Dateien gelöscht (in {s}) und aus dem Bestand entfernt"
+  ],
+  "analysis": [
+   "Analyse"
+  ],
+  "files {totale_file}  ·  space {totale_byte}": [
+   "Dateien {totale_file}  ·  Speicherplatz {totale_byte}"
+  ],
+  "duplicates {gruppi} groups  ·  recoverable {YEL}": [
+   "Dubletten {gruppi} Gruppen  ·  wiederherstellbar {YEL}"
+  ],
+  "{esclusi} files excluded": [
+   "{esclusi} Dateien ausgeschlossen"
+  ],
+  "{ignorati} groups \"not duplicates\"": [
+   "{ignorati} Gruppen als „keine Dubletten“"
+  ],
+  "{collegati} hard links": [
+   "{collegati} Hardlinks"
+  ],
+  "left out:": [
+   "übrig gelassen:"
+  ],
+  "automatically kept copy: {x}": [
+   "automatisch behaltene Kopie: {x}"
+  ],
+  ", name without \"(1)\" / \"Copy of\" first": [
+   ", Name ohne „(1)“ / „Kopie von“ zuerst"
+  ],
+  "same name but different content {omonimi}  ·  junk files {spazzatura}": [
+   "gleicher Name, aber anderer Inhalt {omonimi}  ·  Junk-Dateien {spazzatura}"
+  ],
+  "AI summary: {righe} folders, ~{x} tokens (depth {profondita})": [
+   "KI-Zusammenfassung: {righe} Ordner, ~{x} Token (Tiefe {profondita})"
+  ],
+  "exclusions saved (apply to all sessions)": [
+   "Ausschlüsse gespeichert (gelten für alle Sitzungen)"
+  ],
+  "exclusions": [
+   "Ausschlüsse"
+  ],
+  "patterns:": [
+   "Muster:"
+  ],
+  "excluded": [
+   "ausgeschlossen"
+  ],
+  "hidden files (name starting with dot): {x}": [
+   "versteckte Dateien (Name beginnt mit Punkt): {x}"
+  ],
+  "included": [
+   "eingeschlossen"
+  ],
+  "maximum size: {x}": [
+   "maximale Größe: {x}"
+  ],
+  "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)": [
+   "Muster ohne / = Ordner- oder Dateiname überall (node_modules, *.tmp); mit / = Pfad ab Stammverzeichnis (Photos/2014, */Cache)"
+  ],
+  "{togli_non_doppioni} groups will be suggested again": [
+   "{togli_non_doppioni} Gruppen werden wieder vorgeschlagen"
+  ],
+  "{togli} groups will be suggested again": [
+   "{togli} Gruppen werden wieder vorgeschlagen"
+  ],
+  "no duplicate groups contain these paths": [
+   "keine Dublettengruppen enthalten diese Pfade"
+  ],
+  "{scelti} groups marked: they will no longer be suggested": [
+   "{scelti} Gruppen markiert: Sie werden nicht mehr vorgeschlagen"
+  ],
+  "not duplicates ({d})": [
+   "keine Dubletten ({d})"
+  ],
+  "gemini models available for your key": [
+   "Gemini-Modelle für deinen Schlüssel verfügbar"
+  ],
+  "test successful with {mod}: «{mod2}»": [
+   "Test erfolgreich mit {mod}: „{mod2}“"
+  ],
+  "response already in session ({provider}, {x}): no request made.": [
+   "Antwort bereits in Sitzung vorhanden ({provider}, {x}): keine Anfrage gesendet."
+  ],
+  "AI prompt": [
+   "KI-Prompt"
+  ],
+  "prompt copied to clipboard ({prompt} characters, ~{x} tokens)": [
+   "Prompt in die Zwischenablage kopiert ({prompt} Zeichen, ~{x} Token)"
+  ],
+  "open and copy: {f}": [
+   "öffnen und kopieren: {f}"
+  ],
+  "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)": [
+   "Füge ihn in claude.ai oder gemini.google.com ein, speichere die Antwort in einer Datei und führe dann aus:\n  tidy-my-cloud importa FILE      (oder  importa -  und einfügen, dann Strg+D)"
+  ],
+  "request to {prov}": [
+   "Anfrage an {prov}"
+  ],
+  "ONE request, ~{x} tokens": [
+   "EINE Anfrage, ~{x} Token"
+  ],
+  "{regole} rules, {da_decidere} folders to decide": [
+   "{regole} Regeln, {da_decidere} zu entscheidende Ordner"
+  ],
+  "AI notes:": [
+   "KI-Hinweise:"
+  ],
+  "response imported: {regole} rules, {da_decidere} to decide": [
+   "Antwort importiert: {regole} Regeln, {da_decidere} zu entscheiden"
+  ],
+  "plan": [
+   "Plan"
+  ],
+  "to delete {elimina} files, {YEL}": [
+   "{elimina} Dateien zu löschen, {YEL}"
+  ],
+  "moves {spostamenti} folders, {file_spostati} files": [
+   "verschiebt {spostamenti} Ordner, {file_spostati} Dateien"
+  ],
+  "renames": [
+   "Umbenennungen"
+  ],
+  "conflicts": [
+   "Konflikte"
+  ],
+  "details in {d}/  (to choose case by case: tidy-my-cloud gui)": [
+   "Details in {d}/  (zur Einzelfallentscheidung: tidy-my-cloud gui)"
+  ],
+  "interrupted run forgotten": [
+   "unterbrochene Ausführung verworfen"
+  ],
+  "the inventory is {eta} days old: if you changed files, rescan": [
+   "Der Bestand ist {eta} Tage alt: Wenn du Dateien geändert hast, scanne erneut."
+  ],
+  "REAL changes. Deleted files go to the {s}.": [
+   "ECHTE Änderungen. Gelöschte Dateien werden in den {s} verschoben."
+  ],
+  "Type {si} to proceed: ": [
+   "Tippe {si} zum Fortfahren: "
+  ],
+  "resuming interrupted execution: {fatti}/{ops} already done": [
+   "unterbrochene Ausführung wird fortgesetzt: {fatti}/{ops} bereits erledigt"
+  ],
+  "test (dry-run)": [
+   "Test (Trockenlauf)"
+  ],
+  "[{i}/{ops}] already done: {desc}": [
+   "[{i}/{ops}] bereits erledigt: {desc}"
+  ],
+  "operation failed (code {codice}). Rerun the same command to resume.": [
+   "Vorgang fehlgeschlagen (Code {codice}). Führe denselben Befehl erneut aus, um fortzufahren."
+  ],
+  "test finished: nothing was changed. To do it for real: esegui --davvero": [
+   "Test beendet: Es wurde nichts geändert. Echte Ausführung: esegui --davvero"
+  ],
+  "done. Log: {log}. To undo the moves: {s}": [
+   "Fertig. Protokoll: {log}. Um die Verschiebungen rückgängig zu machen: {s}"
+  ],
+  "check the result, then empty the {s} to free up space": [
+   "Überprüfe das Ergebnis und leere dann den {s}, um Speicherplatz freizugeben."
+  ],
+  "graphical interface not available ({e}): please install python-pyqt6": [
+   "Grafische Benutzeroberfläche nicht verfügbar ({e}): Bitte installiere python-pyqt6"
+  ],
+  "inventory (rclone, read-only)": [
+   "Bestandsliste (rclone, schreibgeschützt)"
+  ],
+  "duplicates and summary for the AI": [
+   "Duplikate und Zusammenfassung für die KI"
+  ],
+  "one request to the AI (or manual copy)": [
+   "eine Anfrage an die KI (oder manuelles Kopieren)"
+  ],
+  "import the response copied from the AI": [
+   "von der KI kopierte Antwort importieren"
+  ],
+  "calculate the plan and reports": [
+   "Plan und Berichte berechnen"
+  ],
+  "run as test (dry-run)": [
+   "als Test ausführen (Dry-Run)"
+  ],
+  "execute for real": [
+   "wirklich ausführen"
+  ],
+  "open the graphical window": [
+   "grafisches Fenster öffnen"
+  ],
+  "list / change / new session": [
+   "auflisten / wechseln / neue Sitzung"
+  ],
+  "no sessions: press s to create one": [
+   "keine Sitzungen: drücke s, um eine zu erstellen"
+  ],
+  "Scan again?": [
+   "Erneut scannen?"
+  ],
+  "AI: m = by hand (free), g = Gemini, c = Claude Code? ": [
+   "KI: m = von Hand (kostenlos), g = Gemini, c = Claude Code? "
+  ],
+  "Paste the response and press Ctrl+D:": [
+   "Antwort einfügen und Strg+D drücken:"
+  ],
+  "Remove the empty folders at the end?": [
+   "Leere Ordner am Ende entfernen?"
+  ],
+  "Name to open, '+' to create one, ENTER to go back:": [
+   "Name zum Öffnen, „+“ zum Erstellen, ENTER zum Zurückkehren:"
+  ],
+  "New session name:": [
+   "Neuer Sitzungsname:"
+  ],
+  "(Cloud-sync root: {radice})": [
+   "(Cloud-sync Stammverzeichnis: {radice})"
+  ],
+  "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):": [
+   "Cloud-Nummer oder Remote (OneDrive:Ordner) oder PC-Ordner (/home/…):"
+  ],
+  "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]": [
+   "Tidy My Cloud im Terminal: einzelne Befehle und interaktives Menü.\n\n  tidy-my-cloud                     interaktives Menü\n  tidy-my-cloud gui                 grafisches Fenster öffnen\n  tidy-my-cloud nuova NAME REMOTE   Sitzung erstellen (z. B. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa DATEI | piano | esegui [--davvero]"
+  ],
+  "session name (default: last used)": [
+   "Sitzungsname (Standard: zuletzt verwendet)"
+  ],
+  "list sessions": [
+   "Sitzungen auflisten"
+  ],
+  "list clouds configured in rclone": [
+   "in rclone konfigurierte Clouds auflisten"
+  ],
+  "PC folder: puts moved files back where they were": [
+   "PC-Ordner: verschobene Dateien dorthin zurücklegen, wo sie waren"
+  ],
+  "check and install the new version from GitHub": [
+   "neue Version von GitHub prüfen und installieren"
+  ],
+  "check only, without installing": [
+   "nur prüfen, ohne zu installieren"
+  ],
+  "create a session": [
+   "Sitzung erstellen"
+  ],
+  "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents": [
+   "z. B. OneDrive:  oder  OneDrive:Ordner  oder  /home/ich/Dokumente"
+  ],
+  "lock open protected sessions": [
+   "offene geschützte Sitzungen sperren"
+  ],
+  "make a session active": [
+   "Sitzung aktiv schalten"
+  ],
+  "inventory with rclone (read-only)": [
+   "Bestandsliste mit rclone (schreibgeschützt)"
+  ],
+  "rescan only this folder (repeatable) and update the inventory": [
+   "nur diesen Ordner erneut scannen (wiederholbar) und die Bestandsliste aktualisieren"
+  ],
+  "use a completed scan with warnings (e.g. Personal Vault) without running it again": [
+   "abgeschlossenen Scan mit Warnungen (z. B. persönlicher Tresor) verwenden, ohne ihn erneut auszuführen"
+  ],
+  "PC folder: complete file comparison if it was stopped": [
+   "PC-Ordner: Dateivergleich vervollständigen, falls er angehalten wurde"
+  ],
+  "duplicates and summary for the AI (local)": [
+   "Duplikate und Zusammenfassung für die KI (lokal)"
+  ],
+  "copy to keep automatically:": [
+   "automatisch zu behaltende Kopie:"
+  ],
+  "copies without «(1)», «Copy of», «- Copy» in the name first": [
+   "zuerst Kopien ohne „(1)“, „Kopie von“, „- Copy“ im Namen"
+  ],
+  "folders and files to never consider duplicates (all sessions)": [
+   "Ordner und Dateien, die niemals als Duplikate betrachtet werden sollen (alle Sitzungen)"
+  ],
+  "remove all patterns": [
+   "alle Muster entfernen"
+  ],
+  "exclude files and folders starting with a dot": [
+   "Dateien und Ordner ausschließen, die mit einem Punkt beginnen"
+  ],
+  "exclude files larger than N MB (0 = no limit)": [
+   "Dateien größer als N MB ausschließen (0 = kein Limit)"
+  ],
+  "groups to no longer suggest (wanted backups), for all sessions": [
+   "Gruppen, die nicht mehr vorgeschlagen werden sollen (gewünschte Backups), für alle Sitzungen"
+  ],
+  "mark groups containing these files": [
+   "Gruppen markieren, die diese Dateien enthalten"
+  ],
+  "ONE request to the AI, or manual copy": [
+   "EINE Anfrage an die KI oder manuelles Kopieren"
+  ],
+  "Gemini model (see --modelli)": [
+   "Gemini-Modell (siehe --modelli)"
+  ],
+  "list usable Gemini models with your key": [
+   "mit deinem Schlüssel nutzbare Gemini-Modelle auflisten"
+  ],
+  "test Gemini key and model with a minimal request": [
+   "Gemini-Schlüssel und -Modell mit einer minimalen Anfrage testen"
+  ],
+  "ignore the already saved response": [
+   "bereits gespeicherte Antwort ignorieren"
+  ],
+  "reapply the saved response": [
+   "gespeicherte Antwort erneut anwenden"
+  ],
+  "import the AI response (file or - to paste)": [
+   "KI-Antwort importieren (Datei oder - zum Einfügen)"
+  ],
+  "delete some inventory files from the cloud immediately (they go to the trash)": [
+   "einige Bestandsdateien sofort aus der Cloud löschen (sie wandern in den Papierkorb)"
+  ],
+  "file with one path per line": [
+   "Datei mit einem Pfad pro Zeile"
+  ],
+  "calculate plan (no changes)": [
+   "Plan berechnen (keine Änderungen)"
+  ],
+  "apply the plan (only a test until you add --davvero)": [
+   "Plan anwenden (nur ein Test, bis du --davvero hinzufügst)"
+  ],
+  "remove empty folders at the end": [
+   "leere Ordner am Ende entfernen"
+  ],
+  "forget an interrupted run": [
+   "unterbrochenen Durchlauf verwerfen"
+  ],
+  "simple JSON settings; with id=value changes them (used by Eraser Launcher)": [
+   "einfache JSON-Einstellungen; ändert sie mit id=wert (wird von Eraser Launcher verwendet)"
+  ],
+  "write the response to a file": [
+   "Die Antwort in eine Datei schreiben"
+  ],
+  "moved from old name: {x}": [
+   "von altem Namen verschoben: {x}"
+  ],
+  "automatic startup": [
+   "Autostart"
+  ],
+  "Old phones": [
+   "Alte Handys"
+  ],
+  "Old PCs": [
+   "Alte PCs"
+  ],
+  "Tablet": [
+   "Tablet"
+  ],
+  "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n": [
+   "Ich möchte ein aufgeräumtes Archiv mit diesen Abschnitten:\n- „Alte Handys/[Modell]“ (z. B. Alte Handys/Nexus 5, Alte Handys/Sony Ericsson K750i)\n- „Alte PCs/[Marke Modell]“ (z. B. Alte PCs/Dell Inspiron, Alte PCs/Toshiba Satellite)\n- „Tablet/[Modell]“\nSchlage für den Rest ein paar klare Kategorien vor (z. B. Fotos, Videos, Dokumente, Musik, Projekte, Software).\nTeile keine Gerätesicherungen auf: Sie bleiben unter ihrem Modell intakt.\nWenn nicht klar ist, zu welchem Gerät ein Ordner gehört, lege ihn in „da_decidere“ ab.\n"
+  ],
+  "YES": [
+   "JA"
+  ],
+  "invalid path: {p!r}": [
+   "ungültiger Pfad: {p!r}"
+  ],
+  "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.": [
+   "rclone kann keine Datei mit einem Zeilenumbruch im Namen löschen: {x!r}. Benenne sie um oder entferne sie aus den Löschungen."
+  ],
+  "local drive": [
+   "lokales Laufwerk"
+  ],
+  "encrypted": [
+   "verschlüsselt"
+  ],
+  "union": [
+   "Verbund"
+  ],
+  "rclone is missing": [
+   "rclone fehlt"
+  ],
+  "rclone config failed": [
+   "rclone-Konfiguration fehlgeschlagen"
+  ],
+  "OneDrive rejected all account drives (rclone issue #8695)": [
+   "OneDrive hat alle Account-Laufwerke abgelehnt (rclone issue #8695)"
+  ],
+  "rclone setup interrupted: too many questions": [
+   "rclone-Einrichtung unterbrochen: zu viele Fragen"
+  ],
+  "cannot read {p}: {e}": [
+   "kann {p} nicht lesen: {e}"
+  ],
+  "rclone did not respond in time": [
+   "rclone hat nicht rechtzeitig geantwortet"
+  ],
+  "rclone cannot list {remote}:\n{x}": [
+   "rclone kann {remote} nicht auflisten:\n{x}"
+  ],
+  "PC folders are not scanned with rclone": [
+   "PC-Ordner werden nicht mit rclone gescannt"
+  ],
+  "folder {radice} does not exist": [
+   "Ordner {radice} existiert nicht"
+  ],
+  "scan stopped": [
+   "Scan angehalten"
+  ],
+  "{x}{leggibile}: name with invalid characters, skipped": [
+   "{x}{leggibile}: Name mit ungültigen Zeichen, übersprungen"
+  ],
+  "PC trash": [
+   "PC-Papierkorb"
+  ],
+  "cloud trash": [
+   "Cloud-Papierkorb"
+  ],
+  "{t} trash": [
+   "Papierkorb von {t}"
+  ],
+  "from PC": [
+   "vom PC"
+  ],
+  "from cloud": [
+   "aus der Cloud"
+  ],
+  "🔒 protected": [
+   "🔒 geschützt"
+  ],
+  "empty session name": [
+   "leerer Sitzungsname"
+  ],
+  "choose a cloud or a PC folder": [
+   "wähle eine Cloud oder einen PC-Ordner"
+  ],
+  "the folder {remote} does not exist": [
+   "der Ordner {remote} existiert nicht"
+  ],
+  "a session '{nome_s}' already exists": [
+   "eine Sitzung „{nome_s}“ existiert bereits"
+  ],
+  "session '{nome_s}' not found": [
+   "Sitzung „{nome_s}“ nicht gefunden"
+  ],
+  "session '{nome_s}' is damaged and has no backup copy": [
+   "Sitzung „{nome_s}“ ist beschädigt und hat keine Sicherungskopie"
+  ],
+  "the scan is not complete ({e}): run it again": [
+   "der Scan ist nicht vollständig ({e}): führe ihn erneut aus"
+  ],
+  "the scan is not readable ({e})": [
+   "der Scan ist nicht lesbar ({e})"
+  ],
+  "there is an interrupted execution: resume or abandon it before changing the inventory": [
+   "es gibt eine unterbrochene Ausführung: setze sie fort oder verwerfe sie, bevor du die Bestandsliste änderst"
+  ],
+  "for the entire root, use the full scan": [
+   "verwende für das gesamte Stammverzeichnis den vollständigen Scan"
+  ],
+  "the scan of «{cartella}» is not complete: try again": [
+   "der Scan von „{cartella}“ ist nicht vollständig: versuche es erneut"
+  ],
+  "online-only file: cannot read it": [
+   "nur-online-Datei: kann nicht gelesen werden"
+  ],
+  "missing inventory: run the scan first": [
+   "fehlende Bestandsliste: führe zuerst den Scan aus"
+  ],
+  "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide": [
+   "„{cartella}“: Die KI wollte sie in einen Ordner „da_decidere“ verschieben; sie bleibt, wo sie ist, bei den zu entscheidenden Ordnern"
+  ],
+  "the response contains no valid rules: current rules remain unchanged.": [
+   "die Antwort enthält keine gültigen Regeln: aktuelle Regeln bleiben unverändert."
+  ],
+  "manual choice": [
+   "manuelle Auswahl"
+  ],
+  "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.": [
+   "du hast die ANFRAGE eingefügt, nicht die KI-Antwort: sie enthält nur das Beispielschema („da“: „...“). Bitte füge das von der KI zurückgegebene JSON ein."
+  ],
+  "the AI response does not contain JSON": [
+   "die KI-Antwort enthält kein JSON"
+  ],
+  "invalid response JSON{x}": [
+   "ungültige Antwort als JSON{x}"
+  ],
+  "(empty response)": [
+   "(leere Antwort)"
+  ],
+  "(model not available for your key: choose another one from the menu)": [
+   "(Modell für deinen Schlüssel nicht verfügbar: wähle ein anderes aus dem Menü)"
+  ],
+  "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)": [
+   "(kostenloses Kontingent erschöpft: versuche es später noch einmal, wähle ein „Lite“-Modell oder verwende das manuelle Kopieren)"
+  ],
+  "(request refused: incorrect key or text too long?)": [
+   "(Anfrage abgelehnt: falscher Schlüssel oder Text zu lang?)"
+  ],
+  "(invalid key)": [
+   "(ungültiger Schlüssel)"
+  ],
+  "(invalid or unauthorized key)": [
+   "(ungültiger oder nicht autorisierter Schlüssel)"
+  ],
+  "(model overloaded right now: try again shortly or choose another one)": [
+   "(Modell im Moment überlastet: versuche es gleich noch einmal oder wähle ein anderes)"
+  ],
+  "Gemini HTTP {code}{hint}: {x}": [
+   "Gemini HTTP {code}{hint}: {x}"
+  ],
+  "Gemini API key is missing": [
+   "Gemini-API-Schlüssel fehlt"
+  ],
+  "Gemini unreachable: {e}": [
+   "Gemini nicht erreichbar: {e}"
+  ],
+  "Gemini response not readable": [
+   "Gemini-Antwort nicht lesbar"
+  ],
+  "Gemini response empty or unexpected: {x}": [
+   "Gemini-Antwort leer oder unerwartet: {x}"
+  ],
+  "command 'claude' (Claude Code) not found": [
+   "Befehl 'claude' (Claude Code) nicht gefunden"
+  ],
+  "Claude Code did not respond within 10 minutes": [
+   "Claude Code hat nicht innerhalb von 10 Minuten geantwortet"
+  ],
+  "Claude Code failed: {x}": [
+   "Claude Code fehlgeschlagen: {x}"
+  ],
+  "discarded incomplete rule: {r}": [
+   "unvollständige Regel verworfen: {r}"
+  ],
+  "discarded non-existent folder: {da}": [
+   "nicht existierenden Ordner verworfen: {da}"
+  ],
+  "duplicate rule for {da}: keeping the first one": [
+   "doppelte Regel für {da}: die erste wird behalten"
+  ],
+  "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.": [
+   "„{da}“ → „{a}“: Das Ziel befindet sich in „{da2}“, das verschoben wird. Verwende stattdessen direkt den Endpfad."
+  ],
+  "duplicate: ALL copies deleted (your choice)": [
+   "Duplikat: ALLE Kopien gelöscht (deine Wahl)"
+  ],
+  "shallowest folder, then oldest": [
+   "flachster Ordner, dann der älteste"
+  ],
+  "newest": [
+   "neueste"
+  ],
+  "oldest": [
+   "älteste"
+  ],
+  "shortest path": [
+   "kürzester Pfad"
+  ],
+  "same name, chosen by you": [
+   "gleicher Name, von dir gewählt"
+  ],
+  "identical, merged into the same folder": [
+   "identisch, im selben Ordner zusammengefasst"
+  ],
+  "conflict: kept the other version": [
+   "Konflikt: andere Version behalten"
+  ],
+  "Move {elimina} files to the PC trash ({byte_liberati})": [
+   "Verschiebe {elimina} Dateien in den PC-Papierkorb ({byte_liberati})"
+  ],
+  "Delete {elimina} files ({byte_liberati})": [
+   "Lösche {elimina} Dateien ({byte_liberati})"
+  ],
+  "Rename {da} → {a}": [
+   "Umbenennen {da} → {a}"
+  ],
+  "Move {da} → {a}": [
+   "Verschieben {da} → {a}"
+  ],
+  "Remove empty folders": [
+   "Leere Ordner entfernen"
+  ],
+  "path outside the folder: {rel}": [
+   "Pfad außerhalb des Ordners: {rel}"
+  ],
+  "{x} files no longer existed (already deleted?)": [
+   "{x} Dateien existierten nicht mehr (wurde sie bereits gelöscht?)"
+  ],
+  "{as_posix}: would go to the trash (test)": [
+   "{as_posix}: würde in den Papierkorb verschoben werden (Test)"
+  ],
+  "test: {presenti} files would be moved to the {sess}": [
+   "Test: {presenti} Dateien würden in die {sess} verschoben werden"
+  ],
+  "in the {sess} {fatti}/{presenti} files": [
+   "in der {sess} {fatti}/{presenti} Dateien"
+  ],
+  "{x} → {x2} (test)": [
+   "{x} → {x2} (Test)"
+  ],
+  "{x} no longer exists: nothing to rename": [
+   "{x} existiert nicht mehr: Nichts zum Umbenennen"
+  ],
+  "{x} already exists: will not overwrite": [
+   "{x} existiert bereits: Wird nicht überschrieben"
+  ],
+  "{x} → {x2}: {e}": [
+   "{x} → {x2}: {e}"
+  ],
+  "renamed {x} → {x2}": [
+   "{x} umbenannt in {x2}"
+  ],
+  "{x} no longer exists: nothing to move": [
+   "{x} existiert nicht mehr: Nichts zum Verschieben"
+  ],
+  "{x} → {x2}: {e} (different drives? will not copy)": [
+   "{x} → {x2}: {e} (Verschiedene Laufwerke? Wird nicht kopiert)"
+  ],
+  "moved {x} → {x2}": [
+   "{x} verschoben nach {x2}"
+  ],
+  "{as_posix} already exists: will not overwrite": [
+   "{as_posix} existiert bereits: Wird nicht überschrieben"
+  ],
+  "(test)": [
+   "(Test)"
+  ],
+  "{x} merged with {x2}: {n} files": [
+   "{x} zusammengelegt mit {x2}: {n} Dateien"
+  ],
+  "would remove empty folders (test)": [
+   "würde leere Ordner entfernen (Test)"
+  ],
+  "removed {radice} empty folders": [
+   "{radice} leere Ordner entfernt"
+  ],
+  "unknown operation: {azione}": [
+   "Unbekannte Operation: {azione}"
+  ],
+  "Undo the moves made by Tidy My Cloud: every file goes back where it was.": [
+   "Mache die von Tidy My Cloud vorgenommenen Verschiebungen rückgängig: jede Datei wandert dorthin zurück, wo sie war."
+  ],
+  "Deleted files are recovered from the {cestino}, not from here.": [
+   "Gelöschte Dateien werden aus dem {cestino} wiederhergestellt, nicht von hier."
+  ],
+  "nothing to undo (no moves performed in this session)": [
+   "Nichts rückgängig zu machen (keine Verschiebungen in dieser Sitzung durchgeführt)"
+  ],
+  "{orig} already exists: leaving {fin} where it is": [
+   "{orig} existiert bereits: {fin} bleibt am Ort"
+  ],
+  "«tidy-my-cloud annulla» (or the button Undo moves)": [
+   "«tidy-my-cloud annulla» (oder die Schaltfläche Verschiebungen rückgängig machen)"
+  ],
+  "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files": [
+   "Beim Verschieben ohne Löschen wären {conflitti} Namen von mehr als einer Datei belegt (z. B. «{conflitti2}»): aktiviere auch das Löschen oder benenne diese Dateien um"
+  ],
+  "the plan has conflicts or errors to resolve": [
+   "Der Plan enthält Konflikte oder zu lösende Fehler"
+  ],
+  "this session has already been executed: rescan before creating a new plan": [
+   "Diese Sitzung wurde bereits ausgeführt: Führe vor einem neuen Plan einen erneuten Scan durch"
+  ],
+  "copy kept": [
+   "Kopie behalten"
+  ],
+  "{x}{p}/  ({n} files, {b})\n": [
+   "{x}{p}/  ({n} Dateien, {b})\n"
+  ],
+  "nothing was deleted: file check failed ({e})": [
+   "Nichts wurde gelöscht: Dateiprüfung fehlgeschlagen ({e})"
+  ],
+  "\n  … and {x} more": [
+   "\n  … und {x} weitere"
+  ],
+  "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}": [
+   "\n{perse} aufzubewahrende Kopien existieren nicht mehr oder haben sich seit dem Scan verändert:\n{perse2}"
+  ],
+  "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}": [
+   "\n{cambiati} zu löschende Dateien wurden seit dem Scan verändert:\n{cambiati2}"
+  ],
+  "\n(rclone: {guasto})": [
+   "\n(rclone: {guasto})"
+  ],
+  "nothing was deleted.": [
+   "Nichts wurde gelöscht."
+  ],
+  "\nRescan (if there is an interrupted execution, abandon it first).": [
+   "\nErneut scannen (falls eine Ausführung unterbrochen wurde, diese zuerst verwerfen)."
+  ],
+  "no files selected": [
+   "Keine Dateien ausgewählt"
+  ],
+  "there is an interrupted execution: resume or abandon it before deleting other files": [
+   "Es gibt eine unterbrochene Ausführung: setze sie fort oder verwerfe sie, bevor du andere Dateien löschst"
+  ],
+  "PROBLEMS ({problemi})": [
+   "PROBLEME ({problemi})"
+  ],
+  "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.": [
+   "Nicht alle Dateien sind in den Papierkorb gewandert:\n{x}\n\nScanne den Ordner erneut, um das Inventar zu aktualisieren."
+  ],
+  "in the trash": [
+   "im Papierkorb"
+  ],
+  "FAILED (code {returncode})": [
+   "FEHLGESCHLAGEN (Code {returncode})"
+  ],
+  "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.": [
+   "rclone konnte nicht löschen (Code {returncode}):\n{x}\n\nWenn einige Dateien trotzdem gelöscht wurden, scanne den Ordner erneut."
+  ],
+  "{p} no longer exists (rescan that folder)": [
+   "{p} existiert nicht mehr (diesen Ordner erneut scannen)"
+  ],
+  "{p} is not in the PC OneDrive folder": [
+   "{p} befindet sich nicht im PC-OneDrive-Ordner"
+  ],
+  "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).": [
+   "«{nome_r}:» ist nur teilweise eingehängt ({montati}): dieser Pfad befindet sich außerhalb des eingehängten Ordners (in Cloud-sync: Account-Root)."
+  ],
+  "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.": [
+   "«{nome_r}:» ist nicht auf dem PC eingehängt: hänge ihn mit Cloud-sync ein, um ihn im Dateimanager zu öffnen."
+  ],
+  "GitHub responded with error {code}": [
+   "GitHub hat mit Fehler {code} geantwortet"
+  ],
+  "GitHub unreachable: {e}": [
+   "GitHub nicht erreichbar: {e}"
+  ],
+  "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account": [
+   "Das Repository ist privat: installiere Eraser Launcher (oder GitHub CLI) und verbinde dein Konto"
+  ],
+  "gh cannot read releases (organization invitation required):\n": [
+   "gh kann Releases nicht lesen (Organisationseinladung erforderlich):\n"
+  ],
+  "{nome_f} is missing from release {versione}": [
+   "{nome_f} fehlt in Release {versione}"
+  ],
+  "Download failed: {x}": [
+   "Download fehlgeschlagen: {x}"
+  ],
+  "{n} is missing from release": [
+   "{n} fehlt in Release"
+  ],
+  "Installer fingerprint does not match: update canceled": [
+   "Installationsprogramm-Prüfsumme stimmt nicht überein: Update abgebrochen"
+  ],
+  "Updates require connected GitHub CLI (gh): gh auth login": [
+   "Für Updates wird eine verbundene GitHub CLI (gh) benötigt: gh auth login"
+  ],
+  "GitHub did not respond in time": [
+   "GitHub hat nicht rechtzeitig geantwortet"
+  ],
+  "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}": [
+   "Kann Releases von {REPO_ORG} nicht lesen (Organisationseinladung und «gh auth login» erforderlich):\n{x}"
+  ],
+  "GitHub unreachable or access denied («gh auth login» required):\n": [
+   "GitHub nicht erreichbar oder Zugriff verweigert («gh auth login» erforderlich):\n"
+  ],
+  "Windows version: it is updated with the installer": [
+   "Windows-Version: Wird über das Installationsprogramm aktualisiert"
+  ],
+  "git pull failed:\n{x}": [
+   "git pull fehlgeschlagen:\n{x}"
+  ],
+  "tidy-my-cloud-update is missing from the installed copy": [
+   "tidy-my-cloud-update fehlt in der installierten Kopie"
+  ],
+  "The update did not finish within 10 minutes": [
+   "Das Update wurde nicht innerhalb von 10 Minuten abgeschlossen"
+  ],
+  "Update failed (code {returncode}):\n{x}": [
+   "Update fehlgeschlagen (Code {returncode}):\n{x}"
+  ],
+  "check mark": [
+   "Häkchen"
+  ],
+  "full": [
+   "voll"
+  ],
+  "outline": [
+   "Kontur"
+  ],
+  "tidy": [
+   "aufräumen"
+  ],
+  "arrows": [
+   "Pfeile"
+  ],
+  "circuit": [
+   "Schaltkreis"
+  ],
+  "polygonal": [
+   "materal"
+  ],
+  "sparkles": [
+   "Glanz"
+  ],
+  "Language": [
+   "Sprache"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Bei der Systemanmeldung starten (im Systembereich ausgeblendet)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ versteckt es im Systemabschnitt der Kontrollleiste (Tray), anstatt es zu schließen"
+  ],
+  "Check for updates on startup": [
+   "Beim Start nach Updates suchen"
+  ],
+  "System window title bar (from next start)": [
+   "System-Fenstertitelleiste (ab dem nächsten Start)"
+  ],
+  "Maximize / restore": [
+   "Maximieren / Wiederherstellen"
+  ],
+  "Minimize": [
+   "Minimieren"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: Unerwarteter Fehler"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Etwas ist schiefgelaufen, aber {nome} bleibt geöffnet.\n\n{breve}\n\nDetails in {registro}"
+  ],
+  "📂 Open Path": [
+   "📂 Pfad öffnen"
+  ],
+  "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
+   "Im Dateimanager öffnen (PC-Ordner oder von Cloud-sync eingehängte Cloud)"
+  ],
+  "SESSION  ·  REMOTE": [
+   "SESSION  ·  REMOTE"
+  ],
+  "○ NO SESSION": [
+   "○ KEINE SITZUNG"
+  ],
+  "● SAVED {salvato}": [
+   "● GESPEICHERT {salvato}"
+  ],
+  "Type {parola} to confirm:": [
+   "Gib {parola} zum Bestätigen ein:"
+  ],
+  "Confirm": [
+   "Bestätigen"
+  ],
+  "Sessions": [
+   "Sitzungen"
+  ],
+  "Saved sessions": [
+   "Gespeicherte Sitzungen"
+  ],
+  "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.": [
+   "Jede Sitzung enthält Inventar, KI-Antworten und alle deine Entscheidungen. Sie wird automatisch gespeichert: du kannst sie jederzeit schließen und von hier aus fortfahren."
+  ],
+  "Last modified": [
+   "Zuletzt geändert"
+  ],
+  "Name": [
+   "Name"
+  ],
+  "Remote": [
+   "Remote"
+  ],
+  "New session": [
+   "Neue Sitzung"
+  ],
+  "rclone cloud (e.g. OneDrive:) or PC folder (": [
+   "rclone-Cloud (z. B. OneDrive:) oder PC-Ordner ("
+  ],
+  "\nroot in Cloud-sync: {radice}": [
+   "\nRoot in Cloud-sync: {radice}"
+  ],
+  "📁 PC Folder…": [
+   "📁 PC-Ordner…"
+  ],
+  "Work on a computer folder instead of a cloud": [
+   "An einem Computerordner statt an einer Cloud arbeiten"
+  ],
+  "subfolder (empty = all)": [
+   "Unterordner (leer = alle)"
+  ],
+  "Browse…": [
+   "Durchsuchen…"
+  ],
+  "Choose the subfolder by browsing": [
+   "Unterordner durch Durchsuchen auswählen"
+  ],
+  "Cloud or folder": [
+   "Cloud oder Ordner"
+  ],
+  "Subfolder": [
+   "Unterordner"
+  ],
+  "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.": [
+   "Clouds sind diejenigen, die bereits in rclone verbunden sind (mit denselben Namen wie in Cloud-sync). Bei einem PC-Ordner wandern gelöschte Dateien in den Systempapierkorb. OneDrive wird komplett von der Cloud aus gesteuert, ohne etwas herunterzuladen: Änderungen kommen dann von selbst auf dem PC an."
+  ],
+  "Create": [
+   "Erstellen"
+  ],
+  "Open selected": [
+   "Ausgewählte öffnen"
+  ],
+  "Open hidden…": [
+   "Ausgeblendete öffnen…"
+  ],
+  "Opens a protected session removed from the list: exact name is required": [
+   "Öffnet eine aus der Liste entfernte geschützte Sitzung: genauer Name erforderlich"
+  ],
+  "Delete selected": [
+   "Ausgewählte löschen"
+  ],
+  "Check this OneDrive from the cloud: all the files, nothing downloaded": [
+   "Dieses OneDrive aus der Cloud überprüfen: alle Dateien, kein Download"
+  ],
+  "＋ Connect OneDrive…": [
+   "＋ OneDrive verbinden…"
+  ],
+  "Microsoft login in browser: then your OneDrive will appear here": [
+   "Microsoft-Anmeldung im Browser: Danach erscheint dein OneDrive hier"
+  ],
+  "rclone is required: please install it (e.g. via Cloud-sync or package manager).": [
+   "rclone ist erforderlich: Bitte installiere es (z. B. über Cloud-sync oder Paketverwaltung)."
+  ],
+  "Install rclone?": [
+   "rclone installieren?"
+  ],
+  "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.": [
+   "Um OneDrive aus der Cloud zu lesen, wird rclone benötigt (kostenlos, Open Source). Jetzt mit winget installieren? Dauert nur eine Minute."
+  ],
+  "Connect OneDrive": [
+   "OneDrive verbinden"
+  ],
+  "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)": [
+   "Der Browser öffnet sich: Melde dich mit deinem Microsoft-Konto an und erlaube den Zugriff für rclone. Kehre dann hierher zurück. (Du hast 10 Minuten.)"
+  ],
+  "OneDrive connected as «{nome_r}». Press Create to begin.": [
+   "OneDrive verbunden als «{nome_r}». Drücke auf Erstellen, um zu beginnen."
+  ],
+  "\n\nLogin address: {x}": [
+   "\n\nAnmeldeadresse: {x}"
+  ],
+  "Connection failed: {e}": [
+   "Verbindung fehlgeschlagen: {e}"
+  ],
+  "Use Cloud-sync root: {radice}": [
+   "Cloud-sync-Root verwenden: {radice}"
+  ],
+  "PC folder to reorganize": [
+   "Zu reorganisierender PC-Ordner"
+  ],
+  "Please choose a cloud or a PC folder first.": [
+   "Bitte wähle zuerst eine Cloud oder einen PC-Ordner aus."
+  ],
+  "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.": [
+   "Wähle eine rclone-Cloud (z. B. OneDrive:) oder einen PC-Ordner aus."
+  ],
+  "Unknown cloud": [
+   "Unbekannte Cloud"
+  ],
+  "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?": [
+   "«{x}:» gehört nicht zu den in rclone konfigurierten Clouds. Möchtest du die Sitzung trotzdem erstellen?"
+  ],
+  "Delete session": [
+   "Sitzung löschen"
+  ],
+  "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.": [
+   "Sitzung «{n}» wird von diesem PC gelöscht (Inventar, KI-Antworten, Entscheidungen). Die Cloud wird nicht angetastet."
+  ],
+  "It is protected: its encrypted vault will also be deleted.": [
+   "Sie ist geschützt: Ihr verschlüsselter Tresor wird ebenfalls gelöscht."
+  ],
+  "DELETE": [
+   "LÖSCHEN"
+  ],
+  "filter…": [
+   "filtern…"
+  ],
+  "Select one or more folders (Ctrl/Shift for multiple):": [
+   "Wähle einen oder mehrere Ordner aus (Strg/Umschalt für mehrere):"
+  ],
+  "Use these": [
+   "Diese verwenden"
+  ],
+  "Choose folder": [
+   "Ordner auswählen"
+  ],
+  "Double-click to enter a folder.": [
+   "Doppelklick, um einen Ordner zu öffnen."
+  ],
+  "⬆ Up": [
+   "⬆ Nach oben"
+  ],
+  "Use this folder": [
+   "Diesen Ordner verwenden"
+  ],
+  "(root)": [
+   "(Stammverzeichnis)"
+  ],
+  "Destination": [
+   "Ziel"
+  ],
+  "Folder to move": [
+   "Zu verschiebender Ordner"
+  ],
+  "{sorgenti} folders to move": [
+   "{sorgenti} Ordner zu verschieben"
+  ],
+  "e.g. Old phones/Nexus 5": [
+   "z. B. Alte Handys/Nexus 5"
+  ],
+  "Place INSIDE the destination keeping the folder name": [
+   "IN das Ziel verschieben und den Ordnernamen beibehalten"
+  ],
+  "Suggestions:": [
+   "Vorschläge:"
+  ],
+  "Or choose a folder of the new structure (click = put it inside):": [
+   "Oder einen Ordner der neuen Struktur wählen (Klick = hineinlegen):"
+  ],
+  "Apply": [
+   "Anwenden"
+  ],
+  "Options": [
+   "Optionen"
+  ],
+  "Icon": [
+   "Symbol"
+  ],
+  "Language…": [
+   "Sprache…"
+  ],
+  "Choose the language of the program, or add one": [
+   "Wähle die Sprache des Programms oder füge eine hinzu"
+  ],
+  "Behavior": [
+   "Verhalten"
+  ],
+  "When I press X, send to tray instead of closing (running operations continue)": [
+   "Beim Drücken von X in den Systembereich minimieren statt schließen (laufende Aktionen werden fortgesetzt)"
+  ],
+  "Start at system login (starts hidden in the tray)": [
+   "Bei der Anmeldung starten (minimiert im Systembereich)"
+  ],
+  "The system tray is not available in this session.": [
+   "Der Systembereich ist in dieser Sitzung nicht verfügbar."
+  ],
+  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
+   "Zum Beenden: Menü im Systembereich → Beenden (oder Strg+Q)."
+  ],
+  "Use system window title bar instead of themed buttons (takes effect from next start)": [
+   "System-Titelleiste statt angepasster Schaltflächen verwenden (wirksam ab dem nächsten Start)"
+  ],
+  "Updates": [
+   "Aktualisierungen"
+  ],
+  "Installed version: {VERSIONE}": [
+   "Installierte Version: {VERSIONE}"
+  ],
+  "↻ Check for updates": [
+   "↻ Nach Updates suchen"
+  ],
+  "Check on GitHub if there is a new version (does not modify anything)": [
+   "Auf GitHub nach einer neuen Version suchen (ändert nichts)"
+  ],
+  "Install and restart": [
+   "Installieren und neu starten"
+  ],
+  "Download new commits and reinstall (without sudo); sessions and key remain": [
+   "Neue Commits herunterladen und neu installieren (ohne sudo); Sitzungen und Schlüssel bleiben erhalten"
+  ],
+  "Check for updates at startup (if a new version is available, ask to install it)": [
+   "Beim Start nach Updates suchen (bei verfügbarer neuer Version Installation vorschlagen)"
+  ],
+  "Save": [
+   "Speichern"
+  ],
+  "Checking on GitHub…": [
+   "Suche auf GitHub…"
+  ],
+  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
+   "<span style='color:{GRN}'>✔ Tidy My Cloud ist aktuell</span> (Version {installata})."
+  ],
+  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
+   "<span style='color:{YEL}'>Version {ultima} verfügbar</span> (installiert: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
+  ],
+  "Install {ultima} and restart": [
+   "{ultima} installieren und neu starten"
+  ],
+  "<span style='color:{RED}'>Check failed:</span> {e}": [
+   "<span style='color:{RED}'>Überprüfung fehlgeschlagen:</span> {e}"
+  ],
+  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
+   "Ein Vorgang läuft (Scan, Ausführung…): bitte warten, bis er abgeschlossen ist, dann aktualisieren."
+  ],
+  "Updating…": [
+   "Wird aktualisiert…"
+  ],
+  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
+   "<span style='color:{GRN}'>✔ Aktualisiert: Tidy My Cloud wird neu gestartet…</span>"
+  ],
+  "<span style='color:{RED}'>Update failed:</span> {e}": [
+   "<span style='color:{RED}'>Aktualisierung fehlgeschlagen:</span> {e}"
+  ],
+  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
+   "<span style='color:{GRN}'>✔ Heruntergeladen: wird installiert und neu geöffnet…</span>"
+  ],
+  "Exclusions": [
+   "Ausnahmen"
+  ],
+  "Never consider": [
+   "Niemals berücksichtigen"
+  ],
+  "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.": [
+   "Ein Muster pro Zeile. Ohne „/“ gilt es für den Namen jedes Ordners oder jeder Datei überall (z. B. <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). Mit „/“ ist es ein Pfad ab dem Stammverzeichnis mit allem Inhalt (z. B. <b>Fotos/2014</b>, <b>*/Cache</b>). Groß- und Kleinschreibung wird nicht unterschieden; * und ? funktionieren wie bei Dateinamen."
+  ],
+  "Exclude hidden files and folders (names starting with a dot)": [
+   "Versteckte Dateien und Ordner ausschließen (Namen beginnen mit einem Punkt)"
+  ],
+  "no limit": [
+   "kein Limit"
+  ],
+  "Exclude files larger than": [
+   "Dateien ausschließen, die größer sind als"
+  ],
+  "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
+   "Ausgeschlossene Dateien werden nie als Duplikate, gleichnamige Dateien oder Junk gelöscht; bleibt in einer Gruppe nur eine Kopie übrig, verschwindet die Gruppe. Ordner werden weiterhin samt ihrer Struktur verschoben. Die KI-Anfrage ändert sich nicht: die gespeicherte Antwort bleibt gültig."
+  ],
+  "Not duplicates": [
+   "Keine Duplikate"
+  ],
+  "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.": [
+   "Diese identischen Dateien werden in keiner Sitzung mehr als Duplikate vorgeschlagen (z. B. ein Backup, das du bewusst behalten möchtest). Wähle einige aus, um sie wiederherzustellen."
+  ],
+  "Bring back selected": [
+   "Ausgewählte zurückbringen"
+  ],
+  "Bring back all": [
+   "Alle zurückbringen"
+  ],
+  "Bring back all?": [
+   "Alle zurückbringen?"
+  ],
+  "{count} groups will return to the proposed duplicates.": [
+   "{count} Gruppen werden zu den vorgeschlagenen Duplikaten zurückkehren."
+  ],
+  "{n} month": [
+   "{n} Monat",
+   "{n} Monate"
+  ],
+  "{n} year": [
+   "{n} Jahr",
+   "{n} Jahre"
+  ],
+  "{n} d": [
+   "{n} T"
+  ],
+  "{n} h": [
+   "{n} Std."
+  ],
+  "{n} min": [
+   "{n} Min."
+  ],
+  "newer by {quanto}": [
+   "{quanto} neuer"
+  ],
+  "older by {quanto}": [
+   "{quanto} älter"
+  ],
+  "SCAN": [
+   "SCAN"
+  ],
+  "Session": [
+   "Sitzung"
+  ],
+  "Sessions…": [
+   "Sitzungen…"
+  ],
+  "🔒 Protected": [
+   "🔒 Geschützt"
+  ],
+  "Protects the session with a password or security key (encrypted)": [
+   "Schützt die Sitzung mit einem Passwort oder Sicherheitsschlüssel (verschlüsselt)"
+  ],
+  "Cloud inventory": [
+   "Cloud-Inventar"
+  ],
+  "Files": [
+   "Dateien"
+  ],
+  "Space": [
+   "Speicher"
+  ],
+  "Cloud quota": [
+   "Cloud-Speicherplatz"
+  ],
+  "Inventory": [
+   "Inventar"
+  ],
+  "▶ Start scan": [
+   "▶ Scan starten"
+  ],
+  "■ Stop": [
+   "■ Stopp"
+  ],
+  "⇪ Use completed scan": [
+   "⇪ Abgeschlossenen Scan verwenden"
+  ],
+  "rclone finished but reported unreadable folders: use results anyway": [
+   "rclone beendet, aber unlesbare Ordner gemeldet: Ergebnisse trotzdem verwenden"
+  ],
+  "▶ Complete file comparison": [
+   "▶ Dateivergleich abschließen"
+  ],
+  "File comparison was stopped: resume it from where it left off": [
+   "Der Dateivergleich wurde angehalten: an der letzten Stelle fortsetzen"
+  ],
+  "Update only specific folders": [
+   "Nur bestimmte Ordner aktualisieren"
+  ],
+  "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.": [
+   "Hast du manuell etwas geändert? Scanne nur diese Ordner erneut: ihr Inhalt im Inventar wird ersetzt, während der Rest und deine Auswahl erhalten bleiben. Du kannst auch mit der rechten Maustaste auf Ordner in ANALYSE und STRUKTUR klicken."
+  ],
+  "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
+   "Ordner getrennt durch ;   z. B.  Fotos/2014; Handy-Backup/Nexus 5"
+  ],
+  "Choose…": [
+   "Auswählen…"
+  ],
+  "↻ Rescan folders": [
+   "↻ Ordner erneut scannen"
+  ],
+  "No open session.": [
+   "Keine geöffnete Sitzung."
+  ],
+  "Folder inventory": [
+   "Ordnerinventar"
+  ],
+  "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.": [
+   "Tidy My Cloud listet die Ordnerdateien auf, ohne etwas zu verändern. Anschließend werden <b>nur Dateien gelesen, die dieselbe Größe wie eine andere haben</b>, um zu prüfen, ob sie identisch sind (zuerst ein paar KB, die ganze Datei nur bei Bedarf). Du kannst diesen Vorgang anhalten und fortsetzen."
+  ],
+  "DISK": [
+   "FESTPLATTE"
+  ],
+  "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.": [
+   "rclone listet alle Dateien mit ihrem Hash auf, <b>ohne sie herunterzuladen</b> und ohne etwas zu verändern. Bei Hunderten von GB kann das eine Weile dauern: du kannst den Vorgang laufen lassen und das Fenster erst am Ende schließen."
+  ],
+  "CLOUD QUOTA": [
+   "CLOUD-SPEICHERPLATZ"
+  ],
+  "Last updated folders:": [
+   "Zuletzt aktualisierte Ordner:"
+  ],
+  "{cartella} ({prima}→{dopo} files, {data})": [
+   "{cartella} ({prima}→{dopo} Dateien, {data})"
+  ],
+  "{n} unreadable folder was skipped": [
+   "{n} unlesbarer Ordner wurde übersprungen",
+   "{n} unlesbare Ordner wurden übersprungen"
+  ],
+  "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.": [
+   "{cartelle} ({esempi}). Ihr Inhalt wird weder analysiert noch berührt."
+  ],
+  "OneDrive's «Personal Vault» is always closed for rclone: this is normal.": [
+   "Der «Persönliche Tresor» von OneDrive ist für rclone immer geschlossen: das ist normal."
+  ],
+  "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.": [
+   "<span style='color:{CYA}'>☁ {quanti} Dateien sind «nur online» (OneDrive, Dateien bei Bedarf)</span>: Sie werden niemals geöffnet, um ein Herunterladen zu verhindern, daher werden sie beim Duplikatvergleich nicht berücksichtigt. Um ganz OneDrive auf einmal zu überprüfen, nutze die Schaltfläche <b>☁ OneDrive</b> in der neuen Sitzung: Sie liest aus der Cloud, ohne etwas herunterzuladen."
+  ],
+  "files in inventory": [
+   "Dateien im Inventar"
+  ],
+  "used": [
+   "belegt"
+  ],
+  "TODAY": [
+   "HEUTE"
+  ],
+  "{n} DAYS": [
+   "{n} TAGE"
+  ],
+  "↻ Rescan": [
+   "↻ Erneut scannen"
+  ],
+  "TO DO": [
+   "ZU ERLEDIGEN"
+  ],
+  "no inventory": [
+   "kein Inventar"
+  ],
+  "{usati} of {totale}": [
+   "{usati} von {totale}"
+  ],
+  "rclone not found: it is needed for clouds (not for PC folders).": [
+   "rclone nicht gefunden: Es wird für Clouds benötigt (nicht für PC-Ordner)."
+  ],
+  "Rescan?": [
+   "Erneut scannen?"
+  ],
+  "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.": [
+   "Das aktuelle Inventar wird ersetzt. Deine Auswahlen bleiben gespeichert; solche für nicht mehr vorhandene Dateien oder Ordner werden ignoriert."
+  ],
+  "type or choose at least one folder": [
+   "Gib mindestens einen Ordner ein oder wähle einen aus"
+  ],
+  "Run a full scan first.": [
+   "Führe zuerst einen vollständigen Scan durch."
+  ],
+  "There is an interrupted run: resume or abandon it first.": [
+   "Es gibt einen unterbrochenen Durchlauf: bitte fortsetzen oder zuerst verwerfen."
+  ],
+  "◢◤ rescanning «{c}»…": [
+   "◢◤ «{c}» wird erneut gescannt…"
+  ],
+  "scan of «{c}» interrupted": [
+   "Scan von «{c}» unterbrochen"
+  ],
+  "(folder no longer present)": [
+   "(Ordner nicht mehr vorhanden)"
+  ],
+  "{c}: {prima} → {dopo} files": [
+   "{c}: {prima} → {dopo} Dateien"
+  ],
+  "no folder updated": [
+   "kein Ordner aktualisiert"
+  ],
+  "■ comparison stopped ({n} files compared): resume it with the button": [
+   "■ Vergleich angehalten ({n} Dateien verglichen): mit der Schaltfläche fortsetzen"
+  ],
+  "comparison completed: {n} files read to find duplicates": [
+   "Vergleich abgeschlossen: {n} Dateien gelesen, um Duplikate zu finden"
+  ],
+  "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}": [
+   "◢◤ Vergleich von Dateien gleicher Größe: {fatti:,}/{totale:,} · {byte} gelesen · {x:02d}:{x2:02d}"
+  ],
+  "Choose folders": [
+   "Ordner auswählen"
+  ],
+  "◢◤ {n:,} files found · {x:02d}:{x2:02d}": [
+   "◢◤ {n:,} Dateien gefunden · {x:02d}:{x2:02d}"
+  ],
+  "scan interrupted": [
+   "Scan unterbrochen"
+  ],
+  "scan failed (code {codice})": [
+   "Scan fehlgeschlagen (Code {codice})"
+  ],
+  "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.": [
+   "Scan abgeschlossen und gespeichert. Die obigen Zeilen betreffen nur Ordner, die die Cloud nicht lesen lässt ({nomi}): übersprungen, nicht analysiert und niemals berührt."
+  ],
+  "The OneDrive «Personal Vault» is always closed for rclone.": [
+   "Der OneDrive «Persönliche Tresor» ist für rclone immer geschlossen."
+  ],
+  "{n} unreadable folder": [
+   "{n} unlesbarer Ordner",
+   "{n} unlesbare Ordner"
+  ],
+  "✔ scan completed": [
+   "✔ Scan abgeschlossen"
+  ],
+  "ANALYSIS": [
+   "ANALYSE"
+  ],
+  "Duplicate groups": [
+   "Duplikatgruppen"
+  ],
+  "Junk": [
+   "Junk"
+  ],
+  "Recoverable": [
+   "Wiederherstellbar"
+  ],
+  "Same name": [
+   "Gleicher Name"
+  ],
+  "Folders (as the AI will see them)": [
+   "Ordner (wie die KI sie sehen wird)"
+  ],
+  "Depth": [
+   "Tiefe"
+  ],
+  "Subfolders per folder": [
+   "Unterordner pro Ordner"
+  ],
+  "Duplicates of at least": [
+   "Duplikate ab"
+  ],
+  "Recalculate": [
+   "Neu berechnen"
+  ],
+  "Greater depth = more accurate AI but longer request": [
+   "Größere Tiefe = genauere KI, aber längere Anfrage"
+  ],
+  "Folder": [
+   "Ordner"
+  ],
+  "Hint": [
+   "Hinweis"
+  ],
+  "With copies": [
+   "Mit Kopien"
+  ],
+  "Years": [
+   "Jahre"
+  ],
+  "Run a scan first.": [
+   "Führe zuerst einen Scan aus."
+  ],
+  "same content": [
+   "gleicher Inhalt"
+  ],
+  "eliminating duplicates": [
+   "Duplikate werden bereinigt"
+  ],
+  "but different content": [
+   "aber anderer Inhalt"
+  ],
+  "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)": [
+   "KI-Zusammenfassung: {righe} Zeilen, Tiefe {profondita}, ~{x:,} Token ({n:,} Zeichen)"
+  ],
+  "AI": [
+   "KI"
+  ],
+  "AI instructions": [
+   "KI-Anweisungen"
+  ],
+  "Restore defaults": [
+   "Standard wiederherstellen"
+  ],
+  "View full request": [
+   "Vollständige Anfrage anzeigen"
+  ],
+  "Response (manual copy)": [
+   "Antwort (manuelles Kopieren)"
+  ],
+  "Paste the AI response here (the JSON) and press IMPORT": [
+   "Füge die KI-Antwort (das JSON) hier ein und klicke auf IMPORTIEREN"
+  ],
+  "⇣ Import response": [
+   "⇣ Antwort importieren"
+  ],
+  "Engine": [
+   "Engine"
+  ],
+  "Manual copy  ·  free (claude.ai / gemini.google.com)": [
+   "Manuelles Kopieren  ·  kostenlos (claude.ai / gemini.google.com)"
+  ],
+  "Gemini API  ·  free key, 1 request": [
+   "Gemini-API  ·  kostenloser Schlüssel, 1 Anfrage"
+  ],
+  "Claude Code (Haiku)  ·  use Pro plan limit": [
+   "Claude Code (Haiku)  ·  Pro-Tarif-Limit verwenden"
+  ],
+  "Google AI Studio API key": [
+   "Google AI Studio-API-Schlüssel"
+  ],
+  "Models available for your key (list fetched from Google)": [
+   "Für deinen Schlüssel verfügbare Modelle (Liste von Google abgerufen)"
+  ],
+  "Refresh model list from Google": [
+   "Modellliste von Google aktualisieren"
+  ],
+  "Test": [
+   "Test"
+  ],
+  "Test key and model with a minimal request (few tokens)": [
+   "Schlüssel und Modell mit einer minimalen Anfrage testen (wenige Token)"
+  ],
+  "Model": [
+   "Modell"
+  ],
+  "Request": [
+   "Anfrage"
+  ],
+  "⧉ Copy request for AI": [
+   "⧉ Anfrage für KI kopieren"
+  ],
+  "Copy text to clipboard to paste into an AI chat": [
+   "Text in die Zwischenablage kopieren, um ihn in einen KI-Chat einzufügen"
+  ],
+  "⚡ Send (1 request)": [
+   "⚡ Senden (1 Anfrage)"
+  ],
+  "↺ Reapply saved response": [
+   "↺ Gespeicherte Antwort erneut anwenden"
+  ],
+  "Reapply the last response without new requests": [
+   "Letzte Antwort ohne neue Anfragen erneut anwenden"
+  ],
+  "Result": [
+   "Ergebnis"
+  ],
+  "from GEMINI_API_KEY environment variable": [
+   "aus Umgebungsvariable GEMINI_API_KEY"
+  ],
+  "saved to {CHIAVE_GEMINI} (readable only by you)": [
+   "gespeichert in {CHIAVE_GEMINI} (nur für dich lesbar)"
+  ],
+  "no key saved": [
+   "kein Schlüssel gespeichert"
+  ],
+  "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>": [
+   "<b>{righe}</b> Ordner · <b>~{x:,}</b> Token<br>"
+  ],
+  "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.": [
+   "<span style='color:{GRN}'>✔ Antwort für diese Zusammenfassung bereits gespeichert</span> ({provider}, {quando}): <b>keine weitere Anfrage erforderlich</b>."
+  ],
+  "<span style='color:{DIM}'>No response saved for this summary.</span>": [
+   "<span style='color:{DIM}'>Keine Antwort für diese Zusammenfassung gespeichert.</span>"
+  ],
+  "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>": [
+   "<br><span style='color:{ORG}'>▲ {vecchie} KI-Regeln verschieben Ordner nach «da_decidere/…» (sie würden einen Ordner mit diesem Namen erstellen). Klicke auf <b>Erneut anwenden</b>: Sie bleiben, wo sie sind, und werden als unentschieden markiert.</span>"
+  ],
+  "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>": [
+   "<br><span style='color:{ORG}'>Lange Anfrage: Bei einem kostenlosen Konto empfiehlt es sich, die Tiefe in der ANALYSE zu verringern.</span>"
+  ],
+  "AI Notes:\n": [
+   "KI-Hinweise:\n"
+  ],
+  "⚡ Send to Claude Code": [
+   "⚡ An Claude Code senden"
+  ],
+  "⚡ Send to Gemini (1 request)": [
+   "⚡ An Gemini senden (1 Anfrage)"
+  ],
+  "(not in key's list)": [
+   "(nicht in der Schlüsselliste)"
+  ],
+  "<span style='color:{ORG}'>Enter the key to view models.</span>": [
+   "<span style='color:{ORG}'>Gib den Schlüssel ein, um Modelle anzuzeigen.</span>"
+  ],
+  "<span style='color:{DIM}'>⟳ reading model list…</span>": [
+   "<span style='color:{DIM}'>⟳ Modellliste wird gelesen…</span>"
+  ],
+  "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.": [
+   "<span style='color:{ORG}'>Gib den Schlüssel ein</span>, wähle dann das Modell aus und drücke auf ✔ Test."
+  ],
+  "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.": [
+   "<span style='color:{GRN}'>✔ Test mit {mod} bestanden</span>: Du kannst die Anfrage senden."
+  ],
+  "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)": [
+   "<span style='color:{RED}'>✖ Test mit {mod} fehlgeschlagen</span>: Probiere ein anderes Modell (Details unter ERGEBNIS)"
+  ],
+  "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.": [
+   "<span style='color:{ORG}'>Wähle das Modell aus und klicke auf ✔ Test</span>: Das Senden wird aktiviert, wenn der Test erfolgreich ist."
+  ],
+  "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>": [
+   "<br><span style='color:{RED}'>✖ Modellliste nicht gelesen: {errore_elenco}</span>"
+  ],
+  "Please enter your Gemini (Google AI Studio) API key first.": [
+   "Bitte gib zuerst deinen Gemini-API-Schlüssel (Google AI Studio) ein."
+  ],
+  "<span style='color:{DIM}'>⟳ testing {mod}…</span>": [
+   "<span style='color:{DIM}'>⟳ {mod} wird getestet…</span>"
+  ],
+  "Gemini test successful ({mod}: «{t}»)": [
+   "Gemini-Test erfolgreich ({mod}: „{t}“)"
+  ],
+  "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».": [
+   "Test für {mod} erfolgreich (Antwort: «{t}»).\nDu kannst jetzt auf «An Gemini senden» klicken."
+  ],
+  "Test for {mod} failed:\n{e}": [
+   "Test für {mod} fehlgeschlagen:\n{e}"
+  ],
+  "Gemini key removed": [
+   "Gemini-Schlüssel entfernt"
+  ],
+  "Gemini key saved": [
+   "Gemini-Schlüssel gespeichert"
+  ],
+  "Complete Request": [
+   "Vollständige Anfrage"
+  ],
+  "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})": [
+   "Anfrage in die Zwischenablage kopiert.\n\n1. Öffne claude.ai oder gemini.google.com (ein kostenloses Konto reicht auch aus)\n2. Einfügen (Strg+V) und senden\n3. Kopiere die gesamte Antwort und füge sie links in das Feld ANTWORT ein\n4. Klicke auf ANTWORT IMPORTIEREN\n\n(Die Anfrage befindet sich auch in {x})"
+  ],
+  "request copied to the clipboard": [
+   "Anfrage in die Zwischenablage kopiert"
+  ],
+  "{e}\n\nThe response has been saved to risposta_non_valida.txt": [
+   "{e}\n\nDie Antwort wurde in risposta_non_valida.txt gespeichert"
+  ],
+  "{regole} movement rules, {da_decidere} folders to decide.": [
+   "{regole} Verschiebungsregeln, {da_decidere} zu entscheidende Ordner."
+  ],
+  "AI Notes:": [
+   "KI-Hinweise:"
+  ],
+  "Discarded:": [
+   "Verworfen:"
+  ],
+  "Proceed with DUPLICATES and STRUCTURE to check and correct.": [
+   "Fahre mit DUPLIKATE und STRUKTUR fort, um sie zu überprüfen und zu korrigieren."
+  ],
+  "Paste the AI response first.": [
+   "Füge zuerst die KI-Antwort ein."
+  ],
+  "A response already exists for this summary. A new request consumes quota: do you really want to run it again?": [
+   "Für diese Zusammenfassung existiert bereits eine Antwort. Eine neue Anfrage verbraucht Kontingent: Möchtest du sie wirklich erneut ausführen?"
+  ],
+  "New request?": [
+   "Neue Anfrage?"
+  ],
+  "Click ✔ Test first: sending only starts with a tested key and model.": [
+   "Klicke zuerst auf ✔ Test: Das Senden beginnt nur mit einem getesteten Schlüssel und Modell."
+  ],
+  "⟳ request in progress to {prov}…": [
+   "⟳ Anfrage an {prov} läuft…"
+  ],
+  "DUPLICATES": [
+   "DUPLIKATE"
+  ],
+  "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)": [
+   "alle Ordner — tippe oder wähle einen Ordner aus, um nur dessen Duplikate anzuzeigen (mehrere Ordner durch ; getrennt)"
+  ],
+  "all copies inside here": [
+   "alle Kopien hierin"
+  ],
+  "at least one copy here": [
+   "mindestens eine Kopie hier"
+  ],
+  "copies here AND outside": [
+   "Kopien hier UND außerhalb"
+  ],
+  "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere": [
+   "Welche Gruppen für den gewählten Ordner angezeigt werden sollen:\n· mindestens eine Kopie hier: alle Dateien im Ordner, die Duplikate haben\n· alle Kopien hierin: Duplikate innerhalb des Ordners\n· Kopien hier UND außerhalb: Dateien im Ordner, die auch anderswo existieren"
+  ],
+  "Remove filter: all folders": [
+   "Filter entfernen: alle Ordner"
+  ],
+  "Path": [
+   "Pfad"
+  ],
+  "Keep copies HERE": [
+   "Kopien HIER behalten"
+  ],
+  "For each group shown, keeps one copy inside the folder and sends the others to the trash": [
+   "Behält für jede angezeigte Gruppe eine Kopie im Ordner und verschiebt die anderen in den Papierkorb"
+  ],
+  "Keep copies OUTSIDE": [
+   "Kopien AUSSERHALB behalten"
+  ],
+  "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash": [
+   "Behält für jede angezeigte Gruppe, die auch eine Kopie außerhalb hat, die außerhalb und verschiebt die Kopien in diesem Ordner in den Papierkorb"
+  ],
+  "Duplicates of which folders?": [
+   "Duplikate welcher Ordner?"
+  ],
+  "no group to apply it to": [
+   "keine Gruppe, auf die dies angewendet werden kann"
+  ],
+  "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} Gruppen: Eine Kopie in «{cartelle}» wird behalten, die anderen wandern beim Ausführen des Plans in den Papierkorb ({liberati}).\n\nManuell vorgenommene Änderungen an diesen Gruppen werden ersetzt."
+  ],
+  "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} Gruppen: Eine Kopie außerhalb von «{cartelle}» wird behalten, die anderen wandern beim Ausführen des Plans in den Papierkorb ({liberati}).\n\nManuell vorgenommene Änderungen an diesen Gruppen werden ersetzt."
+  ],
+  "Choice for all groups shown": [
+   "Auswahl für alle angezeigten Gruppen"
+  ],
+  "{cambiati} groups updated": [
+   "{cambiati} Gruppen aktualisiert"
+  ],
+  "Which copy to keep when you do not choose (AI preferred folders always come first)": [
+   "Welche Kopie behalten werden soll, wenn du keine Auswahl triffst (von der KI bevorzugte Ordner haben immer Vorrang)"
+  ],
+  "clean name first": [
+   "sauberen Namen bevorzugen"
+  ],
+  "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name": [
+   "Verwirf bei identischen Kopien jene mit «(1)», «Kopie von», «- Copy», «_copia» im Datei- oder Ordnernamen"
+  ],
+  "Not duplicates…": [
+   "Keine Duplikate…"
+  ],
+  "Groups you marked as «not duplicates»: you can bring them back": [
+   "Als «keine Duplikate» markierte Gruppen: Du kannst sie wiederherstellen"
+  ],
+  "Keep automatically": [
+   "Automatisch behalten"
+  ],
+  "Exclusions…": [
+   "Ausschlüsse…"
+  ],
+  "Folders and files never to consider (node_modules, .git, *.tmp, …)": [
+   "Niemals zu berücksichtigende Ordner und Dateien (node_modules, .git, *.tmp, …)"
+  ],
+  "filter by name or folder…": [
+   "nach Name oder Ordner filtern…"
+  ],
+  "Choice": [
+   "Auswahl"
+  ],
+  "Copies": [
+   "Kopien"
+  ],
+  "Size": [
+   "Größe"
+  ],
+  "Waste": [
+   "Verschwendung"
+  ],
+  "Not duplicates: do not suggest them anymore (all sessions)": [
+   "Keine Duplikate: Nicht mehr vorschlagen (alle Sitzungen)"
+  ],
+  "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.": [
+   "Wähle die zu BEHALTENDEN Kopien aus; die anderen wandern beim Ausführen des Plans in den Papierkorb. Das Entfernen aller Markierungen (oder KEINE KOPIEN) löscht nach Bestätigung alle. Mehrfachauswahl und Rechtsklick, um sie sofort zu löschen."
+  ],
+  "Current path": [
+   "Aktueller Pfad"
+  ],
+  "Difference": [
+   "Unterschied"
+  ],
+  "Keep": [
+   "Behalten"
+  ],
+  "Modified": [
+   "Geändert"
+  ],
+  "Will end up in": [
+   "Wird landen in"
+  ],
+  "Keep only selected": [
+   "Nur ausgewählte behalten"
+  ],
+  "Keep all": [
+   "Alle behalten"
+  ],
+  "Automatic": [
+   "Automatisch"
+  ],
+  "Return to automatic choice": [
+   "Zur automatischen Auswahl zurückkehren"
+  ],
+  "No copies": [
+   "Keine Kopien"
+  ],
+  "Delete all copies when running the plan (asks for confirmation)": [
+   "Alle Kopien beim Ausführen des Plans löschen (fragt nach Bestätigung)"
+  ],
+  "Do not suggest selected groups again in any session (e.g. an intentional backup)": [
+   "Ausgewählte Gruppen in keiner Sitzung mehr vorschlagen (z. B. ein gewolltes Backup)"
+  ],
+  "🗑 Delete now": [
+   "🗑 Jetzt löschen"
+  ],
+  "Delete the selected copies now (they go to the trash of the cloud or of the PC)": [
+   "Ausgewählte Kopien jetzt löschen (sie wandern in den Papierkorb der Cloud oder des PCs)"
+  ],
+  "GROUPS": [
+   "GRUPPEN"
+  ],
+  "{ignorati} non-duplicates": [
+   "{ignorati} Keine-Duplikate"
+  ],
+  "{dati} groups · {spreco} recoverable": [
+   "{dati} Gruppen · {spreco} wiederherstellbar"
+  ],
+  "(out of {gruppi} total)": [
+   "(von insgesamt {gruppi})"
+  ],
+  "outside: {fuori}": [
+   "außerhalb: {fuori}"
+  ],
+  "Non-duplicates ({non_doppioni})…": [
+   "Keine Duplikate ({non_doppioni})…"
+  ],
+  "{dati} groups in this path · {spreco} recoverable": [
+   "{dati} Gruppen in diesem Pfad · {spreco} wiederherstellbar"
+  ],
+  "reference": [
+   "Referenz"
+  ],
+  "different name": [
+   "anderer Name"
+  ],
+  "same": [
+   "gleich"
+  ],
+  "trash": [
+   "Papierkorb"
+  ],
+  "Comparison with «{p}»": [
+   "Vergleich mit «{p}»"
+  ],
+  "The copy the others are compared with": [
+   "Die Kopie, mit der die anderen verglichen werden"
+  ],
+  "Delete ALL copies?": [
+   "ALLE Kopien löschen?"
+  ],
+  "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.": [
+   "Es bleibt KEINE Kopie von «{p}» übrig ({files} Kopien, {x}).\n\nDies geschieht erst, wenn du den Plan ausführst; sie landen im {sess} und können wiederhergestellt werden, bis du ihn lerochst."
+  ],
+  ", clean name first": [
+   ", zuerst bereinigter Name"
+  ],
+  "select one or more groups": [
+   "Wähle eine oder mehrere Gruppen aus"
+  ],
+  "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».": [
+   "In keiner Session wieder als Duplikate vorgeschlagen: {quali}. Alle Kopien bleiben erhalten. Du kannst sie unter „Keine Duplikate…“ zurückholen."
+  ],
+  "{n} groups": [
+   "{n} Gruppen"
+  ],
+  "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.": [
+   "Paare von Ordnern mit vielen identischen Dateien (z. B. ein doppelt kopiertes Backup). Eine Auswahl hier gilt für alle gemeinsam genutzten Dateien."
+  ],
+  "Common files": [
+   "Gemeinsame Dateien"
+  ],
+  "Common space": [
+   "Gemeinsamer Speicher"
+  ],
+  "Folder A": [
+   "Ordner A"
+  ],
+  "Folder B": [
+   "Ordner B"
+  ],
+  "◀ Keep in A": [
+   "◀ In A behalten"
+  ],
+  "Keep in B ▶": [
+   "In B behalten ▶"
+  ],
+  "Keep both": [
+   "Beide behalten"
+  ],
+  "📂 Open both folders": [
+   "📂 Beide Ordner öffnen"
+  ],
+  "TWIN FOLDERS": [
+   "ZWILLINGSORDNER"
+  ],
+  "auto": [
+   "automatisch"
+  ],
+  "by hand": [
+   "Von Hand"
+  ],
+  "{sel} groups updated": [
+   "{sel} Gruppen aktualisiert"
+  ],
+  "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).": [
+   "Gleicher Name, aber UNTERSCHIEDLICHER Inhalt (z. B. IMG_0001.jpg von zwei Handys). Normalerweise solltest du alle behalten: Aktiviere LÖSCHEN nur, wenn eine Version wirklich nutzlos ist (z. B. eine alte Kopie eines Dokuments)."
+  ],
+  "Total space": [
+   "Gesamtspeicher"
+  ],
+  "Versions": [
+   "Versionen"
+  ],
+  "Delete": [
+   "Löschen"
+  ],
+  "SAME NAME": [
+   "GLEICHER NAME"
+  ],
+  "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)": [
+   "Nutzlose Systemdateien löschen (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, unvollständige Downloads)"
+  ],
+  "Uncheck the files you want to keep.": [
+   "Entferne das Häkchen bei den Dateien, die du behalten möchtest."
+  ],
+  "JUNK": [
+   "JUNK"
+  ],
+  "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.": [
+   "Durchsuche das Inventar nach beliebigen Dateien (Name oder Pfad). Du kannst sie sofort löschen (in den Papierkorb) oder ihren Ordner erneut scannen. Rechtsklick für Aktionen."
+  ],
+  "words to search (all), e.g.  nexus dcim 2014  — Enter to search": [
+   "Suchbegriffe (alle), z. B.  nexus dcim 2014  — Eingabetaste zum Suchen"
+  ],
+  "Search": [
+   "Suchen"
+  ],
+  "↻ Rescan folder": [
+   "↻ Ordner erneut scannen"
+  ],
+  "FIND FILES": [
+   "DATEIEN SUCHEN"
+  ],
+  "(showing first 5000)": [
+   "(erste 5000 werden angezeigt)"
+  ],
+  "{n} found": [
+   "{n} gefunden"
+  ],
+  "GROUPS  {rowCount}": [
+   "GRUPPEN  {rowCount}"
+  ],
+  "TWIN FOLDERS  {rowCount}": [
+   "ZWILLINGSORDNER  {rowCount}"
+  ],
+  "SAME NAME  {n_om}": [
+   "GLEICHER NAME  {n_om}"
+  ],
+  "JUNK  {rowCount}": [
+   "JUNK  {rowCount}"
+  ],
+  "STRUCTURE": [
+   "STRUKTUR"
+  ],
+  "Current folders → destination": [
+   "Aktuelle Ordner → Ziel"
+  ],
+  "All": [
+   "Alle"
+  ],
+  "To decide": [
+   "Zu entscheiden"
+  ],
+  "With rule": [
+   "Mit Regel"
+  ],
+  "Without rule": [
+   "Ohne Regel"
+  ],
+  "search…": [
+   "suchen…"
+  ],
+  "Duplicates": [
+   "Duplikate"
+  ],
+  "→ Destination": [
+   "→ Ziel"
+  ],
+  "Space occupied by files that have an identical copy elsewhere": [
+   "Speicherplatz von Dateien mit einer identischen Kopie an anderer Stelle"
+  ],
+  "Choose destination…": [
+   "Ziel wählen…"
+  ],
+  "Stay where it is": [
+   "Dort bleiben, wo sie sind"
+  ],
+  "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift": [
+   "<span style='color:{CYA}'>■</span> KI-Vorschlag &nbsp; <span style='color:{YEL}'>■</span> deine Wahl &nbsp; <span style='color:{MAG}'>■</span> zu entscheiden (bleibt wo es ist) · Doppelklick zum Auswählen · Mehrfachauswahl mit Strg/Umschalt"
+  ],
+  "Use suggestion": [
+   "Vorschlag verwenden"
+  ],
+  "Apply the section given by the hint (e.g. Old PCs/[name])": [
+   "Den durch den Hinweis angegebenen Abschnitt anwenden (z. B. Alte PCs/[Name])"
+  ],
+  "⧉ Duplicates here": [
+   "⧉ Duplikate hier"
+  ],
+  "Opens DUPLICATES showing only the files of the selected folders": [
+   "Öffnet DUPLIKATE und zeigt nur die Dateien der ausgewählten Ordner"
+  ],
+  "New structure (preview)": [
+   "Neue Struktur (Vorschau)"
+  ],
+  "{conflitti} name conflicts: resolve them in CONFLICTS": [
+   "{conflitti} Namenskonflikte: in KONFLIKTE lösen"
+  ],
+  "suggestion from the hint": [
+   "Vorschlag aus dem Hinweis"
+  ],
+  "{n} destinations applied": [
+   "{n} Ziele angewendet"
+  ],
+  "TO CHOOSE": [
+   "AUSWÄHLEN"
+  ],
+  "keep {p}": [
+   "{p} behalten"
+  ],
+  "rename": [
+   "umbenennen"
+  ],
+  "ALL DELETED": [
+   "ALLE GELÖSCHT"
+  ],
+  "keeps {n}": [
+   "behält {n}"
+  ],
+  "PC": [
+   "PC"
+  ],
+  "phone": [
+   "Handy"
+  ],
+  "tablet": [
+   "Tablet"
+  ],
+  "CONFLICTS": [
+   "KONFLIKTE"
+  ],
+  "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).": [
+   "UNTERSCHIEDLICHE Dateien, die nach dem Verschieben am selben Ort mit demselben Namen landen würden. Ohne Auswahl wird die Ausführung blockiert (rclone würde eine Datei überschreiben)."
+  ],
+  "Final path": [
+   "Endgültiger Pfad"
+  ],
+  "Rename all": [
+   "Alle umbenennen"
+  ],
+  "Adds (2), (3)… and keeps all versions": [
+   "Fügt (2), (3)… hinzu und behält alle Versionen"
+  ],
+  "📂 Open versions": [
+   "📂 Versionen öffnen"
+  ],
+  "Keep all versions, renaming the others with (2), (3)…": [
+   "Alle Versionen behalten, die anderen mit (2), (3)… umbenennen"
+  ],
+  "Keep only {p}   ({x}, {x2})": [
+   "Nur {p} behalten   ({x}, {x2})"
+  ],
+  "RUN": [
+   "AUSFÜHREN"
+  ],
+  "▶ Resume": [
+   "▶ Weiter"
+  ],
+  "Abandon": [
+   "Verlassen"
+  ],
+  "Moves": [
+   "Verschiebungen"
+  ],
+  "To delete": [
+   "Zu löschen"
+  ],
+  "Conflicts": [
+   "Konflikte"
+  ],
+  "Renames": [
+   "Umbenennungen"
+  ],
+  "Delete (duplicates, junk, chosen versions)": [
+   "Löschen (Duplikate, Junk, ausgewählte Versionen)"
+  ],
+  "Move and rename folders": [
+   "Ordner verschieben und umbenennen"
+  ],
+  "Remove empty folders afterwards": [
+   "Leere Ordner danach entfernen"
+  ],
+  "▶ Test (dry-run)": [
+   "▶ Test (Trockenlauf)"
+  ],
+  "rclone simulates everything: nothing is changed": [
+   "rclone simuliert alles: nichts wird geändert"
+  ],
+  "Run for real": [
+   "Wirklich ausführen"
+  ],
+  "↶ Undo moves": [
+   "↶ Verschiebungen rückgängig machen"
+  ],
+  "Puts each moved or renamed file back where it was (deletions stay in the trash)": [
+   "Verschiebt jede verschobene oder umbenannte Datei an ihren Ursprungsort zurück (Löschvorgänge bleiben im Papierkorb)"
+  ],
+  "Report…": [
+   "Bericht…"
+  ],
+  "Writes the plan CSVs and opens the folder": [
+   "Schreibt die Plan-CSV-Dateien und öffnet den Ordner"
+  ],
+  "Session folder": [
+   "Sessions-Ordner"
+  ],
+  "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).": [
+   "<b style='color:{MAG}'>AUSFÜHRUNG UNTERBROCHEN</b> am {iniziata}: {fatti}/{ops} Operationen erledigt. Setze dort fort, wo du aufgehört hast (erledigte werden übersprungen)."
+  ],
+  "{n} files": [
+   "{n} Dateien"
+  ],
+  "for conflicts": [
+   "für Konflikte"
+  ],
+  "to resolve": [
+   "zu lösen"
+  ],
+  "Session already executed: scan again": [
+   "Session bereits ausgeführt: erneut scannen"
+  ],
+  "rclone not found: required for clouds.": [
+   "rclone nicht gefunden: für Clouds erforderlich."
+  ],
+  "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.": [
+   "\n\n⚠ Das Inventar ist {eta} Tage alt: Wenn du in der Zwischenzeit Dateien geändert hast, scanne bitte zuerst erneut."
+  ],
+  "Check at least one operation to execute.": [
+   "Wähle mindestens eine auszuführende Operation aus."
+  ],
+  "{n} files are deleted ({spazio})": [
+   "{n} Dateien werden gelöscht ({spazio})"
+  ],
+  "{n} folders are moved": [
+   "{n} Ordner werden verschoben"
+  ],
+  "empty folders are removed": [
+   "leere Ordner werden entfernt"
+  ],
+  "{n} files are duplicates of which you chose to keep NO copy: none will be left.": [
+   "{n} Dateien sind Duplikate, von denen du KEINE Kopie behalten wolltest: Es bleibt keine übrig."
+  ],
+  "Real execution": [
+   "Reale Ausführung"
+  ],
+  "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.": [
+   "Auf {remote}:\n{cosa}\n\nGelöschte Dateien landen im {cestino}: Du kannst sie von dort aus wiederherstellen, bis du ihn lerochst. Verschiebungen lassen sich mit {script} rückgängig machen."
+  ],
+  "REAL EXECUTION": [
+   "REALE AUSFÜHRUNG"
+  ],
+  "TEST (dry-run): nothing will be modified": [
+   "TEST (Trockenlauf): Nichts wird geändert"
+  ],
+  "{coda} operations": [
+   "{coda} Operationen"
+  ],
+  "Undo the moves?": [
+   "Verschiebungen rückgängig machen?"
+  ],
+  "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.": [
+   "Jede verschobene oder umbenannte Datei kehrt an ihren Ursprungsort zurück. Gelöschte Dateien bleiben im {s} (sie können von dort wiederhergestellt werden). Es empfiehlt sich, danach erneut zu scannen."
+  ],
+  ", {problemi} problems": [
+   ", {problemi} Probleme"
+  ],
+  "↶ {rimessi} files put back in place": [
+   "↶ {rimessi} Dateien an ihren Platz zurückgebracht"
+  ],
+  ". Scan again before creating a new plan.": [
+   ". Scanne erneut, bevor du einen neuen Plan erstellst."
+  ],
+  "<span style='color:{col}'>{testo}</span>": [
+   "<span style='color:{col}'>{testo}</span>"
+  ],
+  "checking that the copies to keep are still there…": [
+   "es wird überprüft, ob die zu behaltenden Kopien noch da sind…"
+  ],
+  "■ stopped before deleting: you can resume": [
+   "■ vor dem Löschen angehalten: Du kannst fortfahren"
+  ],
+  "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.": [
+   "Bei der Operation sind Probleme aufgetreten (Code {codice}). Du kannst fortfahren: Bereits erledigte Operationen bleiben markiert."
+  ],
+  "■ Stopped: completed operations remain marked, you can resume": [
+   "■ Angehalten: Erledigte Operationen bleiben markiert, du kannst fortfahren"
+  ],
+  "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.": [
+   "\n✔ TEST ABGESCHLOSSEN: Nichts wurde geändert. Überprüfe oben, was passieren würde."
+  ],
+  "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.": [
+   "\n✔ FERTIG. Protokoll: {x}\nUm Verschiebungen rückgängig zu machen: {sess}\nÜberprüfe das Ergebnis und leere dann den {sess2}, um wirklich Speicherplatz freizugeben."
+  ],
+  "Current quota: {x} used of {x2} (the trash counts until you empty it)": [
+   "Aktuelles Kontingent: {x} von {x2} verwendet (der Papierkorb zählt, bis du ihn lerochst)"
+  ],
+  "■ Stopping after the current operation…": [
+   "■ Stopp nach der aktuellen Operation…"
+  ],
+  "■ Stopped. Completed operations remain marked: you can resume.": [
+   "■ Angehalten. Abgeschlossene Operationen bleiben markiert: Du kannst fortfahren."
+  ],
+  "Abandon execution": [
+   "Ausführung abbrechen"
+  ],
+  "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
+   "Unterbrochene Ausführung wird verworfen. Falls bereits etwas erledigt wurde, musst du vor einem neuen Plan erneut scannen."
+  ],
+  "Icon, tray, start with system": [
+   "Symbol, Info-Bereich, mit System starten"
+  ],
+  "⚙ Options": [
+   "⚙ Optionen"
+  ],
+  "Show / hide": [
+   "Ein-/Ausblenden"
+  ],
+  "Options…": [
+   "Optionen…"
+  ],
+  "Exit": [
+   "Beenden"
+  ],
+  "Wait for the current operation to finish.": [
+   "Warte, bis der aktuelle Vorgang abgeschlossen ist."
+  ],
+  "There is an interrupted execution: you can resume it": [
+   "Es gibt eine unterbrochene Sitzung: Du kannst sie fortsetzen"
+  ],
+  "Open a session first.": [
+   "Öffne zuerst eine Sitzung."
+  ],
+  "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.": [
+   "Cloud- und PC-Ordner bleiben unverändert: Inventur, KI-Antworten, Auswahl und Sitzungsprotokolle werden verschlüsselt."
+  ],
+  "analyzing…": [
+   "Analysiere…"
+  ],
+  "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable": [
+   "Analyse bereit · {gruppi} Duplikatgruppen, {recuperabile} wiederherstellbar"
+  ],
+  "RESUME": [
+   "FORTSETZEN"
+  ],
+  "BLOCKED": [
+   "BLOCKIERT"
+  ],
+  "DONE": [
+   "FERTIG"
+  ],
+  "READY": [
+   "BEREIT"
+  ],
+  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
+   "Tidy My Cloud {ultima} ist verfügbar (installiert: {installata})."
+  ],
+  "\n\nWhat's new:\n{novita}": [
+   "\n\nNeuigkeiten:\n{novita}"
+  ],
+  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
+   "\n\nJetzt aktualisieren? Tidy My Cloud wird in derselben Sitzung neu gestartet."
+  ],
+  "Update": [
+   "Aktualisieren"
+  ],
+  "Update available": [
+   "Aktualisierung verfügbar"
+  ],
+  "options saved · does not start with the system": [
+   "Optionen gespeichert · startet nicht mit dem System"
+  ],
+  "options saved · starts with the system": [
+   "Optionen gespeichert · startet mit dem System"
+  ],
+  "opening only the first 20 of {percorsi}": [
+   "öffne nur die ersten 20 von {percorsi}"
+  ],
+  "path not found": [
+   "Pfad nicht gefunden"
+  ],
+  "opened in file manager: {x}": [
+   "im Dateimanager geöffnet: {x}"
+  ],
+  "{motivi} unreachable": [
+   "{motivi} nicht erreichbar"
+  ],
+  "See the duplicates of this folder": [
+   "Die Duplikate dieses Ordners anzeigen"
+  ],
+  "See the duplicates of {n} folders": [
+   "Die Duplikate von {n} Ordnern anzeigen"
+  ],
+  "Scan this folder again": [
+   "Diesen Ordner erneut scannen"
+  ],
+  "Scan {n} folders again": [
+   "{n} Ordner erneut scannen"
+  ],
+  "⧉ Copy path": [
+   "⧉ Pfad kopieren"
+  ],
+  "🗑 Delete now {sess} ({percorsi} files)": [
+   "🗑 Jetzt löschen {sess} ({percorsi} Dateien)"
+  ],
+  "select one or more files first (Ctrl/Shift for multiple)": [
+   "Wähle zuerst eine oder mehrere Dateien aus (Strg/Shift für mehrere)"
+  ],
+  "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).": [
+   "\n\n⚠ WARNUNG: {x} Dateien haben danach KEINE Kopie mehr (sie bleiben nur im {s}, bis du diesen leert)."
+  ],
+  "Delete {s} now?": [
+   "{s} jetzt löschen?"
+  ],
+  "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}": [
+   "{percorsi} Dateien ({x}) werden SOFORT von {remote} gelöscht und aus der Inventur entfernt:\n\n{elenco}{extra}"
+  ],
+  "deleting {percorsi} files…": [
+   "lösche {percorsi} Dateien…"
+  ],
+  "{percorsi} files deleted (in {s}) · recalculating analysis…": [
+   "{percorsi} Dateien gelöscht (im {s}) · berechne Analyse neu…"
+  ],
+  "invalid path: {strip}": [
+   "ungültiger Pfad: {strip}"
+  ],
+  "<span style='color:{CYA}'>▸</span> {t}": [
+   "<span style='color:{CYA}'>▸</span> {t}"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "Läuft im Infobereich: Klicke auf das Symbol zum Öffnen, Rechtsklick → Beenden zum Schließen."
+  ],
+  "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
+   "Ein Vorgang wird ausgeführt. Das Schließen bricht ihn ab; deine Auswahl ist bereits gespeichert und du kannst die Ausführung später fortsetzen. Schließen?"
+  ],
+  "Operation in Progress": [
+   "Vorgang wird ausgeführt"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Neue und korrigierte Übersetzungen von GitHub abrufen"
+  ],
+  "Look for them now": [
+   "Jetzt suchen"
+  ],
+  "Add a language": [
+   "Sprache hinzufügen"
+  ],
+  "New language:": [
+   "Neue Sprache:"
+  ],
+  "Translated by:": [
+   "Übersetzt von:"
+  ],
+  "Forget the key": [
+   "Schlüssel vergessen"
+  ],
+  "Get one": [
+   "Schlüssel besorgen"
+  ],
+  "Your key:": [
+   "Dein Schlüssel:"
+  ],
+  "Translate and add": [
+   "Übersetzen und hinzufügen"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Die Texte der App gehen mit deinem Schlüssel an den von dir gewählten Dienst; etwaige Kosten trägst du. Die Sprache bleibt auf diesem Computer."
+  ],
+  "Change the key…": [
+   "Schlüssel ändern…"
+  ],
+  "Enter the key…": [
+   "Schlüssel eingeben…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (Englische Texte: %2)"
+  ],
+  "Complete": [
+   "Vervollständigen"
+  ],
+  "Save to a file…": [
+   "In Datei speichern…"
+  ],
+  "Remove": [
+   "Entfernen"
+  ],
+  "The key is not valid.": [
+   "Der Schlüssel ist ungültig."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Der Dienst ist überlastet: Versuche es später noch einmal."
+  ],
+  "The credit is over.": [
+   "Das Guthaben ist aufgebraucht."
+  ],
+  "The key is missing.": [
+   "Der Schlüssel fehlt."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Das Limit dieses Schlüssels ist erreicht: Versuche es später noch einmal."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Es hat nicht funktioniert: Versuche es noch einmal oder mit einem anderen Dienst."
+  ],
+  "No answer: check the connection.": [
+   "Keine Antwort: Überprüfe die Verbindung."
+  ],
+  "Working…": [
+   "Wird ausgeführt…"
+  ],
+  "Updated: %1": [
+   "Aktualisiert: %1"
+  ],
+  "The translations are up to date.": [
+   "Die Übersetzungen sind auf dem neuesten Stand."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 hinzugefügt. Texte noch auf Englisch: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 ist bereit: Wähle es oben aus."
+  ],
+  "API key of %1:": [
+   "API-Schlüssel von %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Schlüssel im Schlüsselbund gespeichert."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Es gibt keinen Schlüsselbund: Der Schlüssel befindet sich in einer Datei, die nur du lesen kannst."
+  ],
+  "Where should the language be saved?": [
+   "Wo soll die Sprache gespeichert werden?"
+  ],
+  "Language saved.": [
+   "Sprache gespeichert."
+  ],
+  "Language of the system": [
+   "Systemsprache"
+  ],
+  "Valid from the next time you open the program.": [
+   "Gültig ab dem nächsten Öffnen des Programms."
+  ],
+  "The language was not saved:\n{e}": [
+   "Die Sprache wurde nicht gespeichert:\n{e}"
+  ],
+  "invalid value for {id}: {testo}": [
+   "Ungültiger Wert für {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "Unbekannte Option: {a}"
+  ],
+  "rclone already present": [
+   "rclone bereits vorhanden"
+  ],
+  "winget is missing: install rclone from https://rclone.org/downloads/": [
+   "winget fehlt: Installiere rclone von https://rclone.org/downloads/"
+  ],
+  "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}": [
+   "winget ist fertig, aber rclone.exe wurde nicht gefunden. Schließe und öffne Tidy My Cloud erneut (oder starte den PC neu) und versuche es noch einmal.\n\nLetzte Zeilen von winget:\n{x}"
+  ],
+  "Windows Recycle Bin: error {codice} (batch of {blocco} files)": [
+   "Windows-Papierkorb: Fehler {codice} (Stapel von {blocco} Dateien)"
+  ],
+  "the 'gio' command is missing (glib2 package): no files touched": [
+   "Der Befehl „gio“ fehlt (Paket glib2): keine Dateien geändert"
+  ]
+ }
+}

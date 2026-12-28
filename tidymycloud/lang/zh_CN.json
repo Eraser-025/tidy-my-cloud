@@ -1,0 +1,3081 @@
+{
+ "language": "zh_CN",
+ "revision": 11,
+ "texts": {
+  "to open «{nome}» you need the password or the security key": [
+   "打开 «{nome}» 需要密码或安全密钥"
+  ],
+  "The item is protected and must be unlocked (password or key) before opening.": [
+   "此项目受保护，打开前必须先解锁（密码或密钥）。"
+  ],
+  "Locked": [
+   "已锁定"
+  ],
+  "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases": [
+   "未找到 Dokany 安装程序：请从 github.com/dokan-dev/dokany/releases 下载"
+  ],
+  "(code {returncode})": [
+   "({returncode} 代码)"
+  ],
+  "(permission denied?)": [
+   "(拒绝访问？)"
+  ],
+  "Dokany not installed": [
+   "未安装 Dokany"
+  ],
+  "cppcryptfs is missing": [
+   "缺少 cppcryptfs"
+  ],
+  "cppcryptfs failed to start": [
+   "cppcryptfs 启动失败"
+  ],
+  "incorrect password": [
+   "密码错误"
+  ],
+  "no message": [
+   "无消息"
+  ],
+  "{cosa} failed (cppcryptfs): {ultima}": [
+   "{cosa} 失败 (cppcryptfs): {ultima}"
+  ],
+  "cppcryptfs opened the vault but is not responding": [
+   "cppcryptfs 已打开保险库但无响应"
+  ],
+  "incorrect recovery key (or from another vault)": [
+   "恢复密钥错误（或属于其他保险库）"
+  ],
+  "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection": [
+   "缺少 cppcryptfs (github.com/bailey27/cppcryptfs)：保护功能所需"
+  ],
+  "Dokany is missing, the driver required by cppcryptfs to open protected folders": [
+   "缺少 Dokany，这是 cppcryptfs 打开受保护文件夹所需的驱动程序"
+  ],
+  "protection is only available on Linux and Windows": [
+   "保护功能仅在 Linux 和 Windows 上可用"
+  ],
+  "gocryptfs is missing («gocryptfs» package): required for protection": [
+   "缺少 gocryptfs（“gocryptfs”软件包）：保护功能所需"
+  ],
+  "FUSE is missing («fuse3» package): required to open protected folders": [
+   "缺少 FUSE（“fuse3”软件包）：打开受保护文件夹所需"
+  ],
+  "«script» is missing («util-linux» package): required to provide the password to gocryptfs": [
+   "缺少 “script”（“util-linux”软件包）：向 gocryptfs 提供密码所需"
+  ],
+  "no response in time (was the key touched?)": [
+   "未及时响应（是否触摸了密钥？）"
+  ],
+  "touch the security key (it is blinking)": [
+   "请触摸安全密钥（正在闪烁）"
+  ],
+  "gocryptfs is requesting a PIN or password that was not provided:": [
+   "gocryptfs 请求未提供的 PIN 或密码："
+  ],
+  "incorrect key PIN (after too many attempts the key will lock)": [
+   "密钥 PIN 错误（尝试次数过多后密钥将被锁定）"
+  ],
+  "{cosa} failed (gocryptfs {codice}): {x}": [
+   "{cosa} 失败 (gocryptfs {codice}): {x}"
+  ],
+  "no security key connected (YubiKey, Token2…): connect it and try again": [
+   "未连接安全密钥 (YubiKey, Token2…)：请连接后重试"
+  ],
+  "the selected key is no longer connected: reconnect it and select it again": [
+   "所选密钥已断开连接：请重新连接并重新选择"
+  ],
+  "multiple security keys are connected: choose which one to use": [
+   "已连接多个安全密钥：请选择要使用的密钥"
+  ],
+  "Which key to use? Number:": [
+   "使用哪个密钥？编号："
+  ],
+  "no key selected: enter one of the numbers from the list": [
+   "未选择密钥：请输入列表中的一个编号"
+  ],
+  "the selected key is incorrect (the PIN was not sent to it: no attempt used)": [
+   "所选密钥不正确（未向其发送 PIN：未消耗尝试次数）"
+  ],
+  "unknown protection method: {metodo}": [
+   "未知保护方法：{metodo}"
+  ],
+  "the password must be at least 8 characters long": [
+   "密码长度必须至少为 8 个字符"
+  ],
+  "the password cannot contain a line break": [
+   "密码不能包含换行符"
+  ],
+  "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)": [
+   "在 Windows 上，仅支持使用密码保护（cppcryptfs 不支持安全密钥）"
+  ],
+  "on Windows, the password cannot contain these characters: {strani}": [
+   "在 Windows 上，密码不能包含这些字符：{strani}"
+  ],
+  "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)": [
+   "恢复密钥必须是 64 位十六进制数字（8 个一组，每组 8 位，带连字符）"
+  ],
+  "vault creation": [
+   "创建保险库"
+  ],
+  "the vault is missing: {cif} (drive disconnected or folder moved?)": [
+   "保险库丢失：{cif}（驱动器已断开或文件夹已移动？）"
+  ],
+  "the opening folder {mp} is not empty": [
+   "打开文件夹 {mp} 不为空"
+  ],
+  "it is protected with a security key: on Windows it only opens with the recovery key": [
+   "已受安全密钥保护：在 Windows 上只能使用恢复密钥打开"
+  ],
+  "the security key does not open this vault (is it the right one?)": [
+   "安全密钥无法打开此保险库（是正确的密钥吗？）"
+  ],
+  "passwords can only be changed in password-protected vaults (for the key: «change method»)": [
+   "密码只能在密码保护的保险库中更改（对于密钥：使用“更改方法”）"
+  ],
+  "password change": [
+   "更改密码"
+  ],
+  "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)": [
+   "{p} 空间不足：可用 {libero}，约需 {serve}（你可以为保险库选择其他文件夹）"
+  ],
+  "operation cancelled: nothing changed": [
+   "操作已取消：未作任何更改"
+  ],
+  "{dst} already exists": [
+   "{dst} 已存在"
+  ],
+  "the copy of {src} does not match the original": [
+   "{src} 的副本与原件不符"
+  ],
+  "it is still in use: close programs that have its files open and try again": [
+   "仍在占用中：请关闭打开其文件的程序后重试"
+  ],
+  "«{nome}» is not protected": [
+   "“{nome}”未受保护"
+  ],
+  "«{nome}» is already protected": [
+   "“{nome}”已受保护"
+  ],
+  "«{nome}» does not exist": [
+   "“{nome}”不存在"
+  ],
+  "a folder «{name}» already exists in the vault: {cif}": [
+   "保险库中已存在名为“{name}”的文件夹：{cif}"
+  ],
+  "«{nome}» is not protected (or is not open)": [
+   "“{nome}”未受保护（或未打开）"
+  ],
+  "only protected items can be hidden": [
+   "只能隐藏受保护的项目"
+  ],
+  "{dest} already exists": [
+   "{dest} 已存在"
+  ],
+  "the name «{nuovo}» is not available: choose another one": [
+   "名称“{nuovo}”不可用：请选择其他名称"
+  ],
+  "Stop": [
+   "停止"
+  ],
+  "Stops without changing anything": [
+   "停止且不作任何更改"
+  ],
+  "copying and checking {nome}  ·  {fatti} of {totale}": [
+   "正在复制并检查 {nome}  ·  {fatti} / {totale}"
+  ],
+  "stopping…": [
+   "正在停止…"
+  ],
+  "choose the key…": [
+   "选择密钥…"
+  ],
+  "no key connected: connect it and press ↻": [
+   "未连接密钥：请连接并按 ↻"
+  ],
+  "Password": [
+   "密码"
+  ],
+  "Security key (YubiKey, Token2…: touch + PIN)": [
+   "安全密钥 (YubiKey, Token2…：触摸 + PIN)"
+  ],
+  "at least 8 characters": [
+   "至少 8 个字符"
+  ],
+  "repeat password": [
+   "重复密码"
+  ],
+  "Repeat": [
+   "重复"
+  ],
+  "Key": [
+   "密钥"
+  ],
+  "Search for connected keys again": [
+   "重新搜索已连接的密钥"
+  ],
+  "Key FIDO2 PIN": [
+   "密钥 FIDO2 PIN"
+  ],
+  "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.": [
+   "需要密钥 FIDO2 PIN（使用 Yubico Authenticator 或 Token2 应用设置）。点击“OK”后，请在密钥闪烁时触摸它，甚至可以多次触摸。打开它需要密钥及其 PIN。"
+  ],
+  "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
+   "从列表中隐藏（通过输入准确名称使用“打开隐藏…”重新打开）"
+  ],
+  "Cancel": [
+   "取消"
+  ],
+  "The password must have at least 8 characters.": [
+   "密码必须至少包含 8 个字符。"
+  ],
+  "The two passwords do not match.": [
+   "两次输入的密码不一致。"
+  ],
+  "Choose the key from the list (if it is not there, connect it and press ↻).": [
+   "从列表中选择密钥（如果不在列表中，请连接它并按 ↻）。"
+  ],
+  "Type the key FIDO2 PIN (at least 4 characters).": [
+   "输入密钥 FIDO2 PIN（至少 4 个字符）。"
+  ],
+  "Recovery key": [
+   "恢复密钥"
+  ],
+  "Recovery key · {nome}": [
+   "恢复密钥 · {nome}"
+  ],
+  "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.": [
+   "gocryptfs 未显示恢复密钥：如果没有密码或安全密钥，将无法重新打开。"
+  ],
+  "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.": [
+   "请将其写在纸上并妥善保管。即使您忘记密码或丢失安全密钥，它也能打开。<b>它将不再显示。</b>拥有它的人可以读取所有内容：请勿将其保存在纯文本文件中。"
+  ],
+  "⧉ Copy": [
+   "⧉ 复制"
+  ],
+  "Copy to clipboard (to print it or save it in a password manager)": [
+   "复制到剪贴板（用于打印或保存在密码管理器中）"
+  ],
+  "I wrote down the recovery key in a safe place": [
+   "我已将恢复密钥写在安全的地方"
+  ],
+  "Close": [
+   "关闭"
+  ],
+  "Protected": [
+   "受保护"
+  ],
+  "It is encrypted.": [
+   "已加密。"
+  ],
+  "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.": [
+   "它受安全密钥保护，该密钥无法在 Windows 上使用：请使用恢复密钥打开。"
+  ],
+  "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.": [
+   "选择用于保护它的安全密钥，输入其 PIN，然后按“OPEN”：接着在其闪烁时触摸它。"
+  ],
+  "Enter the password to open it.": [
+   "输入密码以打开。"
+  ],
+  "Key PIN": [
+   "密钥 PIN"
+  ],
+  "password": [
+   "密码"
+  ],
+  "I lost the key or the PIN: use the recovery key": [
+   "我丢失了密钥或 PIN：使用恢复密钥"
+  ],
+  "I lost the password: use the recovery key": [
+   "我忘记了密码：使用恢复密钥"
+  ],
+  "xxxxxxxx-xxxxxxxx-… (64 digits)": [
+   "xxxxxxxx-xxxxxxxx-…（64 位数字）"
+  ],
+  "🔓 Open": [
+   "🔓 打开"
+  ],
+  "Enter the PIN of the chosen key (at least 4 characters).": [
+   "输入所选密钥的 PIN（至少 4 个字符）。"
+  ],
+  "Opening": [
+   "打开"
+  ],
+  "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»": [
+   "已使用恢复密钥打开。请立即从“🔒 Protected”设置新密码或密钥"
+  ],
+  "(«Change method or key»).": [
+   "(“更改方法或密钥”)。"
+  ],
+  "(«New recovery key…»).": [
+   "(“新恢复密钥…”)。"
+  ],
+  "Exact name:": [
+   "准确名称："
+  ],
+  "Open hidden": [
+   "打开隐藏项"
+  ],
+  "Nothing hidden with this name.": [
+   "没有以此名称隐藏的内容。"
+  ],
+  "Protected · {nome}": [
+   "受保护 · {nome}"
+  ],
+  "security key (FIDO2) + PIN": [
+   "安全密钥 (FIDO2) + PIN"
+  ],
+  "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
+   "● 使用 {metodo} 保护。现已打开（仅在内存中明文存在，仅对您可见）：关闭程序、打开另一个程序或按“立即锁定”时将再次关闭。"
+  ],
+  "Encrypted vault": [
+   "加密保险库"
+  ],
+  "Closes it and makes it unreadable": [
+   "将其关闭并使其无法读取"
+  ],
+  "🔒 Lock now": [
+   "🔒 立即锁定"
+  ],
+  "Change password": [
+   "更改密码"
+  ],
+  "Change method or key…": [
+   "更改方法或密钥…"
+  ],
+  "From password to security key (or vice versa), or another key": [
+   "从密码更改为安全密钥（反之亦然），或更换其他密钥"
+  ],
+  "New recovery key…": [
+   "新恢复密钥…"
+  ],
+  "Recreates the vault with a new password and a new recovery key": [
+   "使用新密码和新恢复密钥重建保险库"
+  ],
+  "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.": [
+   "● 已隐藏：不会显示在列表中；通过输入准确名称使用“打开隐藏…”重新打开它。"
+  ],
+  "Show in list": [
+   "在列表中显示"
+  ],
+  "🙈 Hide from list and close": [
+   "🙈 从列表中隐藏并关闭"
+  ],
+  "No longer appears in the list: the exact name is required to reopen it": [
+   "不再显示在列表中：需要准确名称才能重新打开"
+  ],
+  "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
+   "通过保护它，其文件夹中的所有内容都会进入加密文件夹（保险库，AES-256）：如果没有密码或安全密钥，它将无法读取。"
+  ],
+  "Vault folder": [
+   "保险库文件夹"
+  ],
+  "🔒 Protect…": [
+   "🔒 保护…"
+  ],
+  "Install Dokany…": [
+   "安装 Dokany…"
+  ],
+  "The driver required to open protected folders (requests administrator permission)": [
+   "打开受保护文件夹所需的驱动程序（需要管理员权限）"
+  ],
+  "Unprotect…": [
+   "取消保护…"
+  ],
+  "Installing Dokany": [
+   "正在安装 Dokany"
+  ],
+  "Dokany installed: you can now protect.": [
+   "Dokany 已安装：现在可以进行保护。"
+  ],
+  "Please wait for the current operation to finish.": [
+   "请等待当前操作完成。"
+  ],
+  "Choose how to open it from now on.": [
+   "选择从今以后如何打开它。"
+  ],
+  "Protect": [
+   "保护"
+  ],
+  "Protecting": [
+   "正在保护"
+  ],
+  "Not protected, nothing has changed:\n{e}": [
+   "未受保护，未作任何更改：\n{e}"
+  ],
+  "Current password:": [
+   "当前密码："
+  ],
+  "New password": [
+   "新密码"
+  ],
+  "Password changed. The recovery key remains the same.": [
+   "密码已更改。恢复密钥保持不变。"
+  ],
+  "Change method or key": [
+   "更改方法或密钥"
+  ],
+  "Recreate vault": [
+   "重新创建保险库"
+  ],
+  "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.": [
+   "将使用新方法重新创建保险库（复制所有内容然后进行交换）：您将收到一个新恢复密钥，旧密钥将失效。"
+  ],
+  "Recreating vault": [
+   "正在重新创建保险库"
+  ],
+  "Method not changed:\n{e}": [
+   "方法未更改：\n{e}"
+  ],
+  "Hide": [
+   "隐藏"
+  ],
+  "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?": [
+   "«{nome}» 将从列表中消失并关闭。若要重新打开：选择「打开隐藏…」并输入准确的名称（包括大小写），然后输入密码或密钥。\n\n如果您忘记了名称，程序将无法再找到它。是否继续？"
+  ],
+  "Back in the list.": [
+   "已返回列表。"
+  ],
+  "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?": [
+   "它将以未加密状态返回其文件夹，并且加密的保险库将被删除。是否继续？"
+  ],
+  "Unprotect": [
+   "取消保护"
+  ],
+  "Unprotecting": [
+   "正在取消保护"
+  ],
+  "Protection not removed, nothing has changed:\n{e}": [
+   "保护未移除，没有任何更改：\n{e}"
+  ],
+  "Back in the clear.": [
+   "已恢复明文状态。"
+  ],
+  "duplicates · structure · minimal ai   v{VERSIONE}": [
+   "重复项 · 结构 · 极简 AI   v{VERSIONE}"
+  ],
+  "The session «{nome}» is protected: open it from the window or a terminal.": [
+   "会话 «{nome}» 已受保护：请从窗口或终端打开它。"
+  ],
+  "🔒 The session «{nome}» is protected": [
+   "🔒 会话 «{nome}» 已受保护"
+  ],
+  "PIN of the chosen key (then touch it when it flashes):": [
+   "所选密钥的 PIN 码（闪烁时请触摸它）："
+  ],
+  "Password:": [
+   "密码："
+  ],
+  "No session: create one with  tidy-my-cloud nuova NAME REMOTE:": [
+   "无会话：请使用  tidy-my-cloud nuova NAME REMOTE 创建一个："
+  ],
+  "session": [
+   "会话"
+  ],
+  "({eta} days ago)": [
+   "（{eta} 天前）"
+  ],
+  "inventory": [
+   "清单"
+  ],
+  "{n} files, {spazio}": [
+   "{n} 个文件，{spazio}"
+  ],
+  "not done yet": [
+   "尚未完成"
+  ],
+  "duplicates": [
+   "重复项"
+  ],
+  "{gruppi} groups, {YEL} recoverable": [
+   "{gruppi} 个组，{YEL} 可恢复"
+  ],
+  "AI response": [
+   "AI 响应"
+  ],
+  "rules": [
+   "规则"
+  ],
+  "none": [
+   "无"
+  ],
+  "present": [
+   "存在"
+  ],
+  "INTERRUPTED": [
+   "已中断"
+  ],
+  "abandoned": [
+   "已放弃"
+  ],
+  "completed": [
+   "已完成"
+  ],
+  "run": [
+   "运行"
+  ],
+  "{fatti}/{ops} operations": [
+   "{fatti}/{ops} 个操作"
+  ],
+  "sessions": [
+   "会话"
+  ],
+  "(open)": [
+   "（已打开）"
+  ],
+  "folder: {cartella}": [
+   "文件夹：{cartella}"
+  ],
+  "For a cloud, use the script {s}": [
+   "对于云端，请使用脚本 {s}"
+  ],
+  "Move every file back to where it was? Type {si}: ": [
+   "将所有文件移回原处？输入 {si}："
+  ],
+  "canceled": [
+   "已取消"
+  ],
+  "{rimessi} files put back, {problemi} issues. Run the scan again.": [
+   "已还原 {rimessi} 个文件，{problemi} 个问题。请重新扫描。"
+  ],
+  "updates": [
+   "更新"
+  ],
+  "Tidy My Cloud is up to date ({installata})": [
+   "Tidy My Cloud 已是最新版本 ({installata})"
+  ],
+  "Version {ultima} is available (installed: {installata}):": [
+   "新版本 {ultima} 可用（已安装：{installata}）："
+  ],
+  "Installer started: Tidy My Cloud will close and reopen updated.": [
+   "安装程序已启动：Tidy My Cloud 将关闭并在更新后重新打开。"
+  ],
+  "Updated: if the window was open, close and reopen it.": [
+   "已更新：如果窗口已打开，请将其关闭并重新打开。"
+  ],
+  "clouds configured in rclone": [
+   "rclone 中配置的云"
+  ],
+  "(root in Cloud-sync:": [
+   "（Cloud-sync 中的根目录："
+  ],
+  "No cloud found (rclone config to add one)": [
+   "未找到云（使用 rclone config 添加）"
+  ],
+  "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents": [
+   "PC 文件夹也可以，例如：tidy-my-cloud nuova doc-clean /home/me/Documents"
+  ],
+  "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s": [
+   "\r{CYA} 正在比较大小相同的文件：{f}/{tot} · 已读取 {b} · {x} 秒"
+  ],
+  "Comparison stopped: run 'scansiona --hash' again to complete it.": [
+   "比较已停止：请再次运行 'scansiona --hash' 以完成比较。"
+  ],
+  "{n} files read to find duplicates": [
+   "已读取 {n} 个文件以查找重复项"
+  ],
+  "{impronte_riprese} fingerprints retrieved from memory": [
+   "已从内存中检索到 {impronte_riprese} 个指纹"
+  ],
+  "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona": [
+   "已在 {remote} 上创建会话 '{nome}'。现在运行：tidy-my-cloud scansiona"
+  ],
+  "active session: {nome}": [
+   "活动会话：{nome}"
+  ],
+  "protected sessions closed": [
+   "受保护的会话已关闭"
+  ],
+  "No complete scan to use: run it again with scansiona --rifai": [
+   "没有可用的完整扫描：请使用 scansiona --rifai 重新扫描"
+  ],
+  "Used the already completed scan: {file} files": [
+   "已使用已完成的扫描：{file} 个文件"
+  ],
+  "Inventory already present: using existing one (--rifai to redo it)": [
+   "清单已存在：正在使用现有清单（使用 --rifai 重新生成）"
+  ],
+  "rclone not found": [
+   "未找到 rclone"
+  ],
+  "scan": [
+   "扫描"
+  ],
+  "read-only: rclone lists files with their hash without downloading them": [
+   "只读：rclone 列出文件及其哈希值，无需下载"
+  ],
+  "\r{CYA} {n} files found  {x} s": [
+   "\r{CYA} 找到 {n} 个文件  {x} 秒"
+  ],
+  "Scan interrupted": [
+   "扫描已中断"
+  ],
+  "Scan interrupted: rclone was closed": [
+   "扫描已中断：rclone 已关闭"
+  ],
+  "rclone exited with code {returncode}: {e}": [
+   "rclone 退出，代码为 {returncode}：{e}"
+  ],
+  "{avvisi} unreadable folders skipped": [
+   "已跳过 {avvisi} 个无法读取的文件夹"
+  ],
+  "(OneDrive Personal Vault is normal)": [
+   "（OneDrive 个人保险库属正常现象）"
+  ],
+  "folder scan": [
+   "文件夹扫描"
+  ],
+  "read-only: metadata only (name, size, date); no files are opened": [
+   "只读：仅元数据（名称、大小、日期）；不打开任何文件"
+  ],
+  "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison": [
+   "{n_on} 个「仅联机」文件 (OneDrive)：从未打开或下载，已从比较中排除"
+  ],
+  "full scan required first": [
+   "需要先进行完整扫描"
+  ],
+  "(folder no longer exists)": [
+   "（文件夹已不存在）"
+  ],
+  "{cart}: {prima} → {dopo} files": [
+   "{cart}：{prima} → {dopo} 个文件"
+  ],
+  "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable": [
+   "清单：{file} 个文件 · 重复项 {gruppi} 组，{recuperabile} 可恢复"
+  ],
+  "not in inventory: {p}": [
+   "不在清单中：{p}"
+  ],
+  "no files to delete": [
+   "没有要删除的文件"
+  ],
+  "immediate deletion": [
+   "立即删除"
+  ],
+  "… and {x} more": [
+   "… 以及另外 {x} 个"
+  ],
+  "{x} files will have NO copies left (they remain only in {s})": [
+   "{x} 个文件将不剩任何副本（它们仅保留在 {s} 中）"
+  ],
+  "Delete {n} files from {remote} now? Type {si}: ": [
+   "立即从 {remote} 中删除 {n} 个文件？输入 {si}："
+  ],
+  "{percorsi} files deleted (in {s}) and removed from inventory": [
+   "已删除 {percorsi} 个文件（在 {s} 中）并从清单中移除"
+  ],
+  "analysis": [
+   "分析"
+  ],
+  "files {totale_file}  ·  space {totale_byte}": [
+   "文件 {totale_file}  ·  空间 {totale_byte}"
+  ],
+  "duplicates {gruppi} groups  ·  recoverable {YEL}": [
+   "重复项 {gruppi} 组  ·  可恢复 {YEL}"
+  ],
+  "{esclusi} files excluded": [
+   "已排除 {esclusi} 个文件"
+  ],
+  "{ignorati} groups \"not duplicates\"": [
+   "{ignorati} 组「非重复项」"
+  ],
+  "{collegati} hard links": [
+   "{collegati} 个硬链接"
+  ],
+  "left out:": [
+   "遗漏："
+  ],
+  "automatically kept copy: {x}": [
+   "自动保留的副本：{x}"
+  ],
+  ", name without \"(1)\" / \"Copy of\" first": [
+   "，首先去掉名称中的 \"(1)\" / \"Copy of\""
+  ],
+  "same name but different content {omonimi}  ·  junk files {spazzatura}": [
+   "同名但内容不同 {omonimi}  ·  垃圾文件 {spazzatura}"
+  ],
+  "AI summary: {righe} folders, ~{x} tokens (depth {profondita})": [
+   "AI 摘要：{righe} 个文件夹，~{x} 个 Token（深度 {profondita}）"
+  ],
+  "exclusions saved (apply to all sessions)": [
+   "排除项已保存（适用于所有会话）"
+  ],
+  "exclusions": [
+   "排除项"
+  ],
+  "patterns:": [
+   "模式："
+  ],
+  "excluded": [
+   "已排除"
+  ],
+  "hidden files (name starting with dot): {x}": [
+   "隐藏文件（以点开头的名称）：{x}"
+  ],
+  "included": [
+   "已包含"
+  ],
+  "maximum size: {x}": [
+   "最大大小：{x}"
+  ],
+  "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)": [
+   "不含 / 的模式 = 任意位置的文件夹或文件名 (node_modules, *.tmp)；含 / = 从根目录开始的路径 (Photos/2014, */Cache)"
+  ],
+  "{togli_non_doppioni} groups will be suggested again": [
+   "将重新建议 {togli_non_doppioni} 组"
+  ],
+  "{togli} groups will be suggested again": [
+   "{togli} 组将再次被建议"
+  ],
+  "no duplicate groups contain these paths": [
+   "没有重复组包含这些路径"
+  ],
+  "{scelti} groups marked: they will no longer be suggested": [
+   "已标记 {scelti} 组：将不再建议它们"
+  ],
+  "not duplicates ({d})": [
+   "不是重复项 ({d})"
+  ],
+  "gemini models available for your key": [
+   "您的密钥可用的 gemini 模型"
+  ],
+  "test successful with {mod}: «{mod2}»": [
+   "测试成功，使用 {mod}：「{mod2}」"
+  ],
+  "response already in session ({provider}, {x}): no request made.": [
+   "响应已在会话中（{provider}，{x}）：未发出请求。"
+  ],
+  "AI prompt": [
+   "AI 提示词"
+  ],
+  "prompt copied to clipboard ({prompt} characters, ~{x} tokens)": [
+   "提示词已复制到剪贴板（{prompt} 个字符，~{x} 个 Token）"
+  ],
+  "open and copy: {f}": [
+   "打开并复制：{f}"
+  ],
+  "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)": [
+   "将其粘贴到 claude.ai 或 gemini.google.com 中，将响应保存到文件，然后运行：\n  tidy-my-cloud importa FILE      （或  importa -  并粘贴，然后按 Ctrl+D）"
+  ],
+  "request to {prov}": [
+   "向 {prov} 发送请求"
+  ],
+  "ONE request, ~{x} tokens": [
+   "单次请求，~{x} 个 Token"
+  ],
+  "{regole} rules, {da_decidere} folders to decide": [
+   "{regole} 条规则，{da_decidere} 个文件夹待决定"
+  ],
+  "AI notes:": [
+   "AI 备注："
+  ],
+  "response imported: {regole} rules, {da_decidere} to decide": [
+   "已导入响应：{regole} 条规则，{da_decidere} 个待决定"
+  ],
+  "plan": [
+   "计划"
+  ],
+  "to delete {elimina} files, {YEL}": [
+   "要删除   {elimina} 个文件，{YEL}"
+  ],
+  "moves {spostamenti} folders, {file_spostati} files": [
+   "移动 {spostamenti} 个文件夹，{file_spostati} 个文件"
+  ],
+  "renames": [
+   "重命名"
+  ],
+  "conflicts": [
+   "冲突"
+  ],
+  "details in {d}/  (to choose case by case: tidy-my-cloud gui)": [
+   "详情见 {d}/  （逐个选择：tidy-my-cloud gui）"
+  ],
+  "interrupted run forgotten": [
+   "已忽略中断的运行"
+  ],
+  "the inventory is {eta} days old: if you changed files, rescan": [
+   "清单已有 {eta} 天：如果更改了文件，请重新扫描"
+  ],
+  "REAL changes. Deleted files go to the {s}.": [
+   "真实更改。被删除的文件将移至 {s}。"
+  ],
+  "Type {si} to proceed: ": [
+   "输入 {si} 以继续："
+  ],
+  "resuming interrupted execution: {fatti}/{ops} already done": [
+   "正在恢复中断的执行：已完成 {fatti}/{ops}"
+  ],
+  "test (dry-run)": [
+   "测试（演练）"
+  ],
+  "[{i}/{ops}] already done: {desc}": [
+   "[{i}/{ops}] 已完成：{desc}"
+  ],
+  "operation failed (code {codice}). Rerun the same command to resume.": [
+   "操作失败（代码 {codice}）。重新运行相同命令以恢复。"
+  ],
+  "test finished: nothing was changed. To do it for real: esegui --davvero": [
+   "测试结束：未作任何更改。若要真正执行：esegui --davvero"
+  ],
+  "done. Log: {log}. To undo the moves: {s}": [
+   "完成。日志：{log}。要撤消移动：{s}"
+  ],
+  "check the result, then empty the {s} to free up space": [
+   "检查结果，然后清空 {s} 以释放空间"
+  ],
+  "graphical interface not available ({e}): please install python-pyqt6": [
+   "图形界面不可用 ({e})：请安装 python-pyqt6"
+  ],
+  "inventory (rclone, read-only)": [
+   "清单（rclone，只读）"
+  ],
+  "duplicates and summary for the AI": [
+   "AI 的重复项和摘要"
+  ],
+  "one request to the AI (or manual copy)": [
+   "向 AI 发送一次请求（或手动复制）"
+  ],
+  "import the response copied from the AI": [
+   "导入从 AI 复制的响应"
+  ],
+  "calculate the plan and reports": [
+   "计算方案和报告"
+  ],
+  "run as test (dry-run)": [
+   "作为测试运行（模拟运行）"
+  ],
+  "execute for real": [
+   "实际执行"
+  ],
+  "open the graphical window": [
+   "打开图形窗口"
+  ],
+  "list / change / new session": [
+   "列表 / 更改 / 新建会话"
+  ],
+  "no sessions: press s to create one": [
+   "无会话：按 s 创建一个"
+  ],
+  "Scan again?": [
+   "重新扫描？"
+  ],
+  "AI: m = by hand (free), g = Gemini, c = Claude Code? ": [
+   "AI：m = 手动（免费），g = Gemini，c = Claude Code？"
+  ],
+  "Paste the response and press Ctrl+D:": [
+   "粘贴响应并按 Ctrl+D："
+  ],
+  "Remove the empty folders at the end?": [
+   "最后删除空文件夹？"
+  ],
+  "Name to open, '+' to create one, ENTER to go back:": [
+   "要打开的名称，'+' 创建一个，回车返回："
+  ],
+  "New session name:": [
+   "新会话名称："
+  ],
+  "(Cloud-sync root: {radice})": [
+   "（Cloud-sync 根目录：{radice}）"
+  ],
+  "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):": [
+   "云序号，或远程（OneDrive:文件夹）或 PC 文件夹 (/home/…)："
+  ],
+  "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]": [
+   "终端中的 Tidy My Cloud：单个命令和交互式菜单。\n\n  tidy-my-cloud                     交互式菜单\n  tidy-my-cloud gui                 打开图形窗口\n  tidy-my-cloud nuova 名称 REMOTE   创建会话（例如 nuova cleanup OneDrive:）\n  tidy-my-cloud scansiona | analizza | ia | importa 文件 | piano | esegui [--davvero]"
+  ],
+  "session name (default: last used)": [
+   "会话名称（默认：上次使用）"
+  ],
+  "list sessions": [
+   "列出会话"
+  ],
+  "list clouds configured in rclone": [
+   "列出 rclone 中配置的云"
+  ],
+  "PC folder: puts moved files back where they were": [
+   "PC 文件夹：将移动的文件放回原处"
+  ],
+  "check and install the new version from GitHub": [
+   "检查并从 GitHub 安装新版本"
+  ],
+  "check only, without installing": [
+   "仅检查，不安装"
+  ],
+  "create a session": [
+   "创建一个会话"
+  ],
+  "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents": [
+   "例如 OneDrive: 或 OneDrive:文件夹 或 /home/me/Documents"
+  ],
+  "lock open protected sessions": [
+   "锁定打开的受保护会话"
+  ],
+  "make a session active": [
+   "激活某个会话"
+  ],
+  "inventory with rclone (read-only)": [
+   "使用 rclone 清单（只读）"
+  ],
+  "rescan only this folder (repeatable) and update the inventory": [
+   "仅重新扫描此文件夹（可重复）并更新清单"
+  ],
+  "use a completed scan with warnings (e.g. Personal Vault) without running it again": [
+   "使用带有警告（例如个人保管库）且已完成的扫描，无需重新运行"
+  ],
+  "PC folder: complete file comparison if it was stopped": [
+   "PC 文件夹：如果文件比较曾被中断，则继续完成"
+  ],
+  "duplicates and summary for the AI (local)": [
+   "AI 的重复项和摘要（本地）"
+  ],
+  "copy to keep automatically:": [
+   "要自动保留的副本："
+  ],
+  "copies without «(1)», «Copy of», «- Copy» in the name first": [
+   "优先处理名称中没有“(1)”、“Copy of”、“- Copy”的副本"
+  ],
+  "folders and files to never consider duplicates (all sessions)": [
+   "从不视为重复项的文件夹和文件（所有会话）"
+  ],
+  "remove all patterns": [
+   "移除所有模式"
+  ],
+  "exclude files and folders starting with a dot": [
+   "排除以点开头的文件和文件夹"
+  ],
+  "exclude files larger than N MB (0 = no limit)": [
+   "排除大于 N MB 的文件（0 = 无限制）"
+  ],
+  "groups to no longer suggest (wanted backups), for all sessions": [
+   "不再建议的组（所需的备份），适用于所有会话"
+  ],
+  "mark groups containing these files": [
+   "标记包含这些文件的组"
+  ],
+  "ONE request to the AI, or manual copy": [
+   "向 AI 发送一次请求，或手动复制"
+  ],
+  "Gemini model (see --modelli)": [
+   "Gemini 模型（见 --modelli）"
+  ],
+  "list usable Gemini models with your key": [
+   "列出可用你的密钥使用的 Gemini 模型"
+  ],
+  "test Gemini key and model with a minimal request": [
+   "用最小的请求测试 Gemini 密钥和模型"
+  ],
+  "ignore the already saved response": [
+   "忽略已保存的响应"
+  ],
+  "reapply the saved response": [
+   "重新应用已保存的响应"
+  ],
+  "import the AI response (file or - to paste)": [
+   "导入 AI 响应（文件或 - 以粘贴）"
+  ],
+  "delete some inventory files from the cloud immediately (they go to the trash)": [
+   "立即从云端删除某些清单文件（它们将进入回收站）"
+  ],
+  "file with one path per line": [
+   "每行一个路径的文件"
+  ],
+  "calculate plan (no changes)": [
+   "计算方案（无更改）"
+  ],
+  "apply the plan (only a test until you add --davvero)": [
+   "应用方案（在添加 --davvero 之前仅为测试）"
+  ],
+  "remove empty folders at the end": [
+   "最后移除空文件夹"
+  ],
+  "forget an interrupted run": [
+   "遗忘中断的运行"
+  ],
+  "simple JSON settings; with id=value changes them (used by Eraser Launcher)": [
+   "简单的 JSON 设置；使用 id=value 进行更改（由 Eraser Launcher 使用）"
+  ],
+  "write the response to a file": [
+   "将响应写入文件"
+  ],
+  "moved from old name: {x}": [
+   "从旧名称移动：{x}"
+  ],
+  "automatic startup": [
+   "自动启动"
+  ],
+  "Old phones": [
+   "旧手机"
+  ],
+  "Old PCs": [
+   "旧电脑"
+  ],
+  "Tablet": [
+   "平板电脑"
+  ],
+  "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n": [
+   "我想要一个井然有序的归档，保留以下部分：\n- “旧手机/[Model]”（例如：旧手机/Nexus 5、旧手机/Sony Ericsson K750i）\n- “旧电脑/[Brand Model]”（例如：旧电脑/Dell Inspiron、旧电脑/Toshiba Satellite）\n- “平板电脑/[Model]”\n对于其余内容，请建议几个清晰的类别（例如：照片、视频、文档、音乐、项目、软件）。\n不要拆分设备备份：它们在其型号下保持完整。\n如果不清楚某个文件夹属于哪个设备，请将其放入“da_decidere”。\n"
+  ],
+  "YES": [
+   "是"
+  ],
+  "invalid path: {p!r}": [
+   "无效路径：{p!r}"
+  ],
+  "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.": [
+   "rclone 无法删除名称中包含换行符的文件：{x!r}。请重命名该文件或将其从删除项中移除。"
+  ],
+  "local drive": [
+   "本地驱动器"
+  ],
+  "encrypted": [
+   "已加密"
+  ],
+  "union": [
+   "联合"
+  ],
+  "rclone is missing": [
+   "缺少 rclone"
+  ],
+  "rclone config failed": [
+   "rclone 配置失败"
+  ],
+  "OneDrive rejected all account drives (rclone issue #8695)": [
+   "OneDrive 拒绝了所有账户驱动器（rclone 问题 #8695）"
+  ],
+  "rclone setup interrupted: too many questions": [
+   "rclone 设置中断：问题过多"
+  ],
+  "cannot read {p}: {e}": [
+   "无法读取 {p}：{e}"
+  ],
+  "rclone did not respond in time": [
+   "rclone 未及时响应"
+  ],
+  "rclone cannot list {remote}:\n{x}": [
+   "rclone 无法列出 {remote}：\n{x}"
+  ],
+  "PC folders are not scanned with rclone": [
+   "PC 文件夹不使用 rclone 扫描"
+  ],
+  "folder {radice} does not exist": [
+   "文件夹 {radice} 不存在"
+  ],
+  "scan stopped": [
+   "扫描已停止"
+  ],
+  "{x}{leggibile}: name with invalid characters, skipped": [
+   "{x}{leggibile}: 名称包含无效字符，已跳过"
+  ],
+  "PC trash": [
+   "PC 回收站"
+  ],
+  "cloud trash": [
+   "云回收站"
+  ],
+  "{t} trash": [
+   "{t} 回收站"
+  ],
+  "from PC": [
+   "来自 PC"
+  ],
+  "from cloud": [
+   "来自云端"
+  ],
+  "🔒 protected": [
+   "🔒 已保护"
+  ],
+  "empty session name": [
+   "会话名称为空"
+  ],
+  "choose a cloud or a PC folder": [
+   "选择一个云或 PC 文件夹"
+  ],
+  "the folder {remote} does not exist": [
+   "文件夹 {remote} 不存在"
+  ],
+  "a session '{nome_s}' already exists": [
+   "会话 '{nome_s}' 已存在"
+  ],
+  "session '{nome_s}' not found": [
+   "未找到会话 '{nome_s}'"
+  ],
+  "session '{nome_s}' is damaged and has no backup copy": [
+   "会话 '{nome_s}' 已损坏且没有备份副本"
+  ],
+  "the scan is not complete ({e}): run it again": [
+   "扫描未完成 ({e})：请重新运行"
+  ],
+  "the scan is not readable ({e})": [
+   "扫描不可读 ({e})"
+  ],
+  "there is an interrupted execution: resume or abandon it before changing the inventory": [
+   "存在一次中断的执行：在更改清单之前请恢复或放弃它"
+  ],
+  "for the entire root, use the full scan": [
+   "对于整个根目录，请使用完整扫描"
+  ],
+  "the scan of «{cartella}» is not complete: try again": [
+   "«{cartella}» 的扫描未完成：请重试"
+  ],
+  "online-only file: cannot read it": [
+   "仅在线文件：无法读取"
+  ],
+  "missing inventory: run the scan first": [
+   "缺少清单：请先运行扫描"
+  ],
+  "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide": [
+   "«{cartella}»：AI 想把它放在 «da_decidere» 文件夹中；它将留在原地，并在待定文件夹中"
+  ],
+  "the response contains no valid rules: current rules remain unchanged.": [
+   "响应中不包含任何有效规则：当前规则保持不变。"
+  ],
+  "manual choice": [
+   "手动选择"
+  ],
+  "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.": [
+   "你粘贴的是请求，而不是 AI 响应：它仅包含示例架构（\"da\": \"...\"）。请粘贴 AI 返回的 JSON。"
+  ],
+  "the AI response does not contain JSON": [
+   "AI 响应不包含 JSON"
+  ],
+  "invalid response JSON{x}": [
+   "无效的响应 JSON{x}"
+  ],
+  "(empty response)": [
+   "（空响应）"
+  ],
+  "(model not available for your key: choose another one from the menu)": [
+   "（此模型对你的密钥不可用：请从菜单中选择另一个）"
+  ],
+  "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)": [
+   "（免费额度已用尽：请稍后重试、选择“lite”模型或使用手动复制）"
+  ],
+  "(request refused: incorrect key or text too long?)": [
+   "（请求被拒绝：密钥错误或文本太长？）"
+  ],
+  "(invalid key)": [
+   "（无效密钥）"
+  ],
+  "(invalid or unauthorized key)": [
+   "（无效或未经授权的密钥）"
+  ],
+  "(model overloaded right now: try again shortly or choose another one)": [
+   "（模型当前过载：请稍后重试或选择其他模型）"
+  ],
+  "Gemini HTTP {code}{hint}: {x}": [
+   "Gemini HTTP {code}{hint}：{x}"
+  ],
+  "Gemini API key is missing": [
+   "缺少 Gemini API 密钥"
+  ],
+  "Gemini unreachable: {e}": [
+   "无法连接到 Gemini：{e}"
+  ],
+  "Gemini response not readable": [
+   "Gemini 响应不可读"
+  ],
+  "Gemini response empty or unexpected: {x}": [
+   "Gemini 响应为空或意外：{x}"
+  ],
+  "command 'claude' (Claude Code) not found": [
+   "未找到命令 'claude' （Claude Code）"
+  ],
+  "Claude Code did not respond within 10 minutes": [
+   "Claude Code 未在 10 分钟内响应"
+  ],
+  "Claude Code failed: {x}": [
+   "Claude Code 失败：{x}"
+  ],
+  "discarded incomplete rule: {r}": [
+   "已丢弃不完整的规则：{r}"
+  ],
+  "discarded non-existent folder: {da}": [
+   "已丢弃不存在的文件夹：{da}"
+  ],
+  "duplicate rule for {da}: keeping the first one": [
+   "{da} 的重复规则：保留第一个"
+  ],
+  "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.": [
+   "«{da}» → «{a}»：目标位于正在移动的 «{da2}» 内部。请直接使用最终路径。"
+  ],
+  "duplicate: ALL copies deleted (your choice)": [
+   "重复：已删除所有副本（你的选择）"
+  ],
+  "shallowest folder, then oldest": [
+   "最浅的文件夹，然后是最旧的"
+  ],
+  "newest": [
+   "最新"
+  ],
+  "oldest": [
+   "最旧"
+  ],
+  "shortest path": [
+   "最短路径"
+  ],
+  "same name, chosen by you": [
+   "同名，由你选择"
+  ],
+  "identical, merged into the same folder": [
+   "相同，已合并到同一文件夹"
+  ],
+  "conflict: kept the other version": [
+   "冲突：保留了另一个版本"
+  ],
+  "Move {elimina} files to the PC trash ({byte_liberati})": [
+   "将 {elimina} 个文件移动到电脑回收站（释放 {byte_liberati}）"
+  ],
+  "Delete {elimina} files ({byte_liberati})": [
+   "删除 {elimina} 个文件（{byte_liberati}）"
+  ],
+  "Rename {da} → {a}": [
+   "重命名 {da} → {a}"
+  ],
+  "Move {da} → {a}": [
+   "移动 {da} → {a}"
+  ],
+  "Remove empty folders": [
+   "删除空文件夹"
+  ],
+  "path outside the folder: {rel}": [
+   "文件夹外的路径：{rel}"
+  ],
+  "{x} files no longer existed (already deleted?)": [
+   "{x} 个文件已不存在（已被删除？）"
+  ],
+  "{as_posix}: would go to the trash (test)": [
+   "{as_posix}: 将移至回收站（测试）"
+  ],
+  "test: {presenti} files would be moved to the {sess}": [
+   "测试：{presenti} 个文件将被移动到 {sess}"
+  ],
+  "in the {sess} {fatti}/{presenti} files": [
+   "在 {sess} 中有 {fatti}/{presenti} 个文件"
+  ],
+  "{x} → {x2} (test)": [
+   "{x} → {x2}（测试）"
+  ],
+  "{x} no longer exists: nothing to rename": [
+   "{x} 不再存在：无需重命名"
+  ],
+  "{x} already exists: will not overwrite": [
+   "{x} 已存在：将不覆盖"
+  ],
+  "{x} → {x2}: {e}": [
+   "{x} → {x2}: {e}"
+  ],
+  "renamed {x} → {x2}": [
+   "已重命名 {x} → {x2}"
+  ],
+  "{x} no longer exists: nothing to move": [
+   "{x} 不再存在：无需移动"
+  ],
+  "{x} → {x2}: {e} (different drives? will not copy)": [
+   "{x} → {x2}: {e}（不同的驱动器？将不复制）"
+  ],
+  "moved {x} → {x2}": [
+   "已移动 {x} → {x2}"
+  ],
+  "{as_posix} already exists: will not overwrite": [
+   "{as_posix} 已存在：将不覆盖"
+  ],
+  "(test)": [
+   "（测试）"
+  ],
+  "{x} merged with {x2}: {n} files": [
+   "{x} 已与 {x2} 合并：{n} 个文件"
+  ],
+  "would remove empty folders (test)": [
+   "将删除空文件夹（测试）"
+  ],
+  "removed {radice} empty folders": [
+   "已删除 {radice} 个空文件夹"
+  ],
+  "unknown operation: {azione}": [
+   "未知操作：{azione}"
+  ],
+  "Undo the moves made by Tidy My Cloud: every file goes back where it was.": [
+   "撤销 Tidy My Cloud 执行的移动：每个文件都将回到原处。"
+  ],
+  "Deleted files are recovered from the {cestino}, not from here.": [
+   "删除的文件从 {cestino} 恢复，而不是从这里。"
+  ],
+  "nothing to undo (no moves performed in this session)": [
+   "无需撤销（本次会话未执行移动）"
+  ],
+  "{orig} already exists: leaving {fin} where it is": [
+   "{orig} 已存在：将 {fin} 留在原处"
+  ],
+  "«tidy-my-cloud annulla» (or the button Undo moves)": [
+   "«tidy-my-cloud annulla»（或“撤销移动”按钮）"
+  ],
+  "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files": [
+   "在不删除的情况下移动，{conflitti} 个名称将被多个文件占用（例如 «{conflitti2}»）：请同时启用删除，或重命名这些文件"
+  ],
+  "the plan has conflicts or errors to resolve": [
+   "方案中存在需要解决的冲突或错误"
+  ],
+  "this session has already been executed: rescan before creating a new plan": [
+   "此会话已执行：创建新方案前请重新扫描"
+  ],
+  "copy kept": [
+   "保留副本"
+  ],
+  "{x}{p}/  ({n} files, {b})\n": [
+   "{x}{p}/  （{n} 个文件，{b}）\n"
+  ],
+  "nothing was deleted: file check failed ({e})": [
+   "未删除任何内容：文件检查失败（{e}）"
+  ],
+  "\n  … and {x} more": [
+   "\n  … 以及其他 {x} 个"
+  ],
+  "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}": [
+   "\n要保留的 {perse} 个副本已不存在，或自扫描以来已更改：\n{perse2}"
+  ],
+  "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}": [
+   "\n要删除的 {cambiati} 个文件自扫描以来已被修改：\n{cambiati2}"
+  ],
+  "\n(rclone: {guasto})": [
+   "\n（rclone：{guasto}）"
+  ],
+  "nothing was deleted.": [
+   "未删除任何内容。"
+  ],
+  "\nRescan (if there is an interrupted execution, abandon it first).": [
+   "\n重新扫描（如有中断的执行，请先放弃）。"
+  ],
+  "no files selected": [
+   "未选择文件"
+  ],
+  "there is an interrupted execution: resume or abandon it before deleting other files": [
+   "存在中断的执行：删除其他文件前请先恢复或放弃它"
+  ],
+  "PROBLEMS ({problemi})": [
+   "问题（{problemi}）"
+  ],
+  "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.": [
+   "并非所有文件都已移至回收站：\n{x}\n\n请重新扫描文件夹以更新清单。"
+  ],
+  "in the trash": [
+   "在回收站中"
+  ],
+  "FAILED (code {returncode})": [
+   "失败（代码 {returncode}）"
+  ],
+  "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.": [
+   "rclone 删除失败（代码 {returncode}）：\n{x}\n\n如果某些文件已被删除，请重新扫描文件夹。"
+  ],
+  "{p} no longer exists (rescan that folder)": [
+   "{p} 不存在（请重新扫描该文件夹）"
+  ],
+  "{p} is not in the PC OneDrive folder": [
+   "{p} 不在电脑的 OneDrive 文件夹中"
+  ],
+  "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).": [
+   "«{nome_r}:» 仅部分挂载（{montati}）：此路径在挂载文件夹之外（在 Cloud-sync 中为：账户根目录）。"
+  ],
+  "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.": [
+   "«{nome_r}:» 未在电脑上挂载：请使用 Cloud-sync 将其挂载以便在文件管理器中打开。"
+  ],
+  "GitHub responded with error {code}": [
+   "GitHub 返回错误 {code}"
+  ],
+  "GitHub unreachable: {e}": [
+   "无法连接 GitHub：{e}"
+  ],
+  "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account": [
+   "存储库为私有：请安装 Eraser Launcher（或 GitHub CLI）并连接你的账户"
+  ],
+  "gh cannot read releases (organization invitation required):\n": [
+   "gh 无法读取发布版本（需要组织邀请）：\n"
+  ],
+  "{nome_f} is missing from release {versione}": [
+   "版本 {versione} 中缺少 {nome_f}"
+  ],
+  "Download failed: {x}": [
+   "下载失败：{x}"
+  ],
+  "{n} is missing from release": [
+   "版本中缺少 {n}"
+  ],
+  "Installer fingerprint does not match: update canceled": [
+   "安装程序指纹不匹配：已取消更新"
+  ],
+  "Updates require connected GitHub CLI (gh): gh auth login": [
+   "更新需要连接 GitHub CLI (gh)：gh auth login"
+  ],
+  "GitHub did not respond in time": [
+   "GitHub 未在规定时间内响应"
+  ],
+  "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}": [
+   "无法读取 {REPO_ORG} 的发布版本（需要组织邀请和 «gh auth login»）：\n{x}"
+  ],
+  "GitHub unreachable or access denied («gh auth login» required):\n": [
+   "GitHub 无法访问或拒绝访问（需要运行 «gh auth login»）：\n"
+  ],
+  "Windows version: it is updated with the installer": [
+   "Windows 版本：通过安装程序更新"
+  ],
+  "git pull failed:\n{x}": [
+   "git pull 失败：\n{x}"
+  ],
+  "tidy-my-cloud-update is missing from the installed copy": [
+   "已安装的副本中缺少 tidy-my-cloud-update"
+  ],
+  "The update did not finish within 10 minutes": [
+   "更新未在 10 分钟内完成"
+  ],
+  "Update failed (code {returncode}):\n{x}": [
+   "更新失败（代码 {returncode}）：\n{x}"
+  ],
+  "check mark": [
+   "勾选标记"
+  ],
+  "full": [
+   "完整"
+  ],
+  "outline": [
+   "轮廓"
+  ],
+  "tidy": [
+   "整理"
+  ],
+  "arrows": [
+   "箭头"
+  ],
+  "circuit": [
+   "电路"
+  ],
+  "polygonal": [
+   "多边形"
+  ],
+  "sparkles": [
+   "闪光"
+  ],
+  "Language": [
+   "语言"
+  ],
+  "Start at system login (hidden in tray)": [
+   "在系统登录时启动（在托盘中隐藏）"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "点击 ✕ 时最小化到系统托盘而不是关闭"
+  ],
+  "Check for updates on startup": [
+   "启动时检查更新"
+  ],
+  "System window title bar (from next start)": [
+   "系统窗口标题栏（从下次启动开始）"
+  ],
+  "Maximize / restore": [
+   "最大化 / 还原"
+  ],
+  "Minimize": [
+   "最小化"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}：发生意外错误"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
+  ],
+  "📂 Open Path": [
+   "📂 打开路径"
+  ],
+  "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
+   "在文件管理器中打开（电脑文件夹或由 Cloud-sync 挂载的云盘）"
+  ],
+  "SESSION  ·  REMOTE": [
+   "会话  ·  远程"
+  ],
+  "○ NO SESSION": [
+   "○ 无会话"
+  ],
+  "● SAVED {salvato}": [
+   "● 已保存 {salvato}"
+  ],
+  "Type {parola} to confirm:": [
+   "键入 {parola} 以确认："
+  ],
+  "Confirm": [
+   "确定"
+  ],
+  "Sessions": [
+   "会话"
+  ],
+  "Saved sessions": [
+   "已保存的会话"
+  ],
+  "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.": [
+   "每个会话都包含清单、AI 响应以及你的所有选择。它会自动保存：你可以随时关闭并从此处继续。"
+  ],
+  "Last modified": [
+   "最后修改"
+  ],
+  "Name": [
+   "名称"
+  ],
+  "Remote": [
+   "远程"
+  ],
+  "New session": [
+   "新会话"
+  ],
+  "rclone cloud (e.g. OneDrive:) or PC folder (": [
+   "rclone 云盘（例如 OneDrive:）或电脑文件夹（"
+  ],
+  "\nroot in Cloud-sync: {radice}": [
+   "\nCloud-sync 中的根目录：{radice}"
+  ],
+  "📁 PC Folder…": [
+   "📁 电脑文件夹…"
+  ],
+  "Work on a computer folder instead of a cloud": [
+   "使用计算机文件夹而不是云盘"
+  ],
+  "subfolder (empty = all)": [
+   "子文件夹（留空 = 全部）"
+  ],
+  "Browse…": [
+   "浏览…"
+  ],
+  "Choose the subfolder by browsing": [
+   "通过浏览选择子文件夹"
+  ],
+  "Cloud or folder": [
+   "云盘或文件夹"
+  ],
+  "Subfolder": [
+   "子文件夹"
+  ],
+  "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.": [
+   "云盘是指已在 rclone 中连接的云盘（与 Cloud-sync 名称相同）。对于电脑文件夹，删除的文件会进入系统回收站。OneDrive 完全通过云端进行控制，无需下载任何内容：更改随后会自动同步到电脑。"
+  ],
+  "Create": [
+   "创建"
+  ],
+  "Open selected": [
+   "打开所选"
+  ],
+  "Open hidden…": [
+   "打开隐藏…"
+  ],
+  "Opens a protected session removed from the list: exact name is required": [
+   "打开已从列表中移除的受保护会话：需要输入准确名称"
+  ],
+  "Delete selected": [
+   "删除所选"
+  ],
+  "Check this OneDrive from the cloud: all the files, nothing downloaded": [
+   "从云端检查此 OneDrive：所有文件，无需下载"
+  ],
+  "＋ Connect OneDrive…": [
+   "＋ 连接 OneDrive…"
+  ],
+  "Microsoft login in browser: then your OneDrive will appear here": [
+   "在浏览器中登录 Microsoft：然后你的 OneDrive 将显示在此处"
+  ],
+  "rclone is required: please install it (e.g. via Cloud-sync or package manager).": [
+   "需要 rclone：请安装它（例如通过 Cloud-sync 或包管理器）。"
+  ],
+  "Install rclone?": [
+   "安装 rclone？"
+  ],
+  "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.": [
+   "要从云端读取 OneDrive，需要 rclone（免费、开源）。现在通过 winget 安装吗？只需一分钟。"
+  ],
+  "Connect OneDrive": [
+   "连接 OneDrive"
+  ],
+  "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)": [
+   "将打开浏览器：使用你的 Microsoft 账户登录并允许访问 rclone。然后返回此处。（你有 10 分钟时间。）"
+  ],
+  "OneDrive connected as «{nome_r}». Press Create to begin.": [
+   "OneDrive 已连接为 «{nome_r}»。按“创建”开始。"
+  ],
+  "\n\nLogin address: {x}": [
+   "\n\n登录地址：{x}"
+  ],
+  "Connection failed: {e}": [
+   "连接失败：{e}"
+  ],
+  "Use Cloud-sync root: {radice}": [
+   "使用 Cloud-sync 根目录：{radice}"
+  ],
+  "PC folder to reorganize": [
+   "要整理的电脑文件夹"
+  ],
+  "Please choose a cloud or a PC folder first.": [
+   "请先选择云盘或电脑文件夹。"
+  ],
+  "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.": [
+   "选择一个 rclone 云盘（例如 OneDrive:）或电脑文件夹。"
+  ],
+  "Unknown cloud": [
+   "未知云盘"
+  ],
+  "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?": [
+   "«{x}:» 不在 rclone 配置的云盘中。仍要创建会话吗？"
+  ],
+  "Delete session": [
+   "删除会话"
+  ],
+  "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.": [
+   "正在从此电脑删除会话 «{n}»（清单、AI 响应、选择）。云盘将不会被触动。"
+  ],
+  "It is protected: its encrypted vault will also be deleted.": [
+   "它是受保护的：其加密保管库也将被删除。"
+  ],
+  "DELETE": [
+   "删除"
+  ],
+  "filter…": [
+   "筛选…"
+  ],
+  "Select one or more folders (Ctrl/Shift for multiple):": [
+   "选择一个或多个文件夹（按住 Ctrl/Shift 可多选）："
+  ],
+  "Use these": [
+   "使用这些"
+  ],
+  "Choose folder": [
+   "选择文件夹"
+  ],
+  "Double-click to enter a folder.": [
+   "双击进入文件夹。"
+  ],
+  "⬆ Up": [
+   "⬆ 上一层"
+  ],
+  "Use this folder": [
+   "使用此文件夹"
+  ],
+  "(root)": [
+   "(根目录)"
+  ],
+  "Destination": [
+   "目标"
+  ],
+  "Folder to move": [
+   "要移动的文件夹"
+  ],
+  "{sorgenti} folders to move": [
+   "有 {sorgenti} 个文件夹要移动"
+  ],
+  "e.g. Old phones/Nexus 5": [
+   "例如：Old phones/Nexus 5"
+  ],
+  "Place INSIDE the destination keeping the folder name": [
+   "放在目标文件夹内部并保持原文件夹名称"
+  ],
+  "Suggestions:": [
+   "建议："
+  ],
+  "Or choose a folder of the new structure (click = put it inside):": [
+   "或者选择新结构中的一个文件夹（点击 = 放入其中）："
+  ],
+  "Apply": [
+   "应用"
+  ],
+  "Options": [
+   "选项"
+  ],
+  "Icon": [
+   "图标"
+  ],
+  "Language…": [
+   "语言…"
+  ],
+  "Choose the language of the program, or add one": [
+   "选择程序语言或添加新语言"
+  ],
+  "Behavior": [
+   "行为"
+  ],
+  "When I press X, send to tray instead of closing (running operations continue)": [
+   "当我按下 X 时，最小化到托盘而不是关闭（运行中的操作将继续）"
+  ],
+  "Start at system login (starts hidden in the tray)": [
+   "开机时自动启动（在托盘中隐藏启动）"
+  ],
+  "The system tray is not available in this session.": [
+   "当前会话不可用系统托盘。"
+  ],
+  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
+   "实际退出：托盘菜单 → 退出（或按 Ctrl+Q）。"
+  ],
+  "Use system window title bar instead of themed buttons (takes effect from next start)": [
+   "使用系统窗口标题栏代替主题按钮（将在下次启动时生效）"
+  ],
+  "Updates": [
+   "更新"
+  ],
+  "Installed version: {VERSIONE}": [
+   "已安装版本：{VERSIONE}"
+  ],
+  "↻ Check for updates": [
+   "↻ 检查更新"
+  ],
+  "Check on GitHub if there is a new version (does not modify anything)": [
+   "在 GitHub 上检查是否有新版本（不会修改任何内容）"
+  ],
+  "Install and restart": [
+   "安装并重启"
+  ],
+  "Download new commits and reinstall (without sudo); sessions and key remain": [
+   "下载新提交并重新安装（无需 sudo）；会话和密钥将保留"
+  ],
+  "Check for updates at startup (if a new version is available, ask to install it)": [
+   "启动时检查更新（如果有新版本可用，则询问是否安装）"
+  ],
+  "Save": [
+   "保存"
+  ],
+  "Checking on GitHub…": [
+   "正在 GitHub 上检查…"
+  ],
+  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
+   "<span style='color:{GRN}'>✔ Tidy My Cloud 已是最新版本</span>（版本 {installata}）。"
+  ],
+  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
+   "<span style='color:{YEL}'>可用版本 {ultima}</span>（已安装：{installata}）。<br><span style='color:{DIM}'>{novita}</span>"
+  ],
+  "Install {ultima} and restart": [
+   "安装 {ultima} 并重启"
+  ],
+  "<span style='color:{RED}'>Check failed:</span> {e}": [
+   "<span style='color:{RED}'>检查失败：</span> {e}"
+  ],
+  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
+   "有操作正在进行中（扫描、执行…）：请等待其完成后再更新。"
+  ],
+  "Updating…": [
+   "正在更新…"
+  ],
+  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
+   "<span style='color:{GRN}'>✔ 已更新：Tidy My Cloud 正在重启…</span>"
+  ],
+  "<span style='color:{RED}'>Update failed:</span> {e}": [
+   "<span style='color:{RED}'>更新失败：</span> {e}"
+  ],
+  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
+   "<span style='color:{GRN}'>✔ 已下载：正在安装并重新打开…</span>"
+  ],
+  "Exclusions": [
+   "排除项"
+  ],
+  "Never consider": [
+   "永不考虑"
+  ],
+  "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.": [
+   "每行一个模式。不带“/”时，适用于任何地方的任何文件夹或文件名称（例如 <b>node_modules</b>、<b>.git</b>、<b>*.tmp</b>、<b>AppData</b>）。带有“/”时，表示从根目录开始并包含其内部所有内容的路径（例如 <b>Photos/2014</b>、<b>*/Cache</b>）。不区分大小写；* 和 ? 的用法与文件名相同。"
+  ],
+  "Exclude hidden files and folders (names starting with a dot)": [
+   "排除隐藏文件和文件夹（以点开头的名称）"
+  ],
+  "no limit": [
+   "无限制"
+  ],
+  "Exclude files larger than": [
+   "排除大于以下大小的文件"
+  ],
+  "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
+   "被排除的文件绝不会被当作重复项、同名文件或垃圾清理；如果某个组中只剩下一个副本，该组将消失。文件夹仍会按结构移动。AI 请求不会改变：保存的响应依然有效。"
+  ],
+  "Not duplicates": [
+   "非重复项"
+  ],
+  "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.": [
+   "这些相同的文件将不再在任何会话中被建议为重复项（例如你故意想保留的备份）。选择一些以恢复它们。"
+  ],
+  "Bring back selected": [
+   "恢复所选项"
+  ],
+  "Bring back all": [
+   "恢复全部"
+  ],
+  "Bring back all?": [
+   "恢复全部？"
+  ],
+  "{count} groups will return to the proposed duplicates.": [
+   "{count} 个组将返回到建议的重复项中。"
+  ],
+  "{n} month": [
+   "{n} 个月"
+  ],
+  "{n} year": [
+   "{n} 年"
+  ],
+  "{n} d": [
+   "{n} 天"
+  ],
+  "{n} h": [
+   "{n} 小时"
+  ],
+  "{n} min": [
+   "{n} 分钟"
+  ],
+  "newer by {quanto}": [
+   "比 {quanto} 更新"
+  ],
+  "older by {quanto}": [
+   "比 {quanto} 更旧"
+  ],
+  "SCAN": [
+   "扫描"
+  ],
+  "Session": [
+   "会话"
+  ],
+  "Sessions…": [
+   "会话…"
+  ],
+  "🔒 Protected": [
+   "🔒 已保护"
+  ],
+  "Protects the session with a password or security key (encrypted)": [
+   "使用密码或安全密钥保护会话（已加密）"
+  ],
+  "Cloud inventory": [
+   "云端清单"
+  ],
+  "Files": [
+   "文件"
+  ],
+  "Space": [
+   "空间"
+  ],
+  "Cloud quota": [
+   "云端配额"
+  ],
+  "Inventory": [
+   "清单"
+  ],
+  "▶ Start scan": [
+   "▶ 开始扫描"
+  ],
+  "■ Stop": [
+   "■ 停止"
+  ],
+  "⇪ Use completed scan": [
+   "⇪ 使用已完成的扫描"
+  ],
+  "rclone finished but reported unreadable folders: use results anyway": [
+   "rclone 已完成但报告有无法读取的文件夹：仍旧使用结果"
+  ],
+  "▶ Complete file comparison": [
+   "▶ 完成文件对比"
+  ],
+  "File comparison was stopped: resume it from where it left off": [
+   "文件对比已停止：从中断处继续"
+  ],
+  "Update only specific folders": [
+   "仅更新特定文件夹"
+  ],
+  "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.": [
+   "你手动更改了某些内容吗？仅重新扫描这些文件夹：它们在清单中的内容将被替换，其余内容和你的选择将保持不变。你也可以在“分析”和“结构”中右键点击文件夹。"
+  ],
+  "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
+   "文件夹用 ; 分隔   例如：Photos/2014; Phone backup/Nexus 5"
+  ],
+  "Choose…": [
+   "请选择…"
+  ],
+  "↻ Rescan folders": [
+   "↻ 重新扫描文件夹"
+  ],
+  "No open session.": [
+   "没有打开的会话。"
+  ],
+  "Folder inventory": [
+   "文件夹清单"
+  ],
+  "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.": [
+   "Tidy My Cloud 会列出文件夹中的文件，而不修改任何内容。然后它会<b>仅读取与其他文件大小相同的文件</b>以检查它们是否完全相同（先读取前几 KB，仅在需要时读取整个文件）。你可以暂停和恢复此过程。"
+  ],
+  "DISK": [
+   "磁盘"
+  ],
+  "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.": [
+   "rclone 会列出所有文件及其哈希值，<b>无需下载它们</b>，也无需修改任何内容。对于数百 GB 的数据，这可能需要一些时间：你可以让它运行，仅在完成后关闭窗口。"
+  ],
+  "CLOUD QUOTA": [
+   "云端配额"
+  ],
+  "Last updated folders:": [
+   "最后更新的文件夹："
+  ],
+  "{cartella} ({prima}→{dopo} files, {data})": [
+   "{cartella}（{prima}→{dopo} 个文件，{data}）"
+  ],
+  "{n} unreadable folder was skipped": [
+   "跳过了 {n} 个无法读取的文件夹"
+  ],
+  "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.": [
+   "{cartelle}（{esempi}）。其包含的内容既不会被分析也不会被触及。"
+  ],
+  "OneDrive's «Personal Vault» is always closed for rclone: this is normal.": [
+   "对于 rclone 来说，OneDrive 的“个人保险箱”始终是关闭的：这是正常的。"
+  ],
+  "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.": [
+   "<span style='color:{CYA}'>☁ {quanti} 个文件是“仅在线”的（OneDrive，按需文件）</span>：它们永远不会被打开以防触发下载，因此不包含在重复项对比中。若要一次性检查整个 OneDrive，请在新会话中使用 <b>☁ OneDrive</b> 按钮：它直接从云端读取，无需下载任何内容。"
+  ],
+  "files in inventory": [
+   "清单中的文件"
+  ],
+  "used": [
+   "已占用"
+  ],
+  "TODAY": [
+   "今天"
+  ],
+  "{n} DAYS": [
+   "{n} 天"
+  ],
+  "↻ Rescan": [
+   "↻ 重新扫描"
+  ],
+  "TO DO": [
+   "待办"
+  ],
+  "no inventory": [
+   "无清单"
+  ],
+  "{usati} of {totale}": [
+   "{usati} / {totale}"
+  ],
+  "rclone not found: it is needed for clouds (not for PC folders).": [
+   "未找到 rclone：云端操作需要它（PC 文件夹不需要）。"
+  ],
+  "Rescan?": [
+   "重新扫描？"
+  ],
+  "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.": [
+   "当前的清单将被替换。你的选择将保持保存状态；针对不再存在的文件或文件夹的选择将被忽略。"
+  ],
+  "type or choose at least one folder": [
+   "请输入或选择至少一个文件夹"
+  ],
+  "Run a full scan first.": [
+   "请先运行完整扫描。"
+  ],
+  "There is an interrupted run: resume or abandon it first.": [
+   "存在一个被中断的运行：请先恢复或放弃它。"
+  ],
+  "◢◤ rescanning «{c}»…": [
+   "◢◤ 正在重新扫描“{c}”…"
+  ],
+  "scan of «{c}» interrupted": [
+   "“{c}”的扫描已被中断"
+  ],
+  "(folder no longer present)": [
+   "（文件夹已不存在）"
+  ],
+  "{c}: {prima} → {dopo} files": [
+   "{c}：{prima} → {dopo} 个文件"
+  ],
+  "no folder updated": [
+   "没有更新文件夹"
+  ],
+  "■ comparison stopped ({n} files compared): resume it with the button": [
+   "■ 对比已停止（已对比 {n} 个文件）：使用按钮恢复"
+  ],
+  "comparison completed: {n} files read to find duplicates": [
+   "对比完成：已读取 {n} 个文件以查找重复项"
+  ],
+  "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}": [
+   "◢◤ 正在对比大小相同的文件：{fatti:,}/{totale:,} · 已读取 {byte} · {x:02d}:{x2:02d}"
+  ],
+  "Choose folders": [
+   "选择文件夹"
+  ],
+  "◢◤ {n:,} files found · {x:02d}:{x2:02d}": [
+   "◢◤ 找到 {n:,} 个文件 · {x:02d}:{x2:02d}"
+  ],
+  "scan interrupted": [
+   "扫描已中断"
+  ],
+  "scan failed (code {codice})": [
+   "扫描失败（代码 {codice}）"
+  ],
+  "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.": [
+   "扫描完成并已保存。以上行仅涉及云端不允许读取的文件夹（{nomi}）：已被跳过，未进行分析且绝不会被触及。"
+  ],
+  "The OneDrive «Personal Vault» is always closed for rclone.": [
+   "对于 rclone 来说，OneDrive 的“个人保险箱”始终是关闭的。"
+  ],
+  "{n} unreadable folder": [
+   "{n} 个无法读取的文件夹"
+  ],
+  "✔ scan completed": [
+   "✔ 扫描完成"
+  ],
+  "ANALYSIS": [
+   "分析"
+  ],
+  "Duplicate groups": [
+   "重复组"
+  ],
+  "Junk": [
+   "垃圾"
+  ],
+  "Recoverable": [
+   "可回收"
+  ],
+  "Same name": [
+   "同名文件"
+  ],
+  "Folders (as the AI will see them)": [
+   "文件夹（AI 将看到的视角）"
+  ],
+  "Depth": [
+   "深度"
+  ],
+  "Subfolders per folder": [
+   "每层子文件夹数"
+  ],
+  "Duplicates of at least": [
+   "重复项最小大小"
+  ],
+  "Recalculate": [
+   "重新计算"
+  ],
+  "Greater depth = more accurate AI but longer request": [
+   "更深层级 = 更精确的 AI，但请求时间更长"
+  ],
+  "Folder": [
+   "文件夹"
+  ],
+  "Hint": [
+   "提示"
+  ],
+  "With copies": [
+   "带有副本"
+  ],
+  "Years": [
+   "年份"
+  ],
+  "Run a scan first.": [
+   "请先运行扫描。"
+  ],
+  "same content": [
+   "相同内容"
+  ],
+  "eliminating duplicates": [
+   "正在消除重复项"
+  ],
+  "but different content": [
+   "但内容不同"
+  ],
+  "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)": [
+   "AI 摘要：{righe} 行，深度 {profondita}，~{x:,} 个 Token（{n:,} 个字符）"
+  ],
+  "AI": [
+   "AI"
+  ],
+  "AI instructions": [
+   "AI 说明"
+  ],
+  "Restore defaults": [
+   "恢复默认设置"
+  ],
+  "View full request": [
+   "查看完整请求"
+  ],
+  "Response (manual copy)": [
+   "响应（手动复制）"
+  ],
+  "Paste the AI response here (the JSON) and press IMPORT": [
+   "在此处粘贴 AI 响应（JSON 格式）并点击“导入”"
+  ],
+  "⇣ Import response": [
+   "⇣ 导入响应"
+  ],
+  "Engine": [
+   "引擎"
+  ],
+  "Manual copy  ·  free (claude.ai / gemini.google.com)": [
+   "手动复制 · 免费（claude.ai / gemini.google.com）"
+  ],
+  "Gemini API  ·  free key, 1 request": [
+   "Gemini API · 免费密钥，1 个请求"
+  ],
+  "Claude Code (Haiku)  ·  use Pro plan limit": [
+   "Claude Code (Haiku) · 使用 Pro 计划额度"
+  ],
+  "Google AI Studio API key": [
+   "Google AI Studio API 密钥"
+  ],
+  "Models available for your key (list fetched from Google)": [
+   "密钥可用的模型（从 Google 获取的列表）"
+  ],
+  "Refresh model list from Google": [
+   "从 Google 刷新模型列表"
+  ],
+  "Test": [
+   "测试"
+  ],
+  "Test key and model with a minimal request (few tokens)": [
+   "使用最小请求测试密钥和模型（少量 Token）"
+  ],
+  "Model": [
+   "模型"
+  ],
+  "Request": [
+   "请求"
+  ],
+  "⧉ Copy request for AI": [
+   "⧉ 复制 AI 请求"
+  ],
+  "Copy text to clipboard to paste into an AI chat": [
+   "将要粘贴到 AI 聊天中的文本复制到剪贴板"
+  ],
+  "⚡ Send (1 request)": [
+   "⚡ 发送（1 个请求）"
+  ],
+  "↺ Reapply saved response": [
+   "↺ 重新应用保存的响应"
+  ],
+  "Reapply the last response without new requests": [
+   "重新应用上一次的响应，无需发起新请求"
+  ],
+  "Result": [
+   "结果"
+  ],
+  "from GEMINI_API_KEY environment variable": [
+   "来自 GEMINI_API_KEY 环境变量"
+  ],
+  "saved to {CHIAVE_GEMINI} (readable only by you)": [
+   "已保存至 {CHIAVE_GEMINI}（仅你可见）"
+  ],
+  "no key saved": [
+   "未保存密钥"
+  ],
+  "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>": [
+   "<b>{righe}</b> 个文件夹 · <b>~{x:,}</b> 个 Token<br>"
+  ],
+  "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.": [
+   "<span style='color:{GRN}'>✔ 此摘要的响应已保存</span>（{provider}, {quando}）：<b>无需再次请求</b>。"
+  ],
+  "<span style='color:{DIM}'>No response saved for this summary.</span>": [
+   "<span style='color:{DIM}'>未保存此摘要的响应。</span>"
+  ],
+  "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>": [
+   "<br><span style='color:{ORG}'>▲ 有 {vecchie} 条 AI 规则将文件夹移动到“da_decidere/…”（它们将创建同名文件夹）。请点击<b>重新应用</b>：它们将保留在原地并移至待决定项。</span>"
+  ],
+  "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>": [
+   "<br><span style='color:{ORG}'>请求较长：使用免费账号时，建议在“分析”中降低深度。</span>"
+  ],
+  "AI Notes:\n": [
+   "AI 提示：\n"
+  ],
+  "⚡ Send to Claude Code": [
+   "⚡ 发送到 Claude Code"
+  ],
+  "⚡ Send to Gemini (1 request)": [
+   "⚡ 发送到 Gemini（1 个请求）"
+  ],
+  "(not in key's list)": [
+   "（不在密钥列表中）"
+  ],
+  "<span style='color:{ORG}'>Enter the key to view models.</span>": [
+   "<span style='color:{ORG}'>请输入密钥以查看模型。</span>"
+  ],
+  "<span style='color:{DIM}'>⟳ reading model list…</span>": [
+   "<span style='color:{DIM}'>⟳ 正在读取模型列表…</span>"
+  ],
+  "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.": [
+   "<span style='color:{ORG}'>输入密钥</span>，然后选择模型并按 ✔ 测试。"
+  ],
+  "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.": [
+   "<span style='color:{GRN}'>✔ 使用 {mod} 测试成功</span>：你可以发送请求了。"
+  ],
+  "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)": [
+   "<span style='color:{RED}'>✖ 使用 {mod} 测试失败</span>：请尝试其他模型（详情见“结果”）"
+  ],
+  "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.": [
+   "<span style='color:{ORG}'>选择模型并点击 ✔ 测试</span>：测试成功后将启用发送功能。"
+  ],
+  "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>": [
+   "<br><span style='color:{RED}'>✖ 未读取模型列表：{errore_elenco}</span>"
+  ],
+  "Please enter your Gemini (Google AI Studio) API key first.": [
+   "请先输入你的 Gemini (Google AI Studio) API 密钥。"
+  ],
+  "<span style='color:{DIM}'>⟳ testing {mod}…</span>": [
+   "<span style='color:{DIM}'>⟳ 正在测试 {mod}…</span>"
+  ],
+  "Gemini test successful ({mod}: «{t}»)": [
+   "Gemini 测试成功（{mod}：«{t}»）"
+  ],
+  "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».": [
+   "{mod} 测试成功（响应：“{t}”）。\n现在你可以点击“发送到 Gemini”了。"
+  ],
+  "Test for {mod} failed:\n{e}": [
+   "{mod} 测试失败：\n{e}"
+  ],
+  "Gemini key removed": [
+   "Gemini 密钥已移除"
+  ],
+  "Gemini key saved": [
+   "Gemini 密钥已保存"
+  ],
+  "Complete Request": [
+   "完整请求"
+  ],
+  "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})": [
+   "请求已复制到剪贴板。\n\n1. 打开 claude.ai 或 gemini.google.com（免费账号即可）\n2. 粘贴 (Ctrl+V) 并发送\n3. 复制完整响应并将其粘贴到左侧的“响应”框中\n4. 点击“导入响应”\n\n（请求也保存在 {x} 中）"
+  ],
+  "request copied to the clipboard": [
+   "请求已复制到剪贴板"
+  ],
+  "{e}\n\nThe response has been saved to risposta_non_valida.txt": [
+   "{e}\n\n响应已保存至 risposta_non_valida.txt"
+  ],
+  "{regole} movement rules, {da_decidere} folders to decide.": [
+   "{regole} 条移动规则，有 {da_decidere} 个文件夹待决定。"
+  ],
+  "AI Notes:": [
+   "AI 提示："
+  ],
+  "Discarded:": [
+   "已丢弃："
+  ],
+  "Proceed with DUPLICATES and STRUCTURE to check and correct.": [
+   "继续通过“重复项”和“结构”进行检查和修正。"
+  ],
+  "Paste the AI response first.": [
+   "请先粘贴 AI 响应。"
+  ],
+  "A response already exists for this summary. A new request consumes quota: do you really want to run it again?": [
+   "此摘要已存在对应的响应。新请求会消耗配额：你确定要重新运行吗？"
+  ],
+  "New request?": [
+   "新请求？"
+  ],
+  "Click ✔ Test first: sending only starts with a tested key and model.": [
+   "请先点击 ✔ 测试：只有经过测试的密钥和模型才能发送。"
+  ],
+  "⟳ request in progress to {prov}…": [
+   "⟳ 正在向 {prov} 发送请求…"
+  ],
+  "DUPLICATES": [
+   "重复项"
+  ],
+  "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)": [
+   "所有文件夹 — 输入或选择一个文件夹以仅查看其重复项（多个文件夹用分号 ; 分隔）"
+  ],
+  "all copies inside here": [
+   "此处的所有副本"
+  ],
+  "at least one copy here": [
+   "此处至少有一个副本"
+  ],
+  "copies here AND outside": [
+   "此处和外部均有副本"
+  ],
+  "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere": [
+   "为所选文件夹显示哪些组：\n· 此处至少有一个副本：文件夹中所有存在重复项的文件\n· 此处的所有副本：文件夹内部的重复项\n· 此处和外部均有副本：在其他地方也存在于此文件夹中的文件"
+  ],
+  "Remove filter: all folders": [
+   "清除筛选：所有文件夹"
+  ],
+  "Path": [
+   "路径"
+  ],
+  "Keep copies HERE": [
+   "保留此处的副本"
+  ],
+  "For each group shown, keeps one copy inside the folder and sends the others to the trash": [
+   "对于显示的每个组，保留文件夹内的一个副本，其余的放入回收站"
+  ],
+  "Keep copies OUTSIDE": [
+   "保留外部的副本"
+  ],
+  "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash": [
+   "对于显示的、在外部也有副本的每个组，保留外部的副本，并将此文件夹中的副本放入回收站"
+  ],
+  "Duplicates of which folders?": [
+   "查找哪些文件夹的重复项？"
+  ],
+  "no group to apply it to": [
+   "没有可应用的组"
+  ],
+  "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} 个组：将保留“{cartelle}”内的一个副本，运行计划时其余副本将放入回收站（释放 {liberati}）。\n\n手动对这些组做出的选择将被覆盖。"
+  ],
+  "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} 个组：将保留“{cartelle}”外的一个副本，运行计划时其余副本将放入回收站（释放 {liberati}）。\n\n手动对这些组做出的选择将被覆盖。"
+  ],
+  "Choice for all groups shown": [
+   "对显示的所有组进行选择"
+  ],
+  "{cambiati} groups updated": [
+   "已更新 {cambiati} 个组"
+  ],
+  "Which copy to keep when you do not choose (AI preferred folders always come first)": [
+   "当你未进行选择时保留哪个副本（AI 首选的文件夹始终优先）"
+  ],
+  "clean name first": [
+   "优先使用整洁的名称"
+  ],
+  "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name": [
+   "在相同的副本中，丢弃文件名或文件夹名中带有 “(1)”、“Copy of”、“- Copy”、“_copia” 的副本"
+  ],
+  "Not duplicates…": [
+   "非重复项…"
+  ],
+  "Groups you marked as «not duplicates»: you can bring them back": [
+   "你标记为“不是重复项”的组：你可以将其恢复"
+  ],
+  "Keep automatically": [
+   "自动保留"
+  ],
+  "Exclusions…": [
+   "排除项…"
+  ],
+  "Folders and files never to consider (node_modules, .git, *.tmp, …)": [
+   "永远不要考虑的文件夹和文件（node_modules, .git, *.tmp, …）"
+  ],
+  "filter by name or folder…": [
+   "按名称或文件夹筛选…"
+  ],
+  "Choice": [
+   "选择"
+  ],
+  "Copies": [
+   "副本"
+  ],
+  "Size": [
+   "大小"
+  ],
+  "Waste": [
+   "浪费"
+  ],
+  "Not duplicates: do not suggest them anymore (all sessions)": [
+   "不是重复项：不再提出建议（所有会话）"
+  ],
+  "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.": [
+   "勾选要保留的副本；运行计划时，其余副本将放入回收站。取消所有勾选（或“无副本”）将在确认后删除所有副本。可进行多选，右键单击可立即将其删除。"
+  ],
+  "Current path": [
+   "当前路径"
+  ],
+  "Difference": [
+   "差异"
+  ],
+  "Keep": [
+   "保留"
+  ],
+  "Modified": [
+   "修改时间"
+  ],
+  "Will end up in": [
+   "最终将移至"
+  ],
+  "Keep only selected": [
+   "仅保留所选项"
+  ],
+  "Keep all": [
+   "保留全部"
+  ],
+  "Automatic": [
+   "自动"
+  ],
+  "Return to automatic choice": [
+   "返回自动选择"
+  ],
+  "No copies": [
+   "无副本"
+  ],
+  "Delete all copies when running the plan (asks for confirmation)": [
+   "运行计划时删除所有副本（需确认）"
+  ],
+  "Do not suggest selected groups again in any session (e.g. an intentional backup)": [
+   "在任何会话中不再建议所选组（例如：有意的备份）"
+  ],
+  "🗑 Delete now": [
+   "🗑 立即删除"
+  ],
+  "Delete the selected copies now (they go to the trash of the cloud or of the PC)": [
+   "立即删除所选副本（移至云端或电脑的回收站）"
+  ],
+  "GROUPS": [
+   "群组"
+  ],
+  "{ignorati} non-duplicates": [
+   "{ignorati} 个非重复项"
+  ],
+  "{dati} groups · {spreco} recoverable": [
+   "{dati} 个组 · 可恢复 {spreco}"
+  ],
+  "(out of {gruppi} total)": [
+   "（总共 {gruppi} 个）"
+  ],
+  "outside: {fuori}": [
+   "外部：{fuori}"
+  ],
+  "Non-duplicates ({non_doppioni})…": [
+   "非重复项（{non_doppioni}）…"
+  ],
+  "{dati} groups in this path · {spreco} recoverable": [
+   "此路径下有 {dati} 个组 · 可恢复 {spreco}"
+  ],
+  "reference": [
+   "参考"
+  ],
+  "different name": [
+   "名称不同"
+  ],
+  "same": [
+   "相同"
+  ],
+  "trash": [
+   "回收站"
+  ],
+  "Comparison with «{p}»": [
+   "与“{p}”对比"
+  ],
+  "The copy the others are compared with": [
+   "用于与其他副本进行对比的基准副本"
+  ],
+  "Delete ALL copies?": [
+   "删除所有副本？"
+  ],
+  "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.": [
+   "将不会保留“{p}”的任何副本（共 {files} 个副本，{x}）。\n\n这仅在您运行计划时发生；它们将移至 {sess}，在清空之前可恢复。"
+  ],
+  ", clean name first": [
+   "，先清理名称"
+  ],
+  "select one or more groups": [
+   "选择一个或多个组"
+  ],
+  "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».": [
+   "在所有会话中，绝不再建议将其视为重复项：{quali}。所有副本均会保留。您可以从“非重复项…”中恢复它们。"
+  ],
+  "{n} groups": [
+   "{n} 个组"
+  ],
+  "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.": [
+   "包含许多相同文件的文件夹对（例如复制了两份的备份）。在此处做出的选择将适用于两者的所有共有文件。"
+  ],
+  "Common files": [
+   "共有文件"
+  ],
+  "Common space": [
+   "共有空间"
+  ],
+  "Folder A": [
+   "文件夹 A"
+  ],
+  "Folder B": [
+   "文件夹 B"
+  ],
+  "◀ Keep in A": [
+   "◀ 保留在 A 中"
+  ],
+  "Keep in B ▶": [
+   "保留在 B 中 ▶"
+  ],
+  "Keep both": [
+   "两者都保留"
+  ],
+  "📂 Open both folders": [
+   "📂 打开两个文件夹"
+  ],
+  "TWIN FOLDERS": [
+   "孪生文件夹"
+  ],
+  "auto": [
+   "自动"
+  ],
+  "by hand": [
+   "手动"
+  ],
+  "{sel} groups updated": [
+   "已更新 {sel} 个组"
+  ],
+  "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).": [
+   "名称相同但内容不同（例如来自两部手机的 IMG_0001.jpg）。通常您应保留所有这些文件：仅当某个版本确实无用时（例如文档的旧副本）才勾选“删除”。"
+  ],
+  "Total space": [
+   "总空间"
+  ],
+  "Versions": [
+   "版本"
+  ],
+  "Delete": [
+   "删除"
+  ],
+  "SAME NAME": [
+   "同名文件"
+  ],
+  "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)": [
+   "删除无用的系统文件（Thumbs.db、desktop.ini、.DS_Store、~$…、.tmp、未完成的下载）"
+  ],
+  "Uncheck the files you want to keep.": [
+   "取消勾选您想要保留的文件。"
+  ],
+  "JUNK": [
+   "垃圾文件"
+  ],
+  "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.": [
+   "在清单中搜索任意文件（名称或路径）。您可以立即将其删除（移至回收站）或重新扫描其文件夹。右键点击以执行操作。"
+  ],
+  "words to search (all), e.g.  nexus dcim 2014  — Enter to search": [
+   "要搜索的关键词（全部），例如 nexus dcim 2014 — 按回车键搜索"
+  ],
+  "Search": [
+   "搜索"
+  ],
+  "↻ Rescan folder": [
+   "↻ 重新扫描文件夹"
+  ],
+  "FIND FILES": [
+   "查找文件"
+  ],
+  "(showing first 5000)": [
+   "（显示前 5000 个）"
+  ],
+  "{n} found": [
+   "找到 {n} 个"
+  ],
+  "GROUPS  {rowCount}": [
+   "组 {rowCount}"
+  ],
+  "TWIN FOLDERS  {rowCount}": [
+   "孪生文件夹 {rowCount}"
+  ],
+  "SAME NAME  {n_om}": [
+   "同名文件 {n_om}"
+  ],
+  "JUNK  {rowCount}": [
+   "垃圾文件 {rowCount}"
+  ],
+  "STRUCTURE": [
+   "结构"
+  ],
+  "Current folders → destination": [
+   "当前文件夹 → 目标"
+  ],
+  "All": [
+   "全部"
+  ],
+  "To decide": [
+   "待决定"
+  ],
+  "With rule": [
+   "有规则"
+  ],
+  "Without rule": [
+   "无规则"
+  ],
+  "search…": [
+   "搜索…"
+  ],
+  "Duplicates": [
+   "重复项"
+  ],
+  "→ Destination": [
+   "→ 目标"
+  ],
+  "Space occupied by files that have an identical copy elsewhere": [
+   "在其他地方拥有相同副本的文件所占用的空间"
+  ],
+  "Choose destination…": [
+   "选择目标…"
+  ],
+  "Stay where it is": [
+   "留在原处"
+  ],
+  "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift": [
+   "<span style='color:{CYA}'>■</span> AI 建议 &nbsp; <span style='color:{YEL}'>■</span> 您的选择 &nbsp; <span style='color:{MAG}'>■</span> 待决定（留在原处）· 双击以选择 · 使用 Ctrl/Shift 进行多选"
+  ],
+  "Use suggestion": [
+   "使用建议"
+  ],
+  "Apply the section given by the hint (e.g. Old PCs/[name])": [
+   "应用提示给出的部分（例如 Old PCs/[name]）"
+  ],
+  "⧉ Duplicates here": [
+   "⧉ 此处的重复项"
+  ],
+  "Opens DUPLICATES showing only the files of the selected folders": [
+   "打开“重复项”，仅显示所选文件夹的文件"
+  ],
+  "New structure (preview)": [
+   "新结构（预览）"
+  ],
+  "{conflitti} name conflicts: resolve them in CONFLICTS": [
+   "{conflitti} 个名称冲突：请在“冲突”中解决它们"
+  ],
+  "suggestion from the hint": [
+   "来自提示的建议"
+  ],
+  "{n} destinations applied": [
+   "已应用 {n} 个目标"
+  ],
+  "TO CHOOSE": [
+   "待选择"
+  ],
+  "keep {p}": [
+   "保留 {p}"
+  ],
+  "rename": [
+   "重命名"
+  ],
+  "ALL DELETED": [
+   "全部已删除"
+  ],
+  "keeps {n}": [
+   "保留 {n}"
+  ],
+  "PC": [
+   "PC"
+  ],
+  "phone": [
+   "手机"
+  ],
+  "tablet": [
+   "平板电脑"
+  ],
+  "CONFLICTS": [
+   "冲突"
+  ],
+  "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).": [
+   "移动后会最终落在同一位置且名称相同的文件，但它们是不同的文件。如果不进行选择，执行将被阻止（rclone 会覆盖文件）。"
+  ],
+  "Final path": [
+   "最终路径"
+  ],
+  "Rename all": [
+   "全部重命名"
+  ],
+  "Adds (2), (3)… and keeps all versions": [
+   "添加 (2)、(3)… 并保留所有版本"
+  ],
+  "📂 Open versions": [
+   "📂 打开版本"
+  ],
+  "Keep all versions, renaming the others with (2), (3)…": [
+   "保留所有版本，将其他版本重命名为 (2)、(3)…"
+  ],
+  "Keep only {p}   ({x}, {x2})": [
+   "仅保留 {p}   （{x}，{x2}）"
+  ],
+  "RUN": [
+   "运行"
+  ],
+  "▶ Resume": [
+   "▶ 继续"
+  ],
+  "Abandon": [
+   "放弃"
+  ],
+  "Moves": [
+   "移动"
+  ],
+  "To delete": [
+   "要删除"
+  ],
+  "Conflicts": [
+   "冲突"
+  ],
+  "Renames": [
+   "重命名"
+  ],
+  "Delete (duplicates, junk, chosen versions)": [
+   "删除（重复项、垃圾文件、所选版本）"
+  ],
+  "Move and rename folders": [
+   "移动并重命名文件夹"
+  ],
+  "Remove empty folders afterwards": [
+   "随后移除空文件夹"
+  ],
+  "▶ Test (dry-run)": [
+   "▶ 测试（空运行）"
+  ],
+  "rclone simulates everything: nothing is changed": [
+   "rclone 会模拟所有操作：不会做任何修改"
+  ],
+  "Run for real": [
+   "真实运行"
+  ],
+  "↶ Undo moves": [
+   "↶ 撤销移动"
+  ],
+  "Puts each moved or renamed file back where it was (deletions stay in the trash)": [
+   "将每个移动或重命名的文件放回原处（删除的文件保留在回收站中）"
+  ],
+  "Report…": [
+   "报告…"
+  ],
+  "Writes the plan CSVs and opens the folder": [
+   "写入计划 CSV 并打开文件夹"
+  ],
+  "Session folder": [
+   "会话文件夹"
+  ],
+  "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).": [
+   "<b style='color:{MAG}'>执行中断</b>（于 {iniziata}）：已完成 {fatti}/{ops} 个操作。从上次中断处继续（已完成的操作将被跳过）。"
+  ],
+  "{n} files": [
+   "{n} 个文件"
+  ],
+  "for conflicts": [
+   "用于冲突"
+  ],
+  "to resolve": [
+   "待解决"
+  ],
+  "Session already executed: scan again": [
+   "会话已执行：请重新扫描"
+  ],
+  "rclone not found: required for clouds.": [
+   "未找到 rclone：云端操作必需此工具。"
+  ],
+  "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.": [
+   "\n\n⚠ 清单已创建 {eta} 天：如果您在此期间更改了文件，请先重新扫描。"
+  ],
+  "Check at least one operation to execute.": [
+   "请至少勾选一项要执行的操作。"
+  ],
+  "{n} files are deleted ({spazio})": [
+   "将删除 {n} 个文件（{spazio}）"
+  ],
+  "{n} folders are moved": [
+   "将移动 {n} 个文件夹"
+  ],
+  "empty folders are removed": [
+   "将移除空文件夹"
+  ],
+  "{n} files are duplicates of which you chose to keep NO copy: none will be left.": [
+   "{n} 个文件是您选择不保留任何副本的重复项：将不留任何痕迹。"
+  ],
+  "Real execution": [
+   "实际执行"
+  ],
+  "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.": [
+   "在 {remote} 上：\n{cosa}\n\n删除的文件将进入 {cestino}：在清空之前您可以从那里恢复它们。可以使用 {script} 撤销移动操作。"
+  ],
+  "REAL EXECUTION": [
+   "实际执行"
+  ],
+  "TEST (dry-run): nothing will be modified": [
+   "测试（空运行）：不会修改任何内容"
+  ],
+  "{coda} operations": [
+   "{coda} 个操作"
+  ],
+  "Undo the moves?": [
+   "要撤销移动吗？"
+  ],
+  "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.": [
+   "每个移动或重命名的文件都将回到原处。删除的文件保留在 {s} 中（可从那里恢复）。建议之后重新扫描。"
+  ],
+  ", {problemi} problems": [
+   "，{problemi} 个问题"
+  ],
+  "↶ {rimessi} files put back in place": [
+   "↶ 已将 {rimessi} 个文件放回原位"
+  ],
+  ". Scan again before creating a new plan.": [
+   "。在创建新计划之前请重新扫描。"
+  ],
+  "<span style='color:{col}'>{testo}</span>": [
+   "<span style='color:{col}'>{testo}</span>"
+  ],
+  "checking that the copies to keep are still there…": [
+   "正在检查要保留的副本是否仍然存在…"
+  ],
+  "■ stopped before deleting: you can resume": [
+   "■ 在删除前停止：您可以继续"
+  ],
+  "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.": [
+   "操作遇到问题（代码 {codice}）。您可以继续：已完成的操作将保持标记状态。"
+  ],
+  "■ Stopped: completed operations remain marked, you can resume": [
+   "■ 已停止：已完成的操作保持标记状态，您可以继续"
+  ],
+  "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.": [
+   "\n✔ 测试完成：未修改任何内容。请查看上方了解将发生的情况。"
+  ],
+  "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.": [
+   "\n✔ 完成。日志：{x}\n要撤销移动：{sess}\n请检查结果，然后清空 {sess2} 以真正释放空间。"
+  ],
+  "Current quota: {x} used of {x2} (the trash counts until you empty it)": [
+   "当前配额：已使用 {x}，共 {x2}（在清空回收站之前，回收站会计入占用量）"
+  ],
+  "■ Stopping after the current operation…": [
+   "■ 在当前操作完成后停止…"
+  ],
+  "■ Stopped. Completed operations remain marked: you can resume.": [
+   "■ 已停止。已完成的操作保持标记状态：您可以继续。"
+  ],
+  "Abandon execution": [
+   "放弃执行"
+  ],
+  "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
+   "正在丢弃中断的执行。如果已有任何操作完成，您需要在制定新计划之前重新扫描。"
+  ],
+  "Icon, tray, start with system": [
+   "图标、托盘、随系统启动"
+  ],
+  "⚙ Options": [
+   "⚙ 选项"
+  ],
+  "Show / hide": [
+   "显示 / 隐藏"
+  ],
+  "Options…": [
+   "选项…"
+  ],
+  "Exit": [
+   "退出"
+  ],
+  "Wait for the current operation to finish.": [
+   "请等待当前操作完成。"
+  ],
+  "There is an interrupted execution: you can resume it": [
+   "有一个中断的运行：你可以恢复它"
+  ],
+  "Open a session first.": [
+   "请先打开一个会话。"
+  ],
+  "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.": [
+   "云端和电脑文件夹保持不变：清单、AI 响应、选择和会话日志均已加密。"
+  ],
+  "analyzing…": [
+   "正在分析…"
+  ],
+  "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable": [
+   "分析就绪 · {gruppi} 个重复组，可恢复 {recuperabile}"
+  ],
+  "RESUME": [
+   "恢复"
+  ],
+  "BLOCKED": [
+   "已阻止"
+  ],
+  "DONE": [
+   "完成"
+  ],
+  "READY": [
+   "就绪"
+  ],
+  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
+   "Tidy My Cloud {ultima} 可用（已安装：{installata}）。"
+  ],
+  "\n\nWhat's new:\n{novita}": [
+   "\n\n更新内容：\n{novita}"
+  ],
+  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
+   "\n\n现在更新？Tidy My Cloud 将在同一会话上重启。"
+  ],
+  "Update": [
+   "更新"
+  ],
+  "Update available": [
+   "有可用更新"
+  ],
+  "options saved · does not start with the system": [
+   "选项已保存 · 不随系统启动"
+  ],
+  "options saved · starts with the system": [
+   "选项已保存 · 随系统启动"
+  ],
+  "opening only the first 20 of {percorsi}": [
+   "仅打开 {percorsi} 中的前 20 个"
+  ],
+  "path not found": [
+   "未找到路径"
+  ],
+  "opened in file manager: {x}": [
+   "已在文件管理器中打开：{x}"
+  ],
+  "{motivi} unreachable": [
+   "{motivi} 无法访问"
+  ],
+  "See the duplicates of this folder": [
+   "查看此文件夹的重复项"
+  ],
+  "See the duplicates of {n} folders": [
+   "查看 {n} 个文件夹的重复项"
+  ],
+  "Scan this folder again": [
+   "重新扫描此文件夹"
+  ],
+  "Scan {n} folders again": [
+   "重新扫描 {n} 个文件夹"
+  ],
+  "⧉ Copy path": [
+   "⧉ 复制路径"
+  ],
+  "🗑 Delete now {sess} ({percorsi} files)": [
+   "🗑 立即删除 {sess}（{percorsi} 个文件）"
+  ],
+  "select one or more files first (Ctrl/Shift for multiple)": [
+   "请先选择一个或多个文件（使用 Ctrl/Shift 进行多选）"
+  ],
+  "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).": [
+   "\n\n⚠ 警告：{x} 个文件将不再有任何副本（它们仅保留在 {s} 中，直到你清空它）。"
+  ],
+  "Delete {s} now?": [
+   "立即删除 {s}？"
+  ],
+  "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}": [
+   "{percorsi} 个文件（{x}）将从 {remote} 中立即删除并从清单中移除：\n\n{elenco}{extra}"
+  ],
+  "deleting {percorsi} files…": [
+   "正在删除 {percorsi} 个文件…"
+  ],
+  "{percorsi} files deleted (in {s}) · recalculating analysis…": [
+   "已删除 {percorsi} 个文件（在 {s} 中）· 正在重新计算分析…"
+  ],
+  "invalid path: {strip}": [
+   "无效路径：{strip}"
+  ],
+  "<span style='color:{CYA}'>▸</span> {t}": [
+   "<span style='color:{CYA}'>▸</span> {t}"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
+  ],
+  "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
+   "有一项操作正在进行中。关闭将中断它；你的选择已保存，你可以稍后恢复运行。要关闭吗？"
+  ],
+  "Operation in Progress": [
+   "操作进行中"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "从 GitHub 获取最新及更正的翻译"
+  ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Add a language": [
+   "添加语言"
+  ],
+  "New language:": [
+   "新语言："
+  ],
+  "Translated by:": [
+   "翻译者："
+  ],
+  "Forget the key": [
+   "清除密钥"
+  ],
+  "Get one": [
+   "获取密钥"
+  ],
+  "Your key:": [
+   "您的密钥："
+  ],
+  "Translate and add": [
+   "翻译并添加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+  ],
+  "Change the key…": [
+   "更改密钥…"
+  ],
+  "Enter the key…": [
+   "输入密钥…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1（英文文本：%2）"
+  ],
+  "Complete": [
+   "补全"
+  ],
+  "Save to a file…": [
+   "保存到文件…"
+  ],
+  "Remove": [
+   "移除"
+  ],
+  "The key is not valid.": [
+   "密钥无效。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "服务负载过高：请稍后重试。"
+  ],
+  "The credit is over.": [
+   "额度已用完。"
+  ],
+  "The key is missing.": [
+   "缺少密钥。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "此密钥已达到使用限制：请稍后重试。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "操作失败：请重试，或更换其他服务。"
+  ],
+  "No answer: check the connection.": [
+   "无响应：请检查网络连接。"
+  ],
+  "Working…": [
+   "处理中…"
+  ],
+  "Updated: %1": [
+   "已更新：%1"
+  ],
+  "The translations are up to date.": [
+   "翻译已是最新。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "已添加 %1。仍为英文的文本：%2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 已就绪：请在上方选择。"
+  ],
+  "API key of %1:": [
+   "%1 的 API 密钥："
+  ],
+  "Key saved in the keyring.": [
+   "密钥已保存在密钥环中。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "未找到密钥环：密钥已保存在仅您可读的文件中。"
+  ],
+  "Where should the language be saved?": [
+   "语言文件应保存到哪里？"
+  ],
+  "Language saved.": [
+   "语言已保存。"
+  ],
+  "Language of the system": [
+   "系统语言"
+  ],
+  "Valid from the next time you open the program.": [
+   "将在下次打开程序时生效。"
+  ],
+  "The language was not saved:\n{e}": [
+   "语言设置保存失败：\n{e}"
+  ],
+  "invalid value for {id}: {testo}": [
+   "{id} 的值无效：{testo}"
+  ],
+  "unknown option: {a}": [
+   "未知选项：{a}"
+  ],
+  "rclone already present": [
+   "rclone 已存在"
+  ],
+  "winget is missing: install rclone from https://rclone.org/downloads/": [
+   "缺少 winget：请从 https://rclone.org/downloads/ 安装 rclone"
+  ],
+  "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}": [
+   "winget 已完成，但找不到 rclone.exe。请关闭并重新打开 Tidy My Cloud（或重启电脑）然后重试。\n\nwinget 的最后几行输出：\n{x}"
+  ],
+  "Windows Recycle Bin: error {codice} (batch of {blocco} files)": [
+   "Windows 回收站：错误 {codice}（共 {blocco} 个文件的批次）"
+  ],
+  "the 'gio' command is missing (glib2 package): no files touched": [
+   "缺少 'gio' 命令（glib2 软件包）：未修改任何文件"
+  ]
+ }
+}

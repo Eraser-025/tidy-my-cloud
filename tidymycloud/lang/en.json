@@ -1,0 +1,4113 @@
+{
+ "language": "en",
+ "texts": [
+  {
+   "text": "to open «{nome}» you need the password or the security key",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "The item is protected and must be unlocked (password or key) before opening.",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Locked",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "(code {returncode})",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "(permission denied?)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Dokany not installed",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "cppcryptfs is missing",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "cppcryptfs failed to start",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "incorrect password",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "no message",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "{cosa} failed (cppcryptfs): {ultima}",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "cppcryptfs opened the vault but is not responding",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "incorrect recovery key (or from another vault)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Dokany is missing, the driver required by cppcryptfs to open protected folders",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "protection is only available on Linux and Windows",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "gocryptfs is missing («gocryptfs» package): required for protection",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "FUSE is missing («fuse3» package): required to open protected folders",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "«script» is missing («util-linux» package): required to provide the password to gocryptfs",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "no response in time (was the key touched?)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "touch the security key (it is blinking)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "gocryptfs is requesting a PIN or password that was not provided:",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "incorrect key PIN (after too many attempts the key will lock)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "{cosa} failed (gocryptfs {codice}): {x}",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "no security key connected (YubiKey, Token2…): connect it and try again",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the selected key is no longer connected: reconnect it and select it again",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "multiple security keys are connected: choose which one to use",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Which key to use? Number:",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "no key selected: enter one of the numbers from the list",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the selected key is incorrect (the PIN was not sent to it: no attempt used)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "unknown protection method: {metodo}",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the password must be at least 8 characters long",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the password cannot contain a line break",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "on Windows, the password cannot contain these characters: {strani}",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "vault creation",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the vault is missing: {cif} (drive disconnected or folder moved?)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the opening folder {mp} is not empty",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "it is protected with a security key: on Windows it only opens with the recovery key",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the security key does not open this vault (is it the right one?)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "passwords can only be changed in password-protected vaults (for the key: «change method»)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "password change",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "operation cancelled: nothing changed",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "{dst} already exists",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the copy of {src} does not match the original",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "it is still in use: close programs that have its files open and try again",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "«{nome}» is not protected",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "«{nome}» is already protected",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "«{nome}» does not exist",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "a folder «{name}» already exists in the vault: {cif}",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "«{nome}» is not protected (or is not open)",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "only protected items can be hidden",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "{dest} already exists",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "the name «{nuovo}» is not available: choose another one",
+   "where": "tidymycloud/caveau.py"
+  },
+  {
+   "text": "Stop",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Stops without changing anything",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "copying and checking {nome}  ·  {fatti} of {totale}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "stopping…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "choose the key…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "no key connected: connect it and press ↻",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Password",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Security key (YubiKey, Token2…: touch + PIN)",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "at least 8 characters",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "repeat password",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Repeat",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Key",
+   "where": "tidymycloud/caveau_qt.py tidymycloud/gui.py"
+  },
+  {
+   "text": "Search for connected keys again",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Key FIDO2 PIN",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Hide from the list (reopen with «Open hidden…» by typing the exact name)",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Cancel",
+   "where": "tidymycloud/caveau_qt.py tidymycloud/gui.py"
+  },
+  {
+   "text": "The password must have at least 8 characters.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "The two passwords do not match.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Choose the key from the list (if it is not there, connect it and press ↻).",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Type the key FIDO2 PIN (at least 4 characters).",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Recovery key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Recovery key · {nome}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "⧉ Copy",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Copy to clipboard (to print it or save it in a password manager)",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "I wrote down the recovery key in a safe place",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Close",
+   "where": "tidymycloud/caveau_qt.py tidymycloud/cornice_qt.py tidymycloud/gui.py tidymycloud/lingua_qt.py"
+  },
+  {
+   "text": "Protected",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "It is encrypted.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Enter the password to open it.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Key PIN",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "password",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "I lost the key or the PIN: use the recovery key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "I lost the password: use the recovery key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "xxxxxxxx-xxxxxxxx-… (64 digits)",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "🔓 Open",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Enter the PIN of the chosen key (at least 4 characters).",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Opening",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "(«Change method or key»).",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "(«New recovery key…»).",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Exact name:",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Open hidden",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Nothing hidden with this name.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Protected · {nome}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "security key (FIDO2) + PIN",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Encrypted vault",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Closes it and makes it unreadable",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "🔒 Lock now",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Change password",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Change method or key…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "From password to security key (or vice versa), or another key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "New recovery key…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Recreates the vault with a new password and a new recovery key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Show in list",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "🙈 Hide from list and close",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "No longer appears in the list: the exact name is required to reopen it",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Vault folder",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "🔒 Protect…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Install Dokany…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "The driver required to open protected folders (requests administrator permission)",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Unprotect…",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Installing Dokany",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Dokany installed: you can now protect.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Please wait for the current operation to finish.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Choose how to open it from now on.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Protect",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Protecting",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Not protected, nothing has changed:\n{e}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Current password:",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "New password",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Password changed. The recovery key remains the same.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Change method or key",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Recreate vault",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Recreating vault",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Method not changed:\n{e}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Hide",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Back in the list.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Unprotect",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Unprotecting",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Protection not removed, nothing has changed:\n{e}",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "Back in the clear.",
+   "where": "tidymycloud/caveau_qt.py"
+  },
+  {
+   "text": "duplicates · structure · minimal ai   v{VERSIONE}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "The session «{nome}» is protected: open it from the window or a terminal.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "🔒 The session «{nome}» is protected",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "PIN of the chosen key (then touch it when it flashes):",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Password:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "No session: create one with  tidy-my-cloud nuova NAME REMOTE:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "session",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "({eta} days ago)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "inventory",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{n} files, {spazio}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "not done yet",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "duplicates",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{gruppi} groups, {YEL} recoverable",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "AI response",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "rules",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "none",
+   "where": "tidymycloud/cli.py tidymycloud/gui.py"
+  },
+  {
+   "text": "present",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "INTERRUPTED",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "abandoned",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "completed",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "run",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{fatti}/{ops} operations",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "sessions",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "(open)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "folder: {cartella}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "For a cloud, use the script {s}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Move every file back to where it was? Type {si}: ",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "canceled",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{rimessi} files put back, {problemi} issues. Run the scan again.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "updates",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Tidy My Cloud is up to date ({installata})",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Version {ultima} is available (installed: {installata}):",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Installer started: Tidy My Cloud will close and reopen updated.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Updated: if the window was open, close and reopen it.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "clouds configured in rclone",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "(root in Cloud-sync:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "No cloud found (rclone config to add one)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Comparison stopped: run 'scansiona --hash' again to complete it.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{n} files read to find duplicates",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{impronte_riprese} fingerprints retrieved from memory",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "active session: {nome}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "protected sessions closed",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "No complete scan to use: run it again with scansiona --rifai",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Used the already completed scan: {file} files",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Inventory already present: using existing one (--rifai to redo it)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "rclone not found",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "scan",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "read-only: rclone lists files with their hash without downloading them",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "\r{CYA} {n} files found  {x} s",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Scan interrupted",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Scan interrupted: rclone was closed",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "rclone exited with code {returncode}: {e}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{avvisi} unreadable folders skipped",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "(OneDrive Personal Vault is normal)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "folder scan",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "read-only: metadata only (name, size, date); no files are opened",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "full scan required first",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "(folder no longer exists)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{cart}: {prima} → {dopo} files",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "not in inventory: {p}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "no files to delete",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "immediate deletion",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "… and {x} more",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{x} files will have NO copies left (they remain only in {s})",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Delete {n} files from {remote} now? Type {si}: ",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{percorsi} files deleted (in {s}) and removed from inventory",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "analysis",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "files {totale_file}  ·  space {totale_byte}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "duplicates {gruppi} groups  ·  recoverable {YEL}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{esclusi} files excluded",
+   "where": "tidymycloud/cli.py tidymycloud/gui.py"
+  },
+  {
+   "text": "{ignorati} groups \"not duplicates\"",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{collegati} hard links",
+   "where": "tidymycloud/cli.py tidymycloud/gui.py"
+  },
+  {
+   "text": "left out:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "automatically kept copy: {x}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": ", name without \"(1)\" / \"Copy of\" first",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "same name but different content {omonimi}  ·  junk files {spazzatura}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "AI summary: {righe} folders, ~{x} tokens (depth {profondita})",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "exclusions saved (apply to all sessions)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "exclusions",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "patterns:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "excluded",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "hidden files (name starting with dot): {x}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "included",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "maximum size: {x}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{togli_non_doppioni} groups will be suggested again",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{togli} groups will be suggested again",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "no duplicate groups contain these paths",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{scelti} groups marked: they will no longer be suggested",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "not duplicates ({d})",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "gemini models available for your key",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "test successful with {mod}: «{mod2}»",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "response already in session ({provider}, {x}): no request made.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "AI prompt",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "prompt copied to clipboard ({prompt} characters, ~{x} tokens)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "open and copy: {f}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "request to {prov}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "ONE request, ~{x} tokens",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "{regole} rules, {da_decidere} folders to decide",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "AI notes:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "response imported: {regole} rules, {da_decidere} to decide",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "plan",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "to delete {elimina} files, {YEL}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "moves {spostamenti} folders, {file_spostati} files",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "renames",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "conflicts",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "details in {d}/  (to choose case by case: tidy-my-cloud gui)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "interrupted run forgotten",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "the inventory is {eta} days old: if you changed files, rescan",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "REAL changes. Deleted files go to the {s}.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Type {si} to proceed: ",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "resuming interrupted execution: {fatti}/{ops} already done",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "test (dry-run)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "[{i}/{ops}] already done: {desc}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "operation failed (code {codice}). Rerun the same command to resume.",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "test finished: nothing was changed. To do it for real: esegui --davvero",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "done. Log: {log}. To undo the moves: {s}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "check the result, then empty the {s} to free up space",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "graphical interface not available ({e}): please install python-pyqt6",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "inventory (rclone, read-only)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "duplicates and summary for the AI",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "one request to the AI (or manual copy)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "import the response copied from the AI",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "calculate the plan and reports",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "run as test (dry-run)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "execute for real",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "open the graphical window",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "list / change / new session",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "no sessions: press s to create one",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Scan again?",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "AI: m = by hand (free), g = Gemini, c = Claude Code? ",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Paste the response and press Ctrl+D:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Remove the empty folders at the end?",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Name to open, '+' to create one, ENTER to go back:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "New session name:",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "(Cloud-sync root: {radice})",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "session name (default: last used)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "list sessions",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "list clouds configured in rclone",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "PC folder: puts moved files back where they were",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "check and install the new version from GitHub",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "check only, without installing",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "create a session",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "lock open protected sessions",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "make a session active",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "inventory with rclone (read-only)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "rescan only this folder (repeatable) and update the inventory",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "use a completed scan with warnings (e.g. Personal Vault) without running it again",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "PC folder: complete file comparison if it was stopped",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "duplicates and summary for the AI (local)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "copy to keep automatically:",
+   "where": "tidymycloud/cli.py tidymycloud/gui.py"
+  },
+  {
+   "text": "copies without «(1)», «Copy of», «- Copy» in the name first",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "folders and files to never consider duplicates (all sessions)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "remove all patterns",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "exclude files and folders starting with a dot",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "exclude files larger than N MB (0 = no limit)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "groups to no longer suggest (wanted backups), for all sessions",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "mark groups containing these files",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "ONE request to the AI, or manual copy",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "Gemini model (see --modelli)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "list usable Gemini models with your key",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "test Gemini key and model with a minimal request",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "ignore the already saved response",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "reapply the saved response",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "import the AI response (file or - to paste)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "delete some inventory files from the cloud immediately (they go to the trash)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "file with one path per line",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "calculate plan (no changes)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "apply the plan (only a test until you add --davvero)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "remove empty folders at the end",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "forget an interrupted run",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "simple JSON settings; with id=value changes them (used by Eraser Launcher)",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "write the response to a file",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "moved from old name: {x}",
+   "where": "tidymycloud/cli.py"
+  },
+  {
+   "text": "automatic startup",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Old phones",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Old PCs",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Tablet",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "YES",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "invalid path: {p!r}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "local drive",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "encrypted",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "union",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone is missing",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone config failed",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "OneDrive rejected all account drives (rclone issue #8695)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone setup interrupted: too many questions",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "cannot read {p}: {e}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone did not respond in time",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone cannot list {remote}:\n{x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "PC folders are not scanned with rclone",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "folder {radice} does not exist",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "scan stopped",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x}{leggibile}: name with invalid characters, skipped",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "PC trash",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "cloud trash",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{t} trash",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "from PC",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "from cloud",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "🔒 protected",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "empty session name",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "choose a cloud or a PC folder",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the folder {remote} does not exist",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "a session '{nome_s}' already exists",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "session '{nome_s}' not found",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "session '{nome_s}' is damaged and has no backup copy",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the scan is not complete ({e}): run it again",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the scan is not readable ({e})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "there is an interrupted execution: resume or abandon it before changing the inventory",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "for the entire root, use the full scan",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the scan of «{cartella}» is not complete: try again",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "online-only file: cannot read it",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "missing inventory: run the scan first",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the response contains no valid rules: current rules remain unchanged.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "manual choice",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the AI response does not contain JSON",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "invalid response JSON{x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(empty response)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(model not available for your key: choose another one from the menu)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(request refused: incorrect key or text too long?)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(invalid key)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(invalid or unauthorized key)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(model overloaded right now: try again shortly or choose another one)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Gemini HTTP {code}{hint}: {x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Gemini API key is missing",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Gemini unreachable: {e}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Gemini response not readable",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Gemini response empty or unexpected: {x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "command 'claude' (Claude Code) not found",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Claude Code did not respond within 10 minutes",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Claude Code failed: {x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "discarded incomplete rule: {r}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "discarded non-existent folder: {da}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "duplicate rule for {da}: keeping the first one",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "duplicate: ALL copies deleted (your choice)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "shallowest folder, then oldest",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "newest",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "oldest",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "shortest path",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "same name, chosen by you",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "identical, merged into the same folder",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "conflict: kept the other version",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Move {elimina} files to the PC trash ({byte_liberati})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Delete {elimina} files ({byte_liberati})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Rename {da} → {a}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Move {da} → {a}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Remove empty folders",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "path outside the folder: {rel}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} files no longer existed (already deleted?)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{as_posix}: would go to the trash (test)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "test: {presenti} files would be moved to the {sess}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "in the {sess} {fatti}/{presenti} files",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} → {x2} (test)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} no longer exists: nothing to rename",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} already exists: will not overwrite",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} → {x2}: {e}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "renamed {x} → {x2}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} no longer exists: nothing to move",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} → {x2}: {e} (different drives? will not copy)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "moved {x} → {x2}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{as_posix} already exists: will not overwrite",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "(test)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x} merged with {x2}: {n} files",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "would remove empty folders (test)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "removed {radice} empty folders",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "unknown operation: {azione}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Undo the moves made by Tidy My Cloud: every file goes back where it was.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Deleted files are recovered from the {cestino}, not from here.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "nothing to undo (no moves performed in this session)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{orig} already exists: leaving {fin} where it is",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "«tidy-my-cloud annulla» (or the button Undo moves)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the plan has conflicts or errors to resolve",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "this session has already been executed: rescan before creating a new plan",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "copy kept",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{x}{p}/  ({n} files, {b})\n",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "nothing was deleted: file check failed ({e})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "\n  … and {x} more",
+   "where": "tidymycloud/core.py tidymycloud/gui.py"
+  },
+  {
+   "text": "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "\n(rclone: {guasto})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "nothing was deleted.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "\nRescan (if there is an interrupted execution, abandon it first).",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "no files selected",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "there is an interrupted execution: resume or abandon it before deleting other files",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "PROBLEMS ({problemi})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "in the trash",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "FAILED (code {returncode})",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{p} no longer exists (rescan that folder)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{p} is not in the PC OneDrive folder",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "GitHub responded with error {code}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "GitHub unreachable: {e}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "gh cannot read releases (organization invitation required):\n",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{nome_f} is missing from release {versione}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Download failed: {x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "{n} is missing from release",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Installer fingerprint does not match: update canceled",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Updates require connected GitHub CLI (gh): gh auth login",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "GitHub did not respond in time",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "GitHub unreachable or access denied («gh auth login» required):\n",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Windows version: it is updated with the installer",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "git pull failed:\n{x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "tidy-my-cloud-update is missing from the installed copy",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "The update did not finish within 10 minutes",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Update failed (code {returncode}):\n{x}",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "check mark",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "full",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "outline",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "tidy",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "arrows",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "circuit",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "polygonal",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "sparkles",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Language",
+   "where": "tidymycloud/core.py tidymycloud/gui.py tidymycloud/languages_qt.py tidymycloud/lingua_qt.py"
+  },
+  {
+   "text": "Start at system login (hidden in tray)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "✕ hides it in the tray instead of closing it",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Check for updates on startup",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "System window title bar (from next start)",
+   "where": "tidymycloud/core.py"
+  },
+  {
+   "text": "Maximize / restore",
+   "where": "tidymycloud/cornice_qt.py"
+  },
+  {
+   "text": "Minimize",
+   "where": "tidymycloud/cornice_qt.py"
+  },
+  {
+   "text": "{nome}: unexpected error",
+   "where": "tidymycloud/errori_qt.py"
+  },
+  {
+   "text": "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}",
+   "where": "tidymycloud/errori_qt.py"
+  },
+  {
+   "text": "📂 Open Path",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Open in file manager (PC folder or cloud mounted by Cloud-sync)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "SESSION  ·  REMOTE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "○ NO SESSION",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "● SAVED {salvato}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Type {parola} to confirm:",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Confirm",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Sessions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Saved sessions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Last modified",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Name",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Remote",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "New session",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone cloud (e.g. OneDrive:) or PC folder (",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\nroot in Cloud-sync: {radice}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "📁 PC Folder…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Work on a computer folder instead of a cloud",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "subfolder (empty = all)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Browse…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose the subfolder by browsing",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Cloud or folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Subfolder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Create",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Open selected",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Open hidden…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Opens a protected session removed from the list: exact name is required",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete selected",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Check this OneDrive from the cloud: all the files, nothing downloaded",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "＋ Connect OneDrive…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Microsoft login in browser: then your OneDrive will appear here",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone is required: please install it (e.g. via Cloud-sync or package manager).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Install rclone?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Connect OneDrive",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "OneDrive connected as «{nome_r}». Press Create to begin.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n\nLogin address: {x}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Connection failed: {e}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Use Cloud-sync root: {radice}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "PC folder to reorganize",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Please choose a cloud or a PC folder first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Unknown cloud",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete session",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "It is protected: its encrypted vault will also be deleted.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "DELETE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "filter…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Select one or more folders (Ctrl/Shift for multiple):",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Use these",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Double-click to enter a folder.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⬆ Up",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Use this folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "(root)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Destination",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folder to move",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{sorgenti} folders to move",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "e.g. Old phones/Nexus 5",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Place INSIDE the destination keeping the folder name",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Suggestions:",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Or choose a folder of the new structure (click = put it inside):",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Apply",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Options",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Icon",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Language…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose the language of the program, or add one",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Behavior",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "When I press X, send to tray instead of closing (running operations continue)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Start at system login (starts hidden in the tray)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The system tray is not available in this session.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "To actually exit: tray menu → Exit (or Ctrl+Q).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Use system window title bar instead of themed buttons (takes effect from next start)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Updates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Installed version: {VERSIONE}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↻ Check for updates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Check on GitHub if there is a new version (does not modify anything)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Install and restart",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Download new commits and reinstall (without sudo); sessions and key remain",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Check for updates at startup (if a new version is available, ask to install it)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Save",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Checking on GitHub…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Install {ultima} and restart",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{RED}'>Check failed:</span> {e}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "An operation is in progress (scan, execution…): wait for it to finish, then update.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Updating…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{RED}'>Update failed:</span> {e}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Exclusions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Never consider",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Exclude hidden files and folders (names starting with a dot)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "no limit",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Exclude files larger than",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Not duplicates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Bring back selected",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Bring back all",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Bring back all?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{count} groups will return to the proposed duplicates.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} month",
+   "plural": "{n} months",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} year",
+   "plural": "{n} years",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} d",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} h",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} min",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "newer by {quanto}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "older by {quanto}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "SCAN",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Session",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Sessions…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "🔒 Protected",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Protects the session with a password or security key (encrypted)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Cloud inventory",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Files",
+   "note": "plural noun, title of a page",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Space",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Cloud quota",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Inventory",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "▶ Start scan",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ Stop",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⇪ Use completed scan",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone finished but reported unreadable folders: use results anyway",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "▶ Complete file comparison",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "File comparison was stopped: resume it from where it left off",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Update only specific folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↻ Rescan folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "No open session.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folder inventory",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "DISK",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "CLOUD QUOTA",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Last updated folders:",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{cartella} ({prima}→{dopo} files, {data})",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} unreadable folder was skipped",
+   "plural": "{n} unreadable folders were skipped",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "OneDrive's «Personal Vault» is always closed for rclone: this is normal.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "files in inventory",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "used",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TODAY",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} DAYS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↻ Rescan",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TO DO",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "no inventory",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{usati} of {totale}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone not found: it is needed for clouds (not for PC folders).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Rescan?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "type or choose at least one folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Run a full scan first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "There is an interrupted run: resume or abandon it first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "◢◤ rescanning «{c}»…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "scan of «{c}» interrupted",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "(folder no longer present)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{c}: {prima} → {dopo} files",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "no folder updated",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ comparison stopped ({n} files compared): resume it with the button",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "comparison completed: {n} files read to find duplicates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "◢◤ {n:,} files found · {x:02d}:{x2:02d}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "scan interrupted",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "scan failed (code {codice})",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The OneDrive «Personal Vault» is always closed for rclone.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} unreadable folder",
+   "plural": "{n} unreadable folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "✔ scan completed",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "ANALYSIS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Duplicate groups",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Junk",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Recoverable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Same name",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folders (as the AI will see them)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Depth",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Subfolders per folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Duplicates of at least",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Recalculate",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Greater depth = more accurate AI but longer request",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Hint",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "With copies",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Years",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Run a scan first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "same content",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "eliminating duplicates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "but different content",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "AI",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "AI instructions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Restore defaults",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "View full request",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Response (manual copy)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Paste the AI response here (the JSON) and press IMPORT",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⇣ Import response",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Engine",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Manual copy  ·  free (claude.ai / gemini.google.com)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Gemini API  ·  free key, 1 request",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Claude Code (Haiku)  ·  use Pro plan limit",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Google AI Studio API key",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Models available for your key (list fetched from Google)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Refresh model list from Google",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Test",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Test key and model with a minimal request (few tokens)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Model",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Request",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⧉ Copy request for AI",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Copy text to clipboard to paste into an AI chat",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⚡ Send (1 request)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↺ Reapply saved response",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Reapply the last response without new requests",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Result",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "from GEMINI_API_KEY environment variable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "saved to {CHIAVE_GEMINI} (readable only by you)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "no key saved",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{DIM}'>No response saved for this summary.</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "AI Notes:\n",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⚡ Send to Claude Code",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⚡ Send to Gemini (1 request)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "(not in key's list)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{ORG}'>Enter the key to view models.</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{DIM}'>⟳ reading model list…</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Please enter your Gemini (Google AI Studio) API key first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{DIM}'>⟳ testing {mod}…</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Gemini test successful ({mod}: «{t}»)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Test for {mod} failed:\n{e}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Gemini key removed",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Gemini key saved",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Complete Request",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "request copied to the clipboard",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{e}\n\nThe response has been saved to risposta_non_valida.txt",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{regole} movement rules, {da_decidere} folders to decide.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "AI Notes:",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Discarded:",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Proceed with DUPLICATES and STRUCTURE to check and correct.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Paste the AI response first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "A response already exists for this summary. A new request consumes quota: do you really want to run it again?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "New request?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Click ✔ Test first: sending only starts with a tested key and model.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⟳ request in progress to {prov}…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "DUPLICATES",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "all copies inside here",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "at least one copy here",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "copies here AND outside",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Remove filter: all folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Path",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep copies HERE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "For each group shown, keeps one copy inside the folder and sends the others to the trash",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep copies OUTSIDE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Duplicates of which folders?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "no group to apply it to",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choice for all groups shown",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{cambiati} groups updated",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Which copy to keep when you do not choose (AI preferred folders always come first)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "clean name first",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Not duplicates…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Groups you marked as «not duplicates»: you can bring them back",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep automatically",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Exclusions…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folders and files never to consider (node_modules, .git, *.tmp, …)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "filter by name or folder…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choice",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Copies",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Size",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Waste",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Not duplicates: do not suggest them anymore (all sessions)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Current path",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Difference",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Modified",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Will end up in",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep only selected",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep all",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Automatic",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Return to automatic choice",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "No copies",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete all copies when running the plan (asks for confirmation)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Do not suggest selected groups again in any session (e.g. an intentional backup)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "🗑 Delete now",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete the selected copies now (they go to the trash of the cloud or of the PC)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "GROUPS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{ignorati} non-duplicates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{dati} groups · {spreco} recoverable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "(out of {gruppi} total)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "outside: {fuori}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Non-duplicates ({non_doppioni})…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{dati} groups in this path · {spreco} recoverable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "reference",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "different name",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "same",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "trash",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Comparison with «{p}»",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The copy the others are compared with",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete ALL copies?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": ", clean name first",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "select one or more groups",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} groups",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Common files",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Common space",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folder A",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Folder B",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "◀ Keep in A",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep in B ▶",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep both",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "📂 Open both folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TWIN FOLDERS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "auto",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "by hand",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{sel} groups updated",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Total space",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Versions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "SAME NAME",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Uncheck the files you want to keep.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "JUNK",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "words to search (all), e.g.  nexus dcim 2014  — Enter to search",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Search",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↻ Rescan folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "FIND FILES",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "(showing first 5000)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} found",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "GROUPS  {rowCount}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TWIN FOLDERS  {rowCount}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "SAME NAME  {n_om}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "JUNK  {rowCount}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "STRUCTURE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Current folders → destination",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "All",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "To decide",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "With rule",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Without rule",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "search…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Duplicates",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "→ Destination",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Space occupied by files that have an identical copy elsewhere",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Choose destination…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Stay where it is",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Use suggestion",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Apply the section given by the hint (e.g. Old PCs/[name])",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⧉ Duplicates here",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Opens DUPLICATES showing only the files of the selected folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "New structure (preview)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{conflitti} name conflicts: resolve them in CONFLICTS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "suggestion from the hint",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} destinations applied",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TO CHOOSE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "keep {p}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rename",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "ALL DELETED",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "keeps {n}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "PC",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "phone",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "tablet",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "CONFLICTS",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Final path",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Rename all",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Adds (2), (3)… and keeps all versions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "📂 Open versions",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep all versions, renaming the others with (2), (3)…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Keep only {p}   ({x}, {x2})",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "RUN",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "▶ Resume",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Abandon",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Moves",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "To delete",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Conflicts",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Renames",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete (duplicates, junk, chosen versions)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Move and rename folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Remove empty folders afterwards",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "▶ Test (dry-run)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone simulates everything: nothing is changed",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Run for real",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↶ Undo moves",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Puts each moved or renamed file back where it was (deletions stay in the trash)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Report…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Writes the plan CSVs and opens the folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Session folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} files",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "for conflicts",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "to resolve",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Session already executed: scan again",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "rclone not found: required for clouds.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Check at least one operation to execute.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} files are deleted ({spazio})",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} folders are moved",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "empty folders are removed",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{n} files are duplicates of which you chose to keep NO copy: none will be left.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Real execution",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "REAL EXECUTION",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "TEST (dry-run): nothing will be modified",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{coda} operations",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Undo the moves?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": ", {problemi} problems",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "↶ {rimessi} files put back in place",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": ". Scan again before creating a new plan.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{col}'>{testo}</span>",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "checking that the copies to keep are still there…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ stopped before deleting: you can resume",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ Stopped: completed operations remain marked, you can resume",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Current quota: {x} used of {x2} (the trash counts until you empty it)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ Stopping after the current operation…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "■ Stopped. Completed operations remain marked: you can resume.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Abandon execution",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Icon, tray, start with system",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⚙ Options",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Show / hide",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Options…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Exit",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Wait for the current operation to finish.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "There is an interrupted execution: you can resume it",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Open a session first.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "analyzing…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "RESUME",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "BLOCKED",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "DONE",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "READY",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Tidy My Cloud {ultima} is available (installed: {installata}).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n\nWhat's new:\n{novita}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n\nUpdate now? Tidy My Cloud will restart on the same session.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Update",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Update available",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "options saved · does not start with the system",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "options saved · starts with the system",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "opening only the first 20 of {percorsi}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "path not found",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "opened in file manager: {x}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{motivi} unreachable",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "See the duplicates of this folder",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "See the duplicates of {n} folders",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Scan this folder again",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Scan {n} folders again",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "⧉ Copy path",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "🗑 Delete now {sess} ({percorsi} files)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "select one or more files first (Ctrl/Shift for multiple)",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Delete {s} now?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "deleting {percorsi} files…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "{percorsi} files deleted (in {s}) · recalculating analysis…",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "invalid path: {strip}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "<span style='color:{CYA}'>▸</span> {t}",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Running in the tray: click the icon to reopen, right-click → Exit to close.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Operation in Progress",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Get new and corrected translations from GitHub",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Look for them now",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Add a language",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "New language:",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Translated by:",
+   "note": "followed by the name of an AI service",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Forget the key",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Get one",
+   "note": "an API key: opens the web page where it is made",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Your key:",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Translate and add",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Change the key…",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Enter the key…",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "%1 (texts in English: %2)",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Complete",
+   "note": "verb: translate the texts still missing",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Save to a file…",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Remove",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The key is not valid.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The service is overloaded: try again in a while.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The credit is over.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The key is missing.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The limit of this key is reached: try again later.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "It did not work: try again, or with another service.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "No answer: check the connection.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Working…",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Updated: %1",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "The translations are up to date.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "%1 added. Texts still in English: %2.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "%1 is ready: choose it above.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "API key of %1:",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Key saved in the keyring.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "There is no keyring: the key is in a file only you can read.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Where should the language be saved?",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Language saved.",
+   "where": "tidymycloud/languages_qt.py"
+  },
+  {
+   "text": "Language of the system",
+   "where": "tidymycloud/lingua.py"
+  },
+  {
+   "text": "Valid from the next time you open the program.",
+   "where": "tidymycloud/lingua_qt.py"
+  },
+  {
+   "text": "The language was not saved:\n{e}",
+   "where": "tidymycloud/lingua_qt.py"
+  },
+  {
+   "text": "invalid value for {id}: {testo}",
+   "where": "tidymycloud/opzioni.py"
+  },
+  {
+   "text": "unknown option: {a}",
+   "where": "tidymycloud/opzioni.py"
+  },
+  {
+   "text": "rclone already present",
+   "where": "tidymycloud/sistema.py"
+  },
+  {
+   "text": "winget is missing: install rclone from https://rclone.org/downloads/",
+   "where": "tidymycloud/sistema.py"
+  },
+  {
+   "text": "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}",
+   "where": "tidymycloud/sistema.py"
+  },
+  {
+   "text": "Windows Recycle Bin: error {codice} (batch of {blocco} files)",
+   "where": "tidymycloud/sistema.py"
+  },
+  {
+   "text": "the 'gio' command is missing (glib2 package): no files touched",
+   "where": "tidymycloud/sistema.py"
+  }
+ ]
+}

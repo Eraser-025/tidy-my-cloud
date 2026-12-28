@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0 — 2026-12-29
+- **Dieci lingue**: italiano, inglese, tedesco, francese, spagnolo, portoghese, russo, arabo, cinese e giapponese, nella
+  finestra e nel terminale. Il programma parte nella lingua del sistema; si cambia in OPZIONI → «🌐 Lingua…» o da Eraser
+  Launcher.
+- **Una lingua in più**: dalla stessa finestra si può aggiungere una lingua con la propria chiave (Gemini, OpenAI…).
+- **Traduzioni nuove da GitHub**: quelle corrette arrivano da sole, senza aggiornare il programma. Si può spegnere.
+- **I consigli dell'IA arrivano nella lingua del programma.** In italiano la richiesta è identica a prima: le risposte già
+  ricevute restano valide.
+- In arabo la finestra si apre da destra a sinistra.
+- Le sessioni restano quelle di prima e si aprono in qualunque lingua.
+
 ## 0.12.5 — 2026-12-28
 - Il link «offrimi un caffè» (Ko-fi) porta alla pagina col nome giusto. Nel programma non cambia nulla.
 

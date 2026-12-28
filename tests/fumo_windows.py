@@ -21,6 +21,7 @@ else:
     cache.mkdir(exist_ok=True)
     TMP = Path(tempfile.mkdtemp(prefix="tmc-fumo-", dir=cache))
     os.environ["XDG_DATA_HOME"] = str(TMP / "share")
+os.environ.setdefault("ERASER_LINGUA", "it")
 os.environ["TMC_DATI"] = str(TMP / "dati")
 os.environ["TMC_CONF"] = str(TMP / "conf")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

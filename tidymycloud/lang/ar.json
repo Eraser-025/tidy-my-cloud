@@ -1,0 +1,3101 @@
+{
+ "language": "ar",
+ "revision": 11,
+ "texts": {
+  "to open «{nome}» you need the password or the security key": [
+   "فتح «{nome}» يتطلب كلمة المرور أو مفتاح الأمان"
+  ],
+  "The item is protected and must be unlocked (password or key) before opening.": [
+   "العنصر محمي ويجب إلغاء قفله (كلمة المرور أو المفتاح) قبل فتحه."
+  ],
+  "Locked": [
+   "مقفول"
+  ],
+  "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases": [
+   "لم يتم العثور على مثبت Dokany: قم بتنزيله من github.com/dokan-dev/dokany/releases"
+  ],
+  "(code {returncode})": [
+   "(رمز {returncode})"
+  ],
+  "(permission denied?)": [
+   "(تم رفض الإذن؟)"
+  ],
+  "Dokany not installed": [
+   "Dokany غير مثبت"
+  ],
+  "cppcryptfs is missing": [
+   "cppcryptfs مفقود"
+  ],
+  "cppcryptfs failed to start": [
+   "فشل بدء تشغيل cppcryptfs"
+  ],
+  "incorrect password": [
+   "كلمة المرور غير صحيحة"
+  ],
+  "no message": [
+   "لا توجد رسالة"
+  ],
+  "{cosa} failed (cppcryptfs): {ultima}": [
+   "فشل {cosa} (cppcryptfs): {ultima}"
+  ],
+  "cppcryptfs opened the vault but is not responding": [
+   "فتح cppcryptfs الخزنة لكنه لا يستجيب"
+  ],
+  "incorrect recovery key (or from another vault)": [
+   "مفتاح الاسترداد غير صحيح (أو ينتمي لخزنة أخرى)"
+  ],
+  "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection": [
+   "cppcryptfs مفقود (github.com/bailey27/cppcryptfs): مطلوب للحماية"
+  ],
+  "Dokany is missing, the driver required by cppcryptfs to open protected folders": [
+   "Dokany مفقود، وهو برنامج التشغيل (التعريف) المطلوب بواسطة cppcryptfs لفتح المجلدات المحمية"
+  ],
+  "protection is only available on Linux and Windows": [
+   "الحماية متاحة فقط على Linux و Windows"
+  ],
+  "gocryptfs is missing («gocryptfs» package): required for protection": [
+   "gocryptfs مفقود (حزمة «gocryptfs»): مطلوب للحماية"
+  ],
+  "FUSE is missing («fuse3» package): required to open protected folders": [
+   "FUSE مفقود (حزمة «fuse3»): مطلوب لفتح المجلدات المحمية"
+  ],
+  "«script» is missing («util-linux» package): required to provide the password to gocryptfs": [
+   "«script» مفقود (حزمة «util-linux»): مطلوب لتزويد gocryptfs بكلمة المرور"
+  ],
+  "no response in time (was the key touched?)": [
+   "لا توجد استجابة في الوقت المناسب (هل تم لمس المفتاح؟)"
+  ],
+  "touch the security key (it is blinking)": [
+   "لمس مفتاح الأمان (إنه يومض)"
+  ],
+  "gocryptfs is requesting a PIN or password that was not provided:": [
+   "يطلب gocryptfs رقم PIN أو كلمة مرور لم يتم توفيرها:"
+  ],
+  "incorrect key PIN (after too many attempts the key will lock)": [
+   "رقم PIN للمفتاح غير صحيح (بعد محاولات عديدة سيتم قفل المفتاح)"
+  ],
+  "{cosa} failed (gocryptfs {codice}): {x}": [
+   "فشل {cosa} (gocryptfs {codice}): {x}"
+  ],
+  "no security key connected (YubiKey, Token2…): connect it and try again": [
+   "لا يوجد مفتاح أمان متصل (YubiKey، Token2…): قم بتوصيله وحاول مرة أخرى"
+  ],
+  "the selected key is no longer connected: reconnect it and select it again": [
+   "المفتاح المحدد لم يعد متصلاً: أعد توصيله وحدده مرة أخرى"
+  ],
+  "multiple security keys are connected: choose which one to use": [
+   "هناك عدة مفاتيح أمان متصلة: اختر المفتاح المراد استخدامه"
+  ],
+  "Which key to use? Number:": [
+   "أي مفتاح تريد استخدامه؟ الرقم:"
+  ],
+  "no key selected: enter one of the numbers from the list": [
+   "لم يتم تحديد أي مفتاح: أدخل أحد الأرقام من القائمة"
+  ],
+  "the selected key is incorrect (the PIN was not sent to it: no attempt used)": [
+   "المفتاح المحدد غير صحيح (لم يتم إرسال رقم PIN إليه: لم يتم استهلاك أي محاولة)"
+  ],
+  "unknown protection method: {metodo}": [
+   "طريقة حماية غير معروفة: {metodo}"
+  ],
+  "the password must be at least 8 characters long": [
+   "يجب أن تكون كلمة المرور مكونة من 8 أحرف على الأقل"
+  ],
+  "the password cannot contain a line break": [
+   "لا يمكن أن تحتوي كلمة المرور على فواصل أسطر"
+  ],
+  "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)": [
+   "على نظام Windows، يتم دعم الحماية فقط باستخدام كلمة المرور (لا يدعم cppcryptfs مفاتيح الأمان)"
+  ],
+  "on Windows, the password cannot contain these characters: {strani}": [
+   "على نظام Windows، لا يمكن أن تحتوي كلمة المرور على هذه الأحرف: {strani}"
+  ],
+  "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)": [
+   "يجب أن يتكون مفتاح الاسترداد من 64 رقمًا ست عشريًا (8 مجموعات من 8، تفصل بينها شرطات)"
+  ],
+  "vault creation": [
+   "إنشاء الخزنة"
+  ],
+  "the vault is missing: {cif} (drive disconnected or folder moved?)": [
+   "الخزنة مفقودة: {cif} (هل تم فصل القرص أو نقل المجلد؟)"
+  ],
+  "the opening folder {mp} is not empty": [
+   "مجلد الفتح {mp} ليس فارغًا"
+  ],
+  "it is protected with a security key: on Windows it only opens with the recovery key": [
+   "إنها محمية بمفتاح أمان: على نظام Windows لا تفتح إلا بمفتاح الاسترداد"
+  ],
+  "the security key does not open this vault (is it the right one?)": [
+   "مفتاح الأمان لا يفتح هذه الخزنة (هل هو المفتاح الصحيح؟)"
+  ],
+  "passwords can only be changed in password-protected vaults (for the key: «change method»)": [
+   "لا يمكن تغيير كلمات المرور إلا في الخزنات المحمية بكلمة مرور (للمفتاح: «تغيير الطريقة»)"
+  ],
+  "password change": [
+   "تغيير كلمة المرور"
+  ],
+  "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)": [
+   "لا توجد مساحة كافية في {p}: متاح {libero}، ومطلوب حوالي {serve} (يمكنك اختيار مجلد آخر للخزنة)"
+  ],
+  "operation cancelled: nothing changed": [
+   "تم إلغاء العملية: لم يتغير شيء"
+  ],
+  "{dst} already exists": [
+   "{dst} موجود بالفعل"
+  ],
+  "the copy of {src} does not match the original": [
+   "نسخة {src} غير مطابقة للأصل"
+  ],
+  "it is still in use: close programs that have its files open and try again": [
+   "لا يزال قيد الاستخدام: أغلق البرامج التي تفتح ملفاته وحاول مرة أخرى"
+  ],
+  "«{nome}» is not protected": [
+   "«{nome}» غير محمي"
+  ],
+  "«{nome}» is already protected": [
+   "«{nome}» محمي بالفعل"
+  ],
+  "«{nome}» does not exist": [
+   "«{nome}» غير موجود"
+  ],
+  "a folder «{name}» already exists in the vault: {cif}": [
+   "المجلد «{name}» موجود بالفعل في الخزنة: {cif}"
+  ],
+  "«{nome}» is not protected (or is not open)": [
+   "«{nome}» غير محمي (أو غير مفتوح)"
+  ],
+  "only protected items can be hidden": [
+   "يمكن إخفاء العناصر المحمية فقط"
+  ],
+  "{dest} already exists": [
+   "{dest} موجود بالفعل"
+  ],
+  "the name «{nuovo}» is not available: choose another one": [
+   "الاسم «{nuovo}» غير متاح: اختر اسمًا آخر"
+  ],
+  "Stop": [
+   "إيقاف"
+  ],
+  "Stops without changing anything": [
+   "يتوقف دون تغيير أي شيء"
+  ],
+  "copying and checking {nome}  ·  {fatti} of {totale}": [
+   "جارٍ النسخ والتحقق من {nome}  ·  {fatti} من {totale}"
+  ],
+  "stopping…": [
+   "جارٍ التوقف…"
+  ],
+  "choose the key…": [
+   "اختر المفتاح…"
+  ],
+  "no key connected: connect it and press ↻": [
+   "لا يوجد مفتاح متصل: قم بتوصيله واضغط على ↻"
+  ],
+  "Password": [
+   "كلمة المرور"
+  ],
+  "Security key (YubiKey, Token2…: touch + PIN)": [
+   "مفتاح الأمان (YubiKey، Token2…: لمس + رقم PIN)"
+  ],
+  "at least 8 characters": [
+   "8 أحرف على الأقل"
+  ],
+  "repeat password": [
+   "إعادة كلمة المرور"
+  ],
+  "Repeat": [
+   "إعادة"
+  ],
+  "Key": [
+   "مفتاح"
+  ],
+  "Search for connected keys again": [
+   "البحث عن المفاتيح المتصلة مرة أخرى"
+  ],
+  "Key FIDO2 PIN": [
+   "رقم PIN لمفتاح FIDO2"
+  ],
+  "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.": [
+   "رقم PIN لمفتاح FIDO2 مطلوب (قم بإعداده باستخدام Yubico Authenticator أو تطبيق Token2). بعد الضغط على «موافق»، المس المفتاح عندما يومض، حتى لو كان ذلك عدة مرات. سيتطلب فتحه المفتاح ورقم الـ PIN الخاص به."
+  ],
+  "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
+   "إخفاء من القائمة (أعد فتحه عبر «فتح العناصر المخفية…» بكتابة الاسم بدقة)"
+  ],
+  "Cancel": [
+   "إلغاء"
+  ],
+  "The password must have at least 8 characters.": [
+   "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل."
+  ],
+  "The two passwords do not match.": [
+   "كلمتا المرور غير متطابقتين."
+  ],
+  "Choose the key from the list (if it is not there, connect it and press ↻).": [
+   "اختر المفتاح من القائمة (إذا لم يكن موجودًا، قم بتوصيله واضغط على ↻)."
+  ],
+  "Type the key FIDO2 PIN (at least 4 characters).": [
+   "اكتب رقم PIN لمفتاح FIDO2 (4 أحرف على الأقل)."
+  ],
+  "Recovery key": [
+   "مفتاح الاسترداد"
+  ],
+  "Recovery key · {nome}": [
+   "مفتاح الاسترداد · {nome}"
+  ],
+  "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.": [
+   "لم يعرض gocryptfs مفتاح الاسترداد: لا يمكن إعادة فتحه بدون كلمة مرور أو مفتاح أمان."
+  ],
+  "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.": [
+   "اكتبه على ورقة واحتفظ به في مكان آمن. سيفتح حتى إذا نسيت كلمة المرور أو فقدت مفتاح الأمان. <b>لن يتم عرضه مرة أخرى.</b> يمكن لأي شخص يملكه قراءة كل شيء: لا تقم بحفظه في ملف نصي عادي."
+  ],
+  "⧉ Copy": [
+   "⧉ نسخ"
+  ],
+  "Copy to clipboard (to print it or save it in a password manager)": [
+   "نسخ إلى الحافظة (لطباعته أو حفظه في مدير كلمات المرور)"
+  ],
+  "I wrote down the recovery key in a safe place": [
+   "لقد كتبت مفتاح الاسترداد في مكان آمن"
+  ],
+  "Close": [
+   "إغلاق"
+  ],
+  "Protected": [
+   "محمي"
+  ],
+  "It is encrypted.": [
+   "إنه مشفر."
+  ],
+  "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.": [
+   "إنه محمي بمفتاح أمان، ولا يمكن استخدامه على نظام Windows: يفتح بمفتاح الاسترداد."
+  ],
+  "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.": [
+   "اختر مفتاح الأمان الذي استخدمته لحمايته، وأدخل رقم PIN الخاص به، واضغط على «فتح»: ثم المس عندما يومض."
+  ],
+  "Enter the password to open it.": [
+   "أدخل كلمة المرور لفتحه."
+  ],
+  "Key PIN": [
+   "رقم PIN للمفتاح"
+  ],
+  "password": [
+   "كلمة المرور"
+  ],
+  "I lost the key or the PIN: use the recovery key": [
+   "لقد فقدت المفتاح أو رقم PIN: استخدم مفتاح الاسترداد"
+  ],
+  "I lost the password: use the recovery key": [
+   "لقد فقدت كلمة المرور: استخدم مفتاح الاسترداد"
+  ],
+  "xxxxxxxx-xxxxxxxx-… (64 digits)": [
+   "xxxxxxxx-xxxxxxxx-… (64 رقمًا)"
+  ],
+  "🔓 Open": [
+   "🔓 فتح"
+  ],
+  "Enter the PIN of the chosen key (at least 4 characters).": [
+   "أدخل رقم PIN للمفتاح المختار (4 أحرف على الأقل)."
+  ],
+  "Opening": [
+   "الفتح"
+  ],
+  "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»": [
+   "تم الفتح باستخدام مفتاح الاسترداد. قم بتعيين كلمة مرور أو مفتاح جديد على الفور من خلال «🔒 محمي»"
+  ],
+  "(«Change method or key»).": [
+   "(«تغيير الطريقة أو المفتاح»)."
+  ],
+  "(«New recovery key…»).": [
+   "(«مفتاح استرداد جديد…»)."
+  ],
+  "Exact name:": [
+   "الاسم الدقيق:"
+  ],
+  "Open hidden": [
+   "فتح المخفي"
+  ],
+  "Nothing hidden with this name.": [
+   "لا يوجد شيء مخفي بهذا الاسم."
+  ],
+  "Protected · {nome}": [
+   "محمي · {nome}"
+  ],
+  "security key (FIDO2) + PIN": [
+   "مفتاح الأمان (FIDO2) + رقم PIN"
+  ],
+  "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
+   "● محمي بواسطة {metodo}. إنه مفتوح الآن (يمكن قراءته فقط في الذاكرة، من قبلك): سيغلق مرة أخرى عند إغلاق البرنامج، أو فتح برنامج آخر أو الضغط على «قفل الآن»."
+  ],
+  "Encrypted vault": [
+   "خزنة مشفرة"
+  ],
+  "Closes it and makes it unreadable": [
+   "يغلقه ويجعله غير قابل للقراءة"
+  ],
+  "🔒 Lock now": [
+   "🔒 قفل الآن"
+  ],
+  "Change password": [
+   "تغيير كلمة المرور"
+  ],
+  "Change method or key…": [
+   "تغيير الطريقة أو المفتاح…"
+  ],
+  "From password to security key (or vice versa), or another key": [
+   "من كلمة المرور إلى مفتاح الأمان (أو العكس)، أو مفتاح آخر"
+  ],
+  "New recovery key…": [
+   "مفتاح استرداد جديد…"
+  ],
+  "Recreates the vault with a new password and a new recovery key": [
+   "يعيد إنشاء الخزنة بكلمة مرور جديدة ومفتاح استرداد جديد"
+  ],
+  "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.": [
+   "● مخفي: لا يظهر في القائمة؛ أعد فتحه بـ «فتح المخفي…» عن طريق كتابة الاسم بدقة."
+  ],
+  "Show in list": [
+   "إظهار في القائمة"
+  ],
+  "🙈 Hide from list and close": [
+   "🙈 إخفاء من القائمة وإغلاق"
+  ],
+  "No longer appears in the list: the exact name is required to reopen it": [
+   "لم يعد يظهر في القائمة: يلزم الاسم الدقيق لإعادة فتحه"
+  ],
+  "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
+   "من خلال حمايته، ينتقل كل ما يوجد في مجلدها إلى مجلد مشفر (الخزنة، AES-256): بدون كلمة مرور أو مفتاح أمان، يصبح غير قابل للقراءة."
+  ],
+  "Vault folder": [
+   "مجلد الخزنة"
+  ],
+  "🔒 Protect…": [
+   "🔒 حماية…"
+  ],
+  "Install Dokany…": [
+   "تثبيت Dokany…"
+  ],
+  "The driver required to open protected folders (requests administrator permission)": [
+   "برنامج التشغيل المطلوب لفتح المجلدات المحمية (يطلب إذن المسؤول)"
+  ],
+  "Unprotect…": [
+   "إلغاء الحماية…"
+  ],
+  "Installing Dokany": [
+   "جارٍ تثبيت Dokany"
+  ],
+  "Dokany installed: you can now protect.": [
+   "تم تثبيت Dokany: يمكنك الحماية الآن."
+  ],
+  "Please wait for the current operation to finish.": [
+   "يرجى الانتظار حتى تنتهي العملية الحالية."
+  ],
+  "Choose how to open it from now on.": [
+   "اختر كيفية فتحه من الآن فصاعدًا."
+  ],
+  "Protect": [
+   "حماية"
+  ],
+  "Protecting": [
+   "جارٍ الحماية"
+  ],
+  "Not protected, nothing has changed:\n{e}": [
+   "غير محمي، لم يتغير شيء:\n{e}"
+  ],
+  "Current password:": [
+   "كلمة المرور الحالية:"
+  ],
+  "New password": [
+   "كلمة مرور جديدة"
+  ],
+  "Password changed. The recovery key remains the same.": [
+   "تم تغيير كلمة المرور. يبقى مفتاح الاسترداد كما هو."
+  ],
+  "Change method or key": [
+   "تغيير الطريقة أو المفتاح"
+  ],
+  "Recreate vault": [
+   "إعادة إنشاء الخزنة"
+  ],
+  "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.": [
+   "سيتم إعادة إنشاء الخزنة بالطريقة الجديدة (يتم نسخ كل شيء ثم استبداله): ستتلقى مفتاح استرداد جديداً، ولن يعمل القديم بعد الآن."
+  ],
+  "Recreating vault": [
+   "جاري إعادة إنشاء الخزنة"
+  ],
+  "Method not changed:\n{e}": [
+   "لم يتم تغيير الطريقة:\n{e}"
+  ],
+  "Hide": [
+   "إخفاء"
+  ],
+  "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?": [
+   "سختفي «{nome}» من القائمة وتُغلق. لإعادة فتحها: «فتح المخفي…» والاسم الدقيق (بما في ذلك الأحرف الكبيرة)، ثم كلمة المرور أو المفتاح.\n\nإذا نسيت الاسم، فلن يجدها البرنامج بعد الآن. هل تريد المتابعة؟"
+  ],
+  "Back in the list.": [
+   "العودة إلى القائمة."
+  ],
+  "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?": [
+   "ستعود غير مشفرة إلى مجلدها، وسيتم حذف الخزنة المشفرة. هل تريد المتابعة؟"
+  ],
+  "Unprotect": [
+   "إلغاء الحماية"
+  ],
+  "Unprotecting": [
+   "جاري إلغاء الحماية"
+  ],
+  "Protection not removed, nothing has changed:\n{e}": [
+   "لم تتم إزالة الحماية، لم يتغير شيء:\n{e}"
+  ],
+  "Back in the clear.": [
+   "العودة إلى وضع الوضوح."
+  ],
+  "duplicates · structure · minimal ai   v{VERSIONE}": [
+   "الملفات المكررة · البنية · ذكاء اصطناعي مصغر   v{VERSIONE}"
+  ],
+  "The session «{nome}» is protected: open it from the window or a terminal.": [
+   "الجلسة «{nome}» محمية: افتحها من النافذة أو من الطرفية."
+  ],
+  "🔒 The session «{nome}» is protected": [
+   "🔒 الجلسة «{nome}» محمية"
+  ],
+  "PIN of the chosen key (then touch it when it flashes):": [
+   "رمز PIN للمفتاح المحدد (ثم المس المفتاح عندما يومض):"
+  ],
+  "Password:": [
+   "كلمة المرور:"
+  ],
+  "No session: create one with  tidy-my-cloud nuova NAME REMOTE:": [
+   "لا توجد جلسة: أنشئ واحدة باستخدام  tidy-my-cloud nuova NAME REMOTE:"
+  ],
+  "session": [
+   "جلسة"
+  ],
+  "({eta} days ago)": [
+   "(قبل {eta} أيام)"
+  ],
+  "inventory": [
+   "المخزون"
+  ],
+  "{n} files, {spazio}": [
+   "{n} ملفات، {spazio}"
+  ],
+  "not done yet": [
+   "لم يتم بعد"
+  ],
+  "duplicates": [
+   "الملفات المكررة"
+  ],
+  "{gruppi} groups, {YEL} recoverable": [
+   "{gruppi} مجموعات، {YEL} قابل للاسترجاع"
+  ],
+  "AI response": [
+   "رد الذكاء الاصطناعي"
+  ],
+  "rules": [
+   "القواعد"
+  ],
+  "none": [
+   "لا يوجد"
+  ],
+  "present": [
+   "موجود"
+  ],
+  "INTERRUPTED": [
+   "تم المقاطعة"
+  ],
+  "abandoned": [
+   "مهجور"
+  ],
+  "completed": [
+   "مكتمل"
+  ],
+  "run": [
+   "تشغيل"
+  ],
+  "{fatti}/{ops} operations": [
+   "{fatti}/{ops} عمليات"
+  ],
+  "sessions": [
+   "الجلسات"
+  ],
+  "(open)": [
+   "(مفتوح)"
+  ],
+  "folder: {cartella}": [
+   "المجلد: {cartella}"
+  ],
+  "For a cloud, use the script {s}": [
+   "للسحابة، استخدم البرنامج النصي {s}"
+  ],
+  "Move every file back to where it was? Type {si}: ": [
+   "هل تريد إعادة كل ملف إلى مكانه الأصلي؟ اكتب {si}: "
+  ],
+  "canceled": [
+   "تم الإلغاء"
+  ],
+  "{rimessi} files put back, {problemi} issues. Run the scan again.": [
+   "تمت إرجاع {rimessi} ملفات، ووجد {problemi} مشاكل. قم بإجراء الفحص مرة أخرى."
+  ],
+  "updates": [
+   "التحديثات"
+  ],
+  "Tidy My Cloud is up to date ({installata})": [
+   "Tidy My Cloud محدث بأحدث إصدار ({installata})"
+  ],
+  "Version {ultima} is available (installed: {installata}):": [
+   "الإصدار {ultima} متوفر (المثبت: {installata}):"
+  ],
+  "Installer started: Tidy My Cloud will close and reopen updated.": [
+   "بدأ برنامج التثبيت: سيتم إغلاق Tidy My Cloud وإعادة فتحه محدثاً."
+  ],
+  "Updated: if the window was open, close and reopen it.": [
+   "تم التحديث: إذا كانت النافذة مفتوحة، فأغلقها وأعد فتحها."
+  ],
+  "clouds configured in rclone": [
+   "السحابات المكوّنة في rclone"
+  ],
+  "(root in Cloud-sync:": [
+   "(الجذر في Cloud-sync:"
+  ],
+  "No cloud found (rclone config to add one)": [
+   "لم يتم العثور على سحابة (استخدم rclone config لإضافة واحدة)"
+  ],
+  "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents": [
+   "مجلد الكمبيوتر يعمل أيضاً، مثل: tidy-my-cloud nuova doc-clean /home/me/Documents"
+  ],
+  "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s": [
+   "\r{CYA} مقارنة الملفات ذات الحجم نفسه: {f}/{tot} · {b} مقروءة · {x} ثانية"
+  ],
+  "Comparison stopped: run 'scansiona --hash' again to complete it.": [
+   "توقف المقارنة: قم بتشغيل 'scansiona --hash' مرة أخرى لإكمالها."
+  ],
+  "{n} files read to find duplicates": [
+   "تم قراءة {n} ملفات للعثور على الملفات المكررة"
+  ],
+  "{impronte_riprese} fingerprints retrieved from memory": [
+   "تم استرجاع {impronte_riprese} بصمة من الذاكرة"
+  ],
+  "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona": [
+   "تم إنشاء الجلسة '{nome}' على {remote}. الآن: tidy-my-cloud scansiona"
+  ],
+  "active session: {nome}": [
+   "الجلسة النشطة: {nome}"
+  ],
+  "protected sessions closed": [
+   "تم إغلاق الجلسات المحمية"
+  ],
+  "No complete scan to use: run it again with scansiona --rifai": [
+   "لا توجد مسح كامل للاستخدام: قم بإجرائه مرة أخرى باستخدام scansiona --rifai"
+  ],
+  "Used the already completed scan: {file} files": [
+   "تم استخدام الفحص المكتمل مسبقاً: {file} ملفات"
+  ],
+  "Inventory already present: using existing one (--rifai to redo it)": [
+   "المخزون موجود مسبقاً: استخدام المخزون الحالي (--rifai لإعادة إنشائه)"
+  ],
+  "rclone not found": [
+   "لم يتم العثور على rclone"
+  ],
+  "scan": [
+   "فحص"
+  ],
+  "read-only: rclone lists files with their hash without downloading them": [
+   "للقراءة فقط: يعرض rclone الملفات مع قيم الهاش الخاصة بها دون تنزيلها"
+  ],
+  "\r{CYA} {n} files found  {x} s": [
+   "\r{CYA} تم العثور على {n} ملفات  {x} ثانية"
+  ],
+  "Scan interrupted": [
+   "تم مقاطعة الفحص"
+  ],
+  "Scan interrupted: rclone was closed": [
+   "تم مقاطعة الفحص: تم إغلاق rclone"
+  ],
+  "rclone exited with code {returncode}: {e}": [
+   "خرج rclone برمز الخطأ {returncode}: {e}"
+  ],
+  "{avvisi} unreadable folders skipped": [
+   "تم تخطي {avvisi} مجلد غير قابل للقراءة"
+  ],
+  "(OneDrive Personal Vault is normal)": [
+   "(خزنة OneDrive الشخصية طبيعية)"
+  ],
+  "folder scan": [
+   "فحص المجلد"
+  ],
+  "read-only: metadata only (name, size, date); no files are opened": [
+   "للقراءة فقط: البيانات الوصفية فقط (الاسم، الحجم، التاريخ)؛ لا يتم فتح أي ملف"
+  ],
+  "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison": [
+   "{n_on} ملفات «عبر الإنترنت فقط» (OneDrive): لم يتم فتحها أو تنزيلها مطلقاً، مستبعدة من المقارنة"
+  ],
+  "full scan required first": [
+   "مطلوب مسح كامل أولاً"
+  ],
+  "(folder no longer exists)": [
+   "(المجلد لم يعد موجوداً)"
+  ],
+  "{cart}: {prima} → {dopo} files": [
+   "{cart}: {prima} → {dopo} ملفات"
+  ],
+  "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable": [
+   "المخزون: {file} ملفات · المكررات {gruppi} مجموعات، {recuperabile} قابل للاسترجاع"
+  ],
+  "not in inventory: {p}": [
+   "غير موجود في المخزون: {p}"
+  ],
+  "no files to delete": [
+   "لا توجد ملفات للحذف"
+  ],
+  "immediate deletion": [
+   "حذف فوري"
+  ],
+  "… and {x} more": [
+   "… و{x} إضافية"
+  ],
+  "{x} files will have NO copies left (they remain only in {s})": [
+   "{x} ملفات لن يتبقى منها أي نسخ (ستبقى فقط في {s})"
+  ],
+  "Delete {n} files from {remote} now? Type {si}: ": [
+   "هل تريد حذف {n} ملفات من {remote} الآن؟ اكتب {si}: "
+  ],
+  "{percorsi} files deleted (in {s}) and removed from inventory": [
+   "تم حذف {percorsi} ملفات (في {s}) وإزالتها من المخزون"
+  ],
+  "analysis": [
+   "التحليل"
+  ],
+  "files {totale_file}  ·  space {totale_byte}": [
+   "الملفات {totale_file}  ·  المساحة {totale_byte}"
+  ],
+  "duplicates {gruppi} groups  ·  recoverable {YEL}": [
+   "المكررات {gruppi} مجموعات  ·  المستردة {YEL}"
+  ],
+  "{esclusi} files excluded": [
+   "تم استبعاد {esclusi} ملفات"
+  ],
+  "{ignorati} groups \"not duplicates\"": [
+   "{ignorati} مجموعات ليست مكررة"
+  ],
+  "{collegati} hard links": [
+   "{collegati} ارتباطات صلبة"
+  ],
+  "left out:": [
+   "المتروكة:"
+  ],
+  "automatically kept copy: {x}": [
+   "نسخة محفوظة تلقائياً: {x}"
+  ],
+  ", name without \"(1)\" / \"Copy of\" first": [
+   "، الاسم بدون \"(1)\" / \"Copy of\" أولاً"
+  ],
+  "same name but different content {omonimi}  ·  junk files {spazzatura}": [
+   "نفس الاسم بمحتوى مختلف {omonimi}  ·  الملفات المهملة {spazzatura}"
+  ],
+  "AI summary: {righe} folders, ~{x} tokens (depth {profondita})": [
+   "ملخص الذكاء الاصطناعي: {righe} مجلدات، ~{x} رمز (العمق {profondita})"
+  ],
+  "exclusions saved (apply to all sessions)": [
+   "تم حفظ الاستثناءات (تطبق على جميع الجلسات)"
+  ],
+  "exclusions": [
+   "الاستثناءات"
+  ],
+  "patterns:": [
+   "الأنماط:"
+  ],
+  "excluded": [
+   "مستبعد"
+  ],
+  "hidden files (name starting with dot): {x}": [
+   "الملفات المخفية (التي تبدأ بنقطة): {x}"
+  ],
+  "included": [
+   "متضمن"
+  ],
+  "maximum size: {x}": [
+   "الحجم الأقصى: {x}"
+  ],
+  "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)": [
+   "النمط بدون / = اسم مجلد أو ملف في أي مكان (node_modules, *.tmp)؛ مع / = المسار من الجذر (Photos/2014, */Cache)"
+  ],
+  "{togli_non_doppioni} groups will be suggested again": [
+   "سيتم اقتراح {togli_non_doppioni} مجموعات مرة أخرى"
+  ],
+  "{togli} groups will be suggested again": [
+   "سيتم اقتراح {togli} مجموعات مرة أخرى"
+  ],
+  "no duplicate groups contain these paths": [
+   "لا توجد مجموعات مكررة تحتوي على هذه المسارات"
+  ],
+  "{scelti} groups marked: they will no longer be suggested": [
+   "تم تحديد {scelti} مجموعات: لن يتم اقتراحها مرة أخرى"
+  ],
+  "not duplicates ({d})": [
+   "ليست مكررات ({d})"
+  ],
+  "gemini models available for your key": [
+   "نماذج gemini المتاحة لمفتاحك"
+  ],
+  "test successful with {mod}: «{mod2}»": [
+   "نجح الاختبار باستخدام {mod}: «{mod2}»"
+  ],
+  "response already in session ({provider}, {x}): no request made.": [
+   "الاستجابة موجودة بالفعل في الجلسة ({provider}, {x}): لم يتم إرسال أي طلب."
+  ],
+  "AI prompt": [
+   "موجه الذكاء الاصطناعي"
+  ],
+  "prompt copied to clipboard ({prompt} characters, ~{x} tokens)": [
+   "تم نسخ الموجه إلى الحافظة ({prompt} حرفاً، ~{x} رمز)"
+  ],
+  "open and copy: {f}": [
+   "افتح والنسخ: {f}"
+  ],
+  "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)": [
+   "الصقها في claude.ai أو gemini.google.com، واحفظ الرد في ملف، ثم:\n  tidy-my-cloud importa FILE      (أو  importa -  والصق، ثم اضغط Ctrl+D)"
+  ],
+  "request to {prov}": [
+   "طلب إلى {prov}"
+  ],
+  "ONE request, ~{x} tokens": [
+   "طلب واحد، ~{x} رمز"
+  ],
+  "{regole} rules, {da_decidere} folders to decide": [
+   "{regole} قواعد، {da_decidere} مجلدات لاتخاذ قرار بشأنها"
+  ],
+  "AI notes:": [
+   "ملاحظات الذكاء الاصطناعي:"
+  ],
+  "response imported: {regole} rules, {da_decidere} to decide": [
+   "تم استيراد الرد: {regole} قواعد، {da_decidere} للتحديد"
+  ],
+  "plan": [
+   "الخطة"
+  ],
+  "to delete {elimina} files, {YEL}": [
+   "لحذف {elimina} ملفات، {YEL}"
+  ],
+  "moves {spostamenti} folders, {file_spostati} files": [
+   "نقل {spostamenti} مجلدات، {file_spostati} ملفات"
+  ],
+  "renames": [
+   "إعادة التسميات"
+  ],
+  "conflicts": [
+   "التعارضات"
+  ],
+  "details in {d}/  (to choose case by case: tidy-my-cloud gui)": [
+   "التفاصيل في {d}/  (للاختيار حالة بحالة: tidy-my-cloud gui)"
+  ],
+  "interrupted run forgotten": [
+   "تم نسيان التشغيل المقاطع"
+  ],
+  "the inventory is {eta} days old: if you changed files, rescan": [
+   "عمر المخزون {eta} أيام: إذا قمت بتغيير ملفات، أعد الفحص"
+  ],
+  "REAL changes. Deleted files go to the {s}.": [
+   "تغييرات حقيقية. الملفات المحذوفة ستذهب إلى {s}."
+  ],
+  "Type {si} to proceed: ": [
+   "اكتب {si} للمتابعة: "
+  ],
+  "resuming interrupted execution: {fatti}/{ops} already done": [
+   "استئناف التنفيذ المقاطع: تم إنجاز {fatti}/{ops} بالفعل"
+  ],
+  "test (dry-run)": [
+   "اختبار (تشغيل تجريبي)"
+  ],
+  "[{i}/{ops}] already done: {desc}": [
+   "[{i}/{ops}] تم إنجازه بالفعل: {desc}"
+  ],
+  "operation failed (code {codice}). Rerun the same command to resume.": [
+   "فشلت العملية (الرمز {codice}). أعد تشغيل نفس الأمر للاستئناف."
+  ],
+  "test finished: nothing was changed. To do it for real: esegui --davvero": [
+   "انتهى الاختبار: لم يتم تغيير شيء. للقيام بذلك حقاً: esegui --davvero"
+  ],
+  "done. Log: {log}. To undo the moves: {s}": [
+   "تم. السجل: {log}. للتراجع عن النقل: {s}"
+  ],
+  "check the result, then empty the {s} to free up space": [
+   "تحقق من النتيجة، ثم تفريغ {s} لتفريغ مساحة"
+  ],
+  "graphical interface not available ({e}): please install python-pyqt6": [
+   "الواجهة الرسومية غير متوفرة ({e}): يرجى تثبيت python-pyqt6"
+  ],
+  "inventory (rclone, read-only)": [
+   "المخزون (rclone، للقراءة فقط)"
+  ],
+  "duplicates and summary for the AI": [
+   "الملفات المكررة والملخص للذكاء الاصطناعي"
+  ],
+  "one request to the AI (or manual copy)": [
+   "طلب واحد للذكاء الاصطناعي (أو نسخي يدوي)"
+  ],
+  "import the response copied from the AI": [
+   "استيراد الرد المنسخ من الذكاء الاصطناعي"
+  ],
+  "calculate the plan and reports": [
+   "حساب الخطة والتقارير"
+  ],
+  "run as test (dry-run)": [
+   "التشغيل كاختبار (تشغيل تجريبي)"
+  ],
+  "execute for real": [
+   "التنفيذ فعلياً"
+  ],
+  "open the graphical window": [
+   "فتح النافذة الرسومية"
+  ],
+  "list / change / new session": [
+   "قائمة / تغيير / جلسة جديدة"
+  ],
+  "no sessions: press s to create one": [
+   "لا توجد جلسات: اضغط s لإنشاء واحدة"
+  ],
+  "Scan again?": [
+   "هل تريد إعادة الفحص؟"
+  ],
+  "AI: m = by hand (free), g = Gemini, c = Claude Code? ": [
+   "الذكاء الاصطناعي: m = يدوي (مجاني)، g = Gemini، c = Claude Code؟"
+  ],
+  "Paste the response and press Ctrl+D:": [
+   "الصق الرد واضغط Ctrl+D:"
+  ],
+  "Remove the empty folders at the end?": [
+   "إزالة المجلدات الفارغة في النهاية؟"
+  ],
+  "Name to open, '+' to create one, ENTER to go back:": [
+   "الاسم للفتح، '+' لإنشاء واحد، ENTER للعودة:"
+  ],
+  "New session name:": [
+   "اسم الجلسة الجديدة:"
+  ],
+  "(Cloud-sync root: {radice})": [
+   "(المجلد الجذر لـ Cloud-sync: {radice})"
+  ],
+  "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):": [
+   "رقم السحابة، أو المسار البعيد (OneDrive:Folder) أو مجلد الكمبيوتر (/home/…):"
+  ],
+  "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]": [
+   "Tidy My Cloud من الطرفية: أوامر مفردة وقائمة تفاعلية.\n\n  tidy-my-cloud                     قائمة تفاعلية\n  tidy-my-cloud gui                 فتح النافذة الرسومية\n  tidy-my-cloud nuova NAME REMOTE   إنشاء جلسة (مثل nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]"
+  ],
+  "session name (default: last used)": [
+   "اسم الجلسة (الافتراضي: الأخير المستخدم)"
+  ],
+  "list sessions": [
+   "قائمة الجلسات"
+  ],
+  "list clouds configured in rclone": [
+   "عرض السحابات المُكونة في rclone"
+  ],
+  "PC folder: puts moved files back where they were": [
+   "مجلد الكمبيوتر: يعيد الملفات المنقولة إلى مكانها الأصلي"
+  ],
+  "check and install the new version from GitHub": [
+   "التحقق من الإصدار الجديد وتثبيته من GitHub"
+  ],
+  "check only, without installing": [
+   "التحقق فقط، بدون تثبيت"
+  ],
+  "create a session": [
+   "إنشاء جلسة"
+  ],
+  "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents": [
+   "مثال: OneDrive: أو OneDrive:Folder أو /home/me/Documents"
+  ],
+  "lock open protected sessions": [
+   "قفل الجلسات المحمية المفتوحة"
+  ],
+  "make a session active": [
+   "جعل الجلسة نشطة"
+  ],
+  "inventory with rclone (read-only)": [
+   "المخزون باستخدام rclone (للقراءة فقط)"
+  ],
+  "rescan only this folder (repeatable) and update the inventory": [
+   "إعادة فحص هذا المجلد فقط (قابل للتكرار) وتحديث المخزون"
+  ],
+  "use a completed scan with warnings (e.g. Personal Vault) without running it again": [
+   "استخدام فحص مكتمل مع تحذيرات (مثل Vault الشخصي) دون إعادة تشغيله"
+  ],
+  "PC folder: complete file comparison if it was stopped": [
+   "مجلد الكمبيوتر: إكمال مقارنة الملفات إذا تم إيقافها"
+  ],
+  "duplicates and summary for the AI (local)": [
+   "الملفات المكررة والملخص للذكاء الاصطناعي (محلي)"
+  ],
+  "copy to keep automatically:": [
+   "نسخ للاحتفاظ بها تلقائياً:"
+  ],
+  "copies without «(1)», «Copy of», «- Copy» in the name first": [
+   "النسخ بدون «(1)»، «Copy of»، «- Copy» في الاسم أولاً"
+  ],
+  "folders and files to never consider duplicates (all sessions)": [
+   "المجلدات والملفات التي لا يجب اعتبارها مكررة أبداً (جميع الجلسات)"
+  ],
+  "remove all patterns": [
+   "إزالة كافة الأنماط"
+  ],
+  "exclude files and folders starting with a dot": [
+   "استبعاد الملفات والمجلدات التي تبدأ بنقطة"
+  ],
+  "exclude files larger than N MB (0 = no limit)": [
+   "استبعاد الملفات الأكبر من N ميجابايت (0 = بلا حدود)"
+  ],
+  "groups to no longer suggest (wanted backups), for all sessions": [
+   "المجموعات التي لا يُقترح إظهارها بعد الآن (نسخ احتياطية مرغوبة)، لجميع الجلسات"
+  ],
+  "mark groups containing these files": [
+   "تمييز المجموعات التي تحتوي على هذه الملفات"
+  ],
+  "ONE request to the AI, or manual copy": [
+   "طلب واحد للذكاء الاصطناعي، أو نسخي يدوي"
+  ],
+  "Gemini model (see --modelli)": [
+   "نموذج Gemini (راجع --modelli)"
+  ],
+  "list usable Gemini models with your key": [
+   "عرض نماذج Gemini القابلة للاستخدام باستخدام مفتاحك"
+  ],
+  "test Gemini key and model with a minimal request": [
+   "اختبار مفتاح ونموذج Gemini بطلب بسيط"
+  ],
+  "ignore the already saved response": [
+   "تجاهل الرد المحفوظ مسبقاً"
+  ],
+  "reapply the saved response": [
+   "إعادة تطبيق الرد المحفوظ"
+  ],
+  "import the AI response (file or - to paste)": [
+   "استيراد رد الذكاء الاصطناعي (ملف أو - للصق)"
+  ],
+  "delete some inventory files from the cloud immediately (they go to the trash)": [
+   "حذف بعض ملفات المخزون من السحابة فوراً (تذهب إلى سلة المهملات)"
+  ],
+  "file with one path per line": [
+   "ملف يحتوي على مسار واحد في كل سطر"
+  ],
+  "calculate plan (no changes)": [
+   "حساب الخطة (بدون تغييرات)"
+  ],
+  "apply the plan (only a test until you add --davvero)": [
+   "تطبيق الخطة (مجرد اختبار حتى تضيف --davvero)"
+  ],
+  "remove empty folders at the end": [
+   "إزالة المجلدات الفارغة في النهاية"
+  ],
+  "forget an interrupted run": [
+   "نسيان تشغيل تم مقاطعته"
+  ],
+  "simple JSON settings; with id=value changes them (used by Eraser Launcher)": [
+   "إعدادات JSON بسيطة؛ مع id=value يتم تغييرها (مستخدم بواسطة Eraser Launcher)"
+  ],
+  "write the response to a file": [
+   "كتابة الرد في ملف"
+  ],
+  "moved from old name: {x}": [
+   "تم النقل من الاسم القديم: {x}"
+  ],
+  "automatic startup": [
+   "بدء التشغيل التلقائي"
+  ],
+  "Old phones": [
+   "الهواتف القديمة"
+  ],
+  "Old PCs": [
+   "أجهزة الكمبيوتر القديمة"
+  ],
+  "Tablet": [
+   "الأجهزة اللوحية"
+  ],
+  "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n": [
+   "أريد أرشيفاً منظماً، مع الاحتفاظ بهذه الأقسام:\n- \"الهواتف القديمة/[Model]\" (مثل: الهواتف القديمة/Nexus 5، الهواتف القديمة/Sony Ericsson K750i)\n- \"أجهزة الكمبيوتر القديمة/[Brand Model]\" (مثل: أجهزة الكمبيوتر القديمة/Dell Inspiron، أجهزة الكمبيوتر القديمة/Toshiba Satellite)\n- \"الأجهزة اللوحية/[Model]\"\nبالنسبة لبقية الملفات، اقترح بعض الفئات الواضحة (مثل: صور، فيديوهات، مستندات، موسيقى، مشاريع، برمجيات).\nلا تقسم نسخ الاحتياطي للأجهزة: بل تبقى كما هي بالكامل تحت طرازها.\nإذا لم يكن واضحاً الجهاز الذي ينتمي إليه المجلد، فضعه في \"da_decidere\".\n"
+  ],
+  "YES": [
+   "نعم"
+  ],
+  "invalid path: {p!r}": [
+   "مسار غير صالح: {p!r}"
+  ],
+  "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions.": [
+   "لا يمكن لـ rclone حذف ملف يحتوي على حرف سطر جديد في الاسم: {x!r}. قم بتغيير اسمه أو إزالته من قائمة الحذف."
+  ],
+  "local drive": [
+   "محرك أقراص محلي"
+  ],
+  "encrypted": [
+   "مشفر"
+  ],
+  "union": [
+   "اتحاد"
+  ],
+  "rclone is missing": [
+   "rclone غير موجود"
+  ],
+  "rclone config failed": [
+   "فشل إعداد rclone"
+  ],
+  "OneDrive rejected all account drives (rclone issue #8695)": [
+   "رفضت OneDrive جميع محركات أقراص الحساب (مشكلة rclone رقم 8695)"
+  ],
+  "rclone setup interrupted: too many questions": [
+   "تم مقاطعة إعداد rclone: أسئلة كثيرة جداً"
+  ],
+  "cannot read {p}: {e}": [
+   "تعذر قراءة {p}: {e}"
+  ],
+  "rclone did not respond in time": [
+   "لم يستجب rclone في الوقت المناسب"
+  ],
+  "rclone cannot list {remote}:\n{x}": [
+   "لا يمكن لـ rclone سرد {remote}:\n{x}"
+  ],
+  "PC folders are not scanned with rclone": [
+   "لا يتم فحص مجلدات الكمبيوتر باستخدام rclone"
+  ],
+  "folder {radice} does not exist": [
+   "المجلد {radice} غير موجود"
+  ],
+  "scan stopped": [
+   "تم إيقاف الفحص"
+  ],
+  "{x}{leggibile}: name with invalid characters, skipped": [
+   "{x}{leggibile}: اسم يحتوي على حروف غير صالحة، تم التخطي"
+  ],
+  "PC trash": [
+   "سلة مهملات الكمبيوتر"
+  ],
+  "cloud trash": [
+   "سلة مهملات السحابة"
+  ],
+  "{t} trash": [
+   "سلة مهملات {t}"
+  ],
+  "from PC": [
+   "من الكمبيوتر"
+  ],
+  "from cloud": [
+   "من السحابة"
+  ],
+  "🔒 protected": [
+   "🔒 محمي"
+  ],
+  "empty session name": [
+   "اسم الجلسة فارغ"
+  ],
+  "choose a cloud or a PC folder": [
+   "اختر سحابة أو مجلد على الكمبيوتر"
+  ],
+  "the folder {remote} does not exist": [
+   "المجلد {remote} غير موجود"
+  ],
+  "a session '{nome_s}' already exists": [
+   "الجلسة '{nome_s}' موجودة مسبقاً"
+  ],
+  "session '{nome_s}' not found": [
+   "الجلسة '{nome_s}' غير موجودة"
+  ],
+  "session '{nome_s}' is damaged and has no backup copy": [
+   "الجلسة '{nome_s}' تالفة وليس لها نسخة احتياطية"
+  ],
+  "the scan is not complete ({e}): run it again": [
+   "الفحص غير مكتمل ({e}): قم بإجرائه مرة أخرى"
+  ],
+  "the scan is not readable ({e})": [
+   "الفحص غير مقروء ({e})"
+  ],
+  "there is an interrupted execution: resume or abandon it before changing the inventory": [
+   "هناك تشغيل مقاطع: قم باستئنافه أو إلغائه قبل تغيير المخزون"
+  ],
+  "for the entire root, use the full scan": [
+   "للمجلد الجذر بالكامل، استخدم الفحص الشامل"
+  ],
+  "the scan of «{cartella}» is not complete: try again": [
+   "فحص «{cartella}» غير مكتمل: حاول مرة أخرى"
+  ],
+  "online-only file: cannot read it": [
+   "ملف عبر الإنترنت فقط: لا يمكن قراءته"
+  ],
+  "missing inventory: run the scan first": [
+   "المخزون مفقود: قم بإجراء الفحص أولاً"
+  ],
+  "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide": [
+   "«{cartella}»: أراد الذكاء الاصطناعي وضعها في مجلد «da_decidere»؛ ستبقى كما هي، ضمن المجلدات التي يتعين اتخاذ قرار بشأنها"
+  ],
+  "the response contains no valid rules: current rules remain unchanged.": [
+   "الرد لا يحتوي على قواعد صالحة: تظل القواعد الحالية دون تغيير."
+  ],
+  "manual choice": [
+   "اختيار يدوي"
+  ],
+  "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI.": [
+   "لقد قمت لصق الطلب (REQUEST) وليس رد الذكاء الاصطناعي: فهو يحتوي فقط على مخطط المثال (\"da\": \"...\"). يرجى لصق JSON المُعاد من الذكاء الاصطناعي."
+  ],
+  "the AI response does not contain JSON": [
+   "رد الذكاء الاصطناعي لا يحتوي على JSON"
+  ],
+  "invalid response JSON{x}": [
+   "JSON للرد غير صالح{x}"
+  ],
+  "(empty response)": [
+   "(استجابة فارغة)"
+  ],
+  "(model not available for your key: choose another one from the menu)": [
+   "(النموذج غير متوفر لمفتاحك: اختر نموذجاً آخر من القائمة)"
+  ],
+  "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)": [
+   "(انتهت الحصة المجانية: حاول مرة أخرى لاحقاً، أو اختر نموذجاً «خفيفاً»، أو استخدم النسخ اليدوي)"
+  ],
+  "(request refused: incorrect key or text too long?)": [
+   "(تم رفض الطلب: مفتاح غير صحيح أو النص طويل جداً؟)"
+  ],
+  "(invalid key)": [
+   "(مفتاح غير صالح)"
+  ],
+  "(invalid or unauthorized key)": [
+   "(مفتاح غير صالح أو غير مصرح به)"
+  ],
+  "(model overloaded right now: try again shortly or choose another one)": [
+   "(النموذج مفرط التحميل حالياً: حاول مرة أخرى قريباً أو اختر نموذجاً آخر)"
+  ],
+  "Gemini HTTP {code}{hint}: {x}": [
+   "Gemini HTTP {code}{hint}: {x}"
+  ],
+  "Gemini API key is missing": [
+   "مفتاح API الخاص بـ Gemini مفقود"
+  ],
+  "Gemini unreachable: {e}": [
+   "تعذر الوصول إلى Gemini: {e}"
+  ],
+  "Gemini response not readable": [
+   "رد Gemini غير مقروء"
+  ],
+  "Gemini response empty or unexpected: {x}": [
+   "استجابة Gemini فارغة أو غير متوقعة: {x}"
+  ],
+  "command 'claude' (Claude Code) not found": [
+   "الأمر 'claude' (Claude Code) غير موجود"
+  ],
+  "Claude Code did not respond within 10 minutes": [
+   "لم يستجب Claude Code خلال 10 دقائق"
+  ],
+  "Claude Code failed: {x}": [
+   "فشل Claude Code: {x}"
+  ],
+  "discarded incomplete rule: {r}": [
+   "تم تجاهل قاعدة غير مكتملة: {r}"
+  ],
+  "discarded non-existent folder: {da}": [
+   "تم تجاهل مجلد غير موجود: {da}"
+  ],
+  "duplicate rule for {da}: keeping the first one": [
+   "قاعدة مكررة لـ {da}: الاحتفاظ بالقاعدة الأولى"
+  ],
+  "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly.": [
+   "«{da}» → «{a}»: الوجهة داخل «{da2}»، والتي يتم نقلها. استخدم المسار النهائي مباشرة."
+  ],
+  "duplicate: ALL copies deleted (your choice)": [
+   "مكرر: تم حذف جميع النسخ (حسب اختيارك)"
+  ],
+  "shallowest folder, then oldest": [
+   "المجلد الأقل عمقاً، ثم الأقدم"
+  ],
+  "newest": [
+   "الأحدث"
+  ],
+  "oldest": [
+   "الأقدم"
+  ],
+  "shortest path": [
+   "المسار الأقصر"
+  ],
+  "same name, chosen by you": [
+   "نفس الاسم، تم اختياره بواسطتك"
+  ],
+  "identical, merged into the same folder": [
+   "متطابق، تم دمجهم في نفس المجلد"
+  ],
+  "conflict: kept the other version": [
+   "تعارض: تم الاحتفاظ بالنسخة الأخرى"
+  ],
+  "Move {elimina} files to the PC trash ({byte_liberati})": [
+   "نقل {elimina} ملفاً إلى سلة مهملات الكمبيوتر ({byte_liberati})"
+  ],
+  "Delete {elimina} files ({byte_liberati})": [
+   "حذف {elimina} ملفاً ({byte_liberati})"
+  ],
+  "Rename {da} → {a}": [
+   "إعادة تسمية {da} ← {a}"
+  ],
+  "Move {da} → {a}": [
+   "نقل {da} ← {a}"
+  ],
+  "Remove empty folders": [
+   "إزالة المجلدات الفارغة"
+  ],
+  "path outside the folder: {rel}": [
+   "مسار خارج المجلد: {rel}"
+  ],
+  "{x} files no longer existed (already deleted?)": [
+   "{x} من الملفات لم تعد موجودة (هل تم حذفها مسبقاً؟)"
+  ],
+  "{as_posix}: would go to the trash (test)": [
+   "{as_posix}: ستموت إلى سلة المهملات (اختبار)"
+  ],
+  "test: {presenti} files would be moved to the {sess}": [
+   "اختبار: سيتم نقل {presenti} ملفاً إلى {sess}"
+  ],
+  "in the {sess} {fatti}/{presenti} files": [
+   "في {sess} {fatti}/{presenti} ملفاً"
+  ],
+  "{x} → {x2} (test)": [
+   "{x} ← {x2} (اختبار)"
+  ],
+  "{x} no longer exists: nothing to rename": [
+   "{x} لم يعد موجوداً: لا شيء لإعادة التسمية"
+  ],
+  "{x} already exists: will not overwrite": [
+   "{x} موجود مسبقاً: لن يتم الكتابة فوقه"
+  ],
+  "{x} → {x2}: {e}": [
+   "{x} ← {x2}: {e}"
+  ],
+  "renamed {x} → {x2}": [
+   "تمت إعادة التسمية {x} ← {x2}"
+  ],
+  "{x} no longer exists: nothing to move": [
+   "{x} لم يعد موجوداً: لا شيء للنقل"
+  ],
+  "{x} → {x2}: {e} (different drives? will not copy)": [
+   "{x} ← {x2}: {e} (أقراص مختلفة؟ لن يتم النسخ)"
+  ],
+  "moved {x} → {x2}": [
+   "تم النقل {x} ← {x2}"
+  ],
+  "{as_posix} already exists: will not overwrite": [
+   "{as_posix} موجود مسبقاً: لن يتم الكتابة فوقه"
+  ],
+  "(test)": [
+   "(تجريبي)"
+  ],
+  "{x} merged with {x2}: {n} files": [
+   "تم دمج {x} مع {x2}: {n} ملفاً"
+  ],
+  "would remove empty folders (test)": [
+   "سيتم إزالة المجلدات الفارغة (اختبار)"
+  ],
+  "removed {radice} empty folders": [
+   "تمت إزالة {radice} مجلداً فارغاً"
+  ],
+  "unknown operation: {azione}": [
+   "عملية غير معروفة: {azione}"
+  ],
+  "Undo the moves made by Tidy My Cloud: every file goes back where it was.": [
+   "التراجع عن عمليات النقل التي قامت بها Tidy My Cloud: يعود كل ملف إلى مكانه السابق."
+  ],
+  "Deleted files are recovered from the {cestino}, not from here.": [
+   "يتم استعادة الملفات المحذوفة من {cestino}، وليس من هنا."
+  ],
+  "nothing to undo (no moves performed in this session)": [
+   "لا شيء للتراجع عنه (لم يتم تنفيذ أي عمليات نقل في هذه الجلسة)"
+  ],
+  "{orig} already exists: leaving {fin} where it is": [
+   "{orig} موجود مسبقاً: ترك {fin} في مكانه"
+  ],
+  "«tidy-my-cloud annulla» (or the button Undo moves)": [
+   "«tidy-my-cloud annulla» (أو زر التراجع عن عمليات النقل)"
+  ],
+  "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files": [
+   "عند النقل بدون حذف، ستكون {conflitti} أسماء مشغولة بواسطة أكثر من ملف واحد (مثل «{conflitti2}»): قم بتفعيل الحذف أيضاً، أو إعادة تسمية تلك الملفات"
+  ],
+  "the plan has conflicts or errors to resolve": [
+   "الخطة تحتوي على تعارضات أو أخطاء يجب حلها"
+  ],
+  "this session has already been executed: rescan before creating a new plan": [
+   "تم تنفيذ هذه الجلسة مسبقاً: أعد الفحص قبل إنشاء خططة جديدة"
+  ],
+  "copy kept": [
+   "تم الاحتفاظ بالنسخة"
+  ],
+  "{x}{p}/  ({n} files, {b})\n": [
+   "{x}{p}/  ({n} ملفاً، {b})\n"
+  ],
+  "nothing was deleted: file check failed ({e})": [
+   "لم يتم حذف أي شيء: فشل التحقق من الملفات ({e})"
+  ],
+  "\n  … and {x} more": [
+   "\n  … والمزيد {x}"
+  ],
+  "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}": [
+   "\nنسخ {perse} المراد الاحتفاظ بها لم تعد موجودة، أو تغيرت منذ الفحص:\n{perse2}"
+  ],
+  "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}": [
+   "\nملفات {cambiati} المراد حذفها تم تعديلها منذ الفحص:\n{cambiati2}"
+  ],
+  "\n(rclone: {guasto})": [
+   "\n(rclone: {guasto})"
+  ],
+  "nothing was deleted.": [
+   "لم يتم حذف أي شيء."
+  ],
+  "\nRescan (if there is an interrupted execution, abandon it first).": [
+   "\nإعادة الفحص (إذا كانت هناك عملية تنفيذ مقاطعة، تخل عنها أولاً)."
+  ],
+  "no files selected": [
+   "لم يتم تحديد أي ملفات"
+  ],
+  "there is an interrupted execution: resume or abandon it before deleting other files": [
+   "هناك عملية تنفيذ مقاطعة: استأنفها أو تخل عنها قبل حذف ملفات أخرى"
+  ],
+  "PROBLEMS ({problemi})": [
+   "المشاكل ({problemi})"
+  ],
+  "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory.": [
+   "لم تذهب كل الملفات إلى سلة المهملات:\n{x}\n\nأعد فحص المجلد لتحديث القائمة."
+  ],
+  "in the trash": [
+   "في سلة المهملات"
+  ],
+  "FAILED (code {returncode})": [
+   "فشلت (الرمز {returncode})"
+  ],
+  "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder.": [
+   "فشل rclone في الحذف (الرمز {returncode}):\n{x}\n\nإذا تم حذف بعض الملفات على أي حال، فأعد فحص المجلد."
+  ],
+  "{p} no longer exists (rescan that folder)": [
+   "{p} لم يعد موجوداً (أعد فحص هذا المجلد)"
+  ],
+  "{p} is not in the PC OneDrive folder": [
+   "{p} ليس في مجلد OneDrive الخاص بالكمبيوتر"
+  ],
+  "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root).": [
+   "«{nome_r}:» مثبت جزئياً فقط ({montati}): هذا المسار خارج المجلد المثبت (في Cloud-sync: جذر الحساب)."
+  ],
+  "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager.": [
+   "«{nome_r}:» غير مثبت على الكمبيوتر: قم بتثبيته باستخدام Cloud-sync لفتحه في مدير الملفات."
+  ],
+  "GitHub responded with error {code}": [
+   "استجابت GitHub بالخطأ {code}"
+  ],
+  "GitHub unreachable: {e}": [
+   "تعذر الوصول إلى GitHub: {e}"
+  ],
+  "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account": [
+   "المستودع خاص: قم بتثبيت Eraser Launcher (أو GitHub CLI) وربط حسابك"
+  ],
+  "gh cannot read releases (organization invitation required):\n": [
+   "لا يمكن لـ gh قراءة الإصدارات (مطلوبة دعوة المنظمة):\n"
+  ],
+  "{nome_f} is missing from release {versione}": [
+   "{nome_f} مفقود من الإصدار {versione}"
+  ],
+  "Download failed: {x}": [
+   "فشل التنزيل: {x}"
+  ],
+  "{n} is missing from release": [
+   "{n} مفقود من الإصدار"
+  ],
+  "Installer fingerprint does not match: update canceled": [
+   "بصمة المثبت غير متطابقة: تم إلغاء التحديث"
+  ],
+  "Updates require connected GitHub CLI (gh): gh auth login": [
+   "تتطلب التحديثات ربط GitHub CLI (gh): gh auth login"
+  ],
+  "GitHub did not respond in time": [
+   "لم يستجب GitHub في الوقت المناسب"
+  ],
+  "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}": [
+   "تعذر قراءة الإصدارات من {REPO_ORG} (مطلوبة دعوة المنظمة و «gh auth login»):\n{x}"
+  ],
+  "GitHub unreachable or access denied («gh auth login» required):\n": [
+   "GitHub غير قابل للوصول أو تم رفض الوصول (يلزم «gh auth login»):\n"
+  ],
+  "Windows version: it is updated with the installer": [
+   "إصدار Windows: يتم تحديثه مع المثبت"
+  ],
+  "git pull failed:\n{x}": [
+   "فشل git pull:\n{x}"
+  ],
+  "tidy-my-cloud-update is missing from the installed copy": [
+   "tidy-my-cloud-update مفقود من النسخة المثبتة"
+  ],
+  "The update did not finish within 10 minutes": [
+   "لم ينته التحديث خلال 10 دقائق"
+  ],
+  "Update failed (code {returncode}):\n{x}": [
+   "فشل التحديث (الرمز {returncode}):\n{x}"
+  ],
+  "check mark": [
+   "علامة صح"
+  ],
+  "full": [
+   "ممتلئ"
+  ],
+  "outline": [
+   "مخطط تفصيلي"
+  ],
+  "tidy": [
+   "تنظيم"
+  ],
+  "arrows": [
+   "أسهم"
+  ],
+  "circuit": [
+   "دائرة كهربائية"
+  ],
+  "polygonal": [
+   "مضلع"
+  ],
+  "sparkles": [
+   "تألقات"
+  ],
+  "Language": [
+   "اللغة"
+  ],
+  "Start at system login (hidden in tray)": [
+   "الفتح عند تسجيل الدخول (مخفي في صينية النظام)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ يخفيه في علبة النظام بدلاً من إغلاقه"
+  ],
+  "Check for updates on startup": [
+   "التحقق من وجود تحديثات عند بدء التشغيل"
+  ],
+  "System window title bar (from next start)": [
+   "شريط عنوان نافذة النظام (من التشغيل القادم)"
+  ],
+  "Maximize / restore": [
+   "تكبير / استعادة"
+  ],
+  "Minimize": [
+   "تصغير"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: خطأ غير متوقع"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "حدث خطأ ما، لكن {nome} يظل مفتوحاً.\n\n{breve}\n\nالتفاصيل في {registro}"
+  ],
+  "📂 Open Path": [
+   "📂 فتح المسار"
+  ],
+  "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
+   "فتح في مدير الملفات (مجلد الكمبيوتر أو التخزين السحابي المثبت بواسطة Cloud-sync)"
+  ],
+  "SESSION  ·  REMOTE": [
+   "الجلسة  ·  عن بُعد"
+  ],
+  "○ NO SESSION": [
+   "○ لا توجد جلسة"
+  ],
+  "● SAVED {salvato}": [
+   "● تم الحفظ {salvato}"
+  ],
+  "Type {parola} to confirm:": [
+   "اكتب {parola} للتأكيد:"
+  ],
+  "Confirm": [
+   "تأكيد"
+  ],
+  "Sessions": [
+   "الجلسات"
+  ],
+  "Saved sessions": [
+   "الجلسات المحفوظة"
+  ],
+  "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here.": [
+   "تحتوي كل جلسة على القائمة، وردود الذكاء الاصطناعي، وجميع خياراتك. يتم الحفظ تلقائياً: يمكنك الإغلاق وقتما تشاء والاستئناف من هنا."
+  ],
+  "Last modified": [
+   "آخر تعديل"
+  ],
+  "Name": [
+   "الاسم"
+  ],
+  "Remote": [
+   "عن بُعد"
+  ],
+  "New session": [
+   "جلسة جديدة"
+  ],
+  "rclone cloud (e.g. OneDrive:) or PC folder (": [
+   "سحابة rclone (مثل OneDrive:) أو مجلد الكمبيوتر ("
+  ],
+  "\nroot in Cloud-sync: {radice}": [
+   "\nالجذر في Cloud-sync: {radice}"
+  ],
+  "📁 PC Folder…": [
+   "📁 مجلد الكمبيوتر…"
+  ],
+  "Work on a computer folder instead of a cloud": [
+   "العمل على مجلد في الكمبيوتر بدلاً من التخزين السحابي"
+  ],
+  "subfolder (empty = all)": [
+   "مجلد فرعي (فارغ = الكل)"
+  ],
+  "Browse…": [
+   "تصفح…"
+  ],
+  "Choose the subfolder by browsing": [
+   "اختر المجلد الفرعي بالتصفح"
+  ],
+  "Cloud or folder": [
+   "السحابة أو المجلد"
+  ],
+  "Subfolder": [
+   "المجلد الفرعي"
+  ],
+  "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own.": [
+   "السحابات هي تلك المتصلة مسبقاً في rclone (نفس أسماء Cloud-sync). مع مجلد الكمبيوتر، تذهب الملفات المحذوفة إلى سلة مهملات النظام. يتم التحكم في OneDrive بالكامل من السحابة دون تنزيل أي شيء: ستصل التغييرات بعد ذلك إلى الكمبيوتر بمفردها."
+  ],
+  "Create": [
+   "إنشاء"
+  ],
+  "Open selected": [
+   "فتح المحدد"
+  ],
+  "Open hidden…": [
+   "فتح المخفي…"
+  ],
+  "Opens a protected session removed from the list: exact name is required": [
+   "يفتح جلسة محمية تمت إزالتها من القائمة: الاسم الدقيق مطلوب"
+  ],
+  "Delete selected": [
+   "حذف المحدد"
+  ],
+  "Check this OneDrive from the cloud: all the files, nothing downloaded": [
+   "التحقق من هذا OneDrive من السحابة: كل الملفات، بدون تنزيل أي شيء"
+  ],
+  "＋ Connect OneDrive…": [
+   "＋ ربط OneDrive…"
+  ],
+  "Microsoft login in browser: then your OneDrive will appear here": [
+   "تسجيل الدخول إلى Microsoft في المتصفح: ثم سيظهر OneDrive الخاص بك هنا"
+  ],
+  "rclone is required: please install it (e.g. via Cloud-sync or package manager).": [
+   "rclone مطلوب: يرجى تثبيته (مثل عبر Cloud-sync أو مدير الحزم)."
+  ],
+  "Install rclone?": [
+   "تثبيت rclone؟"
+  ],
+  "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute.": [
+   "لقراءة OneDrive من السحابة، يلزم وجود rclone (مجاني، مفتوح المصدر). هل ترغب في تثبيته الآن باستخدام winget؟ يستغرق الأمر دقيقة واحدة."
+  ],
+  "Connect OneDrive": [
+   "ربط OneDrive"
+  ],
+  "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)": [
+   "سيتم فتح المتصفح: قم بتسجيل الدخول باستخدام حساب Microsoft الخاص بك وامنح الإذن لـ rclone. ثم عُد إلى هنا. (لديك 10 دقائق.)"
+  ],
+  "OneDrive connected as «{nome_r}». Press Create to begin.": [
+   "تم ربط OneDrive باسم «{nome_r}». اضغط على إنشاء للبدء."
+  ],
+  "\n\nLogin address: {x}": [
+   "\n\nعنوان تسجيل الدخول: {x}"
+  ],
+  "Connection failed: {e}": [
+   "فشل الاتصال: {e}"
+  ],
+  "Use Cloud-sync root: {radice}": [
+   "استخدام جذر Cloud-sync: {radice}"
+  ],
+  "PC folder to reorganize": [
+   "مجلد الكمبيوتر المراد إعادة تنظيمه"
+  ],
+  "Please choose a cloud or a PC folder first.": [
+   "يرجى اختيار سحابة أو مجلد على الكمبيوتر أولاً."
+  ],
+  "Choose an rclone cloud (e.g. OneDrive:) or a PC folder.": [
+   "اختر سحابة rclone (مثل OneDrive:) أو مجلد الكمبيوتر."
+  ],
+  "Unknown cloud": [
+   "سحابة غير معروفة"
+  ],
+  "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?": [
+   "«{x}:» ليس من بين السحابات المُكوّنة في rclone. هل لا تزال تريد إنشاء الجلسة؟"
+  ],
+  "Delete session": [
+   "حذف الجلسة"
+  ],
+  "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched.": [
+   "جاري حذف الجلسة «{n}» من هذا الكمبيوتر (القائمة، ردود الذكاء الاصطناعي، الخيارات). لن يتم المساس بالسحابة."
+  ],
+  "It is protected: its encrypted vault will also be deleted.": [
+   "إنه محمي: سيتم أيضاً حذف الخزنة المشفرة الخاصة به."
+  ],
+  "DELETE": [
+   "حذف"
+  ],
+  "filter…": [
+   "تصفية…"
+  ],
+  "Select one or more folders (Ctrl/Shift for multiple):": [
+   "حدد مجلداً واحداً أو أكثر (Ctrl/Shift لتحديد متعدد):"
+  ],
+  "Use these": [
+   "استخدم هذه"
+  ],
+  "Choose folder": [
+   "اختيار المجلد"
+  ],
+  "Double-click to enter a folder.": [
+   "انقر نقراً مزدوجاً للدخول إلى مجلد."
+  ],
+  "⬆ Up": [
+   "⬆ أعلى"
+  ],
+  "Use this folder": [
+   "استخدم هذا المجلد"
+  ],
+  "(root)": [
+   "(الجذر)"
+  ],
+  "Destination": [
+   "وجهة"
+  ],
+  "Folder to move": [
+   "المجلد المراد نقله"
+  ],
+  "{sorgenti} folders to move": [
+   "{sorgenti} مجلدات لنقلها"
+  ],
+  "e.g. Old phones/Nexus 5": [
+   "مثل الهواتف القديمة/Nexus 5"
+  ],
+  "Place INSIDE the destination keeping the folder name": [
+   "ضع داخل الوجهات مع الاحتفاظ باسم المجلد"
+  ],
+  "Suggestions:": [
+   "اقتراحات:"
+  ],
+  "Or choose a folder of the new structure (click = put it inside):": [
+   "أو اختر مجلداً من الهيكل الجديد (نقرة = وضعه في الداخل):"
+  ],
+  "Apply": [
+   "تطبيق"
+  ],
+  "Options": [
+   "الخيارات"
+  ],
+  "Icon": [
+   "أيقونة"
+  ],
+  "Language…": [
+   "اللغة…"
+  ],
+  "Choose the language of the program, or add one": [
+   "اختر لغة البرنامج، أو أضف لغة جديدة"
+  ],
+  "Behavior": [
+   "سلوك"
+  ],
+  "When I press X, send to tray instead of closing (running operations continue)": [
+   "عند الضغط على X، أرسل إلى شريط المهام بدلاً من الإغلاق (ستستمر العمليات الجارية)"
+  ],
+  "Start at system login (starts hidden in the tray)": [
+   "ابدأ عند تسجيل دخول النظام (يبدأ مخفياً في شريط المهام)"
+  ],
+  "The system tray is not available in this session.": [
+   "شريط مهام النظام غير متوفر في هذه الجلسة."
+  ],
+  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
+   "للخروج الفعلي: قائمة شريط المهام ← خروج (أو Ctrl+Q)."
+  ],
+  "Use system window title bar instead of themed buttons (takes effect from next start)": [
+   "استخدم شريط عنوان نافذة النظام بدلاً من الأزرار المخصصة (يسري المفعول من البدء التالي)"
+  ],
+  "Updates": [
+   "التحديثات"
+  ],
+  "Installed version: {VERSIONE}": [
+   "النسخة المثبتة: {VERSIONE}"
+  ],
+  "↻ Check for updates": [
+   "↻ التحقق من وجود تحديثات"
+  ],
+  "Check on GitHub if there is a new version (does not modify anything)": [
+   "تحقق على GitHub مما إذا كانت هناك نسخة جديدة (لا تعدل شيئاً)"
+  ],
+  "Install and restart": [
+   "ثبت وأعد التشغيل"
+  ],
+  "Download new commits and reinstall (without sudo); sessions and key remain": [
+   "تنزيل الالتزامات الجديدة وإعادة التثبيت (بدون sudo)؛ تبقى الجلسات والمفتاح"
+  ],
+  "Check for updates at startup (if a new version is available, ask to install it)": [
+   "التحقق من التحديثات عند البدء (إذا توفر إصدار جديد، اطلب تثبيته)"
+  ],
+  "Save": [
+   "حفظ"
+  ],
+  "Checking on GitHub…": [
+   "جارٍ التحقق على GitHub…"
+  ],
+  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
+   "<span style='color:{GRN}'>✔ Tidy My Cloud مُحدّث</span> (الإصدار {installata})."
+  ],
+  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
+   "<span style='color:{YEL}'>الإصدار {ultima} متاح</span> (المثبت: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
+  ],
+  "Install {ultima} and restart": [
+   "تثبيت {ultima} وإعادة التشغيل"
+  ],
+  "<span style='color:{RED}'>Check failed:</span> {e}": [
+   "<span style='color:{RED}'>فشل التحقق:</span> {e}"
+  ],
+  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
+   "هناك عملية قيد التنفيذ (مسح، تنفيذ…): انتظر حتى تنتهي، ثم قم بالتحديث."
+  ],
+  "Updating…": [
+   "جارٍ التحديث…"
+  ],
+  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
+   "<span style='color:{GRN}'>✔ تم التحديث: Tidy My Cloud يغلق ويعيد التشغيل…</span>"
+  ],
+  "<span style='color:{RED}'>Update failed:</span> {e}": [
+   "<span style='color:{RED}'>فشل التحديث:</span> {e}"
+  ],
+  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
+   "<span style='color:{GRN}'>✔ تم التنزيل: جاري التثبيت وإعادة الفتح…</span>"
+  ],
+  "Exclusions": [
+   "الاستثناءات"
+  ],
+  "Never consider": [
+   "لا تقم أبداً بالنظر في"
+  ],
+  "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names.": [
+   "نموذج واحد لكل سطر. بدون «/» ينطبق على اسم أي مجلد أو ملف في أي مكان (مثل <b>node_modules</b>، <b>.git</b>، <b>*.tmp</b>، <b>AppData</b>). مع «/» فهو مسار من الجذر يحتوي على كل ما بداخله (مثل <b>Photos/2014</b>، <b>*/Cache</b>). لا يفرق بين الحروف الكبيرة والصغيرة؛ تعمل * و ? كما في أسماء الملفات."
+  ],
+  "Exclude hidden files and folders (names starting with a dot)": [
+   "استثناء الملفات والمجلدات المخفية (الأسماء التي تبدأ بنقطة)"
+  ],
+  "no limit": [
+   "بلا حدود"
+  ],
+  "Exclude files larger than": [
+   "استثناء الملفات الأكبر من"
+  ],
+  "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
+   "لا يتم حذف الملفات المستثناة أبداً كنسخ مكررة أو أسماء متشابهة أو مهملات؛ وإذا بقيت نسخة واحدة فقط في المجموعة، تختفي المجموعة. لا تزال المجلدات تنقل مع البنية. طلب الذكاء الاصطناعي لا يتغير: الاستجابة المحفوظة تظل سارية."
+  ],
+  "Not duplicates": [
+   "ليست نسخاً مكررة"
+  ],
+  "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back.": [
+   "لم تعد هذه الملفات المتطابقة مقترحة كنسخ مكررة في أي جلسة (مثل نسخة احتياطية تريد الاحتفاظ بها عن قصد). حدد بعضها لإرجاعها."
+  ],
+  "Bring back selected": [
+   "استرجاع المحدد"
+  ],
+  "Bring back all": [
+   "استرجاع الكل"
+  ],
+  "Bring back all?": [
+   "استرجاع الكل؟"
+  ],
+  "{count} groups will return to the proposed duplicates.": [
+   "{count} مجموعة ستعود إلى الملفات المكررة المقترحة."
+  ],
+  "{n} month": [
+   "{n} شهر",
+   "{n} شهر واحد",
+   "{n} شهران",
+   "{n} أشهر",
+   "{n} شهراً",
+   "{n} شهراً"
+  ],
+  "{n} year": [
+   "{n} من السنين",
+   "سنة واحدة",
+   "سنتان",
+   "{n} سنوات",
+   "{n} سنة",
+   "{n} سنة"
+  ],
+  "{n} d": [
+   "{n} ي"
+  ],
+  "{n} h": [
+   "{n} س"
+  ],
+  "{n} min": [
+   "{n} دقيقة"
+  ],
+  "newer by {quanto}": [
+   "أحدث بـ {quanto}"
+  ],
+  "older by {quanto}": [
+   "أقدم بـ {quanto}"
+  ],
+  "SCAN": [
+   "مسح"
+  ],
+  "Session": [
+   "جلسة"
+  ],
+  "Sessions…": [
+   "الجلسات…"
+  ],
+  "🔒 Protected": [
+   "🔒 محمي"
+  ],
+  "Protects the session with a password or security key (encrypted)": [
+   "يحمي الجلسة بكلمة مرور أو مفتاح أمان (مشفر)"
+  ],
+  "Cloud inventory": [
+   "مخزون السحابة"
+  ],
+  "Files": [
+   "الملفات"
+  ],
+  "Space": [
+   "المساحة"
+  ],
+  "Cloud quota": [
+   "حصة السحابة"
+  ],
+  "Inventory": [
+   "المخزون"
+  ],
+  "▶ Start scan": [
+   "▶ بدء المسح"
+  ],
+  "■ Stop": [
+   "■ إيقاف"
+  ],
+  "⇪ Use completed scan": [
+   "⇪ استخدام المسح المكتمل"
+  ],
+  "rclone finished but reported unreadable folders: use results anyway": [
+   "انتهى rclone ولكن أبلغ عن مجلدات غير قابلة للقراءة: استخدم النتائج على أي حال"
+  ],
+  "▶ Complete file comparison": [
+   "▶ إكمال مقارنة الملفات"
+  ],
+  "File comparison was stopped: resume it from where it left off": [
+   "تم إيقاف مقارنة الملفات: استأنفها من حيث توقفت"
+  ],
+  "Update only specific folders": [
+   "تحديث مجلدات معينة فقط"
+  ],
+  "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE.": [
+   "هل قمت بتغيير شيء يدوياً؟ أعد مسح تلك المجلدات فقط: سيتم استبدال محتواها في المخزون، بينما يبقى الباقي وخياراتك. يمكنك أيضاً النقر بزر الماوس الأيمن فوق المجلدات في ANALysis وSTRUCTURE."
+  ],
+  "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
+   "المجلدات مفصولة بـ ; مثل Photos/2014; Phone backup/Nexus 5"
+  ],
+  "Choose…": [
+   "اختر…"
+  ],
+  "↻ Rescan folders": [
+   "↻ إعادة مسح المجلدات"
+  ],
+  "No open session.": [
+   "لا توجد جلسة مفتوحة."
+  ],
+  "Folder inventory": [
+   "مخزون المجلد"
+  ],
+  "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process.": [
+   "يسرد Tidy My Cloud ملفات المجلد دون تعديل أي شيء. ثم يقرأ <b>فقط الملفات التي لها نفس حجم ملف آخر</b> للتحقق مما إذا كانت متطابقة (أولاً بضعة كيلوبايت، الملف بأكمله فقط إذا لزم الأمر). يمكنك إيقاف هذه العملية واستئنافها."
+  ],
+  "DISK": [
+   "القرص"
+  ],
+  "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished.": [
+   "يسرد rclone جميع الملفات مع الهاش الخاص بها، <b>دون تنزيلها</b> وددون تعديل أي شيء. قد يستغرق هذا وقتاً طويلاً مع مئات الجيجابايت: يمكنك تركها تعمل وإغلاق النافذة فقط عند الانتهاء."
+  ],
+  "CLOUD QUOTA": [
+   "حصة السحابة"
+  ],
+  "Last updated folders:": [
+   "آخر المجلدات المحدثة:"
+  ],
+  "{cartella} ({prima}→{dopo} files, {data})": [
+   "{cartella} ({prima}→{dopo} ملفات، {data})"
+  ],
+  "{n} unreadable folder was skipped": [
+   "تم تخطي {n} مجلد غير قابل للقراءة",
+   "تم تخطي مجلد واحد غير قابل للقراءة",
+   "تم تخطي مجلدين غير قابلين للقراءة",
+   "تم تخطي {n} مجلدات غير قابلة للقراءة",
+   "تم تخطي {n} مجلداً غير قابل للقراءة",
+   "تم تخطي {n} مجلداً غير قابل للقراءة"
+  ],
+  "{cartelle} ({esempi}). What they contain is neither analyzed nor touched.": [
+   "{cartelle} ({esempi}). ما تحتويه لا يتم تحليله ولا لمسه."
+  ],
+  "OneDrive's «Personal Vault» is always closed for rclone: this is normal.": [
+   "«Vault الشخصي» الخاص بـ OneDrive مغلق دائماً لـ rclone: هذا أمر طبيعي."
+  ],
+  "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything.": [
+   "<span style='color:{CYA}'>☁ {quanti} ملفات هي «عبر الإنترنت فقط» (OneDrive، ملفات عند الطلب)</span>: لا يتم فتحها أبداً لمنع تنزيلها، لذلك لا يتم تضمينها في مقارنة النسخ المكررة. للتحقق من كل OneDrive مرة واحدة، استخدم زر <b>☁ OneDrive</b> في الجلسة الجديدة: يقرأ من السحابة دون تنزيل أي شيء."
+  ],
+  "files in inventory": [
+   "ملفات في المخزون"
+  ],
+  "used": [
+   "مستخدمة"
+  ],
+  "TODAY": [
+   "اليوم"
+  ],
+  "{n} DAYS": [
+   "{n} أيام"
+  ],
+  "↻ Rescan": [
+   "↻ إعادة المسح"
+  ],
+  "TO DO": [
+   "للقيام به"
+  ],
+  "no inventory": [
+   "لا يوجد مخزون"
+  ],
+  "{usati} of {totale}": [
+   "{usati} من {totale}"
+  ],
+  "rclone not found: it is needed for clouds (not for PC folders).": [
+   "لم يتم العثور على rclone: إنه مطلوب للسحابات (وليس لمجلدات الكمبيوتر الشخصي)."
+  ],
+  "Rescan?": [
+   "إعادة المسح؟"
+  ],
+  "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored.": [
+   "سيتم استبدال المخزون الحالي. تظل خياراتك محفوظة؛ سيتم تجاهل تلك الموجودة على الملفات أو المجلدات التي لم تعد موجودة."
+  ],
+  "type or choose at least one folder": [
+   "اكتب أو اختر مجلداً واحداً على الأقل"
+  ],
+  "Run a full scan first.": [
+   "قم بتشغيل مسح كامل أولاً."
+  ],
+  "There is an interrupted run: resume or abandon it first.": [
+   "هناك تشغيل مقاطع: استأنفه أو اتركه أولاً."
+  ],
+  "◢◤ rescanning «{c}»…": [
+   "◢◤ جارٍ إعادة مسح «{c}»…"
+  ],
+  "scan of «{c}» interrupted": [
+   "تم مقاطعة مسح «{c}»"
+  ],
+  "(folder no longer present)": [
+   "(المجلد لم يعد موجوداً)"
+  ],
+  "{c}: {prima} → {dopo} files": [
+   "{c}: {prima} → {dopo} ملفات"
+  ],
+  "no folder updated": [
+   "لم يتم تحديث أي مجلد"
+  ],
+  "■ comparison stopped ({n} files compared): resume it with the button": [
+   "■ توقفت المقارنة ({n} ملفات تمت مقارنتها): استأنفها بالزر"
+  ],
+  "comparison completed: {n} files read to find duplicates": [
+   "اكتملت المقارنة: قراءة {n} ملفات للعثور على النسخ المكررة"
+  ],
+  "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}": [
+   "◢◤ مقارنة الملفات بنفس الحجم: {fatti:,}/{totale:,} · تم قراءة {byte} · {x:02d}:{x2:02d}"
+  ],
+  "Choose folders": [
+   "اختر المجلدات"
+  ],
+  "◢◤ {n:,} files found · {x:02d}:{x2:02d}": [
+   "◢◤ تم العثور على {n:,} ملفات · {x:02d}:{x2:02d}"
+  ],
+  "scan interrupted": [
+   "تم مقاطعة المسح"
+  ],
+  "scan failed (code {codice})": [
+   "فشل المسح (الرمز {codice})"
+  ],
+  "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched.": [
+   "اكتمل المسح وتم حفظه. السطور أعلاه تتعلق فقط بالمجلدات التي لا تسمح السحابة بقراءتها ({nomi}): تم تخطيها، ولم يتم تحليلها ولم يتم لمسها مطلقاً."
+  ],
+  "The OneDrive «Personal Vault» is always closed for rclone.": [
+   "«Vault الشخصي» لـ OneDrive مغلق دائماً لـ rclone."
+  ],
+  "{n} unreadable folder": [
+   "{n} مجلد غير قابل للقراءة",
+   "مجلد واحد غير قابل للقراءة",
+   "مجلدان غير قابلين للقراءة",
+   "{n} مجلدات غير قابلة للقراءة",
+   "{n} مجلداً غير قابل للقراءة",
+   "{n} مجلداً غير قابل للقراءة"
+  ],
+  "✔ scan completed": [
+   "✔ اكتمل المسح"
+  ],
+  "ANALYSIS": [
+   "التحليل"
+  ],
+  "Duplicate groups": [
+   "مجموعات مكررة"
+  ],
+  "Junk": [
+   "المهملات"
+  ],
+  "Recoverable": [
+   "قابل للاسترداد"
+  ],
+  "Same name": [
+   "نفس الاسم"
+  ],
+  "Folders (as the AI will see them)": [
+   "المجلدات (كما سيراها الذكاء الاصطناعي)"
+  ],
+  "Depth": [
+   "العمق"
+  ],
+  "Subfolders per folder": [
+   "المجلدات الفرعية لكل مجلد"
+  ],
+  "Duplicates of at least": [
+   "الحد الأدنى لحجم المكررات"
+  ],
+  "Recalculate": [
+   "إعادة الحساب"
+  ],
+  "Greater depth = more accurate AI but longer request": [
+   "عمق أكبر = ذكاء اصطناعي أكثر دقة ولكن طلب أطول"
+  ],
+  "Folder": [
+   "مجلد"
+  ],
+  "Hint": [
+   "تلميح"
+  ],
+  "With copies": [
+   "مع النسخ"
+  ],
+  "Years": [
+   "سنوات"
+  ],
+  "Run a scan first.": [
+   "قم بإجراء فحص أولاً."
+  ],
+  "same content": [
+   "نفس المحتوى"
+  ],
+  "eliminating duplicates": [
+   "جاري حذف الملفات المكررة"
+  ],
+  "but different content": [
+   "ولكن بمحتوى مختلف"
+  ],
+  "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)": [
+   "ملخص الذكاء الاصطناعي: {righe} أسطر، العمق {profondita}، ~{x:,} رموز ({n:,} حرف)"
+  ],
+  "AI": [
+   "الذكاء الاصطناعي"
+  ],
+  "AI instructions": [
+   "تعليمات الذكاء الاصطناعي"
+  ],
+  "Restore defaults": [
+   "استعادة الإعدادات الافتراضية"
+  ],
+  "View full request": [
+   "عرض الطلب الكامل"
+  ],
+  "Response (manual copy)": [
+   "الاستجابة (نسخ يدوي)"
+  ],
+  "Paste the AI response here (the JSON) and press IMPORT": [
+   "الصق استجابة الذكاء الاصطناعي هنا (JSON) واضغط على استيراد"
+  ],
+  "⇣ Import response": [
+   "⇣ استيراد الاستجابة"
+  ],
+  "Engine": [
+   "المحرك"
+  ],
+  "Manual copy  ·  free (claude.ai / gemini.google.com)": [
+   "نسخ يدوي  ·  مجاني (claude.ai / gemini.google.com)"
+  ],
+  "Gemini API  ·  free key, 1 request": [
+   "Gemini API  ·  مفتاح مجاني، طلب واحد"
+  ],
+  "Claude Code (Haiku)  ·  use Pro plan limit": [
+   "Claude Code (Haiku)  ·  استخدام حد باقة Pro"
+  ],
+  "Google AI Studio API key": [
+   "مفتاح API لـ Google AI Studio"
+  ],
+  "Models available for your key (list fetched from Google)": [
+   "النماذج المتاحة لمفتاحك (القائمة مستردة من Google)"
+  ],
+  "Refresh model list from Google": [
+   "تحديث قائمة النماذج من Google"
+  ],
+  "Test": [
+   "اختبار"
+  ],
+  "Test key and model with a minimal request (few tokens)": [
+   "اختبار المفتاح والنموذج بطلب بسيط (رموز قليلة)"
+  ],
+  "Model": [
+   "النموذج"
+  ],
+  "Request": [
+   "الطلب"
+  ],
+  "⧉ Copy request for AI": [
+   "⧉ نسخ الطلب للذكاء الاصطناعي"
+  ],
+  "Copy text to clipboard to paste into an AI chat": [
+   "نسخ النص إلى الحافظة لصقه في محادثة الذكاء الاصطناعي"
+  ],
+  "⚡ Send (1 request)": [
+   "⚡ إرسال (طلب واحد)"
+  ],
+  "↺ Reapply saved response": [
+   "↺ إعادة تطبيق الاستجابة المحفوظة"
+  ],
+  "Reapply the last response without new requests": [
+   "إعادة تطبيق الاستجابة الأخيرة بدون طلبات جديدة"
+  ],
+  "Result": [
+   "النتيجة"
+  ],
+  "from GEMINI_API_KEY environment variable": [
+   "من متغيّر البيئة GEMINI_API_KEY"
+  ],
+  "saved to {CHIAVE_GEMINI} (readable only by you)": [
+   "تم الحفظ في {CHIAVE_GEMINI} (قابل للقراءة من قبلك وحدك)"
+  ],
+  "no key saved": [
+   "لم يتم حفظ أي مفتاح"
+  ],
+  "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>": [
+   "<b>{righe}</b> مجلدات · <b>~{x:,}</b> رموز<br>"
+  ],
+  "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>.": [
+   "<span style='color:{GRN}'>✔ الاستجابة محفوظة مسبقاً لهذا الملخص</span> ({provider}, {quando}): <b>لا داعي لطلب آخر</b>."
+  ],
+  "<span style='color:{DIM}'>No response saved for this summary.</span>": [
+   "<span style='color:{DIM}'>لا توجد استجابة محفوظة لهذا الملخص.</span>"
+  ],
+  "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>": [
+   "<br><span style='color:{ORG}'>▲ {vecchie} قواعد الذكاء الاصطناعي تنقل المجلدات إلى «da_decidere/…» (ستنشئ مجلداً بهذا الاسم). اضغط على <b>إعادة تطبيق</b>: ستظل في مكانها وتنتقل إلى المجلدات المراد تحديدها.</span>"
+  ],
+  "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>": [
+   "<br><span style='color:{ORG}'>طلب طويل: مع الحساب المجاني، يُفضل تقليل العمق في قسم التحليل.</span>"
+  ],
+  "AI Notes:\n": [
+   "ملاحظات الذكاء الاصطناعي:\n"
+  ],
+  "⚡ Send to Claude Code": [
+   "⚡ إرسال إلى Claude Code"
+  ],
+  "⚡ Send to Gemini (1 request)": [
+   "⚡ إرسال إلى Gemini (طلب واحد)"
+  ],
+  "(not in key's list)": [
+   "(ليس في قائمة المفتاح)"
+  ],
+  "<span style='color:{ORG}'>Enter the key to view models.</span>": [
+   "<span style='color:{ORG}'>أدخل المفتاح لعرض النماذج.</span>"
+  ],
+  "<span style='color:{DIM}'>⟳ reading model list…</span>": [
+   "<span style='color:{DIM}'>⟳ جاري قراءة قائمة النماذج…</span>"
+  ],
+  "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test.": [
+   "<span style='color:{ORG}'>أدخل المفتاح</span>، ثم اختر النموذج واضغط على ✔ اختبار."
+  ],
+  "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request.": [
+   "<span style='color:{GRN}'>✔ نجح الاختبار باستخدام {mod}</span>: يمكنك إرسال الطلب."
+  ],
+  "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)": [
+   "<span style='color:{RED}'>✖ فشل الاختبار باستخدام {mod}</span>: جرب نموذجاً آخر (التفاصيل في النتيجة)"
+  ],
+  "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds.": [
+   "<span style='color:{ORG}'>اختر النموذج واضغط على ✔ اختبار</span>: سيتم تفعيل الإرسال عندما ينجح الاختبار."
+  ],
+  "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>": [
+   "<br><span style='color:{RED}'>✖ لم يتم قراءة قائمة النماذج: {errore_elenco}</span>"
+  ],
+  "Please enter your Gemini (Google AI Studio) API key first.": [
+   "الرجاء إدخال مفتاح API الخاص بـ Gemini (Google AI Studio) أولاً."
+  ],
+  "<span style='color:{DIM}'>⟳ testing {mod}…</span>": [
+   "<span style='color:{DIM}'>⟳ جاري اختبار {mod}…</span>"
+  ],
+  "Gemini test successful ({mod}: «{t}»)": [
+   "نجح اختبار Gemini ({mod}: «{t}»)"
+  ],
+  "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini».": [
+   "نجح اختبار {mod} (الاستجابة: «{t}»).\nيمكنك الآن الضغط على «إرسال إلى Gemini»."
+  ],
+  "Test for {mod} failed:\n{e}": [
+   "فشل اختبار {mod}:\n{e}"
+  ],
+  "Gemini key removed": [
+   "تمت إزالة مفتاح Gemini"
+  ],
+  "Gemini key saved": [
+   "تم حفظ مفتاح Gemini"
+  ],
+  "Complete Request": [
+   "الطلب الكامل"
+  ],
+  "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})": [
+   "تم نسخ الطلب إلى الحافظة.\n\n1. افتح claude.ai أو gemini.google.com (الحساب المجاني يناسب أيضاً)\n2. الصق (Ctrl+V) وأرسل\n3. انسخ الاستجابة بأكملها والصقها في مربع الاستجابة على اليسار\n4. انقر فوق استيراد الاستجابة\n\n(الطلب موجود أيضاً في {x})"
+  ],
+  "request copied to the clipboard": [
+   "تم نسخ الطلب إلى الحافظة"
+  ],
+  "{e}\n\nThe response has been saved to risposta_non_valida.txt": [
+   "{e}\n\nتم حفظ الاستجابة في risposta_non_valida.txt"
+  ],
+  "{regole} movement rules, {da_decidere} folders to decide.": [
+   "{regole} قواعد حركة، {da_decidere} مجلدات للتحديد."
+  ],
+  "AI Notes:": [
+   "ملاحظات الذكاء الاصطناعي:"
+  ],
+  "Discarded:": [
+   "المتجاهلة:"
+  ],
+  "Proceed with DUPLICATES and STRUCTURE to check and correct.": [
+   "تابع باستخدام الملفات المكررة والبنية للتحقق والتصحيح."
+  ],
+  "Paste the AI response first.": [
+   "الصق استجابة الذكاء الاصطناعي أولاً."
+  ],
+  "A response already exists for this summary. A new request consumes quota: do you really want to run it again?": [
+   "توجد استجابة بالفعل لهذا الملخص. الطلب الجديد يستهلك الحصة المتاحة: هل تريد حقاً إعادته؟"
+  ],
+  "New request?": [
+   "طلب جديد؟"
+  ],
+  "Click ✔ Test first: sending only starts with a tested key and model.": [
+   "انقر فوق ✔ اختبار أولاً: لا يبدأ الإرسال إلا بمفتاح وننموذج مُختبَرين."
+  ],
+  "⟳ request in progress to {prov}…": [
+   "⟳ الطلب جاري إلى {prov}…"
+  ],
+  "DUPLICATES": [
+   "الملفات المكررة"
+  ],
+  "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)": [
+   "جميع المجلدات — اكتب أو اختر مجلداً لرؤية نسخه المكررة فقط (مجلدات متعددة تفصل بينها فاصلة منقوطة ;)"
+  ],
+  "all copies inside here": [
+   "جميع النسخ داخل هنا"
+  ],
+  "at least one copy here": [
+   "نسخة واحدة على الأقل هنا"
+  ],
+  "copies here AND outside": [
+   "النسخ هنا وخارجاً"
+  ],
+  "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere": [
+   "المجموعات التي سيتم عرضها للمجلد المختار:\n· نسخة واحدة على الأقل هنا: جميع الملفات الموجودة في المجلد والتي لها نسخ مكررة\n· جميع النسخ داخل هنا: الملفات المكررة الداخلية للمجلد\n· النسخ هنا وخارجاً: الملفات الموجودة في المجلد والتي توجد في مكان آخر أيضاً"
+  ],
+  "Remove filter: all folders": [
+   "إزالة التصفية: جميع المجلدات"
+  ],
+  "Path": [
+   "المسار"
+  ],
+  "Keep copies HERE": [
+   "الاحتفاظ بالنسخ هنا"
+  ],
+  "For each group shown, keeps one copy inside the folder and sends the others to the trash": [
+   "لكل مجموعة معروضة، يتم الاحتفاظ بنسخة واحدة داخل المجلد وإرسال الباقي إلى سلة المهملات"
+  ],
+  "Keep copies OUTSIDE": [
+   "الاحتفاظ بالنسخ في الخارج"
+  ],
+  "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash": [
+   "لكل مجموعة معروضة تحتوي على نسخة في الخارج أيضاً، يتم الاحتفاظ بالنسخة الخارجية وإرسال النسخ الموجودة في هذا المجلد إلى سلة المهملات"
+  ],
+  "Duplicates of which folders?": [
+   "نسخ مكررة لأي مجلدات؟"
+  ],
+  "no group to apply it to": [
+   "لا توجد مجموعة لتطبيق ذلك عليها"
+  ],
+  "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} مجموعات: سيتم الاحتفاظ بنسخة واحدة داخل «{cartelle}» والباقي سيذهب إلى سلة المهملات عند تشغيل الخطة ({liberati}).\n\nسيتم استبدال الاختيارات التي تم إجراؤها يدويًا على هذه المجموعات."
+  ],
+  "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced.": [
+   "{n} مجموعات: سيتم الاحتفاظ بنسخة واحدة خارج «{cartelle}» والباقي سيذهب إلى سلة المهملات عند تشغيل الخطة ({liberati}).\n\nسيتم استبدال الاختيارات التي تم إجراؤها يدويًا على هذه المجموعات."
+  ],
+  "Choice for all groups shown": [
+   "الخيار لجميع المجموعات المعروضة"
+  ],
+  "{cambiati} groups updated": [
+   "تم تحديث {cambiati} مجموعات"
+  ],
+  "Which copy to keep when you do not choose (AI preferred folders always come first)": [
+   "النسخة التي يجب الاحتفاظ بها عندما لا تقوم بالختيار (تأتي المجلدات المفضلة لدى الذكاء الاصطناعي في المقدمة دائماً)"
+  ],
+  "clean name first": [
+   "اسم نظيف أولاً"
+  ],
+  "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name": [
+   "بين النسخ المتطابقة، تجاهل تلك التي تحتوي على «(1)»، «Copy of»، «- Copy»، «_copia» في اسم الملف أو المجلد"
+  ],
+  "Not duplicates…": [
+   "ليست مكررة…"
+  ],
+  "Groups you marked as «not duplicates»: you can bring them back": [
+   "المجموعات التي حددتها كـ «ليست مكررة»: يمكنك إرجاعها"
+  ],
+  "Keep automatically": [
+   "الاحتفاظ تلقائياً"
+  ],
+  "Exclusions…": [
+   "الاستثناءات…"
+  ],
+  "Folders and files never to consider (node_modules, .git, *.tmp, …)": [
+   "المجلدات والملفات التي يجب عدم أخذها بعين الاعتبار نهائياً (node_modules, .git, *.tmp, …)"
+  ],
+  "filter by name or folder…": [
+   "تصفية حسب الاسم أو المجلد…"
+  ],
+  "Choice": [
+   "الخيار"
+  ],
+  "Copies": [
+   "النسخ"
+  ],
+  "Size": [
+   "الحجم"
+  ],
+  "Waste": [
+   "الهدر"
+  ],
+  "Not duplicates: do not suggest them anymore (all sessions)": [
+   "ليست مكررة: لا تقترحها مرة أخرى (جميع الجلسات)"
+  ],
+  "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately.": [
+   "حدد النسخ المراد الاحتفاظ بها؛ والباقي سيذهب إلى سلة المهملات عند تشغيل الخطة. إزالة جميع التحديدات (أو عدم وجود نسخ) يؤدي إلى حذفها جميعاً، بعد التأكيد. تحديد متعدد والنقر بزر الماوس الأيمن لحذفها فوراً."
+  ],
+  "Current path": [
+   "المسار الحالي"
+  ],
+  "Difference": [
+   "الفرق"
+  ],
+  "Keep": [
+   "احتفاظ"
+  ],
+  "Modified": [
+   "المعدل"
+  ],
+  "Will end up in": [
+   "سينتهي به المطاف في"
+  ],
+  "Keep only selected": [
+   "الاحتفاظ بالمحدد فقط"
+  ],
+  "Keep all": [
+   "الاحتفاظ بالجميع"
+  ],
+  "Automatic": [
+   "تلقائي"
+  ],
+  "Return to automatic choice": [
+   "العودة إلى الاختيار التلقائي"
+  ],
+  "No copies": [
+   "لا توجد نسخ"
+  ],
+  "Delete all copies when running the plan (asks for confirmation)": [
+   "حذف جميع النسخ عند تشغيل الخطة (يطلب التأكيد)"
+  ],
+  "Do not suggest selected groups again in any session (e.g. an intentional backup)": [
+   "عدم اقتراح المجموعات المحددة مرة أخرى في أي جلسة (مثل نسخة احتياطية مقصودة)"
+  ],
+  "🗑 Delete now": [
+   "🗑 حذف الآن"
+  ],
+  "Delete the selected copies now (they go to the trash of the cloud or of the PC)": [
+   "حذف النسخ المحددة الآن (تذهب إلى سلة مهملات السحاب أو الكمبيوتر الشخصي)"
+  ],
+  "GROUPS": [
+   "المجموعات"
+  ],
+  "{ignorati} non-duplicates": [
+   "{ignorati} غير مكررة"
+  ],
+  "{dati} groups · {spreco} recoverable": [
+   "{dati} مجموعات · {spreco} قابلة للاسترداد"
+  ],
+  "(out of {gruppi} total)": [
+   "(من إجمالي {gruppi})"
+  ],
+  "outside: {fuori}": [
+   "في الخارج: {fuori}"
+  ],
+  "Non-duplicates ({non_doppioni})…": [
+   "غير مكررة ({non_doppioni})…"
+  ],
+  "{dati} groups in this path · {spreco} recoverable": [
+   "{dati} مجموعات في هذا المسار · {spreco} قابلة للاسترداد"
+  ],
+  "reference": [
+   "المرجع"
+  ],
+  "different name": [
+   "اسم مختلف"
+  ],
+  "same": [
+   "نفس الشيء"
+  ],
+  "trash": [
+   "سلة المهملات"
+  ],
+  "Comparison with «{p}»": [
+   "المقارنة مع «{p}»"
+  ],
+  "The copy the others are compared with": [
+   "النسخة التي تتم مقارنة الباقي بها"
+  ],
+  "Delete ALL copies?": [
+   "حذف جميع النسخ؟"
+  ],
+  "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it.": [
+   "لن تبقى أي نسخة من «{p}» ({files} نسخ، {x}).\n\nسيحدث هذا فقط عند تشغيل الخطة؛ ستذهب إلى {sess}، ويمكن استرجاعها حتى تفريغها."
+  ],
+  ", clean name first": [
+   "، الاسم النظيف أولاً"
+  ],
+  "select one or more groups": [
+   "حدد مجموعة واحدة أو أكثر"
+  ],
+  "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…».": [
+   "لن يتم اقتراحها كملفات مكررة مرة أخرى، في أي جلسة: {quali}. تبقى جميع النسخ. يمكنك إرجاعها من «ليست ملفات مكررة…»."
+  ],
+  "{n} groups": [
+   "{n} مجموعات"
+  ],
+  "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both.": [
+   "أزواج من المجلدات تحتوي على العديد من الملفات المتطابقة (مثل نسخة احتياطية تم نسخها مرتين). ينطبق الخيار هنا على جميع الملفات المشتركة بين الاثنين."
+  ],
+  "Common files": [
+   "ملفات مشتركة"
+  ],
+  "Common space": [
+   "مساحة مشتركة"
+  ],
+  "Folder A": [
+   "المجلد A"
+  ],
+  "Folder B": [
+   "المجلد B"
+  ],
+  "◀ Keep in A": [
+   "◀ الاحتفاظ في A"
+  ],
+  "Keep in B ▶": [
+   "الاحتفاظ في B ▶"
+  ],
+  "Keep both": [
+   "الاحتفاظ بكليهما"
+  ],
+  "📂 Open both folders": [
+   "📂 فتح كلا المجلدات"
+  ],
+  "TWIN FOLDERS": [
+   "مجلدات توأم"
+  ],
+  "auto": [
+   "تلقائي"
+  ],
+  "by hand": [
+   "يدوياً"
+  ],
+  "{sel} groups updated": [
+   "تم تحديث {sel} مجموعات"
+  ],
+  "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document).": [
+   "نفس الاسم ولكن بمحتوى مختلف (مثل IMG_0001.jpg من هاتفين). عادةً يجب عليك الاحتفاظ بها جميعاً: حدد \"حذف\" فقط إذا كانت النسخة عديمة الفائدة حقاً (مثل نسخة قديمة من مستند)."
+  ],
+  "Total space": [
+   "المساحة الإجمالية"
+  ],
+  "Versions": [
+   "النسخ"
+  ],
+  "Delete": [
+   "حذف"
+  ],
+  "SAME NAME": [
+   "نفس الاسم"
+  ],
+  "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)": [
+   "حذف ملفات النظام عديمة الفائدة (Thumbs.db، desktop.ini، .DS_Store، ~$…، .tmp، التنزيلات غير المكتملة)"
+  ],
+  "Uncheck the files you want to keep.": [
+   "قم بإلغاء تحديد الملفات التي تريد الاحتفاظ بها."
+  ],
+  "JUNK": [
+   "ملفات غير مهمة"
+  ],
+  "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions.": [
+   "ابحث عن أي ملف في الجرد (الاسم أو المسار). يمكنك حذفه فوراً (إلى سلة المهملات) أو إعادة فحص مجلده. انقر بزر الماوس الأيمن للخيارات."
+  ],
+  "words to search (all), e.g.  nexus dcim 2014  — Enter to search": [
+   "كلمات للبحث عنها (الكل)، مثل: nexus dcim 2014 — اضغط Enter للبحث"
+  ],
+  "Search": [
+   "بحث"
+  ],
+  "↻ Rescan folder": [
+   "↻ إعادة فحص المجلد"
+  ],
+  "FIND FILES": [
+   "البحث عن الملفات"
+  ],
+  "(showing first 5000)": [
+   "(يتم عرض أول 5000)"
+  ],
+  "{n} found": [
+   "تم العثور على {n}"
+  ],
+  "GROUPS  {rowCount}": [
+   "المجموعات  {rowCount}"
+  ],
+  "TWIN FOLDERS  {rowCount}": [
+   "مجلدات توأم  {rowCount}"
+  ],
+  "SAME NAME  {n_om}": [
+   "نفس الاسم  {n_om}"
+  ],
+  "JUNK  {rowCount}": [
+   "ملفات غير مهمة  {rowCount}"
+  ],
+  "STRUCTURE": [
+   "الهيكل"
+  ],
+  "Current folders → destination": [
+   "المجلدات الحالية ← الوجهة"
+  ],
+  "All": [
+   "الكل"
+  ],
+  "To decide": [
+   "للقرار"
+  ],
+  "With rule": [
+   "مع قاعدة"
+  ],
+  "Without rule": [
+   "بدون قاعدة"
+  ],
+  "search…": [
+   "بحث…"
+  ],
+  "Duplicates": [
+   "الملفات المكررة"
+  ],
+  "→ Destination": [
+   "← الوجهة"
+  ],
+  "Space occupied by files that have an identical copy elsewhere": [
+   "المساحة التي تشغلها الملفات التي لها نسخة مطابقة في مكان آخر"
+  ],
+  "Choose destination…": [
+   "اختر الوجهة…"
+  ],
+  "Stay where it is": [
+   "ابقَ حيث هو"
+  ],
+  "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift": [
+   "<span style='color:{CYA}'>■</span> اقتراح الذكاء الاصطناعي &nbsp; <span style='color:{YEL}'>■</span> اختيارك &nbsp; <span style='color:{MAG}'>■</span> للتقرير (البقاء حيث هو) · انقر نقراً مزدوجاً للاختيار · تحديد متعدد باستخدام Ctrl/Shift"
+  ],
+  "Use suggestion": [
+   "استخدام الاقتراح"
+  ],
+  "Apply the section given by the hint (e.g. Old PCs/[name])": [
+   "تطبيق القسم المحدّد بواسطة التلميح (مثل الحواسيب القديمة/[name])"
+  ],
+  "⧉ Duplicates here": [
+   "⧉ ملفات مكررة هنا"
+  ],
+  "Opens DUPLICATES showing only the files of the selected folders": [
+   "يفتح الملفات المكررة مع عرض ملفات المجلدات المحددة فقط"
+  ],
+  "New structure (preview)": [
+   "هيكل جديد (معاينة)"
+  ],
+  "{conflitti} name conflicts: resolve them in CONFLICTS": [
+   "{conflitti} تعارض في الأسماء: قم بحلها في قسم التعارضات"
+  ],
+  "suggestion from the hint": [
+   "اقتراح من التلميح"
+  ],
+  "{n} destinations applied": [
+   "تم تطبيق {n} وجهات"
+  ],
+  "TO CHOOSE": [
+   "للاختيار"
+  ],
+  "keep {p}": [
+   "الاحتفاظ بـ {p}"
+  ],
+  "rename": [
+   "إعادة تسمية"
+  ],
+  "ALL DELETED": [
+   "تم حذف الكل"
+  ],
+  "keeps {n}": [
+   "يحتفظ بـ {n}"
+  ],
+  "PC": [
+   "PC"
+  ],
+  "phone": [
+   "هاتف"
+  ],
+  "tablet": [
+   "جهاز لوحي"
+  ],
+  "CONFLICTS": [
+   "التعارضات"
+  ],
+  "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file).": [
+   "ملفات مختلفة ستنتهي بعد نقلها في نفس المكان وبنفس الاسم. بدون اختيار، يتم حظر التنفيذ (سيقوم rclone بالكتابة فوق الملف)."
+  ],
+  "Final path": [
+   "المسار النهائي"
+  ],
+  "Rename all": [
+   "إعادة تسمية الكل"
+  ],
+  "Adds (2), (3)… and keeps all versions": [
+   "إضافة (2)، (3)… والاحتفاظ بجميع النسخ"
+  ],
+  "📂 Open versions": [
+   "📂 فتح النسخ"
+  ],
+  "Keep all versions, renaming the others with (2), (3)…": [
+   "الاحتفاظ بجميع النسخ، وإعادة تسمية الباقي بـ (2)، (3)…"
+  ],
+  "Keep only {p}   ({x}, {x2})": [
+   "الاحتفاظ فقط بـ {p}   ({x}, {x2})"
+  ],
+  "RUN": [
+   "تشغيل"
+  ],
+  "▶ Resume": [
+   "▶ استئناف"
+  ],
+  "Abandon": [
+   "تخلى"
+  ],
+  "Moves": [
+   "عمليات النقل"
+  ],
+  "To delete": [
+   "للحذف"
+  ],
+  "Conflicts": [
+   "التعارضات"
+  ],
+  "Renames": [
+   "إعادة التسميات"
+  ],
+  "Delete (duplicates, junk, chosen versions)": [
+   "حذف (الملفات المكررة، الملفات غير المهمة، النسخ المختارة)"
+  ],
+  "Move and rename folders": [
+   "نقل وإعادة تسمية المجلدات"
+  ],
+  "Remove empty folders afterwards": [
+   "إزالة المجلدات الفارغة بعد ذلك"
+  ],
+  "▶ Test (dry-run)": [
+   "▶ اختبار (تشغيل تجريبي)"
+  ],
+  "rclone simulates everything: nothing is changed": [
+   "يقوم rclone بمحاكاة كل شيء: لا يتم تغيير أي شيء"
+  ],
+  "Run for real": [
+   "تشغيل فعلي"
+  ],
+  "↶ Undo moves": [
+   "↶ تراجع عن النقل"
+  ],
+  "Puts each moved or renamed file back where it was (deletions stay in the trash)": [
+   "يعيد كل ملف تم نقله أو إعادة تسميته إلى مكانه الأصلي (تبقى عمليات الحذف في سلة المهملات)"
+  ],
+  "Report…": [
+   "تقرير…"
+  ],
+  "Writes the plan CSVs and opens the folder": [
+   "يكتب ملفات CSV الخاصة بالخطة ويفتح المجلد"
+  ],
+  "Session folder": [
+   "مجلد الجلسة"
+  ],
+  "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped).": [
+   "<b style='color:{MAG}'>تم مقاطعة التنفيذ</b> في {iniziata}: تمت {fatti}/{ops} عمليات. استأنف من حيث توقفت (يتم تخطي العمليات المكتملة)."
+  ],
+  "{n} files": [
+   "{n} ملفات"
+  ],
+  "for conflicts": [
+   "للتعارضات"
+  ],
+  "to resolve": [
+   "للحل"
+  ],
+  "Session already executed: scan again": [
+   "تم تنفيذ الجلسة مسبقاً: أعد الفحص"
+  ],
+  "rclone not found: required for clouds.": [
+   "لم يتم العثور على rclone: مطلوب للسحابات."
+  ],
+  "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first.": [
+   "\n\n⚠ يبلغ عمر الجرد {eta} أيام: إذا قمت بتغيير ملفات في هذه الأثناء، فأعد الفحص أولاً."
+  ],
+  "Check at least one operation to execute.": [
+   "حدد عملية واحدة على الأقل للتنفيذ."
+  ],
+  "{n} files are deleted ({spazio})": [
+   "سيتم حذف {n} ملفات ({spazio})"
+  ],
+  "{n} folders are moved": [
+   "سيتم نقل {n} مجلدات"
+  ],
+  "empty folders are removed": [
+   "تتم إزالة المجلدات الفارغة"
+  ],
+  "{n} files are duplicates of which you chose to keep NO copy: none will be left.": [
+   "{n} ملفات هي نسخ مكررة اخترت ألا تحتفظ بأي نسخة منها: لن يبقى أي منها."
+  ],
+  "Real execution": [
+   "التنفيذ الفعلي"
+  ],
+  "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}.": [
+   "على {remote}:\n{cosa}\n\nتذهب الملفات المذحوفة إلى {cestino}: يمكنك استرجاعها من هناك حتى تفريغها. يمكن التراجع عن عمليات النقل باستخدام {script}."
+  ],
+  "REAL EXECUTION": [
+   "التنفيذ الفعلي"
+  ],
+  "TEST (dry-run): nothing will be modified": [
+   "اختبار (تشغيل تجريبي): لن يتم تعديل أي شيء"
+  ],
+  "{coda} operations": [
+   "{coda} عمليات"
+  ],
+  "Undo the moves?": [
+   "التراجع عن عمليات النقل؟"
+  ],
+  "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards.": [
+   "يعود كل ملف تم نقله أو إعادة تسميته إلى مكانه. تبقى الملفات المحذوفة في {s} (يمكن استرجاعها من هناك). يُنصح بإعادة الفحص بعد ذلك."
+  ],
+  ", {problemi} problems": [
+   "، {problemi} مشاكل"
+  ],
+  "↶ {rimessi} files put back in place": [
+   "↶ تمت إعادة {rimessi} ملفات إلى مكانها"
+  ],
+  ". Scan again before creating a new plan.": [
+   ". أعد الفحص قبل إنشاء خطة جديدة."
+  ],
+  "<span style='color:{col}'>{testo}</span>": [
+   "<span style='color:{col}'>{testo}</span>"
+  ],
+  "checking that the copies to keep are still there…": [
+   "التحقق من أن النسخ المراد الاحتفاظ بها لا تزال موجودة…"
+  ],
+  "■ stopped before deleting: you can resume": [
+   "■ توقف قبل الحذف: يمكنك الاستئناف"
+  ],
+  "The operation encountered issues (code {codice}). You can resume: completed operations remain marked.": [
+   "واجهت العملية مشكلات (الرمز {codice}). يمكنك الاستئناف: تظل العمليات المكتملة مميزة."
+  ],
+  "■ Stopped: completed operations remain marked, you can resume": [
+   "■ متوقف: تظل العمليات المكتملة مميزة، يمكنك الاستئناف"
+  ],
+  "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen.": [
+   "\n✔ اكتمل الاختبار: لم يتم تعديل أي شيء. تحقق أعلاه لمعرفة ما سيحدث."
+  ],
+  "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space.": [
+   "\n✔ تم. السجل: {x}\nللتراجع عن عمليات النقل: {sess}\nتحقق من النتيجة، ثم تفريغ {sess2} لتحرير المساحة حقاً."
+  ],
+  "Current quota: {x} used of {x2} (the trash counts until you empty it)": [
+   "الحصة الحالية: تم استخدام {x} من {x2} (تحتسب سلة المهملات حتى تفريغها)"
+  ],
+  "■ Stopping after the current operation…": [
+   "■ جاري التوقف بعد العملية الحالية…"
+  ],
+  "■ Stopped. Completed operations remain marked: you can resume.": [
+   "■ متوقف. تظل العمليات المكتملة مميزة: يمكنك الاستئناف."
+  ],
+  "Abandon execution": [
+   "التخلي عن التنفيذ"
+  ],
+  "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
+   "جاري تجاهل التنفيذ المقاطع. إذا تم تنفيذ أي شيء مسبقاً، فسيتعين عليك إعادة الفحص قبل إنشاء خطة جديدة."
+  ],
+  "Icon, tray, start with system": [
+   "الأيقونة، شريط المهام، البدء مع النظام"
+  ],
+  "⚙ Options": [
+   "⚙ الخيارات"
+  ],
+  "Show / hide": [
+   "إظهار / إخفاء"
+  ],
+  "Options…": [
+   "الخيارات…"
+  ],
+  "Exit": [
+   "خروج"
+  ],
+  "Wait for the current operation to finish.": [
+   "انتظر حتى تنتهي العملية الحالية."
+  ],
+  "There is an interrupted execution: you can resume it": [
+   "هناك تنفيذ مقاطع: يمكنك استئنافه"
+  ],
+  "Open a session first.": [
+   "افتح جلسة أولاً."
+  ],
+  "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted.": [
+   "مجلدات السحابة والكمبيوتر الشخصي لا تتغير: يتم تشفير المخزون، وردود الذكاء الاصطناعي، والخيارات، وسجلات الجلسة."
+  ],
+  "analyzing…": [
+   "جاري التحليل…"
+  ],
+  "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable": [
+   "التحليل جاهز · {gruppi} مجموعة مكررة، {recuperabile} قابلة للاسترداد"
+  ],
+  "RESUME": [
+   "استئناف"
+  ],
+  "BLOCKED": [
+   "محظور"
+  ],
+  "DONE": [
+   "تم"
+  ],
+  "READY": [
+   "جاهز"
+  ],
+  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
+   "Tidy My Cloud {ultima} متوفر (المثبت: {installata})."
+  ],
+  "\n\nWhat's new:\n{novita}": [
+   "\n\nما الجديد:\n{novita}"
+  ],
+  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
+   "\n\nالتحديث الآن؟ سيتم إعادة تشغيل Tidy My Cloud على نفس الجلسة."
+  ],
+  "Update": [
+   "تحديث"
+  ],
+  "Update available": [
+   "يتوفر تحديث"
+  ],
+  "options saved · does not start with the system": [
+   "تم حفظ الخيارات · لا يبدأ مع النظام"
+  ],
+  "options saved · starts with the system": [
+   "تم حفظ الخيارات · يبدأ مع النظام"
+  ],
+  "opening only the first 20 of {percorsi}": [
+   "فتح أول 20 فقط من {percorsi}"
+  ],
+  "path not found": [
+   "المسار غير موجود"
+  ],
+  "opened in file manager: {x}": [
+   "تم الفتح في مدير الملفات: {x}"
+  ],
+  "{motivi} unreachable": [
+   "{motivi} غير قابل للوصول"
+  ],
+  "See the duplicates of this folder": [
+   "عرض الملفات المكررة لهذا المجلد"
+  ],
+  "See the duplicates of {n} folders": [
+   "عرض الملفات المكررة لـ {n} مجلدات"
+  ],
+  "Scan this folder again": [
+   "فحص هذا المجلد مرة أخرى"
+  ],
+  "Scan {n} folders again": [
+   "فحص {n} مجلدات مرة أخرى"
+  ],
+  "⧉ Copy path": [
+   "⧉ نسخ المسار"
+  ],
+  "🗑 Delete now {sess} ({percorsi} files)": [
+   "🗑 حذف الآن {sess} ({percorsi} ملف)"
+  ],
+  "select one or more files first (Ctrl/Shift for multiple)": [
+   "حدد ملفاً واحداً أو أكثر أولاً (Ctrl/Shift للمتعدد)"
+  ],
+  "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it).": [
+   "\n\n⚠ تحذير: لن يمتلك {x} ملف أي نسخة بعد الآن (ستبقى فقط في {s} حتى تفرغه)."
+  ],
+  "Delete {s} now?": [
+   "حذف {s} الآن؟"
+  ],
+  "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}": [
+   "سيتم حذف {percorsi} ملف ({x}) فوراً من {remote} وإزالتها من المخزون:\n\n{elenco}{extra}"
+  ],
+  "deleting {percorsi} files…": [
+   "جاري حذف {percorsi} ملف…"
+  ],
+  "{percorsi} files deleted (in {s}) · recalculating analysis…": [
+   "تم حذف {percorsi} ملف (في {s}) · جاري إعادة حساب التحليل…"
+  ],
+  "invalid path: {strip}": [
+   "مسار غير صالحة: {strip}"
+  ],
+  "<span style='color:{CYA}'>▸</span> {t}": [
+   "<span style='color:{CYA}'>▸</span> {t}"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "يعمل في الشاشة: انقر على الأيقونة لإعادة الفتح، انقر بزر الماوس الأيمن ← خروج للإغلاق."
+  ],
+  "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
+   "هناك عملية قيد التنفيذ. سيؤدي الإغلاق إلى مقاطعتها؛ لقد تم حفظ خياراتك بالفعل وستتمكن من استئناف التشغيل لاحقاً. إغلاق؟"
+  ],
+  "Operation in Progress": [
+   "العملية جارية"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "احصل على ترجمات جديدة ومصححة من GitHub"
+  ],
+  "Look for them now": [
+   "البحث عنها الآن"
+  ],
+  "Add a language": [
+   "إضافة لغة"
+  ],
+  "New language:": [
+   "لغة جديدة:"
+  ],
+  "Translated by:": [
+   "ترجمة:"
+  ],
+  "Forget the key": [
+   "نسيان المفتاح"
+  ],
+  "Get one": [
+   "احصل على واحد"
+  ],
+  "Your key:": [
+   "مفتاحك:"
+  ],
+  "Translate and add": [
+   "ترجمة وإضافة"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "نصوص التطبيق تذهب إلى الخدمة التي تختارها، باستخدام مفتاحك: أي تكلفة تقع على عاتقك. لغة التطبيق تبقى على هذا الحاسوب."
+  ],
+  "Change the key…": [
+   "تغيير المفتاح…"
+  ],
+  "Enter the key…": [
+   "أدخل المفتاح…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (النصوص بالإنجليزية: %2)"
+  ],
+  "Complete": [
+   "إكمال"
+  ],
+  "Save to a file…": [
+   "الحفظ إلى ملف…"
+  ],
+  "Remove": [
+   "إزالة"
+  ],
+  "The key is not valid.": [
+   "المفتاح غير صالح."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "الخدمة مشغولة جداً: حاول مرة أخرى لاحقاً."
+  ],
+  "The credit is over.": [
+   "انتهى الرصيد."
+  ],
+  "The key is missing.": [
+   "المفتاح مفقود."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "تم بلوغ الحد الأقصى لهذا المفتاح: حاول مرة أخرى لاحقاً."
+  ],
+  "It did not work: try again, or with another service.": [
+   "لم ينجح الأمر: حاول مرة أخرى، أو استخدم خدمة أخرى."
+  ],
+  "No answer: check the connection.": [
+   "لا توجد استجابة: تحقق من الاتصال."
+  ],
+  "Working…": [
+   "جاري العمل…"
+  ],
+  "Updated: %1": [
+   "المحدث: %1"
+  ],
+  "The translations are up to date.": [
+   "الترجمات محدثة."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "تمت إضافة %1. النصوص التي لا تزال بالإنجليزية: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 جاهز: اختره أعلاه."
+  ],
+  "API key of %1:": [
+   "مفتاح API الخاص بـ %1:"
+  ],
+  "Key saved in the keyring.": [
+   "تم حفظ المفتاح في سلسلة المفاتيح."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "لا توجد سلسلة مفاتيح: تم حفظ المفتاح في ملف لا يمكن لأحد سواك قراءته."
+  ],
+  "Where should the language be saved?": [
+   "أين تريد حفظ اللغة؟"
+  ],
+  "Language saved.": [
+   "تم حفظ اللغة."
+  ],
+  "Language of the system": [
+   "لغة النظام"
+  ],
+  "Valid from the next time you open the program.": [
+   "يسري مفعوله اعتبارًا من المرة القادمة التي تفتح فيها البرنامج."
+  ],
+  "The language was not saved:\n{e}": [
+   "لم يتم حفظ اللغة:\n{e}"
+  ],
+  "invalid value for {id}: {testo}": [
+   "قيمة غير صالحة لـ {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "خيار غير معروف: {a}"
+  ],
+  "rclone already present": [
+   "rclone موجود بالفعل"
+  ],
+  "winget is missing: install rclone from https://rclone.org/downloads/": [
+   "winget مفقود: قم بتثبيت rclone من https://rclone.org/downloads/"
+  ],
+  "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}": [
+   "انتهى winget ولكن لا يمكن العثور على rclone.exe. أغلق وأعد فتح Tidy My Cloud (أو أعد تشغيل الكمبيوتر) وحاول مرة أخرى.\n\nالأسطر الأخيرة من winget:\n{x}"
+  ],
+  "Windows Recycle Bin: error {codice} (batch of {blocco} files)": [
+   "سلة محذوفات ويندوز: خطأ {codice} (دفعة من {blocco} ملف)"
+  ],
+  "the 'gio' command is missing (glib2 package): no files touched": [
+   "أمر 'gio' مفقود (حزمة glib2): لم يتم لمس أي ملف"
+  ]
+ }
+}

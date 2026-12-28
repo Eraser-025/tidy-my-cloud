@@ -38,6 +38,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from .lingua import _
+except ImportError:          # programma senza pacchetto (Audio-Guida Generator)
+    from lingua import _  # type: ignore[no-redef]
+
 GOCRYPTFS = "gocryptfs"
 MARCATORE = "caveau.json"
 WINDOWS = os.name == "nt"
@@ -55,8 +60,8 @@ class Interrotto(Errore):
 class Bloccato(Errore):
     """L'elemento è protetto e va sbloccato (password o chiave) prima di aprirlo."""
 
-    def __init__(self, nome, cosa="l'elemento"):
-        super().__init__(f"per aprire {cosa} «{nome}» serve la password o la chiave di sicurezza")
+    def __init__(self, nome):
+        super().__init__(_("to open «{nome}» you need the password or the security key").format(nome=nome))
         self.nome = nome
 
 
@@ -70,12 +75,12 @@ def configura(errore=None, interrotto=None):
     base = Errore
 
     class _Bloccato(base):
-        __doc__ = "L'elemento è protetto e va sbloccato (password o chiave) prima di aprirlo."
+        __doc__ = _("The item is protected and must be unlocked (password or key) before opening.")
 
-        def __init__(self, nome, cosa="l'elemento"):
-            super().__init__(f"per aprire {cosa} «{nome}» serve la password o la chiave di sicurezza")
+        def __init__(self, nome):
+            super().__init__(_("to open «{nome}» you need the password or the security key").format(nome=nome))
             self.nome = nome
-    _Bloccato.__name__ = _Bloccato.__qualname__ = "Bloccato"
+    _Bloccato.__name__ = _Bloccato.__qualname__ = _("Locked")
     Bloccato = _Bloccato
     return Bloccato
 
@@ -179,13 +184,13 @@ def installa_dokan():
     """Installa Dokany (chiede il permesso di amministratore). Errore se non riesce."""
     msi = installatore_dokan()
     if not msi:
-        raise Errore("installatore di Dokany non trovato: scaricalo da github.com/dokan-dev/dokany/releases")
+        raise Errore(_("Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"))
     comando = ("$p = Start-Process msiexec -Verb RunAs -Wait -PassThru -ArgumentList "
                f"'/i','\"{msi}\"','/passive','/norestart'; exit $p.ExitCode")
     r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", comando],
                        capture_output=True, text=True, creationflags=SENZA_FINESTRA)
     if r.returncode not in (0, 3010) or not dokan_installato():
-        raise Errore("Dokany non installato" + (" (permesso negato?)" if r.returncode == 1 else f" (codice {r.returncode})"))
+        raise Errore(_("Dokany not installed") + ((" " + _("(permission denied?)")) if r.returncode == 1 else (" " + _("(code {returncode})").format(returncode=r.returncode))))
 
 
 def _codifica_ansi():
@@ -198,7 +203,7 @@ def _ctl(args, risposte=None, timeout=120):
     Codici: 0 fatto, 1 errore, 2 cppcryptfs non è in esecuzione."""
     c = cartella_cppcryptfs()
     if not c:
-        raise Errore("manca cppcryptfs")
+        raise Errore(_("cppcryptfs is missing"))
     dati = None
     if risposte is not None:
         dati = "".join(r + "\n" for r in risposte).encode(_codifica_ansi())
@@ -215,19 +220,19 @@ def _residente():
     if _ctl(["-l"])[0] != 2:
         return
     os.startfile(str(cartella_cppcryptfs() / "cppcryptfs.exe"), "open", "--tray")   # staccato dal programma
-    for _ in range(60):
+    for _x in range(60):
         time.sleep(0.25)
         if _ctl(["-l"])[0] != 2:
             return
-    raise Errore("cppcryptfs non si è avviato")
+    raise Errore(_("cppcryptfs failed to start"))
 
 
 def _errore_ctl(testo, cosa):
     righe = [r.strip() for r in testo.splitlines() if r.strip() and not r.lower().startswith("reading password")]
     if any("password incorrect" in r.lower() for r in righe):
-        return Errore("password sbagliata")
-    ultima = righe[-1].removeprefix("cppcryptfs: ") if righe else "nessun messaggio"
-    return Errore(f"{cosa} non riuscito (cppcryptfs): {ultima}")
+        return Errore(_("incorrect password"))
+    ultima = righe[-1].removeprefix("cppcryptfs: ") if righe else _("no message")
+    return Errore(_("{cosa} failed (cppcryptfs): {ultima}").format(cosa=cosa, ultima=ultima))
 
 
 def _chiave_da_testo(testo):
@@ -271,14 +276,14 @@ def _monta_win(cif, mp, password):
     if codice != 0 or not os.path.ismount(mp):
         raise _errore_ctl(testo, "sblocco")
     # appena montato, Dokany risponde ancora per un attimo con «parametro non corretto»: si aspetta che legga
-    for _ in range(80):
+    for _x in range(80):
         try:
             os.listdir(mp)
             return
         except OSError:
             time.sleep(0.125)
     smonta(mp)
-    raise Errore("cppcryptfs ha aperto il caveau ma non risponde")
+    raise Errore(_("cppcryptfs opened the vault but is not responding"))
 
 
 def _recupera_win(cif, mp, recupero, prova):
@@ -298,7 +303,7 @@ def _recupera_win(cif, mp, recupero, prova):
         _ripristina_conf(cif, originale)
     if not _decifra(mp, cif, prova):
         smonta(mp)
-        raise Errore("chiave di recupero sbagliata (o di un altro caveau)")
+        raise Errore(_("incorrect recovery key (or from another vault)"))
 
 
 def _fusermount():
@@ -314,18 +319,18 @@ def disponibile():
     """"" se si possono usare i caveau, altrimenti cosa manca."""
     if WINDOWS:
         if not cartella_cppcryptfs():
-            return "manca cppcryptfs (github.com/bailey27/cppcryptfs): serve per proteggere"
+            return _("cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection")
         if not dokan_installato():
-            return "manca Dokany, il driver che serve a cppcryptfs per aprire le cartelle protette"
+            return _("Dokany is missing, the driver required by cppcryptfs to open protected folders")
         return ""
     if os.name != "posix" or not os.path.exists("/proc"):
-        return "la protezione c'è solo su Linux e Windows"
+        return _("protection is only available on Linux and Windows")
     if not shutil.which(GOCRYPTFS):
-        return "manca gocryptfs (pacchetto «gocryptfs»): serve per proteggere"
+        return _("gocryptfs is missing («gocryptfs» package): required for protection")
     if not (shutil.which("fusermount3") or shutil.which("fusermount")) or not os.path.exists("/dev/fuse"):
-        return "manca FUSE (pacchetto «fuse3»): serve per aprire le cartelle protette"
+        return _("FUSE is missing («fuse3» package): required to open protected folders")
     if not shutil.which("script"):
-        return "manca «script» (pacchetto «util-linux»): serve per dare la password a gocryptfs"
+        return _("«script» is missing («util-linux» package): required to provide the password to gocryptfs")
     return ""
 
 
@@ -367,8 +372,8 @@ def _terminale(args, risposte=(), avviso=None, timeout=240):
     try:
         while True:
             if time.monotonic() > scadenza:
-                raise Errore("nessuna risposta in tempo (la chiave non è stata toccata?)")
-            pronti, _, _ = select.select([fd], [], [], 0.3)
+                raise Errore(_("no response in time (was the key touched?)"))
+            pronti, _w, _x = select.select([fd], [], [], 0.3)
             if not pronti:
                 if p.poll() is not None:
                     break
@@ -380,11 +385,11 @@ def _terminale(args, risposte=(), avviso=None, timeout=240):
             buf += t
             scritto += t
             if avviso and not avvisato and _TOCCO.search(buf):
-                avviso("tocca la chiave di sicurezza (lampeggia)")
+                avviso(_("touch the security key (it is blinking)"))
                 avvisato = True
             if _RICHIESTA.search(buf[-300:]):
                 if not risposte:
-                    raise Errore("gocryptfs chiede un PIN o una password che non è stata data: "
+                    raise Errore((_("gocryptfs is requesting a PIN or password that was not provided:") + " ")
                                  + buf.strip().splitlines()[-1])
                 p.stdin.write((risposte.pop(0) + "\n").encode())
                 p.stdin.flush()
@@ -402,11 +407,11 @@ def _terminale(args, risposte=(), avviso=None, timeout=240):
 
 def _errore(codice, testo, cosa):
     if codice == 12:
-        return Errore("password sbagliata")
+        return Errore(_("incorrect password"))
     righe = [r.strip() for r in testo.splitlines() if r.strip()]
     if any("pin" in r.lower() and ("invalid" in r.lower() or "fido_err_pin" in r.lower()) for r in righe):
-        return Errore("PIN della chiave sbagliato (dopo troppi tentativi la chiave si blocca)")
-    return Errore(f"{cosa} non riuscito (gocryptfs {codice}): {righe[-1] if righe else 'nessun messaggio'}")
+        return Errore(_("incorrect key PIN (after too many attempts the key will lock)"))
+    return Errore(_("{cosa} failed (gocryptfs {codice}): {x}").format(cosa=cosa, codice=codice, x=righe[-1] if righe else _('no message')))
 
 
 def _opzioni_fido2(dispositivo, pin):
@@ -420,13 +425,13 @@ def _dispositivo_fido2(dispositivo=None):
     ne consuma i tentativi. Senza scelta va bene solo se ce n'è una sola."""
     chiavi = chiavi_fido2()
     if not chiavi:
-        raise Errore("nessuna chiave di sicurezza collegata (YubiKey, Token2…): collegala e riprova")
+        raise Errore(_("no security key connected (YubiKey, Token2…): connect it and try again"))
     if dispositivo:
-        if any(d == dispositivo for d, _ in chiavi):
+        if any(d == dispositivo for d, _n in chiavi):
             return dispositivo
-        raise Errore("la chiave scelta non è più collegata: ricollegala e sceglila di nuovo")
+        raise Errore(_("the selected key is no longer connected: reconnect it and select it again"))
     if len(chiavi) > 1:
-        raise Errore("ci sono più chiavi di sicurezza collegate: scegli quale usare")
+        raise Errore(_("multiple security keys are connected: choose which one to use"))
     return chiavi[0][0]
 
 
@@ -434,12 +439,12 @@ def scegli_chiave_terminale():
     """Dal terminale: l'elenco numerato delle chiavi collegate e la scelta dell'utente (anche se è una sola)."""
     chiavi = chiavi_fido2()
     if not chiavi:
-        raise Errore("nessuna chiave di sicurezza collegata (YubiKey, Token2…): collegala e riprova")
+        raise Errore(_("no security key connected (YubiKey, Token2…): connect it and try again"))
     for i, (dev, descr) in enumerate(chiavi, 1):
         print(f"  {i}. {descr}  ({dev})")
-    scelta = input("Quale chiave usare? Numero: ").strip()
+    scelta = input(_("Which key to use? Number:") + " ").strip()
     if scelta not in [str(i) for i in range(1, len(chiavi) + 1)]:
-        raise Errore("nessuna chiave scelta: serve uno dei numeri dell'elenco")
+        raise Errore(_("no key selected: enter one of the numbers from the list"))
     return chiavi[int(scelta) - 1][0]
 
 
@@ -456,24 +461,24 @@ def _controlla_chiave(cif, dispositivo):
     except (OSError, subprocess.SubprocessError):
         return
     if r.returncode and "FIDO_ERR_NO_CREDENTIALS" in r.stderr:
-        raise Errore("la chiave scelta non è quella giusta (il PIN non le è stato mandato: nessun tentativo consumato)")
+        raise Errore(_("the selected key is incorrect (the PIN was not sent to it: no attempt used)"))
 
 
 def controlla_segreto(metodo, password):
     if metodo not in ("password", "fido2"):
-        raise Errore(f"metodo di protezione sconosciuto: {metodo}")
+        raise Errore(_("unknown protection method: {metodo}").format(metodo=metodo))
     if metodo == "password" and len(password or "") < 8:
-        raise Errore("la password deve avere almeno 8 caratteri")
+        raise Errore(_("the password must be at least 8 characters long"))
     if "\n" in (password or "") or "\r" in (password or ""):
-        raise Errore("la password non può contenere un a capo")
+        raise Errore(_("the password cannot contain a line break"))
     if WINDOWS and metodo == "fido2":
-        raise Errore("su Windows si protegge solo con la password (cppcryptfs non conosce le chiavi di sicurezza)")
+        raise Errore(_("on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"))
     if WINDOWS and password:
         try:
             password.encode(_codifica_ansi(), "strict")
         except UnicodeEncodeError:
             strani = "".join(sorted({c for c in password if not _ansi_ok(c)}))
-            raise Errore(f"su Windows la password non può contenere questi caratteri: {strani}") from None
+            raise Errore(_("on Windows, the password cannot contain these characters: {strani}").format(strani=strani)) from None
 
 
 def _ansi_ok(c):
@@ -487,7 +492,7 @@ def _ansi_ok(c):
 def _chiave_recupero(recupero):
     chiave = re.sub(r"[^0-9a-fA-F]", "", recupero or "").lower()
     if len(chiave) != 64:
-        raise Errore("la chiave di recupero è di 64 cifre esadecimali (8 gruppi da 8, con i trattini)")
+        raise Errore(_("the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"))
     return chiave
 
 
@@ -507,7 +512,7 @@ def crea(cif, metodo, password=None, pin=None, dispositivo=None, avviso=None):
     if WINDOWS:
         codice, testo = _ctl(["-I", cif], [password, password])
         if codice != 0:
-            raise _errore_ctl(testo, "creazione del caveau")
+            raise _errore_ctl(testo, _("vault creation"))
         codice, testo = _ctl([f"--printmasterkey={cif}"], [password])
         return _chiave_da_testo(testo) if codice == 0 else ""
     if metodo == "fido2":
@@ -517,7 +522,7 @@ def crea(cif, metodo, password=None, pin=None, dispositivo=None, avviso=None):
         args, risposte = [GOCRYPTFS, "-init", str(cif)], [password, password]
     codice, testo = _terminale(args, risposte, avviso)
     if codice != 0:
-        raise _errore(codice, testo, "creazione del caveau")
+        raise _errore(codice, testo, _("vault creation"))
     m = re.search(r"master key is:\s*((?:[0-9a-f]{8}-\s*){7}[0-9a-f]{8})", testo)
     return re.sub(r"\s+", "", m.group(1)) if m else ""
 
@@ -531,19 +536,19 @@ def monta(cif, mp, metodo="password", password=None, pin=None, recupero=None, av
     if os.path.ismount(mp):
         return
     if not (Path(cif) / "gocryptfs.conf").exists():
-        raise Errore(f"il caveau non c'è più: {cif} (disco scollegato o cartella spostata?)")
+        raise Errore(_("the vault is missing: {cif} (drive disconnected or folder moved?)").format(cif=cif))
     mp.parent.mkdir(parents=True, exist_ok=True)
     with contextlib.suppress(OSError):
         os.chmod(mp.parent, 0o700)
     mp.mkdir(exist_ok=True)
     if any(mp.iterdir()):
-        raise Errore(f"la cartella di apertura {mp} non è vuota")
+        raise Errore(_("the opening folder {mp} is not empty").format(mp=mp))
     if WINDOWS:
         try:
             if recupero:
                 _recupera_win(cif, mp, recupero, prova)
             elif metodo == "fido2":
-                raise Errore("è protetto con una chiave di sicurezza: su Windows si apre solo con la chiave di recupero")
+                raise Errore(_("it is protected with a security key: on Windows it only opens with the recovery key"))
             else:
                 _monta_win(cif, mp, password)
         except BaseException:
@@ -575,11 +580,11 @@ def monta(cif, mp, metodo="password", password=None, pin=None, recupero=None, av
         with contextlib.suppress(OSError):
             mp.rmdir()
         if codice == 12 and metodo == "fido2" and not recupero:
-            raise Errore("la chiave di sicurezza non apre questo caveau (è quella giusta?)")
+            raise Errore(_("the security key does not open this vault (is it the right one?)"))
         raise _errore(codice, testo, "sblocco")
     if recupero and prova and not any((mp / x).exists() for x in prova):
         smonta(mp)
-        raise Errore("chiave di recupero sbagliata (o di un altro caveau)")
+        raise Errore(_("incorrect recovery key (or from another vault)"))
 
 
 def smonta(mp):
@@ -587,14 +592,14 @@ def smonta(mp):
     possibile (fusermount -z). Ritorna True se è chiuso."""
     mp = Path(mp)
     if WINDOWS and os.path.ismount(mp):
-        for _ in range(10):
+        for _x in range(10):
             if _ctl(["-u", mp])[0] == 0:
                 break
             time.sleep(0.3)
         else:
             _ctl(["-u", mp, "-f"])
     elif os.path.ismount(mp):
-        for _ in range(10):
+        for _x in range(10):
             if subprocess.run([_fusermount(), "-u", str(mp)], capture_output=True).returncode == 0:
                 break
             time.sleep(0.3)
@@ -623,19 +628,19 @@ def cambia_password(cif, vecchia=None, nuova=None, recupero=None, prova=()):
     gocryptfs.conf di prima. prova: nomi che devono esserci dentro (con la chiave sbagliata può comparire, per
     caso, un nome senza senso: circa 1 volta su 256 per ogni file)."""
     if metodo_di(cif) != "password":
-        raise Errore("la password si cambia solo nei caveau protetti con password (per la chiave: «cambia metodo»)")
+        raise Errore(_("passwords can only be changed in password-protected vaults (for the key: «change method»)"))
     controlla_segreto("password", nuova)
     conf, bak = Path(cif) / "gocryptfs.conf", Path(cif) / "gocryptfs.conf.bak"
     if not recupero:
         if WINDOWS:
             codice, testo = _ctl([f"--changepassword={cif}"], [vecchia or "", nuova, nuova])
             if codice != 0:
-                raise _errore_ctl(testo, "cambio della password")
+                raise _errore_ctl(testo, _("password change"))
         else:
             r = subprocess.run([GOCRYPTFS, "-passwd", str(cif)], input=f"{vecchia or ''}\n{nuova}\n",
                                capture_output=True, text=True, timeout=120)
             if r.returncode != 0:
-                raise _errore(r.returncode, r.stdout + r.stderr, "cambio della password")
+                raise _errore(r.returncode, r.stdout + r.stderr, _("password change"))
             bak.unlink(missing_ok=True)       # la chiave chiusa con la vecchia password
         return
     chiave = _chiave_recupero(recupero)
@@ -646,12 +651,12 @@ def cambia_password(cif, vecchia=None, nuova=None, recupero=None, prova=()):
         if WINDOWS:
             codice, testo = _ctl([f"--recover={cif}"], [chiave, nuova, nuova])
             if codice != 0:
-                raise _errore_ctl(testo, "cambio della password")
+                raise _errore_ctl(testo, _("password change"))
         else:
             r = subprocess.run([GOCRYPTFS, "-passwd", "-masterkey=stdin", str(cif)], input=f"{chiave}\n{nuova}\n",
                                capture_output=True, text=True, timeout=120)
             if r.returncode != 0:
-                raise _errore(r.returncode, r.stdout + r.stderr, "cambio della password")
+                raise _errore(r.returncode, r.stdout + r.stderr, _("password change"))
         mp = Path(tempfile.mkdtemp(prefix="caveau-prova-")) / "aperto"
         try:
             monta(cif, mp, "password", nuova)
@@ -669,7 +674,7 @@ def cambia_password(cif, vecchia=None, nuova=None, recupero=None, prova=()):
         else:
             _ripristina_conf(cif, originale)
     if not ok:
-        raise Errore("chiave di recupero sbagliata (o di un altro caveau)")
+        raise Errore(_("incorrect recovery key (or from another vault)"))
 
 
 def nome_nascosto(nome, sale):
@@ -694,8 +699,8 @@ def controlla_spazio(dove, serve):
         p = p.parent
     libero = shutil.disk_usage(p).free
     if serve * 1.03 + 200 * 2**20 > libero:
-        raise Errore(f"spazio insufficiente in {p}: liberi {human(libero)}, servono circa {human(serve)} "
-                     "(si può scegliere un'altra cartella per il caveau)")
+        raise Errore(_("not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the "
+                       "vault)").format(p=p, libero=human(libero), serve=human(serve)))
 
 
 def stessi_byte(a, b, blocco=1 << 20):
@@ -720,18 +725,18 @@ def copia_file(mappa, avanzamento=None, fermati=None, saltati_uguali=False):
     try:
         for src, dst in mappa.items():
             if fermati and fermati():
-                raise Interrotto("operazione interrotta: niente è cambiato")
+                raise Interrotto(_("operation cancelled: nothing changed"))
             dst = Path(dst)
             if saltati_uguali and dst.exists() and stessi_byte(src, dst):
                 fatti += os.path.getsize(src)
                 continue
             if dst.exists():
-                raise Errore(f"esiste già {dst}")
+                raise Errore(_("{dst} already exists").format(dst=dst))
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
             creati.append(dst)
             if not stessi_byte(src, dst):
-                raise Errore(f"la copia di {src} non è uguale all'originale")
+                raise Errore(_("the copy of {src} does not match the original").format(src=src))
             fatti += os.path.getsize(src)
             if avanzamento:
                 avanzamento(fatti, totale, Path(src).name)
@@ -783,7 +788,7 @@ def rifai(mp, cif, metodo, password=None, pin=None, dispositivo=None, avviso=Non
     smonta(mp_nuovo)
     if not smonta(mp):
         cancella(cif_nuovo)
-        raise Errore("è ancora in uso: chiudi i programmi che hanno aperto i suoi file e riprova")
+        raise Errore(_("it is still in use: close programs that have its files open and try again"))
     vecchio = cif.with_name(cif.name + ".vecchio")
     cancella(vecchio)
     cif.rename(vecchio)
@@ -805,9 +810,9 @@ class Custode:
     cifrati: funzione che dà la cartella dei caveau scelta ora; registro: file json (in chiaro) con le
     cartelle dei caveau usate finora (servono per ritrovare i nascosti); sale: diverso per programma."""
 
-    def __init__(self, base, app, cifrati, registro, sale, principale, cosa="l'elemento"):
+    def __init__(self, base, app, cifrati, registro, sale, principale):
         self.base, self.app, self._cifrati = Path(base), app, cifrati
-        self.registro, self.sale, self.principale, self.cosa = Path(registro), sale, principale, cosa
+        self.registro, self.sale, self.principale = Path(registro), sale, principale
         self._nomi = {}
 
     # -- dove
@@ -872,7 +877,7 @@ class Custode:
         """La cartella da usare per l'elemento: quella aperta se è protetto (Bloccato se è chiuso)."""
         if self.protezione(nome):
             if not self.aperto(nome):
-                raise Bloccato(nome, self.cosa)
+                raise Bloccato(nome)
             return self.punto(nome)
         return self.base / nome
 
@@ -888,7 +893,7 @@ class Custode:
     def sblocca(self, nome, password=None, pin=None, recupero=None, avviso=None, dispositivo=None):
         prot = self.protezione(nome)
         if not prot:
-            raise Errore(f"{self.cosa} «{nome}» non è protetto")
+            raise Errore(_("«{nome}» is not protected").format(nome=nome))
         msg = disponibile()
         if msg:
             raise Errore(msg)
@@ -910,17 +915,17 @@ class Custode:
         adatta(cartella_aperta): per sistemare dentro i percorsi che cambiano. Alla fine l'elemento è
         aperto. Ritorna (cartella aperta, chiave di recupero)."""
         if self.protezione(nome):
-            raise Errore(f"{self.cosa} «{nome}» è già protetto")
+            raise Errore(_("«{nome}» is already protected").format(nome=nome))
         msg = disponibile()
         if msg:
             raise Errore(msg)
         controlla_segreto(metodo, password)
         chiaro = self.base / nome
         if not chiaro.is_dir():
-            raise Errore(f"{self.cosa} «{nome}» non esiste")
+            raise Errore(_("«{nome}» does not exist").format(nome=nome))
         cif = self.cifrati() / (self.nascosto_id(nome) if nascosto else nome)
         if cif.exists() and any(cif.iterdir()):
-            raise Errore(f"nel caveau c'è già una cartella «{cif.name}»: {cif}")
+            raise Errore(_("a folder «{name}» already exists in the vault: {cif}").format(name=cif.name, cif=cif))
         controlla_spazio(cif, dimensione_cartella(chiaro))
         mp = self.punto(nome)
         creato = not cif.exists()
@@ -951,7 +956,7 @@ class Custode:
         """Rimette l'elemento (aperto) in chiaro in base/<nome> e cancella il caveau. adatta(cartella)."""
         prot = self.protezione(nome)
         if not prot or not self.aperto(nome):
-            raise Errore(f"{self.cosa} «{nome}» non è protetto (o non è aperto)")
+            raise Errore(_("«{nome}» is not protected (or is not open)").format(nome=nome))
         mp, chiaro = self.punto(nome), self.base / nome
         chiaro.mkdir(parents=True, exist_ok=True)
         controlla_spazio(chiaro, dimensione_cartella(mp))
@@ -973,7 +978,7 @@ class Custode:
     def cambia_password(self, nome, vecchia=None, nuova=None, recupero=None):
         prot = self.protezione(nome)
         if not prot:
-            raise Errore(f"{self.cosa} «{nome}» non è protetto")
+            raise Errore(_("«{nome}» is not protected").format(nome=nome))
         cambia_password(prot["cifrato"], vecchia, nuova, recupero, (self.principale, self.principale + ".bak"))
 
     def cambia_metodo(self, nome, metodo, password=None, pin=None, dispositivo=None, avviso=None,
@@ -982,7 +987,7 @@ class Custode:
         riaperto. Ritorna la NUOVA chiave di recupero (la vecchia non vale più)."""
         prot = self.protezione(nome)
         if not prot or not self.aperto(nome):
-            raise Errore(f"{self.cosa} «{nome}» non è protetto (o non è aperto)")
+            raise Errore(_("«{nome}» is not protected (or is not open)").format(nome=nome))
         chiave = rifai(self.punto(nome), prot["cifrato"], metodo, password, pin, dispositivo, avviso,
                        avanzamento, fermati)
         if not prot.get("nascosto"):
@@ -997,16 +1002,16 @@ class Custode:
         """Toglie l'elemento dall'elenco e lo chiude: si riapre solo scrivendone il nome esatto."""
         prot = self.protezione(nome)
         if not prot:
-            raise Errore("si possono nascondere solo gli elementi protetti")
+            raise Errore(_("only protected items can be hidden"))
         if prot.get("nascosto"):
             return
         if not self.blocca(nome):
-            raise Errore("è ancora in uso: chiudi i programmi che hanno aperto i suoi file e riprova")
+            raise Errore(_("it is still in use: close programs that have its files open and try again"))
         cif = Path(prot["cifrato"])
         dest = cif.with_name(self.nascosto_id(nome))
         if dest != cif:
             if dest.exists():
-                raise Errore(f"esiste già {dest}")
+                raise Errore(_("{dest} already exists").format(dest=dest))
             cif.rename(dest)
         self._ricorda(dest.parent)
         cancella(self.base / nome)
@@ -1024,11 +1029,11 @@ class Custode:
         """Cambia nome a un elemento protetto (lo chiude, se era aperto: si riapre con il nome nuovo)."""
         prot = self.protezione(nome)
         if not prot:
-            raise Errore(f"{self.cosa} «{nome}» non è protetto")
+            raise Errore(_("«{nome}» is not protected").format(nome=nome))
         if not self.nome_disponibile(nuovo):
-            raise Errore(f"il nome «{nuovo}» non è disponibile: scegline un altro")
+            raise Errore(_("the name «{nuovo}» is not available: choose another one").format(nuovo=nuovo))
         if not self.blocca(nome):
-            raise Errore("è ancora in uso: chiudi i programmi che hanno aperto i suoi file e riprova")
+            raise Errore(_("it is still in use: close programs that have its files open and try again"))
         cif = Path(prot["cifrato"])
         if prot.get("nascosto"):
             dest = cif.with_name(self.nascosto_id(nuovo))
@@ -1047,6 +1052,6 @@ class Custode:
         if not prot:
             return
         if not self.blocca(nome):
-            raise Errore("è ancora in uso: chiudi i programmi che hanno aperto i suoi file e riprova")
+            raise Errore(_("it is still in use: close programs that have its files open and try again"))
         cancella(prot["cifrato"])
         cancella(self.base / nome)

@@ -13,6 +13,9 @@ on:
 permissions:
   contents: write
 
+env:
+  ERASER_LINGUA: it        # le prove leggono i testi in italiano
+
 jobs:
   test-linux:
     runs-on: ubuntu-24.04

@@ -16,6 +16,10 @@ try:
     from . import caveau
 except ImportError:          # programma senza pacchetto (Audio-Guida-Generator)
     import caveau
+try:
+    from .lingua import _
+except ImportError:          # programma senza pacchetto (Audio-Guida Generator)
+    from lingua import _  # type: ignore[no-redef]
 
 _ui: dict = {}
 
@@ -103,7 +107,7 @@ class DialogoAttesa(QDialog):
         self.barra = QProgressBar()
         self.barra.setRange(0, 0)
         v.addWidget(self.barra)
-        self.b_ferma = _b("Ferma", "pericolo", self._ferma, "Si ferma senza cambiare niente")
+        self.b_ferma = _b(_("Stop"), "pericolo", self._ferma, _("Stops without changing anything"))
         self.b_ferma.setVisible(fermabile)
         v.addLayout(_r(None, self.b_ferma))
         self.w = _Lavoro(fn)
@@ -118,12 +122,12 @@ class DialogoAttesa(QDialog):
             fatti, totale, nome = d
             self.barra.setRange(0, 1000)
             self.barra.setValue(int(1000 * fatti / totale) if totale else 1000)
-            self.testo.setText(f"copio e controllo {nome}  ·  {caveau.human(fatti)} di {caveau.human(totale)}")
+            self.testo.setText(_("copying and checking {nome}  ·  {fatti} of {totale}").format(nome=nome, fatti=caveau.human(fatti), totale=caveau.human(totale)))
 
     def _ferma(self):
         self.w.stop.set()
         self.b_ferma.setEnabled(False)
-        self.testo.setText("mi fermo…")
+        self.testo.setText(_("stopping…"))
 
     def _ok(self, r):
         self.ris, self.finito = r, True
@@ -155,7 +159,7 @@ def elenca_chiavi(elenco):
     quella giusta: la sceglie chi apre."""
     elenco.clear()
     chiavi = caveau.chiavi_fido2()
-    elenco.addItem("scegli la chiave…" if chiavi else "nessuna chiave collegata: collegala e premi ↻", "")
+    elenco.addItem(_("choose the key…") if chiavi else _("no key connected: connect it and press ↻"), "")
     for dev, descr in chiavi:
         elenco.addItem(f"{descr}  ({dev})", dev)
 
@@ -174,8 +178,8 @@ class DialogoSegreto(QDialog):
         if testo:
             v.addWidget(_e(testo, "nota", True))
         self.gr = QButtonGroup(self)
-        self.r_pw = QRadioButton("Password")
-        self.r_fido = QRadioButton("Chiave di sicurezza (YubiKey, Token2…: tocco + PIN)")
+        self.r_pw = QRadioButton(_("Password"))
+        self.r_fido = QRadioButton(_("Security key (YubiKey, Token2…: touch + PIN)"))
         for i, r in enumerate((self.r_pw, self.r_fido)):
             self.gr.addButton(r, i)
             v.addWidget(r)
@@ -183,35 +187,34 @@ class DialogoSegreto(QDialog):
         self.box_pw = QWidget()
         g = QGridLayout(self.box_pw)
         g.setContentsMargins(24, 2, 0, 6)
-        self.pw1, self.pw2 = campo_segreto("almeno 8 caratteri"), campo_segreto("ripeti la password")
-        g.addWidget(_e("Password"), 0, 0)
+        self.pw1, self.pw2 = campo_segreto(_("at least 8 characters")), campo_segreto(_("repeat password"))
+        g.addWidget(_e(_("Password")), 0, 0)
         g.addWidget(self.pw1, 0, 1)
-        g.addWidget(_e("Ripeti"), 1, 0)
+        g.addWidget(_e(_("Repeat")), 1, 0)
         g.addWidget(self.pw2, 1, 1)
         v.addWidget(self.box_pw)
         self.box_fido = QWidget()
         g = QGridLayout(self.box_fido)
         g.setContentsMargins(24, 2, 0, 6)
         self.chiavi = QComboBox()
-        g.addWidget(_e("Chiave"), 0, 0)
+        g.addWidget(_e(_("Key")), 0, 0)
         g.addWidget(self.chiavi, 0, 1)
-        g.addWidget(_b("↻", None, self.cerca_chiavi, "Cerca di nuovo le chiavi collegate"), 0, 2)
-        self.pin = campo_segreto("PIN FIDO2 della chiave")
+        g.addWidget(_b("↻", None, self.cerca_chiavi, _("Search for connected keys again")), 0, 2)
+        self.pin = campo_segreto(_("Key FIDO2 PIN"))
         g.addWidget(_e("PIN"), 1, 0)
         g.addWidget(self.pin, 1, 1)
-        g.addWidget(_e("Serve il PIN FIDO2 della chiave (si imposta con Yubico Authenticator o l'app di Token2). "
-                       "Dopo «OK» tocca la chiave quando lampeggia, anche più volte. Per aprire serviranno la "
-                       "chiave e il suo PIN.", "nota", True), 2, 0, 1, 3)
+        g.addWidget(_e(_("The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» "
+                         "touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."), "nota", True), 2, 0, 1, 3)
         g.setColumnStretch(1, 1)
         v.addWidget(self.box_fido)
-        self.ck_nascosto = QCheckBox("Nascondi dall'elenco (si riapre con «Apri nascosta…» scrivendo il nome esatto)")
+        self.ck_nascosto = QCheckBox(_("Hide from the list (reopen with «Open hidden…» by typing the exact name)"))
         self.ck_nascosto.setVisible(nascondi)
         v.addWidget(self.ck_nascosto)
         self.errore = _e("", "errore", True)
         v.addWidget(self.errore)
         bb = QDialogButtonBox()
         bb.addButton(_b("OK", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
-        bb.addButton(_b("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.addButton(_b(_("Cancel")), QDialogButtonBox.ButtonRole.RejectRole)
         bb.accepted.connect(self._controlla)
         bb.rejected.connect(self.reject)
         v.addWidget(bb)
@@ -231,14 +234,14 @@ class DialogoSegreto(QDialog):
     def _controlla(self):
         if self.r_pw.isChecked():
             if len(self.pw1.text()) < 8:
-                return self.errore.setText("La password deve avere almeno 8 caratteri.")
+                return self.errore.setText(_("The password must have at least 8 characters."))
             if self.pw1.text() != self.pw2.text():
-                return self.errore.setText("Le due password non sono uguali.")
+                return self.errore.setText(_("The two passwords do not match."))
         else:
             if not self.chiavi.currentData():
-                return self.errore.setText("Scegli la chiave dall'elenco (se non c'è, collegala e premi ↻).")
+                return self.errore.setText(_("Choose the key from the list (if it is not there, connect it and press ↻)."))
             if len(self.pin.text()) < 4:
-                return self.errore.setText("Scrivi il PIN FIDO2 della chiave (almeno 4 caratteri).")
+                return self.errore.setText(_("Type the key FIDO2 PIN (at least 4 characters)."))
         self.accept()
 
     def valori(self):
@@ -253,26 +256,25 @@ class DialogoChiaveRecupero(QDialog):
 
     def __init__(self, parent, chiave, nome):
         super().__init__(parent)
-        self.setWindowTitle("Chiave di recupero")
+        self.setWindowTitle(_("Recovery key"))
         self.setMinimumWidth(800)
         v = QVBoxLayout(self)
-        v.addWidget(_s(f"Chiave di recupero · {nome}"))
+        v.addWidget(_s(_("Recovery key · {nome}").format(nome=nome)))
         if not chiave:
-            v.addWidget(_e("gocryptfs non ha mostrato la chiave di recupero: senza password o chiave di sicurezza "
-                           "non si potrà riaprire.", "errore", True))
+            v.addWidget(_e(_("gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."), "errore", True))
         else:
-            v.addWidget(_e("Scrivila su carta e tienila in un posto sicuro. Apre anche se dimentichi la password o "
-                           "perdi la chiave di sicurezza. <b>Non verrà mostrata di nuovo.</b> Chi la possiede può "
-                           "leggere tutto: non salvarla in un file in chiaro.", None, True))
+            v.addWidget(_e(_("Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the "
+                             "security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save "
+                             "it in a plain text file."), None, True))
             gruppi = chiave.split("-")
             t = _e("-".join(gruppi[:4]) + "-<br>" + "-".join(gruppi[4:]), "grande")
             t.setStyleSheet("font-family: monospace; padding: 14px;")
             v.addWidget(t)
-            v.addLayout(_r(_b("⧉ Copia", None, lambda: QGuiApplication.clipboard().setText(chiave),
-                              "Copia negli appunti (per stamparla o metterla in un gestore di password)")))
-        self.ck = QCheckBox("Ho scritto la chiave di recupero in un posto sicuro")
+            v.addLayout(_r(_b(_("⧉ Copy"), None, lambda: QGuiApplication.clipboard().setText(chiave),
+                              _("Copy to clipboard (to print it or save it in a password manager)"))))
+        self.ck = QCheckBox(_("I wrote down the recovery key in a safe place"))
         v.addWidget(self.ck)
-        self.b_ok = _b("Chiudi", "primario", self.accept)
+        self.b_ok = _b(_("Close"), "primario", self.accept)
         self.b_ok.setEnabled(not chiave)
         self.ck.toggled.connect(self.b_ok.setEnabled)
         v.addLayout(_r(None, self.b_ok))
@@ -288,24 +290,24 @@ class DialogoSblocca(QDialog):
     def __init__(self, parent, nome, prot):
         super().__init__(parent)
         self.metodo = prot.get("metodo", "password")
-        self.setWindowTitle("Protetta")
+        self.setWindowTitle(_("Protected"))
         self.setMinimumWidth(700)
         v = QVBoxLayout(self)
         v.addWidget(_s(f"🔒 {nome}"))
         fido = self.metodo == "fido2"
         senza_chiave = fido and not caveau.fido2_possibile()
-        v.addWidget(_e("È cifrata. " + (
-            "È protetta con una chiave di sicurezza, che su Windows non si può usare: si apre con la chiave di "
-            "recupero." if senza_chiave else
-            "Scegli la chiave di sicurezza con cui l'hai protetta, scrivi il suo PIN e premi «Apri»: poi toccala "
-            "quando lampeggia."
-            if fido else "Scrivi la password per aprirla."), None, True))
+        v.addWidget(_e((_("It is encrypted.") + " ") + (
+            _("It is protected with a security key, which cannot be used on Windows: it opens with the recovery "
+              "key.") if senza_chiave else
+            _("Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when "
+              "it flashes.")
+            if fido else _("Enter the password to open it.")), None, True))
         self.chiavi = QComboBox()
-        self.b_cerca = _b("↻", None, lambda: elenca_chiavi(self.chiavi), "Cerca di nuovo le chiavi collegate")
+        self.b_cerca = _b("↻", None, lambda: elenca_chiavi(self.chiavi), _("Search for connected keys again"))
         self.box_chiavi = QWidget()
         g = QGridLayout(self.box_chiavi)
         g.setContentsMargins(0, 0, 0, 0)
-        g.addWidget(_e("Chiave"), 0, 0)
+        g.addWidget(_e(_("Key")), 0, 0)
         g.addWidget(self.chiavi, 0, 1)
         g.addWidget(self.b_cerca, 0, 2)
         g.setColumnStretch(1, 1)
@@ -313,12 +315,13 @@ class DialogoSblocca(QDialog):
         self.box_chiavi.setVisible(fido and not senza_chiave)
         if fido and not senza_chiave:
             elenca_chiavi(self.chiavi)
-        self.segreto = campo_segreto("PIN della chiave" if fido else "password")
-        v.addLayout(_r(_e("PIN" if fido else "Password"), self.segreto, stretch_fine=False))
-        self.ck_rec = QCheckBox("Ho perso la " + ("chiave o il PIN" if fido else "password") + ": uso la chiave di recupero")
+        self.segreto = campo_segreto(_("Key PIN") if fido else _("password"))
+        v.addLayout(_r(_e("PIN" if fido else _("Password")), self.segreto, stretch_fine=False))
+        self.ck_rec = QCheckBox(_("I lost the key or the PIN: use the recovery key") if fido else
+                                _("I lost the password: use the recovery key"))
         v.addWidget(self.ck_rec)
         self.recupero = QLineEdit()
-        self.recupero.setPlaceholderText("xxxxxxxx-xxxxxxxx-… (64 cifre)")
+        self.recupero.setPlaceholderText(_("xxxxxxxx-xxxxxxxx-… (64 digits)"))
         self.recupero.setVisible(False)
         v.addWidget(self.recupero)
         self.ck_rec.toggled.connect(lambda on: (self.recupero.setVisible(on), self.segreto.setEnabled(not on),
@@ -329,8 +332,8 @@ class DialogoSblocca(QDialog):
             self.ck_rec.setChecked(True)
             self.ck_rec.setEnabled(False)
         bb = QDialogButtonBox()
-        bb.addButton(_b("🔓 Apri", "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
-        bb.addButton(_b("Annulla"), QDialogButtonBox.ButtonRole.RejectRole)
+        bb.addButton(_b(_("🔓 Open"), "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
+        bb.addButton(_b(_("Cancel")), QDialogButtonBox.ButtonRole.RejectRole)
         bb.accepted.connect(self._controlla)
         bb.rejected.connect(self.reject)
         v.addWidget(bb)
@@ -339,9 +342,9 @@ class DialogoSblocca(QDialog):
     def _controlla(self):
         if self.metodo == "fido2" and not self.ck_rec.isChecked():
             if not self.chiavi.currentData():
-                return self.errore.setText("Scegli la chiave dall'elenco (se non c'è, collegala e premi ↻).")
+                return self.errore.setText(_("Choose the key from the list (if it is not there, connect it and press ↻)."))
             if len(self.segreto.text()) < 4:
-                return self.errore.setText("Scrivi il PIN della chiave scelta (almeno 4 caratteri).")
+                return self.errore.setText(_("Enter the PIN of the chosen key (at least 4 characters)."))
         self.accept()
 
     def valori(self):
@@ -361,24 +364,24 @@ def sblocca(parent, custode, nome):
             return False
         val = d.valori()
         try:
-            DialogoAttesa(parent, "Apro", lambda w: custode.sblocca(
+            DialogoAttesa(parent, _("Opening"), lambda w: custode.sblocca(
                 nome, avviso=lambda t: w.evento.emit("testo", t), **val), fermabile=False).esegui()
         except caveau.Errore as e:
             _m(parent, str(e), True)
             continue
         if val.get("recupero"):
-            _m(parent, "Aperta con la chiave di recupero. Imposta subito una nuova password o chiave da «🔒 Protetti» "
-                       + ("(«Cambia metodo o chiave»)." if caveau.fido2_possibile() else "(«Nuova chiave di recupero…»)."))
+            _m(parent, (_("Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»") + " ")
+                       + (_("(«Change method or key»).") if caveau.fido2_possibile() else _("(«New recovery key…»).")))
         return True
 
 
-def apri_nascosta(parent, custode, cosa="sessione"):
+def apri_nascosta(parent, custode):
     """Chiede il nome esatto di un elemento nascosto e lo apre. Ritorna il nome o None."""
-    nome, ok = QInputDialog.getText(parent, "Apri nascosta", f"Nome esatto della {cosa}:", QLineEdit.EchoMode.Password)
+    nome, ok = QInputDialog.getText(parent, _("Open hidden"), _("Exact name:"), QLineEdit.EchoMode.Password)
     if not ok or not nome:
         return None
     if not custode.protezione(nome):
-        _m(parent, f"Nessuna {cosa} nascosta con questo nome.", True)
+        _m(parent, _("Nothing hidden with this name."), True)
         return None
     if custode.aperto(nome) or sblocca(parent, custode, nome):
         return nome
@@ -392,83 +395,82 @@ class DialogoProtetti(QDialog):
     occupato(): True se non si può (lavoro in corso); rilascia(): l'app smette di usare la cartella;
     riapri(nome): l'app riapre l'elemento (aperto); chiudi(): l'app lo chiude (e lo blocca)."""
 
-    def __init__(self, parent, custode, nome, cosa="sessione", occupato=None, rilascia=None, riapri=None,
+    def __init__(self, parent, custode, nome, occupato=None, rilascia=None, riapri=None,
                  chiudi=None, nota_proteggi=""):
         super().__init__(parent)
-        self.c, self.nome, self.cosa = custode, nome, cosa
+        self.c, self.nome = custode, nome
         self.occupato = occupato or (lambda: False)
         self.rilascia, self.riapri, self.chiudi = rilascia or (lambda: None), riapri, chiudi
-        self.setWindowTitle("Protetti")
+        self.setWindowTitle(_("Protected"))
         self.setMinimumWidth(820)
         v = QVBoxLayout(self)
-        v.addWidget(_s(f"Protetti · {nome}"))
+        v.addWidget(_s(_("Protected · {nome}").format(nome=nome)))
         manca = caveau.disponibile()
         prot = custode.protezione(nome)
         if prot:
-            metodo = "chiave di sicurezza (FIDO2) + PIN" if prot.get("metodo") == "fido2" else "password"
-            v.addWidget(_e(f"● protetta con {metodo}. Ora è aperta (in chiaro solo in memoria, per te): si richiude "
-                           f"chiudendo il programma, aprendo un'altra {cosa} o con «Blocca ora».", None, True))
-            v.addLayout(_r(_e("Caveau cifrato"), campo_percorso(prot.get("cifrato")), stretch_fine=False))
-            v.addLayout(_r(_b("🔒 Blocca ora", "primario", self.blocca, "La chiude e la rende illeggibile"),
-                           _b("Cambia password", None, self.cambia_password) if prot.get("metodo") == "password" else None,
-                           _b("Cambia metodo o chiave…", None, self.cambia_metodo,
-                              "Da password a chiave di sicurezza (o viceversa), o un'altra chiave")
+            metodo = _("security key (FIDO2) + PIN") if prot.get("metodo") == "fido2" else _("password")
+            v.addWidget(_e(_("● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when "
+                             "you close the program, open another one or press «Lock now».").format(metodo=metodo), None, True))
+            v.addLayout(_r(_e(_("Encrypted vault")), campo_percorso(prot.get("cifrato")), stretch_fine=False))
+            v.addLayout(_r(_b(_("🔒 Lock now"), "primario", self.blocca, _("Closes it and makes it unreadable")),
+                           _b(_("Change password"), None, self.cambia_password) if prot.get("metodo") == "password" else None,
+                           _b(_("Change method or key…"), None, self.cambia_metodo,
+                              _("From password to security key (or vice versa), or another key"))
                            if caveau.fido2_possibile() else
-                           _b("Nuova chiave di recupero…", None, self.cambia_metodo,
-                              "Rifà il caveau con una nuova password e una nuova chiave di recupero")))
+                           _b(_("New recovery key…"), None, self.cambia_metodo,
+                              _("Recreates the vault with a new password and a new recovery key"))))
             if prot.get("nascosto"):
-                v.addWidget(_e("● nascosta: non compare nell'elenco; si riapre con «Apri nascosta…» scrivendo il "
-                               "nome esatto.", None, True))
-                v.addLayout(_r(_b("Mostra nell'elenco", None, self.mostra)))
+                v.addWidget(_e(_("● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."), None, True))
+                v.addLayout(_r(_b(_("Show in list"), None, self.mostra)))
             else:
-                v.addLayout(_r(_b("🙈 Nascondi dall'elenco e chiudi", None, self.nascondi,
-                                  "Non compare più nell'elenco: per riaprirla serve il nome esatto")))
+                v.addLayout(_r(_b(_("🙈 Hide from list and close"), None, self.nascondi,
+                                  _("No longer appears in the list: the exact name is required to reopen it"))))
         else:
-            v.addWidget(_e("Proteggendola, tutto quello che c'è nella sua cartella finisce in una cartella cifrata "
-                           "(il caveau, AES-256): senza password o chiave di sicurezza è illeggibile. "
+            v.addWidget(_e((_("By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): "
+                             "without a password or security key, it is unreadable.") + " ")
                            + nota_proteggi, None, True))
-            v.addLayout(_r(_e("Cartella del caveau"), campo_percorso(custode.cifrati() / nome), stretch_fine=False))
+            v.addLayout(_r(_e(_("Vault folder")), campo_percorso(custode.cifrati() / nome), stretch_fine=False))
             if manca:
                 v.addWidget(_e(manca, "errore", True))
-            b = _b("🔒 Proteggi…", "primario", self.proteggi)
+            b = _b(_("🔒 Protect…"), "primario", self.proteggi)
             b.setEnabled(not manca)
             dokan = None
             if caveau.WINDOWS and not caveau.dokan_installato() and caveau.installatore_dokan():
-                dokan = _b("Installa Dokany…", None, self.installa_dokan,
-                           "Il driver che serve per aprire le cartelle protette (chiede il permesso di amministratore)")
+                dokan = _b(_("Install Dokany…"), None, self.installa_dokan,
+                           _("The driver required to open protected folders (requests administrator permission)"))
             v.addLayout(_r(b, dokan))
-        v.addLayout(_r(_b("Togli protezione…", "pericolo", self.togli) if prot else None, None,
-                       _b("Chiudi", None, self.reject)))
+        v.addLayout(_r(_b(_("Unprotect…"), "pericolo", self.togli) if prot else None, None,
+                       _b(_("Close"), None, self.reject)))
 
     def installa_dokan(self):
         try:
-            DialogoAttesa(self, "Installo Dokany", lambda w: caveau.installa_dokan(), fermabile=False).esegui()
+            DialogoAttesa(self, _("Installing Dokany"), lambda w: caveau.installa_dokan(), fermabile=False).esegui()
         except caveau.Errore as e:
             return _m(self, str(e), True)
-        _m(self, "Dokany installato: ora si può proteggere.")
+        _m(self, _("Dokany installed: you can now protect."))
         self.accept()
 
     def _no(self):
         if self.occupato():
-            _m(self, "Attendi la fine dell'operazione in corso.", True)
+            _m(self, _("Please wait for the current operation to finish."), True)
             return True
         return False
 
     def proteggi(self):
         if self._no():
             return
-        d = DialogoSegreto(self, "Proteggi", "Scegli come aprirla d'ora in poi.", nascondi=True)
+        d = DialogoSegreto(self, _("Protect"), _("Choose how to open it from now on."), nascondi=True)
         if d.exec() != QDialog.DialogCode.Accepted:
             return
         val = d.valori()
         self.rilascia()
         try:
-            _mp, chiave = DialogoAttesa(self, "Proteggo", lambda w: self.c.proteggi(
+            _mp, chiave = DialogoAttesa(self, _("Protecting"), lambda w: self.c.proteggi(
                 self.nome, val["metodo"], val["password"], val["pin"], val["dispositivo"], val["nascosto"],
                 **_con_avanzamento(w))).esegui()
         except caveau.Errore as e:
             self.riapri and self.riapri(self.nome)
-            return _m(self, f"Non protetta, niente è cambiato:\n{e}", True)
+            return _m(self, _("Not protected, nothing has changed:\n{e}").format(e=e), True)
         DialogoChiaveRecupero(self, chiave, self.nome).exec()
         self.riapri and self.riapri(self.nome)
         self.accept()
@@ -480,32 +482,32 @@ class DialogoProtetti(QDialog):
         self.accept()
 
     def cambia_password(self):
-        vecchia, ok = QInputDialog.getText(self, "Cambia password", "Password attuale:", QLineEdit.EchoMode.Password)
+        vecchia, ok = QInputDialog.getText(self, _("Change password"), _("Current password:"), QLineEdit.EchoMode.Password)
         if not ok:
             return
-        d = DialogoSegreto(self, "Nuova password", "", solo_password=True)
+        d = DialogoSegreto(self, _("New password"), "", solo_password=True)
         if d.exec() != QDialog.DialogCode.Accepted:
             return
         try:
             self.c.cambia_password(self.nome, vecchia, d.valori()["password"])
         except caveau.Errore as e:
             return _m(self, str(e), True)
-        _m(self, "Password cambiata. La chiave di recupero resta la stessa.")
+        _m(self, _("Password changed. The recovery key remains the same."))
 
     def cambia_metodo(self):
         if self._no():
             return
         prot = self.c.protezione(self.nome) or {}
-        d = DialogoSegreto(self, "Cambia metodo o chiave" if caveau.fido2_possibile() else "Rifai il caveau",
-                           "Il caveau viene rifatto con il nuovo metodo (copia di tutto, "
-                           "poi scambio): riceverai una NUOVA chiave di recupero, la vecchia non varrà più.",
+        d = DialogoSegreto(self, _("Change method or key") if caveau.fido2_possibile() else _("Recreate vault"),
+                           _("The vault will be recreated with the new method (everything is copied, then swapped): you will "
+                             "receive a NEW recovery key, and the old one will no longer work."),
                            metodo="password" if prot.get("metodo") == "fido2" else "fido2")
         if d.exec() != QDialog.DialogCode.Accepted:
             return
         val = d.valori()
         self.rilascia()
         try:
-            chiave = DialogoAttesa(self, "Rifaccio il caveau", lambda w: self.c.cambia_metodo(
+            chiave = DialogoAttesa(self, _("Recreating vault"), lambda w: self.c.cambia_metodo(
                 self.nome, val["metodo"], val["password"], val["pin"], val["dispositivo"],
                 **_con_avanzamento(w))).esegui()
         except caveau.Errore as e:
@@ -513,7 +515,7 @@ class DialogoProtetti(QDialog):
                 self.riapri and self.riapri(self.nome)
             else:
                 self.chiudi and self.chiudi()
-            return _m(self, f"Metodo non cambiato:\n{e}", True)
+            return _m(self, _("Method not changed:\n{e}").format(e=e), True)
         DialogoChiaveRecupero(self, chiave, self.nome).exec()
         self.riapri and self.riapri(self.nome)
         self.accept()
@@ -521,9 +523,9 @@ class DialogoProtetti(QDialog):
     def nascondi(self):
         if self._no():
             return
-        if not _si(self, "Nascondi", f"«{self.nome}» sparisce dall'elenco e si chiude. Per riaprirla: «Apri nascosta…» "
-                   "e il nome ESATTO (maiuscole comprese), poi password o chiave.\n\nSe dimentichi il nome, il "
-                   "programma non la ritrova più. Continuare?"):
+        if not _si(self, _("Hide"), _("«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name "
+                                       "(including uppercase letters), then password or key.\n\nIf you forget the name, the program will no "
+                                       "longer find it. Continue?").format(nome=self.nome)):
             return
         self.rilascia()
         self.chiudi and self.chiudi()
@@ -535,25 +537,24 @@ class DialogoProtetti(QDialog):
 
     def mostra(self):
         self.c.mostra(self.nome)
-        _m(self, "Di nuovo nell'elenco.")
+        _m(self, _("Back in the list."))
         self.accept()
 
     def togli(self):
         if self._no():
             return
-        if not _si(self, "Togli protezione", "Torna in chiaro nella sua cartella e il caveau cifrato viene cancellato. "
-                   "Continuare?"):
+        if not _si(self, _("Unprotect"), _("It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?")):
             return
         self.rilascia()
         try:
-            DialogoAttesa(self, "Tolgo la protezione", lambda w: self.c.togli(
+            DialogoAttesa(self, _("Unprotecting"), lambda w: self.c.togli(
                 self.nome, avanzamento=lambda f, n, nome: w.evento.emit("avanza", (f, n, nome)),
                 fermati=w.stop.is_set)).esegui()
         except caveau.Errore as e:
             self.riapri and self.riapri(self.nome)
-            return _m(self, f"Protezione non tolta, niente è cambiato:\n{e}", True)
+            return _m(self, _("Protection not removed, nothing has changed:\n{e}").format(e=e), True)
         self.riapri and self.riapri(self.nome)
-        _m(self, "Di nuovo in chiaro.")
+        _m(self, _("Back in the clear."))
         self.accept()
 
 

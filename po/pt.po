@@ -1,0 +1,4113 @@
+# Tidy My Cloud - Português
+msgid ""
+msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: pt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tidymycloud/caveau.py
+msgid "to open «{nome}» you need the password or the security key"
+msgstr "para abrir «{nome}» precisas da palavra-passe ou da chave de segurança"
+
+#: tidymycloud/caveau.py
+msgid "The item is protected and must be unlocked (password or key) before opening."
+msgstr "O item está protegido e tem de ser desbloqueado (palavra-passe ou chave) antes de ser aberto."
+
+#: tidymycloud/caveau.py
+msgid "Locked"
+msgstr "Bloqueada"
+
+#: tidymycloud/caveau.py
+msgid "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"
+msgstr "Instalador do Dokany não encontrado: transfere-o de github.com/dokan-dev/dokany/releases"
+
+#: tidymycloud/caveau.py
+msgid "(code {returncode})"
+msgstr "(código {returncode})"
+
+#: tidymycloud/caveau.py
+msgid "(permission denied?)"
+msgstr "(permissão negada?)"
+
+#: tidymycloud/caveau.py
+msgid "Dokany not installed"
+msgstr "O Dokany não está instalado"
+
+#: tidymycloud/caveau.py
+msgid "cppcryptfs is missing"
+msgstr "O cppcryptfs está em falta"
+
+#: tidymycloud/caveau.py
+msgid "cppcryptfs failed to start"
+msgstr "O cppcryptfs não conseguiu iniciar"
+
+#: tidymycloud/caveau.py
+msgid "incorrect password"
+msgstr "palavra-passe incorreta"
+
+#: tidymycloud/caveau.py
+msgid "no message"
+msgstr "nenhuma mensagem"
+
+#: tidymycloud/caveau.py
+msgid "{cosa} failed (cppcryptfs): {ultima}"
+msgstr "{cosa} falhou (cppcryptfs): {ultima}"
+
+#: tidymycloud/caveau.py
+msgid "cppcryptfs opened the vault but is not responding"
+msgstr "O cppcryptfs abriu o cofre mas não está a responder"
+
+#: tidymycloud/caveau.py
+msgid "incorrect recovery key (or from another vault)"
+msgstr "chave de recuperação incorreta (ou de outro cofre)"
+
+#: tidymycloud/caveau.py
+msgid "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection"
+msgstr "O cppcryptfs está em falta (github.com/bailey27/cppcryptfs): necessário para proteção"
+
+#: tidymycloud/caveau.py
+msgid "Dokany is missing, the driver required by cppcryptfs to open protected folders"
+msgstr "O Dokany está em falta, o controlador necessário para o cppcryptfs abrir pastas protegidas"
+
+#: tidymycloud/caveau.py
+msgid "protection is only available on Linux and Windows"
+msgstr "a proteção só está disponível em Linux e Windows"
+
+#: tidymycloud/caveau.py
+msgid "gocryptfs is missing («gocryptfs» package): required for protection"
+msgstr "O gocryptfs está em falta (pacote «gocryptfs»): necessário para proteção"
+
+#: tidymycloud/caveau.py
+msgid "FUSE is missing («fuse3» package): required to open protected folders"
+msgstr "O FUSE está em falta (pacote «fuse3»): necessário para abrir pastas protegidas"
+
+#: tidymycloud/caveau.py
+msgid "«script» is missing («util-linux» package): required to provide the password to gocryptfs"
+msgstr "«script» está em falta (pacote «util-linux»): necessário para fornecer a palavra-passe ao gocryptfs"
+
+#: tidymycloud/caveau.py
+msgid "no response in time (was the key touched?)"
+msgstr "sem resposta a tempo (a chave foi tocada?)"
+
+#: tidymycloud/caveau.py
+msgid "touch the security key (it is blinking)"
+msgstr "toque na chave de segurança (está a piscar)"
+
+#: tidymycloud/caveau.py
+msgid "gocryptfs is requesting a PIN or password that was not provided:"
+msgstr "O gocryptfs está a pedir um PIN ou palavra-passe que não foi fornecida:"
+
+#: tidymycloud/caveau.py
+msgid "incorrect key PIN (after too many attempts the key will lock)"
+msgstr "PIN da chave incorreto (após demasiadas tentativas a chave será bloqueada)"
+
+#: tidymycloud/caveau.py
+msgid "{cosa} failed (gocryptfs {codice}): {x}"
+msgstr "{cosa} falhou (gocryptfs {codice}): {x}"
+
+#: tidymycloud/caveau.py
+msgid "no security key connected (YubiKey, Token2…): connect it and try again"
+msgstr "nenhuma chave de segurança ligada (YubiKey, Token2…): ligue-a e tente novamente"
+
+#: tidymycloud/caveau.py
+msgid "the selected key is no longer connected: reconnect it and select it again"
+msgstr "a chave selecionada já não está ligada: volte a ligá-la e selecione-a novamente"
+
+#: tidymycloud/caveau.py
+msgid "multiple security keys are connected: choose which one to use"
+msgstr "várias chaves de segurança estão ligadas: escolha qual usar"
+
+#: tidymycloud/caveau.py
+msgid "Which key to use? Number:"
+msgstr "Que chave usar? Número:"
+
+#: tidymycloud/caveau.py
+msgid "no key selected: enter one of the numbers from the list"
+msgstr "nenhuma chave selecionada: introduza um dos números da lista"
+
+#: tidymycloud/caveau.py
+msgid "the selected key is incorrect (the PIN was not sent to it: no attempt used)"
+msgstr "a chave selecionada está incorreta (o PIN não lhe foi enviado: nenhuma tentativa utilizada)"
+
+#: tidymycloud/caveau.py
+msgid "unknown protection method: {metodo}"
+msgstr "método de proteção desconhecido: {metodo}"
+
+#: tidymycloud/caveau.py
+msgid "the password must be at least 8 characters long"
+msgstr "a palavra-passe deve ter pelo menos 8 caracteres"
+
+#: tidymycloud/caveau.py
+msgid "the password cannot contain a line break"
+msgstr "a palavra-passe não pode conter uma quebra de linha"
+
+#: tidymycloud/caveau.py
+msgid "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"
+msgstr "no Windows, a proteção só é suportada com palavra-passe (o cppcryptfs não suporta chaves de segurança)"
+
+#: tidymycloud/caveau.py
+msgid "on Windows, the password cannot contain these characters: {strani}"
+msgstr "no Windows, a palavra-passe não pode conter estes caracteres: {strani}"
+
+#: tidymycloud/caveau.py
+msgid "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"
+msgstr "a chave de recuperação deve ter 64 dígitos hexadecimais (8 grupos de 8, com hífens)"
+
+#: tidymycloud/caveau.py
+msgid "vault creation"
+msgstr "criação de cofre"
+
+#: tidymycloud/caveau.py
+msgid "the vault is missing: {cif} (drive disconnected or folder moved?)"
+msgstr "o cofre está em falta: {cif} (unidade desligada ou pasta movida?)"
+
+#: tidymycloud/caveau.py
+msgid "the opening folder {mp} is not empty"
+msgstr "a pasta de abertura {mp} não está vazia"
+
+#: tidymycloud/caveau.py
+msgid "it is protected with a security key: on Windows it only opens with the recovery key"
+msgstr "está protegido com uma chave de segurança: no Windows só abre com a chave de recuperação"
+
+#: tidymycloud/caveau.py
+msgid "the security key does not open this vault (is it the right one?)"
+msgstr "a chave de segurança não abre este cofre (é a correta?)"
+
+#: tidymycloud/caveau.py
+msgid "passwords can only be changed in password-protected vaults (for the key: «change method»)"
+msgstr "as palavras-passe só podem ser alteradas em cofres protegidos por palavra-passe (para a chave: «alterar método»)"
+
+#: tidymycloud/caveau.py
+msgid "password change"
+msgstr "alteração de palavra-passe"
+
+#: tidymycloud/caveau.py
+msgid "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)"
+msgstr "espaço insuficiente em {p}: {libero} livres, cerca de {serve} necessários (pode escolher outra pasta para o cofre)"
+
+#: tidymycloud/caveau.py
+msgid "operation cancelled: nothing changed"
+msgstr "operação cancelada: nada foi alterado"
+
+#: tidymycloud/caveau.py
+msgid "{dst} already exists"
+msgstr "{dst} já existe"
+
+#: tidymycloud/caveau.py
+msgid "the copy of {src} does not match the original"
+msgstr "a cópia de {src} não corresponde ao original"
+
+#: tidymycloud/caveau.py
+msgid "it is still in use: close programs that have its files open and try again"
+msgstr "ainda está em uso: feche os programas que têm os seus ficheiros abertos e tente novamente"
+
+#: tidymycloud/caveau.py
+msgid "«{nome}» is not protected"
+msgstr "«{nome}» não está protegido"
+
+#: tidymycloud/caveau.py
+msgid "«{nome}» is already protected"
+msgstr "«{nome}» já está protegido"
+
+#: tidymycloud/caveau.py
+msgid "«{nome}» does not exist"
+msgstr "«{nome}» não existe"
+
+#: tidymycloud/caveau.py
+msgid "a folder «{name}» already exists in the vault: {cif}"
+msgstr "já existe uma pasta «{name}» no cofre: {cif}"
+
+#: tidymycloud/caveau.py
+msgid "«{nome}» is not protected (or is not open)"
+msgstr "«{nome}» não está protegido (ou não está aberto)"
+
+#: tidymycloud/caveau.py
+msgid "only protected items can be hidden"
+msgstr "apenas itens protegidos podem ser ocultados"
+
+#: tidymycloud/caveau.py
+msgid "{dest} already exists"
+msgstr "{dest} já existe"
+
+#: tidymycloud/caveau.py
+msgid "the name «{nuovo}» is not available: choose another one"
+msgstr "o nome «{nuovo}» não está disponível: escolha outro"
+
+#: tidymycloud/caveau_qt.py
+msgid "Stop"
+msgstr "Parar"
+
+#: tidymycloud/caveau_qt.py
+msgid "Stops without changing anything"
+msgstr "Para sem alterar nada"
+
+#: tidymycloud/caveau_qt.py
+msgid "copying and checking {nome}  ·  {fatti} of {totale}"
+msgstr "a copiar e a verificar {nome}  ·  {fatti} de {totale}"
+
+#: tidymycloud/caveau_qt.py
+msgid "stopping…"
+msgstr "a parar…"
+
+#: tidymycloud/caveau_qt.py
+msgid "choose the key…"
+msgstr "escolher a chave…"
+
+#: tidymycloud/caveau_qt.py
+msgid "no key connected: connect it and press ↻"
+msgstr "nenhuma chave ligada: ligue-a e prima ↻"
+
+#: tidymycloud/caveau_qt.py
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: tidymycloud/caveau_qt.py
+msgid "Security key (YubiKey, Token2…: touch + PIN)"
+msgstr "Chave de segurança (YubiKey, Token2…: toque + PIN)"
+
+#: tidymycloud/caveau_qt.py
+msgid "at least 8 characters"
+msgstr "pelo menos 8 caracteres"
+
+#: tidymycloud/caveau_qt.py
+msgid "repeat password"
+msgstr "repetir palavra-passe"
+
+#: tidymycloud/caveau_qt.py
+msgid "Repeat"
+msgstr "Repetir"
+
+#: tidymycloud/caveau_qt.py tidymycloud/gui.py
+msgid "Key"
+msgstr "Chave"
+
+#: tidymycloud/caveau_qt.py
+msgid "Search for connected keys again"
+msgstr "Procurar chaves ligadas novamente"
+
+#: tidymycloud/caveau_qt.py
+msgid "Key FIDO2 PIN"
+msgstr "PIN FIDO2 da chave"
+
+#: tidymycloud/caveau_qt.py
+msgid "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."
+msgstr "O PIN FIDO2 da chave é necessário (configure-o com o Yubico Authenticator ou a aplicação Token2). Após «OK», toque na chave quando esta piscar, mesmo várias vezes. A abertura exigirá a chave e o respetivo PIN."
+
+#: tidymycloud/caveau_qt.py
+msgid "Hide from the list (reopen with «Open hidden…» by typing the exact name)"
+msgstr "Ocultar da lista (reabrir com «Abrir oculto…» escrevendo o nome exato)"
+
+#: tidymycloud/caveau_qt.py tidymycloud/gui.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: tidymycloud/caveau_qt.py
+msgid "The password must have at least 8 characters."
+msgstr "A palavra-passe deve ter pelo menos 8 caracteres."
+
+#: tidymycloud/caveau_qt.py
+msgid "The two passwords do not match."
+msgstr "As duas palavras-passe não coincidem."
+
+#: tidymycloud/caveau_qt.py
+msgid "Choose the key from the list (if it is not there, connect it and press ↻)."
+msgstr "Escolha a chave da lista (se não estiver lá, ligue-a e prima ↻)."
+
+#: tidymycloud/caveau_qt.py
+msgid "Type the key FIDO2 PIN (at least 4 characters)."
+msgstr "Escreva o PIN FIDO2 da chave (pelo menos 4 caracteres)."
+
+#: tidymycloud/caveau_qt.py
+msgid "Recovery key"
+msgstr "Chave de recuperação"
+
+#: tidymycloud/caveau_qt.py
+msgid "Recovery key · {nome}"
+msgstr "Chave de recuperação · {nome}"
+
+#: tidymycloud/caveau_qt.py
+msgid "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."
+msgstr "O gocryptfs não mostrou a chave de recuperação: sem uma palavra-passe ou chave de segurança não poderá ser reaberto."
+
+#: tidymycloud/caveau_qt.py
+msgid "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file."
+msgstr "Escreva-a em papel e guarde-a num local seguro. Abre mesmo se se esquecer da palavra-passe ou perder a chave de segurança. <b>Não será mostrada novamente.</b> Quem a tiver pode ler tudo: não a guarde num ficheiro de texto simples."
+
+#: tidymycloud/caveau_qt.py
+msgid "⧉ Copy"
+msgstr "⧉ Copiar"
+
+#: tidymycloud/caveau_qt.py
+msgid "Copy to clipboard (to print it or save it in a password manager)"
+msgstr "Copiar para a área de transferência (para imprimir ou guardar num gestor de palavras-passe)"
+
+#: tidymycloud/caveau_qt.py
+msgid "I wrote down the recovery key in a safe place"
+msgstr "Escrevi a chave de recuperação num local seguro"
+
+#: tidymycloud/caveau_qt.py tidymycloud/cornice_qt.py tidymycloud/gui.py
+#: tidymycloud/lingua_qt.py
+msgid "Close"
+msgstr "Fechar"
+
+#: tidymycloud/caveau_qt.py
+msgid "Protected"
+msgstr "Protegido"
+
+#: tidymycloud/caveau_qt.py
+msgid "It is encrypted."
+msgstr "Está encriptado."
+
+#: tidymycloud/caveau_qt.py
+msgid "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key."
+msgstr "Está protegido com uma chave de segurança, que não pode ser usada no Windows: abre com a chave de recuperação."
+
+#: tidymycloud/caveau_qt.py
+msgid "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes."
+msgstr "Escolha a chave de segurança que usou para o proteger, introduza o seu PIN e prima «Abrir»: depois toque-lhe quando piscar."
+
+#: tidymycloud/caveau_qt.py
+msgid "Enter the password to open it."
+msgstr "Introduza a palavra-passe para o abrir."
+
+#: tidymycloud/caveau_qt.py
+msgid "Key PIN"
+msgstr "PIN da chave"
+
+#: tidymycloud/caveau_qt.py
+msgid "password"
+msgstr "palavra-passe"
+
+#: tidymycloud/caveau_qt.py
+msgid "I lost the key or the PIN: use the recovery key"
+msgstr "Perdi a chave ou o PIN: usar a chave de recuperação"
+
+#: tidymycloud/caveau_qt.py
+msgid "I lost the password: use the recovery key"
+msgstr "Perdi a palavra-passe: usar a chave de recuperação"
+
+#: tidymycloud/caveau_qt.py
+msgid "xxxxxxxx-xxxxxxxx-… (64 digits)"
+msgstr "xxxxxxxx-xxxxxxxx-… (64 dígitos)"
+
+#: tidymycloud/caveau_qt.py
+msgid "🔓 Open"
+msgstr "🔓 Abrir"
+
+#: tidymycloud/caveau_qt.py
+msgid "Enter the PIN of the chosen key (at least 4 characters)."
+msgstr "Introduza o PIN da chave escolhida (pelo menos 4 caracteres)."
+
+#: tidymycloud/caveau_qt.py
+msgid "Opening"
+msgstr "Abertura"
+
+#: tidymycloud/caveau_qt.py
+msgid "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»"
+msgstr "Aberto com a chave de recuperação. Defina uma nova palavra-passe ou chave imediatamente a partir de «🔒 Protegido»"
+
+#: tidymycloud/caveau_qt.py
+msgid "(«Change method or key»)."
+msgstr "(«Alterar método ou chave»)."
+
+#: tidymycloud/caveau_qt.py
+msgid "(«New recovery key…»)."
+msgstr "(«Nova chave de recuperação…»)."
+
+#: tidymycloud/caveau_qt.py
+msgid "Exact name:"
+msgstr "Nome exato:"
+
+#: tidymycloud/caveau_qt.py
+msgid "Open hidden"
+msgstr "Abrir oculto"
+
+#: tidymycloud/caveau_qt.py
+msgid "Nothing hidden with this name."
+msgstr "Nada oculto com este nome."
+
+#: tidymycloud/caveau_qt.py
+msgid "Protected · {nome}"
+msgstr "Protegido · {nome}"
+
+#: tidymycloud/caveau_qt.py
+msgid "security key (FIDO2) + PIN"
+msgstr "chave de segurança (FIDO2) + PIN"
+
+#: tidymycloud/caveau_qt.py
+msgid "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now»."
+msgstr "● protegido com {metodo}. Está aberto agora (legível apenas na memória, por si): fecha-se novamente quando fecha o programa, abre outro ou prime «Bloquear agora»."
+
+#: tidymycloud/caveau_qt.py
+msgid "Encrypted vault"
+msgstr "Cofre encriptado"
+
+#: tidymycloud/caveau_qt.py
+msgid "Closes it and makes it unreadable"
+msgstr "Fecha-o e torna-o ilegível"
+
+#: tidymycloud/caveau_qt.py
+msgid "🔒 Lock now"
+msgstr "🔒 Bloquear agora"
+
+#: tidymycloud/caveau_qt.py
+msgid "Change password"
+msgstr "Alterar palavra-passe"
+
+#: tidymycloud/caveau_qt.py
+msgid "Change method or key…"
+msgstr "Alterar método ou chave…"
+
+#: tidymycloud/caveau_qt.py
+msgid "From password to security key (or vice versa), or another key"
+msgstr "De palavra-passe para chave de segurança (ou vice-versa), ou outra chave"
+
+#: tidymycloud/caveau_qt.py
+msgid "New recovery key…"
+msgstr "Nova chave de recuperação…"
+
+#: tidymycloud/caveau_qt.py
+msgid "Recreates the vault with a new password and a new recovery key"
+msgstr "Recria o cofre com uma nova palavra-passe e uma nova chave de recuperação"
+
+#: tidymycloud/caveau_qt.py
+msgid "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."
+msgstr "● oculto: não aparece na lista; reabra-o com «Abrir oculto…» escrevendo o nome exato."
+
+#: tidymycloud/caveau_qt.py
+msgid "Show in list"
+msgstr "Mostrar na lista"
+
+#: tidymycloud/caveau_qt.py
+msgid "🙈 Hide from list and close"
+msgstr "🙈 Ocultar da lista e fechar"
+
+#: tidymycloud/caveau_qt.py
+msgid "No longer appears in the list: the exact name is required to reopen it"
+msgstr "Deixa de aparecer na lista: o nome exato é necessário para o reabrir"
+
+#: tidymycloud/caveau_qt.py
+msgid "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable."
+msgstr "Ao protegê-lo, tudo na sua pasta vai para uma pasta encriptada (o cofre, AES-256): sem palavra-passe ou chave de segurança, é ilegível."
+
+#: tidymycloud/caveau_qt.py
+msgid "Vault folder"
+msgstr "Pasta do cofre"
+
+#: tidymycloud/caveau_qt.py
+msgid "🔒 Protect…"
+msgstr "🔒 Proteger…"
+
+#: tidymycloud/caveau_qt.py
+msgid "Install Dokany…"
+msgstr "Instalar o Dokany…"
+
+#: tidymycloud/caveau_qt.py
+msgid "The driver required to open protected folders (requests administrator permission)"
+msgstr "O controlador necessário para abrir pastas protegidas (pede permissão de administrador)"
+
+#: tidymycloud/caveau_qt.py
+msgid "Unprotect…"
+msgstr "Desproteger…"
+
+#: tidymycloud/caveau_qt.py
+msgid "Installing Dokany"
+msgstr "A instalar o Dokany"
+
+#: tidymycloud/caveau_qt.py
+msgid "Dokany installed: you can now protect."
+msgstr "Dokany instalado: já pode proteger."
+
+#: tidymycloud/caveau_qt.py
+msgid "Please wait for the current operation to finish."
+msgstr "Aguarde que a operação atual termine."
+
+#: tidymycloud/caveau_qt.py
+msgid "Choose how to open it from now on."
+msgstr "Escolha como abri-lo a partir de agora."
+
+#: tidymycloud/caveau_qt.py
+msgid "Protect"
+msgstr "Proteger"
+
+#: tidymycloud/caveau_qt.py
+msgid "Protecting"
+msgstr "A proteger"
+
+#: tidymycloud/caveau_qt.py
+msgid "Not protected, nothing has changed:\n{e}"
+msgstr "Não protegido, nada foi alterado:\n{e}"
+
+#: tidymycloud/caveau_qt.py
+msgid "Current password:"
+msgstr "Palavra-passe atual:"
+
+#: tidymycloud/caveau_qt.py
+msgid "New password"
+msgstr "Nova palavra-passe"
+
+#: tidymycloud/caveau_qt.py
+msgid "Password changed. The recovery key remains the same."
+msgstr "Palavra-passe alterada. A chave de recuperação permanece a mesma."
+
+#: tidymycloud/caveau_qt.py
+msgid "Change method or key"
+msgstr "Alterar método ou chave"
+
+#: tidymycloud/caveau_qt.py
+msgid "Recreate vault"
+msgstr "Recriar cofre"
+
+#: tidymycloud/caveau_qt.py
+msgid "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work."
+msgstr "O cofre será recriado com o novo método (tudo é copiado e depois substituído): vais receber uma NOVA chave de recuperação e a antiga deixará de funcionar."
+
+#: tidymycloud/caveau_qt.py
+msgid "Recreating vault"
+msgstr "A recriar o cofre"
+
+#: tidymycloud/caveau_qt.py
+msgid "Method not changed:\n{e}"
+msgstr "Método não alterado:\n{e}"
+
+#: tidymycloud/caveau_qt.py
+msgid "Hide"
+msgstr "Ocultar"
+
+#: tidymycloud/caveau_qt.py
+msgid "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?"
+msgstr "«{nome}» vai desaparecer da lista e fechar-se. Para reabri-lo: «Abrir oculto…» e o nome EXATO (incluindo letras maiúsculas), depois a palavra-passe ou chave.\n\nSe te esquecerem do nome, o programa deixará de o encontrar. Continuar?"
+
+#: tidymycloud/caveau_qt.py
+msgid "Back in the list."
+msgstr "De volta à lista."
+
+#: tidymycloud/caveau_qt.py
+msgid "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?"
+msgstr "Vai voltar a ficar descriptografado na respetiva pasta e o cofre cifrado será eliminado. Continuar?"
+
+#: tidymycloud/caveau_qt.py
+msgid "Unprotect"
+msgstr "Desproteger"
+
+#: tidymycloud/caveau_qt.py
+msgid "Unprotecting"
+msgstr "A desproteger"
+
+#: tidymycloud/caveau_qt.py
+msgid "Protection not removed, nothing has changed:\n{e}"
+msgstr "Proteção não removida, nada foi alterado:\n{e}"
+
+#: tidymycloud/caveau_qt.py
+msgid "Back in the clear."
+msgstr "De volta ao formato legível."
+
+#: tidymycloud/cli.py
+msgid "duplicates · structure · minimal ai   v{VERSIONE}"
+msgstr "duplicados · estrutura · IA mínima   v{VERSIONE}"
+
+#: tidymycloud/cli.py
+msgid "The session «{nome}» is protected: open it from the window or a terminal."
+msgstr "A sessão «{nome}» está protegida: abra-a a partir da janela ou de um terminal."
+
+#: tidymycloud/cli.py
+msgid "🔒 The session «{nome}» is protected"
+msgstr "🔒 A sessão «{nome}» está protegida"
+
+#: tidymycloud/cli.py
+msgid "PIN of the chosen key (then touch it when it flashes):"
+msgstr "PIN da chave escolhida (depois toque nela quando piscar):"
+
+#: tidymycloud/cli.py
+msgid "Password:"
+msgstr "Palavra-passe:"
+
+#: tidymycloud/cli.py
+msgid "No session: create one with  tidy-my-cloud nuova NAME REMOTE:"
+msgstr "Sem sessão: crie uma com  tidy-my-cloud nuova NAME REMOTE:"
+
+#: tidymycloud/cli.py
+msgid "session"
+msgstr "sessão"
+
+#: tidymycloud/cli.py
+msgid "({eta} days ago)"
+msgstr "(há {eta} dias)"
+
+#: tidymycloud/cli.py
+msgid "inventory"
+msgstr "inventário"
+
+#: tidymycloud/cli.py
+msgid "{n} files, {spazio}"
+msgstr "{n} ficheiros, {spazio}"
+
+#: tidymycloud/cli.py
+msgid "not done yet"
+msgstr "ainda não feito"
+
+#: tidymycloud/cli.py
+msgid "duplicates"
+msgstr "duplicados"
+
+#: tidymycloud/cli.py
+msgid "{gruppi} groups, {YEL} recoverable"
+msgstr "{gruppi} grupos, {YEL} recuperáveis"
+
+#: tidymycloud/cli.py
+msgid "AI response"
+msgstr "resposta da IA"
+
+#: tidymycloud/cli.py
+msgid "rules"
+msgstr "regras"
+
+#: tidymycloud/cli.py tidymycloud/gui.py
+msgid "none"
+msgstr "nenhum"
+
+#: tidymycloud/cli.py
+msgid "present"
+msgstr "presente"
+
+#: tidymycloud/cli.py
+msgid "INTERRUPTED"
+msgstr "INTERROMPIDO"
+
+#: tidymycloud/cli.py
+msgid "abandoned"
+msgstr "abandonada"
+
+#: tidymycloud/cli.py
+msgid "completed"
+msgstr "concluído"
+
+#: tidymycloud/cli.py
+msgid "run"
+msgstr "execução"
+
+#: tidymycloud/cli.py
+msgid "{fatti}/{ops} operations"
+msgstr "{fatti}/{ops} operações"
+
+#: tidymycloud/cli.py
+msgid "sessions"
+msgstr "sessões"
+
+#: tidymycloud/cli.py
+msgid "(open)"
+msgstr "(aberta)"
+
+#: tidymycloud/cli.py
+msgid "folder: {cartella}"
+msgstr "pasta: {cartella}"
+
+#: tidymycloud/cli.py
+msgid "For a cloud, use the script {s}"
+msgstr "Para uma nuvem, use o script {s}"
+
+#: tidymycloud/cli.py
+msgid "Move every file back to where it was? Type {si}: "
+msgstr "Voltar a colocar cada ficheiro onde estava? Escreva {si}: "
+
+#: tidymycloud/cli.py
+msgid "canceled"
+msgstr "cancelado"
+
+#: tidymycloud/cli.py
+msgid "{rimessi} files put back, {problemi} issues. Run the scan again."
+msgstr "{rimessi} ficheiros repostos, {problemi} problemas. Execute a verificação novamente."
+
+#: tidymycloud/cli.py
+msgid "updates"
+msgstr "atualizações"
+
+#: tidymycloud/cli.py
+msgid "Tidy My Cloud is up to date ({installata})"
+msgstr "Tidy My Cloud está atualizado ({installata})"
+
+#: tidymycloud/cli.py
+msgid "Version {ultima} is available (installed: {installata}):"
+msgstr "A versão {ultima} está disponível (instalada: {installata}):"
+
+#: tidymycloud/cli.py
+msgid "Installer started: Tidy My Cloud will close and reopen updated."
+msgstr "Instalador iniciado: Tidy My Cloud vai fechar e reabrir atualizado."
+
+#: tidymycloud/cli.py
+msgid "Updated: if the window was open, close and reopen it."
+msgstr "Atualizado: se a janela estava aberta, feche-a e reabra-a."
+
+#: tidymycloud/cli.py
+msgid "clouds configured in rclone"
+msgstr "nuvens configuradas no rclone"
+
+#: tidymycloud/cli.py
+msgid "(root in Cloud-sync:"
+msgstr "(raiz no Cloud-sync:"
+
+#: tidymycloud/cli.py
+msgid "No cloud found (rclone config to add one)"
+msgstr "Nenhuma nuvem encontrada (rclone config para adicionar uma)"
+
+#: tidymycloud/cli.py
+msgid "A PC folder works too, e.g.: tidy-my-cloud nuova doc-clean /home/me/Documents"
+msgstr "Uma pasta do PC também serve, por ex.: tidy-my-cloud nuova doc-clean /home/me/Documents"
+
+#: tidymycloud/cli.py
+msgid "\r{CYA} comparing files with the same size: {f}/{tot} · {b} read · {x} s"
+msgstr "\r{CYA} a comparar ficheiros com o mesmo tamanho: {f}/{tot} · {b} lidos · {x} s"
+
+#: tidymycloud/cli.py
+msgid "Comparison stopped: run 'scansiona --hash' again to complete it."
+msgstr "Comparação parada: execute 'scansiona --hash' novamente para a concluir."
+
+#: tidymycloud/cli.py
+msgid "{n} files read to find duplicates"
+msgstr "{n} ficheiros lidos para encontrar duplicados"
+
+#: tidymycloud/cli.py
+msgid "{impronte_riprese} fingerprints retrieved from memory"
+msgstr "{impronte_riprese} impressões digitais recuperadas da memória"
+
+#: tidymycloud/cli.py
+msgid "Session '{nome}' created on {remote}. Now: tidy-my-cloud scansiona"
+msgstr "Sessão '{nome}' criada em {remote}. Agora: tidy-my-cloud scansiona"
+
+#: tidymycloud/cli.py
+msgid "active session: {nome}"
+msgstr "sessão ativa: {nome}"
+
+#: tidymycloud/cli.py
+msgid "protected sessions closed"
+msgstr "sessões protegidas fechadas"
+
+#: tidymycloud/cli.py
+msgid "No complete scan to use: run it again with scansiona --rifai"
+msgstr "Nenhuma verificação completa para usar: execute novamente com scansiona --rifai"
+
+#: tidymycloud/cli.py
+msgid "Used the already completed scan: {file} files"
+msgstr "Utilizada a verificação já concluída: {file} ficheiros"
+
+#: tidymycloud/cli.py
+msgid "Inventory already present: using existing one (--rifai to redo it)"
+msgstr "Inventário já presente: a utilizar o existente (--rifai para refazer)"
+
+#: tidymycloud/cli.py
+msgid "rclone not found"
+msgstr "rclone não encontrado"
+
+#: tidymycloud/cli.py
+msgid "scan"
+msgstr "verificação"
+
+#: tidymycloud/cli.py
+msgid "read-only: rclone lists files with their hash without downloading them"
+msgstr "só de leitura: o rclone lista os ficheiros com o respetivo hash sem os descarregar"
+
+#: tidymycloud/cli.py
+msgid "\r{CYA} {n} files found  {x} s"
+msgstr "\r{CYA} {n} ficheiros encontrados  {x} s"
+
+#: tidymycloud/cli.py
+msgid "Scan interrupted"
+msgstr "Verificação interrompida"
+
+#: tidymycloud/cli.py
+msgid "Scan interrupted: rclone was closed"
+msgstr "Verificação interrompida: o rclone foi fechado"
+
+#: tidymycloud/cli.py
+msgid "rclone exited with code {returncode}: {e}"
+msgstr "O rclone terminou com o código {returncode}: {e}"
+
+#: tidymycloud/cli.py
+msgid "{avvisi} unreadable folders skipped"
+msgstr "{avvisi} pastas ilegíveis ignoradas"
+
+#: tidymycloud/cli.py
+msgid "(OneDrive Personal Vault is normal)"
+msgstr "(o Vault pessoal do OneDrive é normal)"
+
+#: tidymycloud/cli.py
+msgid "folder scan"
+msgstr "verificação de pasta"
+
+#: tidymycloud/cli.py
+msgid "read-only: metadata only (name, size, date); no files are opened"
+msgstr "só de leitura: apenas metadados (nome, tamanho, data); nenhum ficheiro é aberto"
+
+#: tidymycloud/cli.py
+msgid "{n_on} «online-only» files (OneDrive): never opened or downloaded, excluded from comparison"
+msgstr "{n_on} ficheiros «online-only» (OneDrive): nunca abertos nem descarregados, excluídos da comparação"
+
+#: tidymycloud/cli.py
+msgid "full scan required first"
+msgstr "é necessária primeiro uma verificação completa"
+
+#: tidymycloud/cli.py
+msgid "(folder no longer exists)"
+msgstr "(a pasta já não existe)"
+
+#: tidymycloud/cli.py
+msgid "{cart}: {prima} → {dopo} files"
+msgstr "{cart}: {prima} → {dopo} ficheiros"
+
+#: tidymycloud/cli.py
+msgid "inventory: {file} files · duplicates {gruppi} groups, {recuperabile} recoverable"
+msgstr "inventário: {file} ficheiros · duplicados {gruppi} grupos, {recuperabile} recuperáveis"
+
+#: tidymycloud/cli.py
+msgid "not in inventory: {p}"
+msgstr "não está no inventário: {p}"
+
+#: tidymycloud/cli.py
+msgid "no files to delete"
+msgstr "nenhum ficheiro para eliminar"
+
+#: tidymycloud/cli.py
+msgid "immediate deletion"
+msgstr "eliminação imediata"
+
+#: tidymycloud/cli.py
+msgid "… and {x} more"
+msgstr "… e mais {x}"
+
+#: tidymycloud/cli.py
+msgid "{x} files will have NO copies left (they remain only in {s})"
+msgstr "{x} ficheiros ficarão SEM nenhuma cópia restante (ficam apenas em {s})"
+
+#: tidymycloud/cli.py
+msgid "Delete {n} files from {remote} now? Type {si}: "
+msgstr "Eliminar {n} ficheiros de {remote} agora? Escreva {si}: "
+
+#: tidymycloud/cli.py
+msgid "{percorsi} files deleted (in {s}) and removed from inventory"
+msgstr "{percorsi} ficheiros eliminados (em {s}) e removidos do inventário"
+
+#: tidymycloud/cli.py
+msgid "analysis"
+msgstr "análise"
+
+#: tidymycloud/cli.py
+msgid "files {totale_file}  ·  space {totale_byte}"
+msgstr "ficheiros {totale_file}  ·  espaço {totale_byte}"
+
+#: tidymycloud/cli.py
+msgid "duplicates {gruppi} groups  ·  recoverable {YEL}"
+msgstr "duplicados {gruppi} grupos  ·  recuperáveis {YEL}"
+
+#: tidymycloud/cli.py tidymycloud/gui.py
+msgid "{esclusi} files excluded"
+msgstr "{esclusi} ficheiros excluídos"
+
+#: tidymycloud/cli.py
+msgid "{ignorati} groups \"not duplicates\""
+msgstr "{ignorati} grupos \"não são duplicados\""
+
+#: tidymycloud/cli.py tidymycloud/gui.py
+msgid "{collegati} hard links"
+msgstr "{collegati} ligações físicas"
+
+#: tidymycloud/cli.py
+msgid "left out:"
+msgstr "de fora:"
+
+#: tidymycloud/cli.py
+msgid "automatically kept copy: {x}"
+msgstr "cópia mantida automaticamente: {x}"
+
+#: tidymycloud/cli.py
+msgid ", name without \"(1)\" / \"Copy of\" first"
+msgstr ", nome sem «(1)» / «Cópia de» primeiro"
+
+#: tidymycloud/cli.py
+msgid "same name but different content {omonimi}  ·  junk files {spazzatura}"
+msgstr "mesmo nome mas conteúdo diferente {omonimi}  ·  ficheiros lixo {spazzatura}"
+
+#: tidymycloud/cli.py
+msgid "AI summary: {righe} folders, ~{x} tokens (depth {profondita})"
+msgstr "resumo da IA: {righe} pastas, ~{x} tokens (profundidade {profondita})"
+
+#: tidymycloud/cli.py
+msgid "exclusions saved (apply to all sessions)"
+msgstr "exclusões guardadas (aplicam-se a todas as sessões)"
+
+#: tidymycloud/cli.py
+msgid "exclusions"
+msgstr "exclusões"
+
+#: tidymycloud/cli.py
+msgid "patterns:"
+msgstr "padrões:"
+
+#: tidymycloud/cli.py
+msgid "excluded"
+msgstr "excluídos"
+
+#: tidymycloud/cli.py
+msgid "hidden files (name starting with dot): {x}"
+msgstr "ficheiros ocultos (nome começado por ponto): {x}"
+
+#: tidymycloud/cli.py
+msgid "included"
+msgstr "incluídos"
+
+#: tidymycloud/cli.py
+msgid "maximum size: {x}"
+msgstr "tamanho máximo: {x}"
+
+#: tidymycloud/cli.py
+msgid "pattern without / = folder or file name anywhere (node_modules, *.tmp); with / = path from root (Photos/2014, */Cache)"
+msgstr "padrão sem / = nome de pasta ou ficheiro em qualquer lugar (node_modules, *.tmp); com / = caminho a partir da raiz (Photos/2014, */Cache)"
+
+#: tidymycloud/cli.py
+msgid "{togli_non_doppioni} groups will be suggested again"
+msgstr "{togli_non_doppioni} grupos voltarão a ser sugeridos"
+
+#: tidymycloud/cli.py
+msgid "{togli} groups will be suggested again"
+msgstr "{togli} grupos voltarão a ser sugeridos"
+
+#: tidymycloud/cli.py
+msgid "no duplicate groups contain these paths"
+msgstr "nenhum grupo de duplicados contém estes caminhos"
+
+#: tidymycloud/cli.py
+msgid "{scelti} groups marked: they will no longer be suggested"
+msgstr "{scelti} grupos marcados: deixarão de ser sugeridos"
+
+#: tidymycloud/cli.py
+msgid "not duplicates ({d})"
+msgstr "não são duplicados ({d})"
+
+#: tidymycloud/cli.py
+msgid "gemini models available for your key"
+msgstr "modelos gemini disponíveis para a sua chave"
+
+#: tidymycloud/cli.py
+msgid "test successful with {mod}: «{mod2}»"
+msgstr "teste bem-sucedido com {mod}: «{mod2}»"
+
+#: tidymycloud/cli.py
+msgid "response already in session ({provider}, {x}): no request made."
+msgstr "resposta já na sessão ({provider}, {x}): nenhum pedido efetuado."
+
+#: tidymycloud/cli.py
+msgid "AI prompt"
+msgstr "pedido à IA"
+
+#: tidymycloud/cli.py
+msgid "prompt copied to clipboard ({prompt} characters, ~{x} tokens)"
+msgstr "pedido copiado para a área de transferência ({prompt} caracteres, ~{x} tokens)"
+
+#: tidymycloud/cli.py
+msgid "open and copy: {f}"
+msgstr "abrir e copiar: {f}"
+
+#: tidymycloud/cli.py
+msgid "paste it into claude.ai or gemini.google.com, save the response to a file, and then:\n  tidy-my-cloud importa FILE      (or  importa -  and paste, then Ctrl+D)"
+msgstr "cole-o em claude.ai ou gemini.google.com, guarde a resposta num ficheiro e depois:\n  tidy-my-cloud importa FILE      (ou  importa -  e colar, depois Ctrl+D)"
+
+#: tidymycloud/cli.py
+msgid "request to {prov}"
+msgstr "pedido a {prov}"
+
+#: tidymycloud/cli.py
+msgid "ONE request, ~{x} tokens"
+msgstr "UM pedido, ~{x} tokens"
+
+#: tidymycloud/cli.py
+msgid "{regole} rules, {da_decidere} folders to decide"
+msgstr "{regole} regras, {da_decidere} pastas a decidir"
+
+#: tidymycloud/cli.py
+msgid "AI notes:"
+msgstr "notas da IA:"
+
+#: tidymycloud/cli.py
+msgid "response imported: {regole} rules, {da_decidere} to decide"
+msgstr "resposta importada: {regole} regras, {da_decidere} a decidir"
+
+#: tidymycloud/cli.py
+msgid "plan"
+msgstr "plano"
+
+#: tidymycloud/cli.py
+msgid "to delete {elimina} files, {YEL}"
+msgstr "para eliminar {elimina} ficheiros, {YEL}"
+
+#: tidymycloud/cli.py
+msgid "moves {spostamenti} folders, {file_spostati} files"
+msgstr "movimentos {spostamenti} pastas, {file_spostati} ficheiros"
+
+#: tidymycloud/cli.py
+msgid "renames"
+msgstr "renomeações"
+
+#: tidymycloud/cli.py
+msgid "conflicts"
+msgstr "conflitos"
+
+#: tidymycloud/cli.py
+msgid "details in {d}/  (to choose case by case: tidy-my-cloud gui)"
+msgstr "detalhes em {d}/  (para escolher caso a caso: tidy-my-cloud gui)"
+
+#: tidymycloud/cli.py
+msgid "interrupted run forgotten"
+msgstr "execução interrompida esquecida"
+
+#: tidymycloud/cli.py
+msgid "the inventory is {eta} days old: if you changed files, rescan"
+msgstr "o inventário tem {eta} dias: se alterou ficheiros, verifique novamente"
+
+#: tidymycloud/cli.py
+msgid "REAL changes. Deleted files go to the {s}."
+msgstr "Alterações REAIS. Os ficheiros eliminados vão para o {s}."
+
+#: tidymycloud/cli.py
+msgid "Type {si} to proceed: "
+msgstr "Escreva {si} para continuar: "
+
+#: tidymycloud/cli.py
+msgid "resuming interrupted execution: {fatti}/{ops} already done"
+msgstr "a retomar a execução interrompida: {fatti}/{ops} já concluídas"
+
+#: tidymycloud/cli.py
+msgid "test (dry-run)"
+msgstr "teste (dry-run)"
+
+#: tidymycloud/cli.py
+msgid "[{i}/{ops}] already done: {desc}"
+msgstr "[{i}/{ops}] já feito: {desc}"
+
+#: tidymycloud/cli.py
+msgid "operation failed (code {codice}). Rerun the same command to resume."
+msgstr "operação falhou (código {codice}). Execute o mesmo comando novamente para retomar."
+
+#: tidymycloud/cli.py
+msgid "test finished: nothing was changed. To do it for real: esegui --davvero"
+msgstr "teste terminado: nada foi modificado. Para executar a sério: esegui --davvero"
+
+#: tidymycloud/cli.py
+msgid "done. Log: {log}. To undo the moves: {s}"
+msgstr "concluído. Registo: {log}. Para anular os movimentos: {s}"
+
+#: tidymycloud/cli.py
+msgid "check the result, then empty the {s} to free up space"
+msgstr "verifique o resultado e, em seguida, esvazie o {s} para libertar espaço"
+
+#: tidymycloud/cli.py
+msgid "graphical interface not available ({e}): please install python-pyqt6"
+msgstr "interface gráfica não disponível ({e}): instale python-pyqt6"
+
+#: tidymycloud/cli.py
+msgid "inventory (rclone, read-only)"
+msgstr "inventário (rclone, só de leitura)"
+
+#: tidymycloud/cli.py
+msgid "duplicates and summary for the AI"
+msgstr "duplicados e resumo para a IA"
+
+#: tidymycloud/cli.py
+msgid "one request to the AI (or manual copy)"
+msgstr "um pedido à IA (ou cópia manual)"
+
+#: tidymycloud/cli.py
+msgid "import the response copied from the AI"
+msgstr "importar a resposta copiada da IA"
+
+#: tidymycloud/cli.py
+msgid "calculate the plan and reports"
+msgstr "calcular o plano e os relatórios"
+
+#: tidymycloud/cli.py
+msgid "run as test (dry-run)"
+msgstr "executar como teste (dry-run)"
+
+#: tidymycloud/cli.py
+msgid "execute for real"
+msgstr "executar a sério"
+
+#: tidymycloud/cli.py
+msgid "open the graphical window"
+msgstr "abrir a janela gráfica"
+
+#: tidymycloud/cli.py
+msgid "list / change / new session"
+msgstr "listar / alterar / nova sessão"
+
+#: tidymycloud/cli.py
+msgid "no sessions: press s to create one"
+msgstr "sem sessões: prime s para criar uma"
+
+#: tidymycloud/cli.py
+msgid "Scan again?"
+msgstr "Voltar a analisar?"
+
+#: tidymycloud/cli.py
+msgid "AI: m = by hand (free), g = Gemini, c = Claude Code? "
+msgstr "IA: m = manual (gratuito), g = Gemini, c = Claude Code? "
+
+#: tidymycloud/cli.py
+msgid "Paste the response and press Ctrl+D:"
+msgstr "Cola a resposta e prime Ctrl+D:"
+
+#: tidymycloud/cli.py
+msgid "Remove the empty folders at the end?"
+msgstr "Remover as pastas vazias no fim?"
+
+#: tidymycloud/cli.py
+msgid "Name to open, '+' to create one, ENTER to go back:"
+msgstr "Nome a abrir, '+' para criar uma, ENTER para voltar:"
+
+#: tidymycloud/cli.py
+msgid "New session name:"
+msgstr "Nome da nova sessão:"
+
+#: tidymycloud/cli.py
+msgid "(Cloud-sync root: {radice})"
+msgstr "(Raiz do Cloud-sync: {radice})"
+
+#: tidymycloud/cli.py
+msgid "Cloud number, or remote (OneDrive:Folder) or PC folder (/home/…):"
+msgstr "Número da cloud, ou remoto (OneDrive:Pasta) ou pasta do PC (/home/…):"
+
+#: tidymycloud/cli.py
+msgid "Tidy My Cloud from the terminal: single commands and interactive menu.\n\n  tidy-my-cloud                     interactive menu\n  tidy-my-cloud gui                 open the graphical window\n  tidy-my-cloud nuova NAME REMOTE   create a session (e.g. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FILE | piano | esegui [--davvero]"
+msgstr "Tidy My Cloud no terminal: comandos individuais e menu interativo.\n\n  tidy-my-cloud                     menu interativo\n  tidy-my-cloud gui                 abre a janela gráfica\n  tidy-my-cloud nuova NOME REMOTE   cria uma sessão (p. ex. nuova cleanup OneDrive:)\n  tidy-my-cloud scansiona | analizza | ia | importa FICHEIRO | piano | esegui [--davvero]"
+
+#: tidymycloud/cli.py
+msgid "session name (default: last used)"
+msgstr "nome da sessão (predefinição: última usada)"
+
+#: tidymycloud/cli.py
+msgid "list sessions"
+msgstr "listar sessões"
+
+#: tidymycloud/cli.py
+msgid "list clouds configured in rclone"
+msgstr "listar clouds configuradas no rclone"
+
+#: tidymycloud/cli.py
+msgid "PC folder: puts moved files back where they were"
+msgstr "pasta do PC: devolve os ficheiros movidos para o sítio original"
+
+#: tidymycloud/cli.py
+msgid "check and install the new version from GitHub"
+msgstr "verificar e instalar a nova versão a partir do GitHub"
+
+#: tidymycloud/cli.py
+msgid "check only, without installing"
+msgstr "verificar apenas, sem instalar"
+
+#: tidymycloud/cli.py
+msgid "create a session"
+msgstr "criar uma sessão"
+
+#: tidymycloud/cli.py
+msgid "e.g. OneDrive:  or  OneDrive:Folder  or  /home/me/Documents"
+msgstr "p.ex. OneDrive: ou OneDrive:Pasta ou /home/eu/Documentos"
+
+#: tidymycloud/cli.py
+msgid "lock open protected sessions"
+msgstr "bloquear sessões protegidas abertas"
+
+#: tidymycloud/cli.py
+msgid "make a session active"
+msgstr "tornar uma sessão ativa"
+
+#: tidymycloud/cli.py
+msgid "inventory with rclone (read-only)"
+msgstr "inventário com o rclone (só de leitura)"
+
+#: tidymycloud/cli.py
+msgid "rescan only this folder (repeatable) and update the inventory"
+msgstr "analisar novamente apenas esta pasta (repetível) e atualizar o inventário"
+
+#: tidymycloud/cli.py
+msgid "use a completed scan with warnings (e.g. Personal Vault) without running it again"
+msgstr "usar uma análise concluída com avisos (ex.: Cofre pessoal) sem a repetir"
+
+#: tidymycloud/cli.py
+msgid "PC folder: complete file comparison if it was stopped"
+msgstr "pasta do PC: concluir a comparação de ficheiros se tiver sido interrompida"
+
+#: tidymycloud/cli.py
+msgid "duplicates and summary for the AI (local)"
+msgstr "duplicados e resumo para a IA (local)"
+
+#: tidymycloud/cli.py tidymycloud/gui.py
+msgid "copy to keep automatically:"
+msgstr "cópia a manter automaticamente:"
+
+#: tidymycloud/cli.py
+msgid "copies without «(1)», «Copy of», «- Copy» in the name first"
+msgstr "cópias sem «(1)», «Cópia de», «- Copy» no nome primeiro"
+
+#: tidymycloud/cli.py
+msgid "folders and files to never consider duplicates (all sessions)"
+msgstr "pastas e ficheiros a nunca considerar duplicados (todas as sessões)"
+
+#: tidymycloud/cli.py
+msgid "remove all patterns"
+msgstr "remover todos os padrões"
+
+#: tidymycloud/cli.py
+msgid "exclude files and folders starting with a dot"
+msgstr "excluir ficheiros e pastas começados por ponto"
+
+#: tidymycloud/cli.py
+msgid "exclude files larger than N MB (0 = no limit)"
+msgstr "excluir ficheiros maiores do que N MB (0 = sem limite)"
+
+#: tidymycloud/cli.py
+msgid "groups to no longer suggest (wanted backups), for all sessions"
+msgstr "grupos a não voltar a sugerir (cópias de segurança pretendidas), para todas as sessões"
+
+#: tidymycloud/cli.py
+msgid "mark groups containing these files"
+msgstr "marcar grupos que contenham estes ficheiros"
+
+#: tidymycloud/cli.py
+msgid "ONE request to the AI, or manual copy"
+msgstr "UM pedido à IA, ou cópia manual"
+
+#: tidymycloud/cli.py
+msgid "Gemini model (see --modelli)"
+msgstr "modelo Gemini (ver --modelli)"
+
+#: tidymycloud/cli.py
+msgid "list usable Gemini models with your key"
+msgstr "listar modelos Gemini utilizáveis com a tua chave"
+
+#: tidymycloud/cli.py
+msgid "test Gemini key and model with a minimal request"
+msgstr "testar a chave e o modelo Gemini com um pedido mínimo"
+
+#: tidymycloud/cli.py
+msgid "ignore the already saved response"
+msgstr "ignorar a resposta já guardada"
+
+#: tidymycloud/cli.py
+msgid "reapply the saved response"
+msgstr "reaplicar a resposta guardada"
+
+#: tidymycloud/cli.py
+msgid "import the AI response (file or - to paste)"
+msgstr "importar a resposta da IA (ficheiro ou - para colar)"
+
+#: tidymycloud/cli.py
+msgid "delete some inventory files from the cloud immediately (they go to the trash)"
+msgstr "eliminar imediatamente alguns ficheiros do inventário da cloud (vão para o lixo)"
+
+#: tidymycloud/cli.py
+msgid "file with one path per line"
+msgstr "ficheiro com um caminho por linha"
+
+#: tidymycloud/cli.py
+msgid "calculate plan (no changes)"
+msgstr "calcular plano (sem alterações)"
+
+#: tidymycloud/cli.py
+msgid "apply the plan (only a test until you add --davvero)"
+msgstr "aplicar o plano (apenas um teste até adicionares --davvero)"
+
+#: tidymycloud/cli.py
+msgid "remove empty folders at the end"
+msgstr "remover as pastas vazias no fim"
+
+#: tidymycloud/cli.py
+msgid "forget an interrupted run"
+msgstr "esquecer uma execução interrompida"
+
+#: tidymycloud/cli.py
+msgid "simple JSON settings; with id=value changes them (used by Eraser Launcher)"
+msgstr "definições JSON simples; com id=valor altera-as (usado pelo Eraser Launcher)"
+
+#: tidymycloud/cli.py
+msgid "write the response to a file"
+msgstr "escrever a resposta num ficheiro"
+
+#: tidymycloud/cli.py
+msgid "moved from old name: {x}"
+msgstr "movido do nome antigo: {x}"
+
+#: tidymycloud/core.py
+msgid "automatic startup"
+msgstr "arranque automático"
+
+#: tidymycloud/core.py
+msgid "Old phones"
+msgstr "Telemóveis antigos"
+
+#: tidymycloud/core.py
+msgid "Old PCs"
+msgstr "PCs antigos"
+
+#: tidymycloud/core.py
+msgid "Tablet"
+msgstr "Tablet"
+
+#: tidymycloud/core.py
+msgid "I want an organized archive, keeping these sections:\n- \"Old phones/[Model]\" (e.g., Old phones/Nexus 5, Old phones/Sony Ericsson K750i)\n- \"Old PCs/[Brand Model]\" (e.g., Old PCs/Dell Inspiron, Old PCs/Toshiba Satellite)\n- \"Tablet/[Model]\"\nFor the rest, suggest a few clear categories (e.g., Photos, Videos, Documents, Music, Projects, Software).\nDo not split device backups: they remain intact under their model.\nIf it is not clear which device a folder belongs to, put it in \"da_decidere\".\n"
+msgstr "Quero um arquivo organizado, mantendo estas secções:\n- \"Telemóveis antigos/[Model]\" (p.ex., Telemóveis antigos/Nexus 5, Telemóveis antigos/Sony Ericsson K750i)\n- \"PCs antigos/[Brand Model]\" (p.ex., PCs antigos/Dell Inspiron, PCs antigos/Toshiba Satellite)\n- \"Tablet/[Model]\"\nPara o resto, sugere algumas categorias claras (p.ex., Fotos, Vídeos, Documentos, Música, Projetos, Software).\nNão dividas as cópias de segurança de dispositivos: mantêm-se intactas sob o respetivo modelo.\nSe não for claro a que dispositivo pertence uma pasta, coloca-a em \"da_decidere\".\n"
+
+#: tidymycloud/core.py
+msgid "YES"
+msgstr "SIM"
+
+#: tidymycloud/core.py
+msgid "invalid path: {p!r}"
+msgstr "caminho inválido: {p!r}"
+
+#: tidymycloud/core.py
+msgid "rclone cannot delete a file with a newline in the name: {x!r}. Rename it or remove it from deletions."
+msgstr "o rclone não consegue eliminar um ficheiro com uma quebra de linha no nome: {x!r}. Renomeia-o ou remove-o das eliminações."
+
+#: tidymycloud/core.py
+msgid "local drive"
+msgstr "disco local"
+
+#: tidymycloud/core.py
+msgid "encrypted"
+msgstr "cifrado"
+
+#: tidymycloud/core.py
+msgid "union"
+msgstr "união"
+
+#: tidymycloud/core.py
+msgid "rclone is missing"
+msgstr "o rclone está em falta"
+
+#: tidymycloud/core.py
+msgid "rclone config failed"
+msgstr "a configuração do rclone falhou"
+
+#: tidymycloud/core.py
+msgid "OneDrive rejected all account drives (rclone issue #8695)"
+msgstr "o OneDrive rejeitou todas as unidades da conta (problema do rclone #8695)"
+
+#: tidymycloud/core.py
+msgid "rclone setup interrupted: too many questions"
+msgstr "configuração do rclone interrompida: demasiadas perguntas"
+
+#: tidymycloud/core.py
+msgid "cannot read {p}: {e}"
+msgstr "não é possível ler {p}: {e}"
+
+#: tidymycloud/core.py
+msgid "rclone did not respond in time"
+msgstr "o rclone não respondeu a tempo"
+
+#: tidymycloud/core.py
+msgid "rclone cannot list {remote}:\n{x}"
+msgstr "o rclone não consegue listar {remote}:\n{x}"
+
+#: tidymycloud/core.py
+msgid "PC folders are not scanned with rclone"
+msgstr "as pastas do PC não são analisadas com o rclone"
+
+#: tidymycloud/core.py
+msgid "folder {radice} does not exist"
+msgstr "a pasta {radice} não existe"
+
+#: tidymycloud/core.py
+msgid "scan stopped"
+msgstr "análise parada"
+
+#: tidymycloud/core.py
+msgid "{x}{leggibile}: name with invalid characters, skipped"
+msgstr "{x}{leggibile}: nome com carateres inválidos, ignorado"
+
+#: tidymycloud/core.py
+msgid "PC trash"
+msgstr "lixo do PC"
+
+#: tidymycloud/core.py
+msgid "cloud trash"
+msgstr "lixo da cloud"
+
+#: tidymycloud/core.py
+msgid "{t} trash"
+msgstr "lixo de {t}"
+
+#: tidymycloud/core.py
+msgid "from PC"
+msgstr "do PC"
+
+#: tidymycloud/core.py
+msgid "from cloud"
+msgstr "da cloud"
+
+#: tidymycloud/core.py
+msgid "🔒 protected"
+msgstr "🔒 protegido"
+
+#: tidymycloud/core.py
+msgid "empty session name"
+msgstr "nome da sessão vazio"
+
+#: tidymycloud/core.py
+msgid "choose a cloud or a PC folder"
+msgstr "escolhe uma cloud ou uma pasta do PC"
+
+#: tidymycloud/core.py
+msgid "the folder {remote} does not exist"
+msgstr "a pasta {remote} não existe"
+
+#: tidymycloud/core.py
+msgid "a session '{nome_s}' already exists"
+msgstr "já existe uma sessão '{nome_s}'"
+
+#: tidymycloud/core.py
+msgid "session '{nome_s}' not found"
+msgstr "sessão '{nome_s}' não encontrada"
+
+#: tidymycloud/core.py
+msgid "session '{nome_s}' is damaged and has no backup copy"
+msgstr "a sessão '{nome_s}' está danificada e não tem cópia de segurança"
+
+#: tidymycloud/core.py
+msgid "the scan is not complete ({e}): run it again"
+msgstr "a análise não está completa ({e}): volta a executá-la"
+
+#: tidymycloud/core.py
+msgid "the scan is not readable ({e})"
+msgstr "a análise não é legível ({e})"
+
+#: tidymycloud/core.py
+msgid "there is an interrupted execution: resume or abandon it before changing the inventory"
+msgstr "existe uma execução interrompida: retoma-a ou abandona-a antes de alterar o inventário"
+
+#: tidymycloud/core.py
+msgid "for the entire root, use the full scan"
+msgstr "para toda a raiz, usa a análise completa"
+
+#: tidymycloud/core.py
+msgid "the scan of «{cartella}» is not complete: try again"
+msgstr "a análise de «{cartella}» não está completa: tenta novamente"
+
+#: tidymycloud/core.py
+msgid "online-only file: cannot read it"
+msgstr "ficheiro apenas online: não é possível lê-lo"
+
+#: tidymycloud/core.py
+msgid "missing inventory: run the scan first"
+msgstr "inventário em falta: executa primeiro a análise"
+
+#: tidymycloud/core.py
+msgid "«{cartella}»: the AI wanted to put it in a «da_decidere» folder; it stays where it is, among the folders to decide"
+msgstr "«{cartella}»: a IA queria colocá-la numa pasta «da_decidere»; fica onde está, entre as pastas a decidir"
+
+#: tidymycloud/core.py
+msgid "the response contains no valid rules: current rules remain unchanged."
+msgstr "a resposta não contém regras válidas: as regras atuais permanecem inalteradas."
+
+#: tidymycloud/core.py
+msgid "manual choice"
+msgstr "escolha manual"
+
+#: tidymycloud/core.py
+msgid "you pasted the REQUEST, not the AI response: it contains only the example schema (\"da\": \"...\"). Please paste the JSON returned by the AI."
+msgstr "colaste o PEDIDO, e não a resposta da IA: contém apenas o esquema de exemplo (\"da\": \"...\"). Cola o JSON devolvido pela IA."
+
+#: tidymycloud/core.py
+msgid "the AI response does not contain JSON"
+msgstr "a resposta da IA não contém JSON"
+
+#: tidymycloud/core.py
+msgid "invalid response JSON{x}"
+msgstr "JSON de resposta inválido{x}"
+
+#: tidymycloud/core.py
+msgid "(empty response)"
+msgstr "(resposta vazia)"
+
+#: tidymycloud/core.py
+msgid "(model not available for your key: choose another one from the menu)"
+msgstr "(modelo não disponível para a tua chave: escolhe outro no menu)"
+
+#: tidymycloud/core.py
+msgid "(free quota exhausted: try again later, choose a «lite» model, or use manual copy)"
+msgstr "(quota gratuita esgotada: tenta mais tarde, escolhe um modelo «lite» ou usa a cópia manual)"
+
+#: tidymycloud/core.py
+msgid "(request refused: incorrect key or text too long?)"
+msgstr "(pedido recusado: chave incorreta ou texto demasiado longo?)"
+
+#: tidymycloud/core.py
+msgid "(invalid key)"
+msgstr "(chave inválida)"
+
+#: tidymycloud/core.py
+msgid "(invalid or unauthorized key)"
+msgstr "(chave inválida ou não autorizada)"
+
+#: tidymycloud/core.py
+msgid "(model overloaded right now: try again shortly or choose another one)"
+msgstr "(modelo sobrecarregado neste momento: tenta novamente brevemente ou escolhe outro)"
+
+#: tidymycloud/core.py
+msgid "Gemini HTTP {code}{hint}: {x}"
+msgstr "Gemini HTTP {code}{hint}: {x}"
+
+#: tidymycloud/core.py
+msgid "Gemini API key is missing"
+msgstr "a chave API do Gemini está em falta"
+
+#: tidymycloud/core.py
+msgid "Gemini unreachable: {e}"
+msgstr "Gemini inacessível: {e}"
+
+#: tidymycloud/core.py
+msgid "Gemini response not readable"
+msgstr "resposta do Gemini ilegível"
+
+#: tidymycloud/core.py
+msgid "Gemini response empty or unexpected: {x}"
+msgstr "resposta do Gemini vazia ou inesperada: {x}"
+
+#: tidymycloud/core.py
+msgid "command 'claude' (Claude Code) not found"
+msgstr "comando 'claude' (Claude Code) não encontrado"
+
+#: tidymycloud/core.py
+msgid "Claude Code did not respond within 10 minutes"
+msgstr "o Claude Code não respondeu no espaço de 10 minutos"
+
+#: tidymycloud/core.py
+msgid "Claude Code failed: {x}"
+msgstr "o Claude Code falhou: {x}"
+
+#: tidymycloud/core.py
+msgid "discarded incomplete rule: {r}"
+msgstr "regra incompleta descartada: {r}"
+
+#: tidymycloud/core.py
+msgid "discarded non-existent folder: {da}"
+msgstr "pasta inexistente descartada: {da}"
+
+#: tidymycloud/core.py
+msgid "duplicate rule for {da}: keeping the first one"
+msgstr "regra duplicada para {da}: a manter a primeira"
+
+#: tidymycloud/core.py
+msgid "«{da}» → «{a}»: the destination is inside «{da2}», which is being moved. Use the final path directly."
+msgstr "«{da}» → «{a}»: o destino está dentro de «{da2}», que está a ser movida. Usa diretamente o caminho final."
+
+#: tidymycloud/core.py
+msgid "duplicate: ALL copies deleted (your choice)"
+msgstr "duplicado: TODAS as cópias eliminadas (escolha tua)"
+
+#: tidymycloud/core.py
+msgid "shallowest folder, then oldest"
+msgstr "pasta menos profunda, depois a mais antiga"
+
+#: tidymycloud/core.py
+msgid "newest"
+msgstr "mais recente"
+
+#: tidymycloud/core.py
+msgid "oldest"
+msgstr "mais antiga"
+
+#: tidymycloud/core.py
+msgid "shortest path"
+msgstr "caminho mais curto"
+
+#: tidymycloud/core.py
+msgid "same name, chosen by you"
+msgstr "mesmo nome, escolhido por ti"
+
+#: tidymycloud/core.py
+msgid "identical, merged into the same folder"
+msgstr "idêntico, unido na mesma pasta"
+
+#: tidymycloud/core.py
+msgid "conflict: kept the other version"
+msgstr "conflito: mantida a outra versão"
+
+#: tidymycloud/core.py
+msgid "Move {elimina} files to the PC trash ({byte_liberati})"
+msgstr "Mover {elimina} ficheiros para o lixo do PC ({byte_liberati})"
+
+#: tidymycloud/core.py
+msgid "Delete {elimina} files ({byte_liberati})"
+msgstr "Eliminar {elimina} ficheiros ({byte_liberati})"
+
+#: tidymycloud/core.py
+msgid "Rename {da} → {a}"
+msgstr "Mudar o nome de {da} → {a}"
+
+#: tidymycloud/core.py
+msgid "Move {da} → {a}"
+msgstr "Mover {da} → {a}"
+
+#: tidymycloud/core.py
+msgid "Remove empty folders"
+msgstr "Remover pastas vazias"
+
+#: tidymycloud/core.py
+msgid "path outside the folder: {rel}"
+msgstr "caminho fora da pasta: {rel}"
+
+#: tidymycloud/core.py
+msgid "{x} files no longer existed (already deleted?)"
+msgstr "{x} ficheiros já não existiam (já eliminados?)"
+
+#: tidymycloud/core.py
+msgid "{as_posix}: would go to the trash (test)"
+msgstr "{as_posix}: iria para o caixote do lixo (teste)"
+
+#: tidymycloud/core.py
+msgid "test: {presenti} files would be moved to the {sess}"
+msgstr "teste: {presenti} ficheiros seriam movidos para o {sess}"
+
+#: tidymycloud/core.py
+msgid "in the {sess} {fatti}/{presenti} files"
+msgstr "no {sess} {fatti}/{presenti} ficheiros"
+
+#: tidymycloud/core.py
+msgid "{x} → {x2} (test)"
+msgstr "{x} → {x2} (teste)"
+
+#: tidymycloud/core.py
+msgid "{x} no longer exists: nothing to rename"
+msgstr "{x} já não existe: nada para mudar o nome"
+
+#: tidymycloud/core.py
+msgid "{x} already exists: will not overwrite"
+msgstr "{x} já existe: não será substituído"
+
+#: tidymycloud/core.py
+msgid "{x} → {x2}: {e}"
+msgstr "{x} → {x2}: {e}"
+
+#: tidymycloud/core.py
+msgid "renamed {x} → {x2}"
+msgstr "nome alterado de {x} para {x2}"
+
+#: tidymycloud/core.py
+msgid "{x} no longer exists: nothing to move"
+msgstr "{x} já não existe: nada para mover"
+
+#: tidymycloud/core.py
+msgid "{x} → {x2}: {e} (different drives? will not copy)"
+msgstr "{x} → {x2}: {e} (discos diferentes? não será copiado)"
+
+#: tidymycloud/core.py
+msgid "moved {x} → {x2}"
+msgstr "movido {x} → {x2}"
+
+#: tidymycloud/core.py
+msgid "{as_posix} already exists: will not overwrite"
+msgstr "{as_posix} já existe: não será substituído"
+
+#: tidymycloud/core.py
+msgid "(test)"
+msgstr "(teste)"
+
+#: tidymycloud/core.py
+msgid "{x} merged with {x2}: {n} files"
+msgstr "{x} unido a {x2}: {n} ficheiros"
+
+#: tidymycloud/core.py
+msgid "would remove empty folders (test)"
+msgstr "removeria as pastas vazias (teste)"
+
+#: tidymycloud/core.py
+msgid "removed {radice} empty folders"
+msgstr "removidas {radice} pastas vazias"
+
+#: tidymycloud/core.py
+msgid "unknown operation: {azione}"
+msgstr "operação desconhecida: {azione}"
+
+#: tidymycloud/core.py
+msgid "Undo the moves made by Tidy My Cloud: every file goes back where it was."
+msgstr "Anula os movimentos feitos por Tidy My Cloud: cada ficheiro volta para onde estava."
+
+#: tidymycloud/core.py
+msgid "Deleted files are recovered from the {cestino}, not from here."
+msgstr "Os ficheiros eliminados são recuperados do {cestino} e não daqui."
+
+#: tidymycloud/core.py
+msgid "nothing to undo (no moves performed in this session)"
+msgstr "nada para anular (nenhum movimento efetuado nesta sessão)"
+
+#: tidymycloud/core.py
+msgid "{orig} already exists: leaving {fin} where it is"
+msgstr "{orig} já existe: a deixar {fin} onde está"
+
+#: tidymycloud/core.py
+msgid "«tidy-my-cloud annulla» (or the button Undo moves)"
+msgstr "«tidy-my-cloud annulla» (ou o botão Anular movimentos)"
+
+#: tidymycloud/core.py
+msgid "moving without deleting, {conflitti} names would be occupied by more than one file (e.g. «{conflitti2}»): enable deletion as well, or rename those files"
+msgstr "a mover sem eliminar, {conflitti} nomes seriam ocupados por mais do que um ficheiro (ex. «{conflitti2}»): ativa também a eliminação ou muda o nome desses ficheiros"
+
+#: tidymycloud/core.py
+msgid "the plan has conflicts or errors to resolve"
+msgstr "o plano tem conflitos ou erros para resolver"
+
+#: tidymycloud/core.py
+msgid "this session has already been executed: rescan before creating a new plan"
+msgstr "esta sessão já foi executada: volta a analisar antes de criar um novo plano"
+
+#: tidymycloud/core.py
+msgid "copy kept"
+msgstr "cópia mantida"
+
+#: tidymycloud/core.py
+msgid "{x}{p}/  ({n} files, {b})\n"
+msgstr "{x}{p}/  ({n} ficheiros, {b})\n"
+
+#: tidymycloud/core.py
+msgid "nothing was deleted: file check failed ({e})"
+msgstr "nada foi eliminado: a verificação de ficheiros falhou ({e})"
+
+#: tidymycloud/core.py tidymycloud/gui.py
+msgid "\n  … and {x} more"
+msgstr "\n  … e mais {x}"
+
+#: tidymycloud/core.py
+msgid "\n{perse} copies to keep no longer exist, or have changed since the scan:\n{perse2}"
+msgstr "\n{perse} cópias a manter já não existem ou foram alteradas desde a análise:\n{perse2}"
+
+#: tidymycloud/core.py
+msgid "\n{cambiati} files to delete have been modified since the scan:\n{cambiati2}"
+msgstr "\n{cambiati} ficheiros a eliminar foram modificados desde a análise:\n{cambiati2}"
+
+#: tidymycloud/core.py
+msgid "\n(rclone: {guasto})"
+msgstr "\n(rclone: {guasto})"
+
+#: tidymycloud/core.py
+msgid "nothing was deleted."
+msgstr "nada foi eliminado."
+
+#: tidymycloud/core.py
+msgid "\nRescan (if there is an interrupted execution, abandon it first)."
+msgstr "\nVoltar a analisar (se houver uma execução interrompida, abandona-a primeiro)."
+
+#: tidymycloud/core.py
+msgid "no files selected"
+msgstr "nenhum ficheiro selecionado"
+
+#: tidymycloud/core.py
+msgid "there is an interrupted execution: resume or abandon it before deleting other files"
+msgstr "há uma execução interrompida: retoma-a ou abandona-a antes de eliminar outros ficheiros"
+
+#: tidymycloud/core.py
+msgid "PROBLEMS ({problemi})"
+msgstr "PROBLEMAS ({problemi})"
+
+#: tidymycloud/core.py
+msgid "not all files went to the trash:\n{x}\n\nRescan the folder to update the inventory."
+msgstr "nem todos os ficheiros foram para o lixo:\n{x}\n\nVolta a analisar a pasta para atualizar o inventário."
+
+#: tidymycloud/core.py
+msgid "in the trash"
+msgstr "no lixo"
+
+#: tidymycloud/core.py
+msgid "FAILED (code {returncode})"
+msgstr "FALHOU (código {returncode})"
+
+#: tidymycloud/core.py
+msgid "rclone failed to delete (code {returncode}):\n{x}\n\nIf some files were deleted anyway, rescan the folder."
+msgstr "o rclone não conseguiu eliminar (código {returncode}):\n{x}\n\nSe alguns ficheiros tiverem sido eliminados na mesma, volta a analisar a pasta."
+
+#: tidymycloud/core.py
+msgid "{p} no longer exists (rescan that folder)"
+msgstr "{p} já não existe (volta a analisar essa pasta)"
+
+#: tidymycloud/core.py
+msgid "{p} is not in the PC OneDrive folder"
+msgstr "{p} não está na pasta OneDrive do PC"
+
+#: tidymycloud/core.py
+msgid "«{nome_r}:» is only partially mounted ({montati}): this path is outside the mounted folder (in Cloud-sync: account root)."
+msgstr "«{nome_r}:» está apenas parcialmente montado ({montati}): este caminho está fora da pasta montada (em Cloud-sync: raiz da conta)."
+
+#: tidymycloud/core.py
+msgid "«{nome_r}:» is not mounted on the PC: mount it with Cloud-sync to open it in the file manager."
+msgstr "«{nome_r}:» não está montado no PC: monta-o com Cloud-sync para o abrir no gestor de ficheiros."
+
+#: tidymycloud/core.py
+msgid "GitHub responded with error {code}"
+msgstr "O GitHub respondeu com o erro {code}"
+
+#: tidymycloud/core.py
+msgid "GitHub unreachable: {e}"
+msgstr "GitHub inacessível: {e}"
+
+#: tidymycloud/core.py
+msgid "the repository is private: install Eraser Launcher (or GitHub CLI) and connect your account"
+msgstr "o repositório é privado: instala o Eraser Launcher (ou a GitHub CLI) e liga a tua conta"
+
+#: tidymycloud/core.py
+msgid "gh cannot read releases (organization invitation required):\n"
+msgstr "o gh não consegue ler as versões (convite para a organização necessário):\n"
+
+#: tidymycloud/core.py
+msgid "{nome_f} is missing from release {versione}"
+msgstr "falta {nome_f} na versão {versione}"
+
+#: tidymycloud/core.py
+msgid "Download failed: {x}"
+msgstr "Descarregamento falhado: {x}"
+
+#: tidymycloud/core.py
+msgid "{n} is missing from release"
+msgstr "falta {n} na versão"
+
+#: tidymycloud/core.py
+msgid "Installer fingerprint does not match: update canceled"
+msgstr "A impressão digital do instalador não coincide: atualização cancelada"
+
+#: tidymycloud/core.py
+msgid "Updates require connected GitHub CLI (gh): gh auth login"
+msgstr "As atualizações exigem a GitHub CLI (gh) ligada: gh auth login"
+
+#: tidymycloud/core.py
+msgid "GitHub did not respond in time"
+msgstr "O GitHub não respondeu a tempo"
+
+#: tidymycloud/core.py
+msgid "Cannot read releases from {REPO_ORG} (organization invitation and «gh auth login» required):\n{x}"
+msgstr "Não é possível ler as versões de {REPO_ORG} (é necessário o convite para a organização e «gh auth login»):\n{x}"
+
+#: tidymycloud/core.py
+msgid "GitHub unreachable or access denied («gh auth login» required):\n"
+msgstr "GitHub inalcançável ou acesso negado (é necessário «gh auth login»):\n"
+
+#: tidymycloud/core.py
+msgid "Windows version: it is updated with the installer"
+msgstr "Versão para Windows: atualiza-se com o instalador"
+
+#: tidymycloud/core.py
+msgid "git pull failed:\n{x}"
+msgstr "git pull falhou:\n{x}"
+
+#: tidymycloud/core.py
+msgid "tidy-my-cloud-update is missing from the installed copy"
+msgstr "falta tidy-my-cloud-update na cópia instalada"
+
+#: tidymycloud/core.py
+msgid "The update did not finish within 10 minutes"
+msgstr "A atualização não terminou no espaço de 10 minutos"
+
+#: tidymycloud/core.py
+msgid "Update failed (code {returncode}):\n{x}"
+msgstr "Atualização falhada (código {returncode}):\n{x}"
+
+#: tidymycloud/core.py
+msgid "check mark"
+msgstr "marca de verificação"
+
+#: tidymycloud/core.py
+msgid "full"
+msgstr "cheio"
+
+#: tidymycloud/core.py
+msgid "outline"
+msgstr "contorno"
+
+#: tidymycloud/core.py
+msgid "tidy"
+msgstr "organizar"
+
+#: tidymycloud/core.py
+msgid "arrows"
+msgstr "setas"
+
+#: tidymycloud/core.py
+msgid "circuit"
+msgstr "circuito"
+
+#: tidymycloud/core.py
+msgid "polygonal"
+msgstr "poligonal"
+
+#: tidymycloud/core.py
+msgid "sparkles"
+msgstr "brilhos"
+
+#: tidymycloud/core.py tidymycloud/gui.py tidymycloud/languages_qt.py
+#: tidymycloud/lingua_qt.py
+msgid "Language"
+msgstr "Idioma"
+
+#: tidymycloud/core.py
+msgid "Start at system login (hidden in tray)"
+msgstr "Iniciar no início de sessão do sistema (oculto na bandeja)"
+
+#: tidymycloud/core.py
+msgid "✕ hides it in the tray instead of closing it"
+msgstr "✕ oculta-o na bandeja em vez de o fechar"
+
+#: tidymycloud/core.py
+msgid "Check for updates on startup"
+msgstr "Procurar atualizações ao iniciar"
+
+#: tidymycloud/core.py
+msgid "System window title bar (from next start)"
+msgstr "Barra de título da janela do sistema (a partir do próximo arranque)"
+
+#: tidymycloud/cornice_qt.py
+msgid "Maximize / restore"
+msgstr "Maximizar / restaurar"
+
+#: tidymycloud/cornice_qt.py
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: tidymycloud/errori_qt.py
+msgid "{nome}: unexpected error"
+msgstr "{nome}: erro inesperado"
+
+#: tidymycloud/errori_qt.py
+msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
+msgstr "Algo correu mal, mas {nome} continua aberto.\n\n{breve}\n\nDetalhes em {registro}"
+
+#: tidymycloud/gui.py
+msgid "📂 Open Path"
+msgstr "📂 Abrir Caminho"
+
+#: tidymycloud/gui.py
+msgid "Open in file manager (PC folder or cloud mounted by Cloud-sync)"
+msgstr "Abrir no gestor de ficheiros (pasta do PC ou nuvem montada pelo Cloud-sync)"
+
+#: tidymycloud/gui.py
+msgid "SESSION  ·  REMOTE"
+msgstr "SESSÃO  ·  REMOTA"
+
+#: tidymycloud/gui.py
+msgid "○ NO SESSION"
+msgstr "○ SEM SESSÃO"
+
+#: tidymycloud/gui.py
+msgid "● SAVED {salvato}"
+msgstr "● GUARDADO {salvato}"
+
+#: tidymycloud/gui.py
+msgid "Type {parola} to confirm:"
+msgstr "Escreve {parola} para confirmar:"
+
+#: tidymycloud/gui.py
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: tidymycloud/gui.py
+msgid "Sessions"
+msgstr "Sessões"
+
+#: tidymycloud/gui.py
+msgid "Saved sessions"
+msgstr "Sessões guardadas"
+
+#: tidymycloud/gui.py
+msgid "Each session contains inventory, AI responses, and all your choices. It saves automatically: you can close whenever you want and resume from here."
+msgstr "Cada sessão contém o inventário, as respostas da IA e todas as tuas escolhas. Guarda-se automaticamente: podes fechar quando quiseres e retomar a partir daqui."
+
+#: tidymycloud/gui.py
+msgid "Last modified"
+msgstr "Última modificação"
+
+#: tidymycloud/gui.py
+msgid "Name"
+msgstr "Nome"
+
+#: tidymycloud/gui.py
+msgid "Remote"
+msgstr "Remoto"
+
+#: tidymycloud/gui.py
+msgid "New session"
+msgstr "Nova sessão"
+
+#: tidymycloud/gui.py
+msgid "rclone cloud (e.g. OneDrive:) or PC folder ("
+msgstr "nuvem do rclone (ex. OneDrive:) ou pasta do PC ("
+
+#: tidymycloud/gui.py
+msgid "\nroot in Cloud-sync: {radice}"
+msgstr "\nraiz no Cloud-sync: {radice}"
+
+#: tidymycloud/gui.py
+msgid "📁 PC Folder…"
+msgstr "📁 Pasta do PC…"
+
+#: tidymycloud/gui.py
+msgid "Work on a computer folder instead of a cloud"
+msgstr "Trabalhar numa pasta do computador em vez de numa nuvem"
+
+#: tidymycloud/gui.py
+msgid "subfolder (empty = all)"
+msgstr "subpasta (vazio = tudo)"
+
+#: tidymycloud/gui.py
+msgid "Browse…"
+msgstr "Explorar…"
+
+#: tidymycloud/gui.py
+msgid "Choose the subfolder by browsing"
+msgstr "Escolher a subpasta navegando"
+
+#: tidymycloud/gui.py
+msgid "Cloud or folder"
+msgstr "Nuvem ou pasta"
+
+#: tidymycloud/gui.py
+msgid "Subfolder"
+msgstr "Subpasta"
+
+#: tidymycloud/gui.py
+msgid "Clouds are those already connected in rclone (the same names as Cloud-sync). With a PC folder, deleted files go to the system trash. OneDrive is controlled entirely from the cloud without downloading anything: changes will then arrive on the PC on their own."
+msgstr "As nuvens são as já ligadas no rclone (os mesmos nomes do Cloud-sync). Com uma pasta do PC, os ficheiros eliminados vão para o lixo do sistema. O OneDrive é controlado inteiramente a partir da nuvem sem descarregar nada: as alterações chegarão depois ao PC por si próprias."
+
+#: tidymycloud/gui.py
+msgid "Create"
+msgstr "Criar"
+
+#: tidymycloud/gui.py
+msgid "Open selected"
+msgstr "Abrir selecionada"
+
+#: tidymycloud/gui.py
+msgid "Open hidden…"
+msgstr "Abrir oculto…"
+
+#: tidymycloud/gui.py
+msgid "Opens a protected session removed from the list: exact name is required"
+msgstr "Abre uma sessão protegida removida da lista: é necessário o nome exato"
+
+#: tidymycloud/gui.py
+msgid "Delete selected"
+msgstr "Eliminar selecionada"
+
+#: tidymycloud/gui.py
+msgid "Check this OneDrive from the cloud: all the files, nothing downloaded"
+msgstr "Verificar este OneDrive a partir da nuvem: todos os ficheiros, nada descarregado"
+
+#: tidymycloud/gui.py
+msgid "＋ Connect OneDrive…"
+msgstr "＋ Ligar OneDrive…"
+
+#: tidymycloud/gui.py
+msgid "Microsoft login in browser: then your OneDrive will appear here"
+msgstr "Iniciar sessão na Microsoft no browser: depois o teu OneDrive aparecerá aqui"
+
+#: tidymycloud/gui.py
+msgid "rclone is required: please install it (e.g. via Cloud-sync or package manager)."
+msgstr "É necessário o rclone: instala-o (ex. através do Cloud-sync ou gestor de pacotes)."
+
+#: tidymycloud/gui.py
+msgid "Install rclone?"
+msgstr "Instalar o rclone?"
+
+#: tidymycloud/gui.py
+msgid "To read OneDrive from the cloud, rclone is required (free, open source). Install it now with winget? It takes a minute."
+msgstr "Para ler o OneDrive a partir da nuvem, é necessário o rclone (gratuito, open source). Instalá-lo agora com o winget? Demora um minuto."
+
+#: tidymycloud/gui.py
+msgid "Connect OneDrive"
+msgstr "Ligar OneDrive"
+
+#: tidymycloud/gui.py
+msgid "The browser will open: sign in with your Microsoft account and allow access to rclone. Then return here. (You have 10 minutes.)"
+msgstr "O browser vai abrir-se: inicia sessão com a tua conta Microsoft e permite o acesso ao rclone. Depois volta aqui. (Tens 10 minutos.)"
+
+#: tidymycloud/gui.py
+msgid "OneDrive connected as «{nome_r}». Press Create to begin."
+msgstr "OneDrive ligado como «{nome_r}». Clica em Criar para começar."
+
+#: tidymycloud/gui.py
+msgid "\n\nLogin address: {x}"
+msgstr "\n\nEndereço de início de sessão: {x}"
+
+#: tidymycloud/gui.py
+msgid "Connection failed: {e}"
+msgstr "Ligação falhada: {e}"
+
+#: tidymycloud/gui.py
+msgid "Use Cloud-sync root: {radice}"
+msgstr "Usar raiz do Cloud-sync: {radice}"
+
+#: tidymycloud/gui.py
+msgid "PC folder to reorganize"
+msgstr "Pasta do PC a reorganizar"
+
+#: tidymycloud/gui.py
+msgid "Please choose a cloud or a PC folder first."
+msgstr "Por favor, escolhe primeiro uma nuvem ou uma pasta do PC."
+
+#: tidymycloud/gui.py
+msgid "Choose an rclone cloud (e.g. OneDrive:) or a PC folder."
+msgstr "Escolhe uma nuvem do rclone (ex. OneDrive:) ou uma pasta do PC."
+
+#: tidymycloud/gui.py
+msgid "Unknown cloud"
+msgstr "Nuvem desconhecida"
+
+#: tidymycloud/gui.py
+msgid "«{x}:» is not among the clouds configured in rclone. Do you still want to create the session?"
+msgstr "«{x}:» não está entre as nuvens configuradas no rclone. Pretendes criar a sessão mesmo assim?"
+
+#: tidymycloud/gui.py
+msgid "Delete session"
+msgstr "Eliminar sessão"
+
+#: tidymycloud/gui.py
+msgid "Deleting session «{n}» from this PC (inventory, AI responses, choices). The cloud will not be touched."
+msgstr "A eliminar a sessão «{n}» deste PC (inventário, respostas da IA, escolhas). A nuvem não será tocada."
+
+#: tidymycloud/gui.py
+msgid "It is protected: its encrypted vault will also be deleted."
+msgstr "Está protegida: o seu cofre encriptado também será eliminado."
+
+#: tidymycloud/gui.py
+msgid "DELETE"
+msgstr "ELIMINAR"
+
+#: tidymycloud/gui.py
+msgid "filter…"
+msgstr "filtrar…"
+
+#: tidymycloud/gui.py
+msgid "Select one or more folders (Ctrl/Shift for multiple):"
+msgstr "Seleciona uma ou mais pastas (Ctrl/Shift para várias):"
+
+#: tidymycloud/gui.py
+msgid "Use these"
+msgstr "Utilizar estes"
+
+#: tidymycloud/gui.py
+msgid "Choose folder"
+msgstr "Escolher pasta"
+
+#: tidymycloud/gui.py
+msgid "Double-click to enter a folder."
+msgstr "Fa duplo clique para aceder a uma pasta."
+
+#: tidymycloud/gui.py
+msgid "⬆ Up"
+msgstr "⬆ Acima"
+
+#: tidymycloud/gui.py
+msgid "Use this folder"
+msgstr "Usar esta pasta"
+
+#: tidymycloud/gui.py
+msgid "(root)"
+msgstr "(raiz)"
+
+#: tidymycloud/gui.py
+msgid "Destination"
+msgstr "Destino"
+
+#: tidymycloud/gui.py
+msgid "Folder to move"
+msgstr "Pasta a mover"
+
+#: tidymycloud/gui.py
+msgid "{sorgenti} folders to move"
+msgstr "{sorgenti} pastas a mover"
+
+#: tidymycloud/gui.py
+msgid "e.g. Old phones/Nexus 5"
+msgstr "ex.: Telefones antigos/Nexus 5"
+
+#: tidymycloud/gui.py
+msgid "Place INSIDE the destination keeping the folder name"
+msgstr "Colocar DENTRO do destino mantendo o nome da pasta"
+
+#: tidymycloud/gui.py
+msgid "Suggestions:"
+msgstr "Sugestões:"
+
+#: tidymycloud/gui.py
+msgid "Or choose a folder of the new structure (click = put it inside):"
+msgstr "Ou escolhe uma pasta da nova estrutura (clique = colocar lá dentro):"
+
+#: tidymycloud/gui.py
+msgid "Apply"
+msgstr "Aplicar"
+
+#: tidymycloud/gui.py
+msgid "Options"
+msgstr "Opções"
+
+#: tidymycloud/gui.py
+msgid "Icon"
+msgstr "Ícone"
+
+#: tidymycloud/gui.py
+msgid "Language…"
+msgstr "Idioma…"
+
+#: tidymycloud/gui.py
+msgid "Choose the language of the program, or add one"
+msgstr "Escolhe o idioma do programa ou adiciona um"
+
+#: tidymycloud/gui.py
+msgid "Behavior"
+msgstr "Comportamento"
+
+#: tidymycloud/gui.py
+msgid "When I press X, send to tray instead of closing (running operations continue)"
+msgstr "Ao premir X, minimizar para a bandeja em vez de fechar (as operações em curso continuam)"
+
+#: tidymycloud/gui.py
+msgid "Start at system login (starts hidden in the tray)"
+msgstr "Iniciar com a sessão do sistema (inicia oculto na bandeja)"
+
+#: tidymycloud/gui.py
+msgid "The system tray is not available in this session."
+msgstr "A bandeja do sistema não está disponível nesta sessão."
+
+#: tidymycloud/gui.py
+msgid "To actually exit: tray menu → Exit (or Ctrl+Q)."
+msgstr "Para sair realmente: menu da bandeja → Sair (ou Ctrl+Q)."
+
+#: tidymycloud/gui.py
+msgid "Use system window title bar instead of themed buttons (takes effect from next start)"
+msgstr "Usar a barra de título da janela do sistema em vez de botões com tema (aplica-se no próximo início)"
+
+#: tidymycloud/gui.py
+msgid "Updates"
+msgstr "Atualizações"
+
+#: tidymycloud/gui.py
+msgid "Installed version: {VERSIONE}"
+msgstr "Versão instalada: {VERSIONE}"
+
+#: tidymycloud/gui.py
+msgid "↻ Check for updates"
+msgstr "↻ Verificar atualizações"
+
+#: tidymycloud/gui.py
+msgid "Check on GitHub if there is a new version (does not modify anything)"
+msgstr "Verificar no GitHub se existe uma nova versão (não altera nada)"
+
+#: tidymycloud/gui.py
+msgid "Install and restart"
+msgstr "Instalar e reiniciar"
+
+#: tidymycloud/gui.py
+msgid "Download new commits and reinstall (without sudo); sessions and key remain"
+msgstr "Descarregar novos commits e reinstalar (sem sudo); as sessões e a chave permanecem"
+
+#: tidymycloud/gui.py
+msgid "Check for updates at startup (if a new version is available, ask to install it)"
+msgstr "Verificar atualizações no arranque (se houver uma nova versão, perguntar se deseja instalar)"
+
+#: tidymycloud/gui.py
+msgid "Save"
+msgstr "Guardar"
+
+#: tidymycloud/gui.py
+msgid "Checking on GitHub…"
+msgstr "A verificar no GitHub…"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata})."
+msgstr "<span style='color:{GRN}'>✔ O Tidy My Cloud está atualizado</span> (versão {installata})."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
+msgstr "<span style='color:{YEL}'>Versão {ultima} disponível</span> (instalada: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
+
+#: tidymycloud/gui.py
+msgid "Install {ultima} and restart"
+msgstr "Instalar {ultima} e reiniciar"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{RED}'>Check failed:</span> {e}"
+msgstr "<span style='color:{RED}'>A verificação falhou:</span> {e}"
+
+#: tidymycloud/gui.py
+msgid "An operation is in progress (scan, execution…): wait for it to finish, then update."
+msgstr "Está uma operação em curso (análise, execução…): aguarda que termine antes de atualizar."
+
+#: tidymycloud/gui.py
+msgid "Updating…"
+msgstr "A atualizar…"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>"
+msgstr "<span style='color:{GRN}'>✔ Atualizado: O Tidy My Cloud vai reiniciar…</span>"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{RED}'>Update failed:</span> {e}"
+msgstr "<span style='color:{RED}'>A atualização falhou:</span> {e}"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>"
+msgstr "<span style='color:{GRN}'>✔ Descarregado: a instalar e reabrir…</span>"
+
+#: tidymycloud/gui.py
+msgid "Exclusions"
+msgstr "Exclusões"
+
+#: tidymycloud/gui.py
+msgid "Never consider"
+msgstr "Nunca considerar"
+
+#: tidymycloud/gui.py
+msgid "One pattern per line. Without «/» it applies to the name of any folder or file anywhere (e.g., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). With «/» it is a path from the root containing everything inside it (e.g., <b>Photos/2014</b>, <b>*/Cache</b>). Case-insensitive; * and ? work like in file names."
+msgstr "Um padrão por linha. Sem «/» aplica-se ao nome de qualquer pasta ou ficheiro em qualquer lugar (p.ex., <b>node_modules</b>, <b>.git</b>, <b>*.tmp</b>, <b>AppData</b>). Com «/» é um caminho a partir da raiz contendo tudo o que está dentro dele (p.ex., <b>Photos/2014</b>, <b>*/Cache</b>). Não diferencia maiúsculas de minúsculas; * e ? funcionam como nos nomes de ficheiros."
+
+#: tidymycloud/gui.py
+msgid "Exclude hidden files and folders (names starting with a dot)"
+msgstr "Excluir ficheiros e pastas ocultos (nomes começados por ponto)"
+
+#: tidymycloud/gui.py
+msgid "no limit"
+msgstr "sem limite"
+
+#: tidymycloud/gui.py
+msgid "Exclude files larger than"
+msgstr "Excluir ficheiros maiores do que"
+
+#: tidymycloud/gui.py
+msgid "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid."
+msgstr "Os ficheiros excluídos nunca são eliminados como duplicados, homónimos ou lixo; se restar apenas uma cópia num grupo, o grupo desaparece. As pastas continuam a ser movidas com a estrutura. O pedido à IA não muda: a resposta guardada continua válida."
+
+#: tidymycloud/gui.py
+msgid "Not duplicates"
+msgstr "Não são duplicados"
+
+#: tidymycloud/gui.py
+msgid "These identical files are no longer proposed as duplicates in any session (e.g., a backup you intentionally want to keep). Select some to bring them back."
+msgstr "Estes ficheiros idênticos deixam de ser propostos como duplicados em qualquer sessão (ex.: um backup que queres manter propositadamente). Seleciona alguns para os trazer de volta."
+
+#: tidymycloud/gui.py
+msgid "Bring back selected"
+msgstr "Restaurar selecionados"
+
+#: tidymycloud/gui.py
+msgid "Bring back all"
+msgstr "Restaurar todos"
+
+#: tidymycloud/gui.py
+msgid "Bring back all?"
+msgstr "Restaurar todos?"
+
+#: tidymycloud/gui.py
+msgid "{count} groups will return to the proposed duplicates."
+msgstr "{count} grupos voltarão a ser propostos como duplicados."
+
+#: tidymycloud/gui.py
+msgid "{n} month"
+msgid_plural "{n} months"
+msgstr[0] "{n} mês"
+msgstr[1] "{n} meses"
+
+#: tidymycloud/gui.py
+msgid "{n} year"
+msgid_plural "{n} years"
+msgstr[0] "{n} ano"
+msgstr[1] "{n} anos"
+
+#: tidymycloud/gui.py
+msgid "{n} d"
+msgstr "{n} d"
+
+#: tidymycloud/gui.py
+msgid "{n} h"
+msgstr "{n} h"
+
+#: tidymycloud/gui.py
+msgid "{n} min"
+msgstr "{n} min"
+
+#: tidymycloud/gui.py
+msgid "newer by {quanto}"
+msgstr "mais recente por {quanto}"
+
+#: tidymycloud/gui.py
+msgid "older by {quanto}"
+msgstr "mais antiga por {quanto}"
+
+#: tidymycloud/gui.py
+msgid "SCAN"
+msgstr "ANALISAR"
+
+#: tidymycloud/gui.py
+msgid "Session"
+msgstr "Sessão"
+
+#: tidymycloud/gui.py
+msgid "Sessions…"
+msgstr "Sessões…"
+
+#: tidymycloud/gui.py
+msgid "🔒 Protected"
+msgstr "🔒 Protegido"
+
+#: tidymycloud/gui.py
+msgid "Protects the session with a password or security key (encrypted)"
+msgstr "Protege a sessão com uma palavra-passe ou chave de segurança (encriptada)"
+
+#: tidymycloud/gui.py
+msgid "Cloud inventory"
+msgstr "Inventário da cloud"
+
+#: tidymycloud/gui.py
+msgid "Files"
+msgstr "Ficheiros"
+
+#: tidymycloud/gui.py
+msgid "Space"
+msgstr "Espaço"
+
+#: tidymycloud/gui.py
+msgid "Cloud quota"
+msgstr "Quota da cloud"
+
+#: tidymycloud/gui.py
+msgid "Inventory"
+msgstr "Inventário"
+
+#: tidymycloud/gui.py
+msgid "▶ Start scan"
+msgstr "▶ Iniciar análise"
+
+#: tidymycloud/gui.py
+msgid "■ Stop"
+msgstr "■ Parar"
+
+#: tidymycloud/gui.py
+msgid "⇪ Use completed scan"
+msgstr "⇪ Usar análise concluída"
+
+#: tidymycloud/gui.py
+msgid "rclone finished but reported unreadable folders: use results anyway"
+msgstr "O rclone terminou, mas assinalou pastas ilegíveis: usar os resultados na mesma"
+
+#: tidymycloud/gui.py
+msgid "▶ Complete file comparison"
+msgstr "▶ Concluir comparação de ficheiros"
+
+#: tidymycloud/gui.py
+msgid "File comparison was stopped: resume it from where it left off"
+msgstr "A comparação de ficheiros foi interrompida: retoma-a a partir de onde ficou"
+
+#: tidymycloud/gui.py
+msgid "Update only specific folders"
+msgstr "Atualizar apenas pastas específicas"
+
+#: tidymycloud/gui.py
+msgid "Did you change something manually? Rescan only those folders: their content in the inventory will be replaced, while the rest and your choices will remain. You can also right-click folders in ANALYSIS and STRUCTURE."
+msgstr "Fizeste alguma alteração manual? Reanalisa apenas essas pastas: o respetivo conteúdo no inventário será substituído, enquanto o resto e as tuas escolhas permanecem. Também podes clicar com o botão direito nas pastas em ANÁLISE e ESTRUTURA."
+
+#: tidymycloud/gui.py
+msgid "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5"
+msgstr "pastas separadas por ;   p.ex.  Photos/2014; Phone backup/Nexus 5"
+
+#: tidymycloud/gui.py
+msgid "Choose…"
+msgstr "Escolher…"
+
+#: tidymycloud/gui.py
+msgid "↻ Rescan folders"
+msgstr "↻ Reanalisar pastas"
+
+#: tidymycloud/gui.py
+msgid "No open session."
+msgstr "Nenhuma sessão aberta."
+
+#: tidymycloud/gui.py
+msgid "Folder inventory"
+msgstr "Inventário da pasta"
+
+#: tidymycloud/gui.py
+msgid "Tidy My Cloud lists the folder files without modifying anything. Then it reads <b>only the files that have the same size as another</b> to check if they are identical (first a few KB, the whole file only if needed). You can stop and resume this process."
+msgstr "O Tidy My Cloud lista os ficheiros da pasta sem modificar nada. Em seguida, lê <b>apenas os ficheiros que têm o mesmo tamanho que outro</b> para verificar se são idênticos (primeiro alguns KB, o ficheiro inteiro apenas se necessário). Podes parar e retomar este processo."
+
+#: tidymycloud/gui.py
+msgid "DISK"
+msgstr "DISCO"
+
+#: tidymycloud/gui.py
+msgid "rclone lists all files with their hash, <b>without downloading them</b> and without modifying anything. On hundreds of GB this can take a while: you can let it run and close the window only when finished."
+msgstr "O rclone lista todos os ficheiros com o respetivo hash, <b>sem os descarregar</b> e sem modificar nada. Em centenas de GB, isto pode demorar um pouco: podes deixá-lo a correr e fechar a janela apenas quando terminar."
+
+#: tidymycloud/gui.py
+msgid "CLOUD QUOTA"
+msgstr "QUOTA DA CLOUD"
+
+#: tidymycloud/gui.py
+msgid "Last updated folders:"
+msgstr "Últimas pastas atualizadas:"
+
+#: tidymycloud/gui.py
+msgid "{cartella} ({prima}→{dopo} files, {data})"
+msgstr "{cartella} ({prima}→{dopo} ficheiros, {data})"
+
+#: tidymycloud/gui.py
+msgid "{n} unreadable folder was skipped"
+msgid_plural "{n} unreadable folders were skipped"
+msgstr[0] "{n} pasta ilegível ignorada"
+msgstr[1] "{n} pastas ilegíveis ignoradas"
+
+#: tidymycloud/gui.py
+msgid "{cartelle} ({esempi}). What they contain is neither analyzed nor touched."
+msgstr "{cartelle} ({esempi}). O respetivo conteúdo não é analisado nem tocado."
+
+#: tidymycloud/gui.py
+msgid "OneDrive's «Personal Vault» is always closed for rclone: this is normal."
+msgstr "O «Vault pessoal» do OneDrive está sempre fechado para o rclone: isto é normal."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{CYA}'>☁ {quanti} files are «online-only» (OneDrive, Files On-Demand)</span>: they are never opened to prevent downloading, so they are not included in duplicate comparison. To check all of OneDrive at once, use the <b>☁ OneDrive</b> button in the new session: it reads from the cloud without downloading anything."
+msgstr "<span style='color:{CYA}'>☁ {quanti} ficheiros são «apenas online» (OneDrive, Ficheiros a Pedido)</span>: nunca são abertos para evitar o descarregamento, pelo que não são incluídos na comparação de duplicados. Para verificar todo o OneDrive de uma vez, usa o botão <b>☁ OneDrive</b> na nova sessão: lê da cloud sem descarregar nada."
+
+#: tidymycloud/gui.py
+msgid "files in inventory"
+msgstr "ficheiros no inventário"
+
+#: tidymycloud/gui.py
+msgid "used"
+msgstr "ocupados"
+
+#: tidymycloud/gui.py
+msgid "TODAY"
+msgstr "HOJE"
+
+#: tidymycloud/gui.py
+msgid "{n} DAYS"
+msgstr "{n} DIAS"
+
+#: tidymycloud/gui.py
+msgid "↻ Rescan"
+msgstr "↻ Reanalisar"
+
+#: tidymycloud/gui.py
+msgid "TO DO"
+msgstr "A FAZER"
+
+#: tidymycloud/gui.py
+msgid "no inventory"
+msgstr "sem inventário"
+
+#: tidymycloud/gui.py
+msgid "{usati} of {totale}"
+msgstr "{usati} de {totale}"
+
+#: tidymycloud/gui.py
+msgid "rclone not found: it is needed for clouds (not for PC folders)."
+msgstr "rclone não encontrado: é necessário para clouds (não para pastas do PC)."
+
+#: tidymycloud/gui.py
+msgid "Rescan?"
+msgstr "Reanalisar?"
+
+#: tidymycloud/gui.py
+msgid "The current inventory will be replaced. Your choices remain saved; those on files or folders that no longer exist will be ignored."
+msgstr "O inventário atual será substituído. As tuas escolhas continuam guardadas; as que se referem a ficheiros ou pastas que já não existem serão ignoradas."
+
+#: tidymycloud/gui.py
+msgid "type or choose at least one folder"
+msgstr "escreve ou escolhe pelo menos uma pasta"
+
+#: tidymycloud/gui.py
+msgid "Run a full scan first."
+msgstr "Executa primeiro uma análise completa."
+
+#: tidymycloud/gui.py
+msgid "There is an interrupted run: resume or abandon it first."
+msgstr "Existe uma execução interrompida: retoma-a ou abandona-a primeiro."
+
+#: tidymycloud/gui.py
+msgid "◢◤ rescanning «{c}»…"
+msgstr "◢◤ a reanalisar «{c}»…"
+
+#: tidymycloud/gui.py
+msgid "scan of «{c}» interrupted"
+msgstr "análise de «{c}» interrompida"
+
+#: tidymycloud/gui.py
+msgid "(folder no longer present)"
+msgstr "(pasta já não presente)"
+
+#: tidymycloud/gui.py
+msgid "{c}: {prima} → {dopo} files"
+msgstr "{c}: {prima} → {dopo} ficheiros"
+
+#: tidymycloud/gui.py
+msgid "no folder updated"
+msgstr "nenhuma pasta atualizada"
+
+#: tidymycloud/gui.py
+msgid "■ comparison stopped ({n} files compared): resume it with the button"
+msgstr "■ comparação parada ({n} ficheiros comparados): retoma-a com o botão"
+
+#: tidymycloud/gui.py
+msgid "comparison completed: {n} files read to find duplicates"
+msgstr "comparação concluída: {n} ficheiros lidos para encontrar duplicados"
+
+#: tidymycloud/gui.py
+msgid "◢◤ comparing files with the same size: {fatti:,}/{totale:,} · {byte} read · {x:02d}:{x2:02d}"
+msgstr "◢◤ a comparar ficheiros com o mesmo tamanho: {fatti:,}/{totale:,} · {byte} lidos · {x:02d}:{x2:02d}"
+
+#: tidymycloud/gui.py
+msgid "Choose folders"
+msgstr "Escolher pastas"
+
+#: tidymycloud/gui.py
+msgid "◢◤ {n:,} files found · {x:02d}:{x2:02d}"
+msgstr "◢◤ {n:,} ficheiros encontrados · {x:02d}:{x2:02d}"
+
+#: tidymycloud/gui.py
+msgid "scan interrupted"
+msgstr "análise interrompida"
+
+#: tidymycloud/gui.py
+msgid "scan failed (code {codice})"
+msgstr "análise falhou (código {codice})"
+
+#: tidymycloud/gui.py
+msgid "Scan complete and saved. The lines above are only about folders that the cloud does not let be read ({nomi}): skipped, not analyzed and never touched."
+msgstr "Análise concluída e guardada. As linhas acima referem-se apenas a pastas que a cloud não permite ler ({nomi}): ignoradas, não analisadas e nunca tocadas."
+
+#: tidymycloud/gui.py
+msgid "The OneDrive «Personal Vault» is always closed for rclone."
+msgstr "O «Vault pessoal» do OneDrive está sempre fechado para o rclone."
+
+#: tidymycloud/gui.py
+msgid "{n} unreadable folder"
+msgid_plural "{n} unreadable folders"
+msgstr[0] "{n} pasta ilegível"
+msgstr[1] "{n} pastas ilegíveis"
+
+#: tidymycloud/gui.py
+msgid "✔ scan completed"
+msgstr "✔ análise concluída"
+
+#: tidymycloud/gui.py
+msgid "ANALYSIS"
+msgstr "ANÁLISE"
+
+#: tidymycloud/gui.py
+msgid "Duplicate groups"
+msgstr "Grupos de duplicados"
+
+#: tidymycloud/gui.py
+msgid "Junk"
+msgstr "Lixo"
+
+#: tidymycloud/gui.py
+msgid "Recoverable"
+msgstr "Recuperável"
+
+#: tidymycloud/gui.py
+msgid "Same name"
+msgstr "Homónimos"
+
+#: tidymycloud/gui.py
+msgid "Folders (as the AI will see them)"
+msgstr "Pastas (como a IA as verá)"
+
+#: tidymycloud/gui.py
+msgid "Depth"
+msgstr "Profundidade"
+
+#: tidymycloud/gui.py
+msgid "Subfolders per folder"
+msgstr "Subpastas por pasta"
+
+#: tidymycloud/gui.py
+msgid "Duplicates of at least"
+msgstr "Duplicados a partir de"
+
+#: tidymycloud/gui.py
+msgid "Recalculate"
+msgstr "Recalcular"
+
+#: tidymycloud/gui.py
+msgid "Greater depth = more accurate AI but longer request"
+msgstr "Maior profundidade = IA mais precisa mas pedido mais longo"
+
+#: tidymycloud/gui.py
+msgid "Folder"
+msgstr "Pasta"
+
+#: tidymycloud/gui.py
+msgid "Hint"
+msgstr "Sugestão"
+
+#: tidymycloud/gui.py
+msgid "With copies"
+msgstr "Com cópias"
+
+#: tidymycloud/gui.py
+msgid "Years"
+msgstr "Anos"
+
+#: tidymycloud/gui.py
+msgid "Run a scan first."
+msgstr "Executa primeiro uma verificação."
+
+#: tidymycloud/gui.py
+msgid "same content"
+msgstr "mesmo conteúdo"
+
+#: tidymycloud/gui.py
+msgid "eliminating duplicates"
+msgstr "a eliminar duplicados"
+
+#: tidymycloud/gui.py
+msgid "but different content"
+msgstr "mas com conteúdo diferente"
+
+#: tidymycloud/gui.py
+msgid "AI summary: {righe} lines, depth {profondita}, ~{x:,} tokens ({n:,} characters)"
+msgstr "Resumo da IA: {righe} linhas, profundidade {profondita}, ~{x:,} tokens ({n:,} caracteres)"
+
+#: tidymycloud/gui.py
+msgid "AI"
+msgstr "IA"
+
+#: tidymycloud/gui.py
+msgid "AI instructions"
+msgstr "Instruções da IA"
+
+#: tidymycloud/gui.py
+msgid "Restore defaults"
+msgstr "Restaurar predefinições"
+
+#: tidymycloud/gui.py
+msgid "View full request"
+msgstr "Ver pedido completo"
+
+#: tidymycloud/gui.py
+msgid "Response (manual copy)"
+msgstr "Resposta (cópia manual)"
+
+#: tidymycloud/gui.py
+msgid "Paste the AI response here (the JSON) and press IMPORT"
+msgstr "Cola aqui a resposta da IA (o JSON) e prime IMPORTAR"
+
+#: tidymycloud/gui.py
+msgid "⇣ Import response"
+msgstr "⇣ Importar resposta"
+
+#: tidymycloud/gui.py
+msgid "Engine"
+msgstr "Motor"
+
+#: tidymycloud/gui.py
+msgid "Manual copy  ·  free (claude.ai / gemini.google.com)"
+msgstr "Cópia manual  ·  gratuita (claude.ai / gemini.google.com)"
+
+#: tidymycloud/gui.py
+msgid "Gemini API  ·  free key, 1 request"
+msgstr "API Gemini  ·  chave gratuita, 1 pedido"
+
+#: tidymycloud/gui.py
+msgid "Claude Code (Haiku)  ·  use Pro plan limit"
+msgstr "Claude Code (Haiku)  ·  usar o limite do plano Pro"
+
+#: tidymycloud/gui.py
+msgid "Google AI Studio API key"
+msgstr "Chave API do Google AI Studio"
+
+#: tidymycloud/gui.py
+msgid "Models available for your key (list fetched from Google)"
+msgstr "Modelos disponíveis para a tua chave (lista obtida da Google)"
+
+#: tidymycloud/gui.py
+msgid "Refresh model list from Google"
+msgstr "Atualizar lista de modelos da Google"
+
+#: tidymycloud/gui.py
+msgid "Test"
+msgstr "Testar"
+
+#: tidymycloud/gui.py
+msgid "Test key and model with a minimal request (few tokens)"
+msgstr "Testar chave e modelo com um pedido mínimo (poucos tokens)"
+
+#: tidymycloud/gui.py
+msgid "Model"
+msgstr "Modelo"
+
+#: tidymycloud/gui.py
+msgid "Request"
+msgstr "Pedido"
+
+#: tidymycloud/gui.py
+msgid "⧉ Copy request for AI"
+msgstr "⧉ Copiar pedido para a IA"
+
+#: tidymycloud/gui.py
+msgid "Copy text to clipboard to paste into an AI chat"
+msgstr "Copiar texto para a área de transferência para colar num chat de IA"
+
+#: tidymycloud/gui.py
+msgid "⚡ Send (1 request)"
+msgstr "⚡ Enviar (1 pedido)"
+
+#: tidymycloud/gui.py
+msgid "↺ Reapply saved response"
+msgstr "↺ Reaplicar resposta guardada"
+
+#: tidymycloud/gui.py
+msgid "Reapply the last response without new requests"
+msgstr "Reaplicar a última resposta sem novos pedidos"
+
+#: tidymycloud/gui.py
+msgid "Result"
+msgstr "Resultado"
+
+#: tidymycloud/gui.py
+msgid "from GEMINI_API_KEY environment variable"
+msgstr "da variável de ambiente GEMINI_API_KEY"
+
+#: tidymycloud/gui.py
+msgid "saved to {CHIAVE_GEMINI} (readable only by you)"
+msgstr "guardado em {CHIAVE_GEMINI} (legível apenas por ti)"
+
+#: tidymycloud/gui.py
+msgid "no key saved"
+msgstr "nenhuma chave guardada"
+
+#: tidymycloud/gui.py
+msgid "<b>{righe}</b> folders · <b>~{x:,}</b> tokens<br>"
+msgstr "<b>{righe}</b> pastas · <b>~{x:,}</b> tokens<br>"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{GRN}'>✔ Response already saved for this summary</span> ({provider}, {quando}): <b>another request is not needed</b>."
+msgstr "<span style='color:{GRN}'>✔ Resposta já guardada para este resumo</span> ({provider}, {quando}): <b>não é necessário outro pedido</b>."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{DIM}'>No response saved for this summary.</span>"
+msgstr "<span style='color:{DIM}'>Nenhuma resposta guardada para este resumo.</span>"
+
+#: tidymycloud/gui.py
+msgid "<br><span style='color:{ORG}'>▲ {vecchie} AI rules move folders to «da_decidere/…» (they would create a folder with that name). Press <b>Reapply</b>: they stay where they are and move to the ones to be decided.</span>"
+msgstr "<br><span style='color:{ORG}'>▲ {vecchie} regras da IA movem pastas para «da_decidere/…» (criariam uma pasta com esse nome). Prime <b>Reaplicar</b>: ficam onde estão e passam para as pastas a decidir.</span>"
+
+#: tidymycloud/gui.py
+msgid "<br><span style='color:{ORG}'>Long request: with a free account, it is best to reduce the depth in ANALYSIS.</span>"
+msgstr "<br><span style='color:{ORG}'>Pedido longo: com uma conta gratuita, é melhor reduzir a profundidade na ANÁLISE.</span>"
+
+#: tidymycloud/gui.py
+msgid "AI Notes:\n"
+msgstr "Notas da IA:\n"
+
+#: tidymycloud/gui.py
+msgid "⚡ Send to Claude Code"
+msgstr "⚡ Enviar para o Claude Code"
+
+#: tidymycloud/gui.py
+msgid "⚡ Send to Gemini (1 request)"
+msgstr "⚡ Enviar para o Gemini (1 pedido)"
+
+#: tidymycloud/gui.py
+msgid "(not in key's list)"
+msgstr "(não consta na lista da chave)"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{ORG}'>Enter the key to view models.</span>"
+msgstr "<span style='color:{ORG}'>Introduz a chave para ver os modelos.</span>"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{DIM}'>⟳ reading model list…</span>"
+msgstr "<span style='color:{DIM}'>⟳ a ler a lista de modelos…</span>"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{ORG}'>Enter the key</span>, then choose the model and press ✔ Test."
+msgstr "<span style='color:{ORG}'>Introduz a chave</span>, depois escolhe o modelo e prime ✔ Testar."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{GRN}'>✔ Test passed with {mod}</span>: you can send the request."
+msgstr "<span style='color:{GRN}'>✔ Teste bem-sucedido com {mod}</span>: podes enviar o pedido."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{RED}'>✖ Test failed with {mod}</span>: try another model (details in RESULT)"
+msgstr "<span style='color:{RED}'>✖ Teste falhou com {mod}</span>: tenta outro modelo (detalhes no RESULTADO)"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{ORG}'>Choose the model and press ✔ Test</span>: sending will be enabled when the test succeeds."
+msgstr "<span style='color:{ORG}'>Escolhe o modelo e prime ✔ Testar</span>: o envio será ativado quando o teste for bem-sucedido."
+
+#: tidymycloud/gui.py
+msgid "<br><span style='color:{RED}'>✖ model list not read: {errore_elenco}</span>"
+msgstr "<br><span style='color:{RED}'>✖ lista de modelos não lida: {errore_elenco}</span>"
+
+#: tidymycloud/gui.py
+msgid "Please enter your Gemini (Google AI Studio) API key first."
+msgstr "Introduz primeiro a tua chave API do Gemini (Google AI Studio)."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{DIM}'>⟳ testing {mod}…</span>"
+msgstr "<span style='color:{DIM}'>⟳ a testar {mod}…</span>"
+
+#: tidymycloud/gui.py
+msgid "Gemini test successful ({mod}: «{t}»)"
+msgstr "Teste do Gemini bem-sucedido ({mod}: «{t}»)"
+
+#: tidymycloud/gui.py
+msgid "Test for {mod} successful (response: «{t}»).\nNow you can press «Send to Gemini»."
+msgstr "Teste de {mod} bem-sucedido (resposta: «{t}»).\nAgora podes premir «Enviar para o Gemini»."
+
+#: tidymycloud/gui.py
+msgid "Test for {mod} failed:\n{e}"
+msgstr "O teste de {mod} falhou:\n{e}"
+
+#: tidymycloud/gui.py
+msgid "Gemini key removed"
+msgstr "Chave Gemini removida"
+
+#: tidymycloud/gui.py
+msgid "Gemini key saved"
+msgstr "Chave Gemini guardada"
+
+#: tidymycloud/gui.py
+msgid "Complete Request"
+msgstr "Pedido Completo"
+
+#: tidymycloud/gui.py
+msgid "Request copied to the clipboard.\n\n1. Open claude.ai or gemini.google.com (a free account is fine too)\n2. Paste (Ctrl+V) and send\n3. Copy the entire response and paste it into the RESPONSE box on the left\n4. Click IMPORT RESPONSE\n\n(The request is also in {x})"
+msgstr "Pedido copiado para a área de transferência.\n\n1. Abre o claude.ai ou gemini.google.com (uma conta gratuita também serve)\n2. Cola (Ctrl+V) e envia\n3. Copia toda a resposta e cola-a na caixa RESPOSTA à esquerda\n4. Clica em IMPORTAR RESPOSTA\n\n(O pedido também está em {x})"
+
+#: tidymycloud/gui.py
+msgid "request copied to the clipboard"
+msgstr "pedido copiado para a área de transferência"
+
+#: tidymycloud/gui.py
+msgid "{e}\n\nThe response has been saved to risposta_non_valida.txt"
+msgstr "{e}\n\nA resposta foi guardada em risposta_non_valida.txt"
+
+#: tidymycloud/gui.py
+msgid "{regole} movement rules, {da_decidere} folders to decide."
+msgstr "{regole} regras de movimentação, {da_decidere} pastas por decidir."
+
+#: tidymycloud/gui.py
+msgid "AI Notes:"
+msgstr "Notas da IA:"
+
+#: tidymycloud/gui.py
+msgid "Discarded:"
+msgstr "Descartadas:"
+
+#: tidymycloud/gui.py
+msgid "Proceed with DUPLICATES and STRUCTURE to check and correct."
+msgstr "Avança para DUPLICADOS e ESTRUTURA para verificar e corrigir."
+
+#: tidymycloud/gui.py
+msgid "Paste the AI response first."
+msgstr "Cola primeiro a resposta da IA."
+
+#: tidymycloud/gui.py
+msgid "A response already exists for this summary. A new request consumes quota: do you really want to run it again?"
+msgstr "Já existe uma resposta para este resumo. Um novo pedido consome quota: tens a certeza de que queres executá-lo novamente?"
+
+#: tidymycloud/gui.py
+msgid "New request?"
+msgstr "Novo pedido?"
+
+#: tidymycloud/gui.py
+msgid "Click ✔ Test first: sending only starts with a tested key and model."
+msgstr "Clica primeiro em ✔ Testar: o envio só é iniciado com uma chave e um modelo testados."
+
+#: tidymycloud/gui.py
+msgid "⟳ request in progress to {prov}…"
+msgstr "⟳ pedido em curso para {prov}…"
+
+#: tidymycloud/gui.py
+msgid "DUPLICATES"
+msgstr "DUPLICADOS"
+
+#: tidymycloud/gui.py
+msgid "all folders — type or choose a folder to see only its duplicates (multiple folders separated by ;)"
+msgstr "todas as pastas — escreve ou escolhe uma pasta para ver apenas os respetivos duplicados (várias pastas separadas por ;)"
+
+#: tidymycloud/gui.py
+msgid "all copies inside here"
+msgstr "todas as cópias aqui dentro"
+
+#: tidymycloud/gui.py
+msgid "at least one copy here"
+msgstr "pelo menos uma cópia aqui"
+
+#: tidymycloud/gui.py
+msgid "copies here AND outside"
+msgstr "cópias aqui E fora"
+
+#: tidymycloud/gui.py
+msgid "Which groups to show for the chosen folder:\n· at least one copy here: all files in the folder that have duplicates\n· all copies inside here: duplicates internal to the folder\n· copies here AND outside: files in the folder that also exist elsewhere"
+msgstr "Que grupos mostrar para a pasta escolhida:\n· pelo menos uma cópia aqui: todos os ficheiros da pasta que têm duplicados\n· todas as cópias aqui dentro: duplicados internos à pasta\n· cópias aqui E fora: ficheiros da pasta que também existem noutros locais"
+
+#: tidymycloud/gui.py
+msgid "Remove filter: all folders"
+msgstr "Remover filtro: todas as pastas"
+
+#: tidymycloud/gui.py
+msgid "Path"
+msgstr "Caminho"
+
+#: tidymycloud/gui.py
+msgid "Keep copies HERE"
+msgstr "Manter cópias AQUI"
+
+#: tidymycloud/gui.py
+msgid "For each group shown, keeps one copy inside the folder and sends the others to the trash"
+msgstr "Para cada grupo apresentado, mantém uma cópia dentro da pasta e envia as outras para o lixo"
+
+#: tidymycloud/gui.py
+msgid "Keep copies OUTSIDE"
+msgstr "Manter cópias FORA"
+
+#: tidymycloud/gui.py
+msgid "For each group shown that has a copy outside as well, keeps the outside one and sends the copies in this folder to the trash"
+msgstr "Para cada grupo apresentado que também tenha uma cópia fora, mantém a cópia exterior e envia as cópias desta pasta para o lixo"
+
+#: tidymycloud/gui.py
+msgid "Duplicates of which folders?"
+msgstr "Duplicados de que pastas?"
+
+#: tidymycloud/gui.py
+msgid "no group to apply it to"
+msgstr "nenhum grupo ao qual aplicar"
+
+#: tidymycloud/gui.py
+msgid "{n} groups: one copy inside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced."
+msgstr "{n} grupos: é mantida uma cópia dentro de «{cartelle}» e as outras irão para o lixo quando executares o plano ({liberati}).\n\nAs escolhas feitas manualmente nestes grupos serão substituídas."
+
+#: tidymycloud/gui.py
+msgid "{n} groups: one copy outside «{cartelle}» is kept, the others go to the trash when you run the plan ({liberati}).\n\nChoices made by hand on these groups are replaced."
+msgstr "{n} grupos: é mantida uma cópia fora de «{cartelle}» e as outras irão para o lixo quando executares o plano ({liberati}).\n\nAs escolhas feitas manualmente nestes grupos serão substituídas."
+
+#: tidymycloud/gui.py
+msgid "Choice for all groups shown"
+msgstr "Escolha para todos os grupos apresentados"
+
+#: tidymycloud/gui.py
+msgid "{cambiati} groups updated"
+msgstr "{cambiati} grupos atualizados"
+
+#: tidymycloud/gui.py
+msgid "Which copy to keep when you do not choose (AI preferred folders always come first)"
+msgstr "Que cópia manter quando não és tu a escolher (as pastas preferidas da IA aparecem sempre primeiro)"
+
+#: tidymycloud/gui.py
+msgid "clean name first"
+msgstr "nome limpo primeiro"
+
+#: tidymycloud/gui.py
+msgid "Among identical copies, discard those with «(1)», «Copy of», «- Copy», «_copia» in the file or folder name"
+msgstr "Entre cópias idênticas, descarta as que contêm «(1)», «Cópia de», «- Copy», «_copia» no nome do ficheiro ou da pasta"
+
+#: tidymycloud/gui.py
+msgid "Not duplicates…"
+msgstr "Não são duplicados…"
+
+#: tidymycloud/gui.py
+msgid "Groups you marked as «not duplicates»: you can bring them back"
+msgstr "Grupos que marcaste como «não são duplicados»: podes recuperá-los"
+
+#: tidymycloud/gui.py
+msgid "Keep automatically"
+msgstr "Manter automaticamente"
+
+#: tidymycloud/gui.py
+msgid "Exclusions…"
+msgstr "Exclusões…"
+
+#: tidymycloud/gui.py
+msgid "Folders and files never to consider (node_modules, .git, *.tmp, …)"
+msgstr "Pastas e ficheiros a nunca considerar (node_modules, .git, *.tmp, …)"
+
+#: tidymycloud/gui.py
+msgid "filter by name or folder…"
+msgstr "filtrar por nome ou pasta…"
+
+#: tidymycloud/gui.py
+msgid "Choice"
+msgstr "Escolha"
+
+#: tidymycloud/gui.py
+msgid "Copies"
+msgstr "Cópias"
+
+#: tidymycloud/gui.py
+msgid "Size"
+msgstr "Tamanho"
+
+#: tidymycloud/gui.py
+msgid "Waste"
+msgstr "Desperdício"
+
+#: tidymycloud/gui.py
+msgid "Not duplicates: do not suggest them anymore (all sessions)"
+msgstr "Não são duplicados: não voltar a propor (todas as sessões)"
+
+#: tidymycloud/gui.py
+msgid "Check the copies to KEEP; the others will go to the trash when you run the plan. Clearing all checks (or NO COPIES) deletes all of them, after confirmation. Multiple selection and right-click to delete them immediately."
+msgstr "Seleciona as cópias a MANTER; as outras irão para o lixo quando executares o plano. Remover todas as seleções (ou NENHUMA CÓPIA) elimina todas, após confirmação. Seleção múltipla e botão direito do rato para eliminá-las imediatamente."
+
+#: tidymycloud/gui.py
+msgid "Current path"
+msgstr "Caminho atual"
+
+#: tidymycloud/gui.py
+msgid "Difference"
+msgstr "Diferença"
+
+#: tidymycloud/gui.py
+msgid "Keep"
+msgstr "Manter"
+
+#: tidymycloud/gui.py
+msgid "Modified"
+msgstr "Modificado"
+
+#: tidymycloud/gui.py
+msgid "Will end up in"
+msgstr "Vai parar a"
+
+#: tidymycloud/gui.py
+msgid "Keep only selected"
+msgstr "Manter apenas a selecionada"
+
+#: tidymycloud/gui.py
+msgid "Keep all"
+msgstr "Manter todas"
+
+#: tidymycloud/gui.py
+msgid "Automatic"
+msgstr "Automático"
+
+#: tidymycloud/gui.py
+msgid "Return to automatic choice"
+msgstr "Voltar à escolha automática"
+
+#: tidymycloud/gui.py
+msgid "No copies"
+msgstr "Nenhuma cópia"
+
+#: tidymycloud/gui.py
+msgid "Delete all copies when running the plan (asks for confirmation)"
+msgstr "Eliminar todas as cópias ao executar o plano (pede confirmação)"
+
+#: tidymycloud/gui.py
+msgid "Do not suggest selected groups again in any session (e.g. an intentional backup)"
+msgstr "Não voltar a propor os grupos selecionados em nenhuma sessão (ex.: uma cópia de segurança intencional)"
+
+#: tidymycloud/gui.py
+msgid "🗑 Delete now"
+msgstr "🗑 Eliminar agora"
+
+#: tidymycloud/gui.py
+msgid "Delete the selected copies now (they go to the trash of the cloud or of the PC)"
+msgstr "Eliminar as cópias selecionadas agora (vão para o lixo da nuvem ou do PC)"
+
+#: tidymycloud/gui.py
+msgid "GROUPS"
+msgstr "GRUPOS"
+
+#: tidymycloud/gui.py
+msgid "{ignorati} non-duplicates"
+msgstr "{ignorati} não duplicados"
+
+#: tidymycloud/gui.py
+msgid "{dati} groups · {spreco} recoverable"
+msgstr "{dati} grupos · {spreco} recuperáveis"
+
+#: tidymycloud/gui.py
+msgid "(out of {gruppi} total)"
+msgstr "(de um total de {gruppi})"
+
+#: tidymycloud/gui.py
+msgid "outside: {fuori}"
+msgstr "fora: {fuori}"
+
+#: tidymycloud/gui.py
+msgid "Non-duplicates ({non_doppioni})…"
+msgstr "Não duplicados ({non_doppioni})…"
+
+#: tidymycloud/gui.py
+msgid "{dati} groups in this path · {spreco} recoverable"
+msgstr "{dati} grupos neste caminho · {spreco} recuperáveis"
+
+#: tidymycloud/gui.py
+msgid "reference"
+msgstr "referência"
+
+#: tidymycloud/gui.py
+msgid "different name"
+msgstr "nome diferente"
+
+#: tidymycloud/gui.py
+msgid "same"
+msgstr "igual"
+
+#: tidymycloud/gui.py
+msgid "trash"
+msgstr "lixo"
+
+#: tidymycloud/gui.py
+msgid "Comparison with «{p}»"
+msgstr "Comparação com «{p}»"
+
+#: tidymycloud/gui.py
+msgid "The copy the others are compared with"
+msgstr "A cópia com a qual as outras são comparadas"
+
+#: tidymycloud/gui.py
+msgid "Delete ALL copies?"
+msgstr "Eliminar TODAS as cópias?"
+
+#: tidymycloud/gui.py
+msgid "NO copies of «{p}» will remain ({files} copies, {x}).\n\nThis will happen only when you run the plan; they will go to the {sess}, recoverable until you empty it."
+msgstr "NÃO vai ficar nenhuma cópia de «{p}» ({files} cópias, {x}).\n\nIsto só acontece quando executas o plano; vão para o {sess}, recuperáveis até o esvaziares."
+
+#: tidymycloud/gui.py
+msgid ", clean name first"
+msgstr ", primeiro nome limpo"
+
+#: tidymycloud/gui.py
+msgid "select one or more groups"
+msgstr "selecionar um ou mais grupos"
+
+#: tidymycloud/gui.py
+msgid "Never suggested again as duplicates, in any session: {quali}. All the copies stay. You can bring them back from «Not duplicates…»."
+msgstr "Nunca mais propostos como duplicados, em nenhuma sessão: {quali}. Todas as cópias ficam. Podes trazê-las de volta em «Não duplicados…»."
+
+#: tidymycloud/gui.py
+msgid "{n} groups"
+msgstr "{n} grupos"
+
+#: tidymycloud/gui.py
+msgid "Pairs of folders with many identical files (e.g. a backup copied twice). A choice here applies to all files common to both."
+msgstr "Pares de pastas com muitos ficheiros idênticos (ex.: uma cópia de segurança copiada duas vezes). Uma escolha aqui aplica-se a todos os ficheiros comuns a ambas."
+
+#: tidymycloud/gui.py
+msgid "Common files"
+msgstr "Ficheiros em comum"
+
+#: tidymycloud/gui.py
+msgid "Common space"
+msgstr "Espaço em comum"
+
+#: tidymycloud/gui.py
+msgid "Folder A"
+msgstr "Pasta A"
+
+#: tidymycloud/gui.py
+msgid "Folder B"
+msgstr "Pasta B"
+
+#: tidymycloud/gui.py
+msgid "◀ Keep in A"
+msgstr "◀ Manter em A"
+
+#: tidymycloud/gui.py
+msgid "Keep in B ▶"
+msgstr "Manter em B ▶"
+
+#: tidymycloud/gui.py
+msgid "Keep both"
+msgstr "Manter ambos"
+
+#: tidymycloud/gui.py
+msgid "📂 Open both folders"
+msgstr "📂 Abrir ambas as pastas"
+
+#: tidymycloud/gui.py
+msgid "TWIN FOLDERS"
+msgstr "PASTAS GEMELAS"
+
+#: tidymycloud/gui.py
+msgid "auto"
+msgstr "auto"
+
+#: tidymycloud/gui.py
+msgid "by hand"
+msgstr "à mão"
+
+#: tidymycloud/gui.py
+msgid "{sel} groups updated"
+msgstr "{sel} grupos atualizados"
+
+#: tidymycloud/gui.py
+msgid "Same name but DIFFERENT content (e.g. IMG_0001.jpg from two phones). Usually you should keep all of them: check DELETE only if a version is truly useless (e.g. an old copy of a document)."
+msgstr "Mesmo nome mas conteúdo DIFERENTE (ex.: IMG_0001.jpg de dois telemóveis). Normalmente deves mantê-los todos: assinala ELIMINAR apenas se uma versão for verdadeiramente inútil (ex.: uma cópia antiga de um documento)."
+
+#: tidymycloud/gui.py
+msgid "Total space"
+msgstr "Espaço total"
+
+#: tidymycloud/gui.py
+msgid "Versions"
+msgstr "Versões"
+
+#: tidymycloud/gui.py
+msgid "Delete"
+msgstr "Eliminar"
+
+#: tidymycloud/gui.py
+msgid "SAME NAME"
+msgstr "MESMO NOME"
+
+#: tidymycloud/gui.py
+msgid "Delete useless system files (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, incomplete downloads)"
+msgstr "Eliminar ficheiros de sistema inúteis (Thumbs.db, desktop.ini, .DS_Store, ~$…, .tmp, descargas incompletas)"
+
+#: tidymycloud/gui.py
+msgid "Uncheck the files you want to keep."
+msgstr "Desmarca os ficheiros que queres manter."
+
+#: tidymycloud/gui.py
+msgid "JUNK"
+msgstr "LIXO"
+
+#: tidymycloud/gui.py
+msgid "Search any file in the inventory (name or path). You can delete it immediately (to trash) or rescan its folder. Right-click for actions."
+msgstr "Procura qualquer ficheiro no inventário (nome ou caminho). Podes eliminá-lo de imediato (para o lixo) ou voltar a analisar a respetiva pasta. Clica com o botão direito para ver ações."
+
+#: tidymycloud/gui.py
+msgid "words to search (all), e.g.  nexus dcim 2014  — Enter to search"
+msgstr "palavras a procurar (todas), ex.  nexus dcim 2014  — Enter para procurar"
+
+#: tidymycloud/gui.py
+msgid "Search"
+msgstr "Procurar"
+
+#: tidymycloud/gui.py
+msgid "↻ Rescan folder"
+msgstr "↻ Analisar pasta novamente"
+
+#: tidymycloud/gui.py
+msgid "FIND FILES"
+msgstr "PROCURAR FICHEIROS"
+
+#: tidymycloud/gui.py
+msgid "(showing first 5000)"
+msgstr "(a mostrar os primeiros 5000)"
+
+#: tidymycloud/gui.py
+msgid "{n} found"
+msgstr "{n} encontrados"
+
+#: tidymycloud/gui.py
+msgid "GROUPS  {rowCount}"
+msgstr "GRUPOS  {rowCount}"
+
+#: tidymycloud/gui.py
+msgid "TWIN FOLDERS  {rowCount}"
+msgstr "PASTAS GEMELAS  {rowCount}"
+
+#: tidymycloud/gui.py
+msgid "SAME NAME  {n_om}"
+msgstr "MESMO NOME  {n_om}"
+
+#: tidymycloud/gui.py
+msgid "JUNK  {rowCount}"
+msgstr "LIXO  {rowCount}"
+
+#: tidymycloud/gui.py
+msgid "STRUCTURE"
+msgstr "ESTRUTURA"
+
+#: tidymycloud/gui.py
+msgid "Current folders → destination"
+msgstr "Pastas atuais → destino"
+
+#: tidymycloud/gui.py
+msgid "All"
+msgstr "Todos"
+
+#: tidymycloud/gui.py
+msgid "To decide"
+msgstr "A decidir"
+
+#: tidymycloud/gui.py
+msgid "With rule"
+msgstr "Com regra"
+
+#: tidymycloud/gui.py
+msgid "Without rule"
+msgstr "Sem regra"
+
+#: tidymycloud/gui.py
+msgid "search…"
+msgstr "procurar…"
+
+#: tidymycloud/gui.py
+msgid "Duplicates"
+msgstr "Duplicados"
+
+#: tidymycloud/gui.py
+msgid "→ Destination"
+msgstr "→ Destino"
+
+#: tidymycloud/gui.py
+msgid "Space occupied by files that have an identical copy elsewhere"
+msgstr "Espaço ocupado por ficheiros que têm uma cópia idêntica noutro local"
+
+#: tidymycloud/gui.py
+msgid "Choose destination…"
+msgstr "Escolher destino…"
+
+#: tidymycloud/gui.py
+msgid "Stay where it is"
+msgstr "Ficar onde está"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{CYA}'>■</span> AI proposal &nbsp; <span style='color:{YEL}'>■</span> your choice &nbsp; <span style='color:{MAG}'>■</span> to decide (stay where it is) · double-click to choose · multi-select with Ctrl/Shift"
+msgstr "<span style='color:{CYA}'>■</span> proposta de IA &nbsp; <span style='color:{YEL}'>■</span> a tua escolha &nbsp; <span style='color:{MAG}'>■</span> a decidir (ficar onde está) · duplo clique para escolher · seleção múltipla com Ctrl/Shift"
+
+#: tidymycloud/gui.py
+msgid "Use suggestion"
+msgstr "Usar sugestão"
+
+#: tidymycloud/gui.py
+msgid "Apply the section given by the hint (e.g. Old PCs/[name])"
+msgstr "Aplicar a secção indicada pela sugestão (p.ex. Old PCs/[name])"
+
+#: tidymycloud/gui.py
+msgid "⧉ Duplicates here"
+msgstr "⧉ Duplicados aqui"
+
+#: tidymycloud/gui.py
+msgid "Opens DUPLICATES showing only the files of the selected folders"
+msgstr "Abre DUPLICADOS mostrando apenas os ficheiros das pastas selecionadas"
+
+#: tidymycloud/gui.py
+msgid "New structure (preview)"
+msgstr "Nova estrutura (pré-visualização)"
+
+#: tidymycloud/gui.py
+msgid "{conflitti} name conflicts: resolve them in CONFLICTS"
+msgstr "{conflitti} conflitos de nomes: resolve-os em CONFLITOS"
+
+#: tidymycloud/gui.py
+msgid "suggestion from the hint"
+msgstr "sugestão da pista"
+
+#: tidymycloud/gui.py
+msgid "{n} destinations applied"
+msgstr "{n} destinos aplicados"
+
+#: tidymycloud/gui.py
+msgid "TO CHOOSE"
+msgstr "A ESCOLHER"
+
+#: tidymycloud/gui.py
+msgid "keep {p}"
+msgstr "manter {p}"
+
+#: tidymycloud/gui.py
+msgid "rename"
+msgstr "mudar o nome"
+
+#: tidymycloud/gui.py
+msgid "ALL DELETED"
+msgstr "TUDO ELIMINADO"
+
+#: tidymycloud/gui.py
+msgid "keeps {n}"
+msgstr "mantém {n}"
+
+#: tidymycloud/gui.py
+msgid "PC"
+msgstr "PC"
+
+#: tidymycloud/gui.py
+msgid "phone"
+msgstr "telemóvel"
+
+#: tidymycloud/gui.py
+msgid "tablet"
+msgstr "tablet"
+
+#: tidymycloud/gui.py
+msgid "CONFLICTS"
+msgstr "CONFLITOS"
+
+#: tidymycloud/gui.py
+msgid "DIFFERENT files that after moving would end up in the same place with the same name. Without a choice, execution is blocked (rclone would overwrite a file)."
+msgstr "Ficheiros DIFERENTES que, após serem movidos, acabariam no mesmo sítio com o mesmo nome. Sem uma escolha, a execução fica bloqueada (o rclone substituiria um ficheiro)."
+
+#: tidymycloud/gui.py
+msgid "Final path"
+msgstr "Caminho final"
+
+#: tidymycloud/gui.py
+msgid "Rename all"
+msgstr "Mudar o nome a todos"
+
+#: tidymycloud/gui.py
+msgid "Adds (2), (3)… and keeps all versions"
+msgstr "Adiciona (2), (3)… e mantém todas as versões"
+
+#: tidymycloud/gui.py
+msgid "📂 Open versions"
+msgstr "📂 Abrir versões"
+
+#: tidymycloud/gui.py
+msgid "Keep all versions, renaming the others with (2), (3)…"
+msgstr "Manter todas as versões, mudando o nome às outras com (2), (3)…"
+
+#: tidymycloud/gui.py
+msgid "Keep only {p}   ({x}, {x2})"
+msgstr "Manter apenas {p}   ({x}, {x2})"
+
+#: tidymycloud/gui.py
+msgid "RUN"
+msgstr "EXECUTAR"
+
+#: tidymycloud/gui.py
+msgid "▶ Resume"
+msgstr "▶ Retomar"
+
+#: tidymycloud/gui.py
+msgid "Abandon"
+msgstr "Abandonar"
+
+#: tidymycloud/gui.py
+msgid "Moves"
+msgstr "Movimentos"
+
+#: tidymycloud/gui.py
+msgid "To delete"
+msgstr "A eliminar"
+
+#: tidymycloud/gui.py
+msgid "Conflicts"
+msgstr "Conflitos"
+
+#: tidymycloud/gui.py
+msgid "Renames"
+msgstr "Alterações de nome"
+
+#: tidymycloud/gui.py
+msgid "Delete (duplicates, junk, chosen versions)"
+msgstr "Eliminar (duplicados, lixo, versões escolhidas)"
+
+#: tidymycloud/gui.py
+msgid "Move and rename folders"
+msgstr "Mover e mudar o nome de pastas"
+
+#: tidymycloud/gui.py
+msgid "Remove empty folders afterwards"
+msgstr "remover pastas vazias no fim"
+
+#: tidymycloud/gui.py
+msgid "▶ Test (dry-run)"
+msgstr "▶ Teste (simulação)"
+
+#: tidymycloud/gui.py
+msgid "rclone simulates everything: nothing is changed"
+msgstr "o rclone simula tudo: nada é modificado"
+
+#: tidymycloud/gui.py
+msgid "Run for real"
+msgstr "Executar a sério"
+
+#: tidymycloud/gui.py
+msgid "↶ Undo moves"
+msgstr "↶ Desfazer movimentos"
+
+#: tidymycloud/gui.py
+msgid "Puts each moved or renamed file back where it was (deletions stay in the trash)"
+msgstr "Coloca cada ficheiro movido ou renomeado de volta onde estava (as eliminações ficam no lixo)"
+
+#: tidymycloud/gui.py
+msgid "Report…"
+msgstr "Relatório…"
+
+#: tidymycloud/gui.py
+msgid "Writes the plan CSVs and opens the folder"
+msgstr "Escreve os CSVs do plano e abre a pasta"
+
+#: tidymycloud/gui.py
+msgid "Session folder"
+msgstr "Pasta da sessão"
+
+#: tidymycloud/gui.py
+msgid "<b style='color:{MAG}'>EXECUTION INTERRUPTED</b> on {iniziata}: {fatti}/{ops} operations done. Resume from where you left off (completed ones are skipped)."
+msgstr "<b style='color:{MAG}'>EXECUÇÃO INTERROMPIDA</b> em {iniziata}: {fatti}/{ops} operações concluídas. Retoma a partir de onde ficaste (as concluídas são ignoradas)."
+
+#: tidymycloud/gui.py
+msgid "{n} files"
+msgstr "{n} ficheiros"
+
+#: tidymycloud/gui.py
+msgid "for conflicts"
+msgstr "para conflitos"
+
+#: tidymycloud/gui.py
+msgid "to resolve"
+msgstr "a resolver"
+
+#: tidymycloud/gui.py
+msgid "Session already executed: scan again"
+msgstr "Sessão já executada: volta a analisar"
+
+#: tidymycloud/gui.py
+msgid "rclone not found: required for clouds."
+msgstr "rclone não encontrado: necessário para nuvens."
+
+#: tidymycloud/gui.py
+msgid "\n\n⚠ The inventory is {eta} days old: if you have changed files in the meantime, scan again first."
+msgstr "\n\n⚠ O inventário tem {eta} dias: se alteraste ficheiros entretanto, faz primeiro uma nova análise."
+
+#: tidymycloud/gui.py
+msgid "Check at least one operation to execute."
+msgstr "Seleciona pelo menos uma operação para executar."
+
+#: tidymycloud/gui.py
+msgid "{n} files are deleted ({spazio})"
+msgstr "{n} ficheiros vão ser eliminados ({spazio})"
+
+#: tidymycloud/gui.py
+msgid "{n} folders are moved"
+msgstr "{n} pastas vão ser movidas"
+
+#: tidymycloud/gui.py
+msgid "empty folders are removed"
+msgstr "as pastas vazias são removidas"
+
+#: tidymycloud/gui.py
+msgid "{n} files are duplicates of which you chose to keep NO copy: none will be left."
+msgstr "{n} ficheiros são duplicados dos quais escolheste NÃO manter nenhuma cópia: não restará nenhum."
+
+#: tidymycloud/gui.py
+msgid "Real execution"
+msgstr "Execução real"
+
+#: tidymycloud/gui.py
+msgid "On {remote}:\n{cosa}\n\nDeleted files go to the {cestino}: you can recover them from there until you empty it. The moves can be undone with {script}."
+msgstr "Em {remote}:\n{cosa}\n\nOs ficheiros eliminados vão para o {cestino}: podes recuperá-los de lá até o esvaziares. Os movimentos podem ser desfeitos com {script}."
+
+#: tidymycloud/gui.py
+msgid "REAL EXECUTION"
+msgstr "EXECUÇÃO REAL"
+
+#: tidymycloud/gui.py
+msgid "TEST (dry-run): nothing will be modified"
+msgstr "TESTE (simulação): nada será modificado"
+
+#: tidymycloud/gui.py
+msgid "{coda} operations"
+msgstr "{coda} operações"
+
+#: tidymycloud/gui.py
+msgid "Undo the moves?"
+msgstr "Desfazer os movimentos?"
+
+#: tidymycloud/gui.py
+msgid "Every moved or renamed file goes back where it was. Deleted files remain in the {s} (they can be recovered from there). It is advisable to scan again afterwards."
+msgstr "Cada ficheiro movido ou renomeado volta para onde estava. Os ficheiros eliminados permanecem no {s} (podem ser recuperados de lá). É aconselhável voltar a analisar depois."
+
+#: tidymycloud/gui.py
+msgid ", {problemi} problems"
+msgstr ", {problemi} problemas"
+
+#: tidymycloud/gui.py
+msgid "↶ {rimessi} files put back in place"
+msgstr "↶ {rimessi} ficheiros recolocados no sítio"
+
+#: tidymycloud/gui.py
+msgid ". Scan again before creating a new plan."
+msgstr ". Volta a analisar antes de criar um novo plano."
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{col}'>{testo}</span>"
+msgstr "<span style='color:{col}'>{testo}</span>"
+
+#: tidymycloud/gui.py
+msgid "checking that the copies to keep are still there…"
+msgstr "a verificar se as cópias a manter ainda lá estão…"
+
+#: tidymycloud/gui.py
+msgid "■ stopped before deleting: you can resume"
+msgstr "■ parado antes de eliminar: podes retomar"
+
+#: tidymycloud/gui.py
+msgid "The operation encountered issues (code {codice}). You can resume: completed operations remain marked."
+msgstr "A operação encontrou problemas (código {codice}). Podes retomar: as operações concluídas continuam marcadas."
+
+#: tidymycloud/gui.py
+msgid "■ Stopped: completed operations remain marked, you can resume"
+msgstr "■ Parado: as operações concluídas continuam marcadas, podes retomar"
+
+#: tidymycloud/gui.py
+msgid "\n✔ TEST COMPLETED: nothing was modified. Check above to see what would happen."
+msgstr "\n✔ TESTE CONCLUÍDO: nada foi modificado. Vê acima o que aconteceria."
+
+#: tidymycloud/gui.py
+msgid "\n✔ DONE. Log: {x}\nTo undo moves: {sess}\nCheck the result, then empty the {sess2} to actually free up space."
+msgstr "\n✔ CONCLUÍDO. Registo: {x}\nPara desfazer movimentos: {sess}\nVerifica o resultado, depois esvazia o {sess2} para libertar espaço a sério."
+
+#: tidymycloud/gui.py
+msgid "Current quota: {x} used of {x2} (the trash counts until you empty it)"
+msgstr "Quota atual: {x} usados de {x2} (o lixo conta até o esvaziares)"
+
+#: tidymycloud/gui.py
+msgid "■ Stopping after the current operation…"
+msgstr "■ a parar após a operação atual…"
+
+#: tidymycloud/gui.py
+msgid "■ Stopped. Completed operations remain marked: you can resume."
+msgstr "■ Parado. As operações concluídas continuam marcadas: podes retomar."
+
+#: tidymycloud/gui.py
+msgid "Abandon execution"
+msgstr "Abandonar execução"
+
+#: tidymycloud/gui.py
+msgid "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan."
+msgstr "A descartar a execução interrompida. Se algo já tiver sido feito, terás de voltar a analisar antes de um novo plano."
+
+#: tidymycloud/gui.py
+msgid "Icon, tray, start with system"
+msgstr "Ícone, bandeja, iniciar com o sistema"
+
+#: tidymycloud/gui.py
+msgid "⚙ Options"
+msgstr "⚙ Opções"
+
+#: tidymycloud/gui.py
+msgid "Show / hide"
+msgstr "Mostrar / ocultar"
+
+#: tidymycloud/gui.py
+msgid "Options…"
+msgstr "Opções…"
+
+#: tidymycloud/gui.py
+msgid "Exit"
+msgstr "Sair"
+
+#: tidymycloud/gui.py
+msgid "Wait for the current operation to finish."
+msgstr "Aguarda que a operação atual termine."
+
+#: tidymycloud/gui.py
+msgid "There is an interrupted execution: you can resume it"
+msgstr "Há uma execução interrompida: podes retomá-la"
+
+#: tidymycloud/gui.py
+msgid "Open a session first."
+msgstr "Primeiro abre uma sessão."
+
+#: tidymycloud/gui.py
+msgid "The cloud and PC folders do not change: inventory, AI responses, choices, and session logs are encrypted."
+msgstr "As pastas da nuvem e do PC não mudam: o inventário, as respostas da IA, as escolhas e os registos da sessão são cifrados."
+
+#: tidymycloud/gui.py
+msgid "analyzing…"
+msgstr "a analisar…"
+
+#: tidymycloud/gui.py
+msgid "analysis ready · {gruppi} duplicate groups, {recuperabile} recoverable"
+msgstr "análise pronta · {gruppi} grupos de duplicados, {recuperabile} recuperáveis"
+
+#: tidymycloud/gui.py
+msgid "RESUME"
+msgstr "RETOMAR"
+
+#: tidymycloud/gui.py
+msgid "BLOCKED"
+msgstr "BLOQUEADO"
+
+#: tidymycloud/gui.py
+msgid "DONE"
+msgstr "CONCLUÍDO"
+
+#: tidymycloud/gui.py
+msgid "READY"
+msgstr "PRONTO"
+
+#: tidymycloud/gui.py
+msgid "Tidy My Cloud {ultima} is available (installed: {installata})."
+msgstr "O Tidy My Cloud {ultima} está disponível (instalado: {installata})."
+
+#: tidymycloud/gui.py
+msgid "\n\nWhat's new:\n{novita}"
+msgstr "\n\nNovidades:\n{novita}"
+
+#: tidymycloud/gui.py
+msgid "\n\nUpdate now? Tidy My Cloud will restart on the same session."
+msgstr "\n\nAtualizar agora? O Tidy My Cloud será reiniciado na mesma sessão."
+
+#: tidymycloud/gui.py
+msgid "Update"
+msgstr "Atualizar"
+
+#: tidymycloud/gui.py
+msgid "Update available"
+msgstr "Atualização disponível"
+
+#: tidymycloud/gui.py
+msgid "options saved · does not start with the system"
+msgstr "opções guardadas · não inicia com o sistema"
+
+#: tidymycloud/gui.py
+msgid "options saved · starts with the system"
+msgstr "opções guardadas · inicia com o sistema"
+
+#: tidymycloud/gui.py
+msgid "opening only the first 20 of {percorsi}"
+msgstr "a abrir apenas os primeiros 20 de {percorsi}"
+
+#: tidymycloud/gui.py
+msgid "path not found"
+msgstr "caminho não encontrado"
+
+#: tidymycloud/gui.py
+msgid "opened in file manager: {x}"
+msgstr "aberto no gestor de ficheiros: {x}"
+
+#: tidymycloud/gui.py
+msgid "{motivi} unreachable"
+msgstr "{motivi} inacessíveis"
+
+#: tidymycloud/gui.py
+msgid "See the duplicates of this folder"
+msgstr "Ver os duplicados desta pasta"
+
+#: tidymycloud/gui.py
+msgid "See the duplicates of {n} folders"
+msgstr "Ver os duplicados de {n} pastas"
+
+#: tidymycloud/gui.py
+msgid "Scan this folder again"
+msgstr "Analisar esta pasta novamente"
+
+#: tidymycloud/gui.py
+msgid "Scan {n} folders again"
+msgstr "Analisar {n} pastas novamente"
+
+#: tidymycloud/gui.py
+msgid "⧉ Copy path"
+msgstr "⧉ Copiar caminho"
+
+#: tidymycloud/gui.py
+msgid "🗑 Delete now {sess} ({percorsi} files)"
+msgstr "🗑 Eliminar agora {sess} ({percorsi} ficheiros)"
+
+#: tidymycloud/gui.py
+msgid "select one or more files first (Ctrl/Shift for multiple)"
+msgstr "primeiro seleciona um ou mais ficheiros (Ctrl/Shift para vários)"
+
+#: tidymycloud/gui.py
+msgid "\n\n⚠ WARNING: {x} files will no longer have ANY copy (they remain only in the {s} until you empty it)."
+msgstr "\n\n⚠ AVISO: {x} ficheiros deixarão de ter QUALQUER cópia (ficam apenas no {s} até o esvaziares)."
+
+#: tidymycloud/gui.py
+msgid "Delete {s} now?"
+msgstr "Eliminar {s} agora?"
+
+#: tidymycloud/gui.py
+msgid "{percorsi} files ({x}) will be deleted IMMEDIATELY from {remote} and removed from the inventory:\n\n{elenco}{extra}"
+msgstr "{percorsi} ficheiros ({x}) serão eliminados IMEDIATAMENTE de {remote} e removidos do inventário:\n\n{elenco}{extra}"
+
+#: tidymycloud/gui.py
+msgid "deleting {percorsi} files…"
+msgstr "a eliminar {percorsi} ficheiros…"
+
+#: tidymycloud/gui.py
+msgid "{percorsi} files deleted (in {s}) · recalculating analysis…"
+msgstr "{percorsi} ficheiros eliminados (no {s}) · a recalcular a análise…"
+
+#: tidymycloud/gui.py
+msgid "invalid path: {strip}"
+msgstr "caminho inválido: {strip}"
+
+#: tidymycloud/gui.py
+msgid "<span style='color:{CYA}'>▸</span> {t}"
+msgstr "<span style='color:{CYA}'>▸</span> {t}"
+
+#: tidymycloud/gui.py
+msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
+msgstr "A executar na bandeja: clica no ícone para reabrir, botão direito → Sair para fechar."
+
+#: tidymycloud/gui.py
+msgid "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?"
+msgstr "Existe uma operação em curso. Fechar irá interrompê-la; as tuas escolhas já estão guardadas e poderás retomar a execução mais tarde. Fechar?"
+
+#: tidymycloud/gui.py
+msgid "Operation in Progress"
+msgstr "Operação em curso"
+
+#: tidymycloud/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "Obter traduções novas e corrigidas do GitHub"
+
+#: tidymycloud/languages_qt.py
+msgid "Look for them now"
+msgstr "Procurar agora"
+
+#: tidymycloud/languages_qt.py
+msgid "Add a language"
+msgstr "Adicionar um idioma"
+
+#: tidymycloud/languages_qt.py
+msgid "New language:"
+msgstr "Novo idioma:"
+
+#: tidymycloud/languages_qt.py
+msgid "Translated by:"
+msgstr "Traduzido por:"
+
+#: tidymycloud/languages_qt.py
+msgid "Forget the key"
+msgstr "Esquecer a chave"
+
+#: tidymycloud/languages_qt.py
+msgid "Get one"
+msgstr "Obter uma"
+
+#: tidymycloud/languages_qt.py
+msgid "Your key:"
+msgstr "A sua chave:"
+
+#: tidymycloud/languages_qt.py
+msgid "Translate and add"
+msgstr "Traduzir e adicionar"
+
+#: tidymycloud/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "Os textos da aplicação vão para o serviço que escolher, com a sua chave: qualquer custo é da sua responsabilidade. O idioma permanece neste computador."
+
+#: tidymycloud/languages_qt.py
+msgid "Change the key…"
+msgstr "Alterar a chave…"
+
+#: tidymycloud/languages_qt.py
+msgid "Enter the key…"
+msgstr "Introduzir a chave…"
+
+#: tidymycloud/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1 (textos em inglês: %2)"
+
+#: tidymycloud/languages_qt.py
+msgid "Complete"
+msgstr "Completar"
+
+#: tidymycloud/languages_qt.py
+msgid "Save to a file…"
+msgstr "Guardar num ficheiro…"
+
+#: tidymycloud/languages_qt.py
+msgid "Remove"
+msgstr "Remover"
+
+#: tidymycloud/languages_qt.py
+msgid "The key is not valid."
+msgstr "A chave não é válida."
+
+#: tidymycloud/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "O serviço está sobrecarregado: tente novamente mais tarde."
+
+#: tidymycloud/languages_qt.py
+msgid "The credit is over."
+msgstr "O crédito terminou."
+
+#: tidymycloud/languages_qt.py
+msgid "The key is missing."
+msgstr "A chave está em falta."
+
+#: tidymycloud/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "O limite desta chave foi atingido: tente novamente mais tarde."
+
+#: tidymycloud/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "Não funcionou: tente novamente, ou com outro serviço."
+
+#: tidymycloud/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "Sem resposta: verifique a ligação."
+
+#: tidymycloud/languages_qt.py
+msgid "Working…"
+msgstr "A trabalhar…"
+
+#: tidymycloud/languages_qt.py
+msgid "Updated: %1"
+msgstr "Atualizado: %1"
+
+#: tidymycloud/languages_qt.py
+msgid "The translations are up to date."
+msgstr "As traduções estão atualizadas."
+
+#: tidymycloud/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "%1 adicionado. Textos ainda em inglês: %2."
+
+#: tidymycloud/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 está pronto: escolha-o acima."
+
+#: tidymycloud/languages_qt.py
+msgid "API key of %1:"
+msgstr "Chave API de %1:"
+
+#: tidymycloud/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "Chave guardada no chaveiro."
+
+#: tidymycloud/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "Não existe nenhum chaveiro: a chave está num ficheiro que só você pode ler."
+
+#: tidymycloud/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "Onde deve o idioma ser guardado?"
+
+#: tidymycloud/languages_qt.py
+msgid "Language saved."
+msgstr "Idioma guardado."
+
+#: tidymycloud/lingua.py
+msgid "Language of the system"
+msgstr "Idioma do sistema"
+
+#: tidymycloud/lingua_qt.py
+msgid "Valid from the next time you open the program."
+msgstr "Válido a partir da próxima abertura do programa."
+
+#: tidymycloud/lingua_qt.py
+msgid "The language was not saved:\n{e}"
+msgstr "O idioma não foi guardado:\n{e}"
+
+#: tidymycloud/opzioni.py
+msgid "invalid value for {id}: {testo}"
+msgstr "valor inválido para {id}: {testo}"
+
+#: tidymycloud/opzioni.py
+msgid "unknown option: {a}"
+msgstr "opção desconhecida: {a}"
+
+#: tidymycloud/sistema.py
+msgid "rclone already present"
+msgstr "rclone já presente"
+
+#: tidymycloud/sistema.py
+msgid "winget is missing: install rclone from https://rclone.org/downloads/"
+msgstr "o winget está em falta: instala o rclone a partir de https://rclone.org/downloads/"
+
+#: tidymycloud/sistema.py
+msgid "winget has finished but rclone.exe cannot be found. Close and reopen Tidy My Cloud (or restart your PC) and try again.\n\nLast lines from winget:\n{x}"
+msgstr "o winget terminou, mas o rclone.exe não foi encontrado. Fecha e reabre o Tidy My Cloud (ou reinicia o teu PC) e tenta novamente.\n\nÚltimas linhas do winget:\n{x}"
+
+#: tidymycloud/sistema.py
+msgid "Windows Recycle Bin: error {codice} (batch of {blocco} files)"
+msgstr "Reciclagem do Windows: erro {codice} (lote de {blocco} ficheiros)"
+
+#: tidymycloud/sistema.py
+msgid "the 'gio' command is missing (glib2 package): no files touched"
+msgstr "o comando 'gio' está em falta (pacote glib2): nenhum ficheiro foi modificado"

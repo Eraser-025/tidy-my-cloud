@@ -13,6 +13,11 @@ import os
 import sys
 from pathlib import Path
 
+try:
+    from .lingua import _
+except ImportError:          # programma senza pacchetto (Audio-Guida Generator)
+    from lingua import _  # type: ignore[no-redef]
+
 VERO, FALSO = ("true", "1", "si", "sì"), ("false", "0", "no")
 
 
@@ -31,11 +36,11 @@ class Voce:
 
     def converti(self, testo):
         if self.scelte:
-            if testo in [v for v, _ in self.scelte]:
+            if testo in [v for v, _x in self.scelte]:
                 return testo
         elif testo.lower() in VERO + FALSO:
             return testo.lower() in VERO
-        raise ValueError(f"valore non valido per {self.id}: {testo}")
+        raise ValueError(_("invalid value for {id}: {testo}").format(id=self.id, testo=testo))
 
 
 def esegui(argomenti, voci):
@@ -46,7 +51,7 @@ def esegui(argomenti, voci):
         for a in argomenti:
             id_, uguale, testo = a.partition("=")
             if not uguale or id_ not in per_id:
-                raise ValueError(f"opzione sconosciuta: {a}")
+                raise ValueError(_("unknown option: {a}").format(a=a))
             cambi.append((per_id[id_], per_id[id_].converti(testo)))
         for voce, valore in cambi:
             voce.scrivi(valore)

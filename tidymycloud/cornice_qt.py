@@ -1,4 +1,4 @@
-"""Finestra senza la barra del sistema: pulsanti riduci / ingrandisci / chiudi a tema, in alto a destra.
+"""Finestra senza la barra del sistema: pulsanti riduci / ingrandisci / chiudi a tema, in alto a destra (a sinistra in arabo).
 
 Stesso file in Transcriber, Tidy My Cloud, Audio-Guida-Generator e Soul Spark (se si cambia, ricopiarlo in tutti).
 In Soul Spark la testata è scura anche nel tema chiaro: i colori qui sotto restano quelli originali.
@@ -9,6 +9,7 @@ In Soul Spark la testata è scura anche nel tema chiaro: i colori qui sotto rest
 - I bordi (6 px) ridimensionano la finestra; spostamento e ridimensionamento li fa il gestore delle
   finestre (startSystemMove / startSystemResize), quindi funzionano anche su Wayland.
 - `margine()`: quanto spazio lasciare a destra nella testata per non finire sotto i pulsanti.
+- I testi sono in inglese: `cornice_qt.traduci = _` li fa passare dalle traduzioni dell'app.
 - `applica(..., attiva=False)` lascia la barra del sistema (opzione dei programmi).
 """
 
@@ -21,12 +22,25 @@ LARGHEZZA = 46       # di ogni pulsante
 ALTEZZA = 30
 _attiva = False
 
+
+def _(testo):
+    """La cambia l'app: cornice_qt.traduci = la sua funzione delle traduzioni."""
+    return traduci(testo)
+
+
+traduci = str
+
 CIANO, GIALLO, ROSSO, TESTO = "#00f0ff", "#fcee09", "#ff3355", "#e6ecff"
 
 
 def margine():
     """Spazio da lasciare libero a destra nella testata (0 se c'è la barra del sistema)."""
     return 3 * LARGHEZZA + 24 if _attiva else 0
+
+
+def margini(inizio, fine):
+    """(sinistra, sopra, destra, sotto) per il layout della testata: Qt non gira i margini con le lingue da destra."""
+    return (fine, 0, inizio, 0) if QApplication.layoutDirection() == Qt.LayoutDirection.RightToLeft else (inizio, 0, fine, 0)
 
 
 class Pulsante(QAbstractButton):
@@ -37,7 +51,7 @@ class Pulsante(QAbstractButton):
         self.tipo = tipo
         self.setFixedSize(LARGHEZZA, ALTEZZA)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setToolTip({"riduci": "Riduci", "ingrandisci": "Ingrandisci / ripristina", "chiudi": "Chiudi"}[tipo])
+        self.setToolTip({"riduci": _("Minimize"), "ingrandisci": _("Maximize / restore"), "chiudi": _("Close")}[tipo])
         self.setAttribute(Qt.WidgetAttribute.WA_Hover, True)
 
     def sizeHint(self):
@@ -84,9 +98,9 @@ class Pulsante(QAbstractButton):
 
 
 class Pulsanti(QWidget):
-    def __init__(self, finestra):
+    def __init__(self, finestra, parte=None):
         super().__init__(finestra)
-        self.finestra = finestra
+        self.finestra, self.parte = finestra, parte
         h = QHBoxLayout(self)
         h.setContentsMargins(0, 0, 0, 0)
         h.setSpacing(2)
@@ -101,7 +115,9 @@ class Pulsanti(QWidget):
         self.adjustSize()
 
     def colloca(self):
-        self.move(self.finestra.width() - self.width() - 8, 6)
+        testata = next(iter(self.parte.trascina), self.finestra) if self.parte else self.finestra
+        rovescio = testata.layoutDirection() == Qt.LayoutDirection.RightToLeft            # arabo: a sinistra, se la testata è girata
+        self.move(8 if rovescio else self.finestra.width() - self.width() - 8, 6)
         self.raise_()
 
 
@@ -122,7 +138,7 @@ class _Cornice(QObject):
         super().__init__(finestra)
         self.w = finestra
         self.trascina = list(trascina)
-        self.pulsanti = Pulsanti(finestra)
+        self.pulsanti = Pulsanti(finestra, self)
         finestra.installEventFilter(self)
         QApplication.instance().installEventFilter(self)
 
@@ -207,4 +223,4 @@ def applica(finestra, trascina=(), attiva=True):
     return finestra._cornice
 
 
-__all__ = ["alterna_ingrandita", "applica", "margine"]
+__all__ = ["alterna_ingrandita", "applica", "margine", "margini"]
