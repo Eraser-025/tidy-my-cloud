@@ -169,4 +169,4 @@ I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`tidymycloud/f
 
 Se Tidy My Cloud ti è utile, puoi offrirmi un caffè ☕
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8N429WLRR)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/eraser117)
