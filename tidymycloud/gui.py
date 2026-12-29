@@ -3070,6 +3070,22 @@ class PaginaEsegui(Pagina):
 
 # ====================================================================== finestra
 
+class Aperte:
+    """⚙ Impostazioni → Cassaforte, «Chiudi tutto adesso»: prima si lascia la sessione in uso, o il salvataggio dopo scriverebbe in chiaro."""
+
+    def __init__(self, win):
+        self.win = win
+        self.visibili, self.aperto = core.CUSTODE.visibili, core.CUSTODE.aperto
+
+    def blocca_tutti(self):
+        s = self.win.sess
+        if s and s.protetta:
+            if self.win._occupato:
+                return messaggio(self.win, _("Wait for the current operation to finish."), True)
+            self.win.chiudi_sessione()
+        core.CUSTODE.blocca_tutti()
+
+
 class Finestra(finestra_qt.FinestraBase):
     sessione_chiesta = None      # --sessione NOME
 
@@ -3133,7 +3149,7 @@ class Finestra(finestra_qt.FinestraBase):
 
     # --- quello che chiede la base
     def schede(self):
-        return [(_("Icon"), SchedaIcona(self)), (_("Vault"), cassaforte_qt.SchedaCassaforte(core.CUSTODE))]
+        return [(_("Icon"), SchedaIcona(self)), (_("Vault"), cassaforte_qt.SchedaCassaforte(Aperte(self)))]
 
     def mostra(self):
         if not super().mostra():

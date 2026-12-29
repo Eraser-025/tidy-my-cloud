@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.2 — 2026-12-29
+- **«Chiudi tutto adesso»** (⚙ Impostazioni → Cassaforte) lascia prima la sessione protetta in uso. Nella 0.14.0 e 0.14.1 una scelta
+  fatta dopo veniva salvata in chiaro nella cartella temporanea invece che nella sessione protetta.
+
 ## 0.14.1 — 2026-12-29
 - Il programma non cambia: le prove automatiche passano anche dove PyQt6 non c'è, e sono passate su Debian 12 e 13.
 

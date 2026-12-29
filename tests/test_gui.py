@@ -136,6 +136,27 @@ class TestFinestra(unittest.TestCase):
         pag.importa()
         self.assertEqual(pag.incolla.toPlainText(), "")
 
+    def test_chiudi_tutto_dalle_impostazioni(self):
+        """La sessione protetta in uso si lascia prima di richiuderla: un salvataggio dopo non deve ricreare la cartella in chiaro."""
+        if self.core.caveau.disponibile():
+            self.skipTest("gocryptfs o FUSE mancano")
+        nome = self.s.nome
+        self.core.CUSTODE.proteggi(nome, "password", password="x" * 12)
+        self.w.apri_sessione(self.core.Sessione.apri(nome))
+        self.aspetta(lambda: self.w.analisi is not None)
+        aperte, punto = self.gui.Aperte(self.w), self.core.CUSTODE.punto(nome)
+        self.w._occupato = 1
+        aperte.blocca_tutti()
+        self.assertTrue(self.core.CUSTODE.aperto(nome))
+        self.w._occupato = 0
+        aperte.blocca_tutti()
+        self.assertFalse(self.core.CUSTODE.aperto(nome))
+        self.assertIsNone(self.w.sess)
+        for i in range(len(self.w.pagine)):
+            self.w.nav.setCurrentRow(i)
+        self.w.puo_chiudere()
+        self.assertFalse(punto.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
