@@ -298,6 +298,10 @@ msgid "Key"
 msgstr "Chave"
 
 #: tidymycloud/base/blocco_qt.py
+msgid "On Windows only the password works, for now."
+msgstr "No Windows só a palavra-passe funciona, por enquanto."
+
+#: tidymycloud/base/blocco_qt.py
 msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
 msgstr "Faltam as ferramentas do libfido2 (pacote “libfido2” ou “fido2-tools”)."
 

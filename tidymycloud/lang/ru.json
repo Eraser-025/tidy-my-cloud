@@ -1,6 +1,6 @@
 {
  "language": "ru",
- "revision": 14,
+ "revision": 15,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHub не отвечает: {e}"
@@ -220,6 +220,9 @@
   ],
   "Key": [
    "Ключ"
+  ],
+  "On Windows only the password works, for now.": [
+   "В Windows пока работает только пароль."
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "Отсутствуют инструменты libfido2 (пакет «libfido2» или «fido2-tools»)."

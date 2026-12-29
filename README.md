@@ -27,13 +27,9 @@ Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serv
 
 ## Windows
 
-**Su Windows la versione è la 0.13.0**: la finestra nuova della 0.14 (temi, protezione dell'app) per ora è solo per Linux.
-L'installatore si prende dalla [Release 0.13.0](https://github.com/Eraser-025/tidy-my-cloud/releases/tag/v0.13.0), e le
-sessioni sono le stesse. Su Windows le impostazioni stanno in ⚙ Opzioni.
-
-Scarica `TidyMyCloud-Setup-0.13.0.exe` e avvialo: si installa solo per il tuo
+Scarica `TidyMyCloud-Setup-<versione>.exe` dall'[ultima release](https://github.com/Eraser-025/tidy-my-cloud/releases/latest) e avvialo: si installa solo per il tuo
 utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggiornamenti si fanno da
-⚙ Opzioni → *Verifica aggiornamenti*.
+⚙ Impostazioni → Versione → *Cerca aggiornamenti*.
 
 Per scaricare e avviare l'ultimo installatore da PowerShell:
 

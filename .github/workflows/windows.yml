@@ -1,5 +1,5 @@
 # Prove su Linux a ogni push. Windows (prove e installatore) solo a mano, da Actions → Run workflow:
-# dalla 0.14.0 la finestra nuova è solo per Linux e su Windows resta la 0.13.0.
+# di solito si fanno nella macchina virtuale di Marco, che allega l'installatore alla release.
 name: Linux e Windows
 
 on:

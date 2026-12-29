@@ -1,6 +1,6 @@
 {
  "language": "ja",
- "revision": 14,
+ "revision": 15,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHubに接続できません：{e}"
@@ -220,6 +220,9 @@
   ],
   "Key": [
    "キー"
+  ],
+  "On Windows only the password works, for now.": [
+   "Windowsでは今のところパスワードのみ使用できます。"
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "libfido2 のツールが見つかりません（「libfido2」または「fido2-tools」パッケージが必要です）。"

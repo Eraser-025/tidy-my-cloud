@@ -1,6 +1,6 @@
 {
  "language": "zh_CN",
- "revision": 14,
+ "revision": 15,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHub 无法访问：{e}"
@@ -220,6 +220,9 @@
   ],
   "Key": [
    "密钥"
+  ],
+  "On Windows only the password works, for now.": [
+   "目前在 Windows 上仅密码可用。"
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "缺少 libfido2 工具（软件包“libfido2”或“fido2-tools”）。"

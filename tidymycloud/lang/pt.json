@@ -1,6 +1,6 @@
 {
  "language": "pt",
- "revision": 14,
+ "revision": 15,
  "texts": {
   "GitHub is not reachable: {e}": [
    "O GitHub não está acessível: {e}"
@@ -220,6 +220,9 @@
   ],
   "Key": [
    "Chave"
+  ],
+  "On Windows only the password works, for now.": [
+   "No Windows só a palavra-passe funciona, por enquanto."
   ],
   "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
    "Faltam as ferramentas do libfido2 (pacote “libfido2” ou “fido2-tools”)."

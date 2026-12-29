@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from PyQt6.QtWidgets import QApplication  # noqa: E402
 
 from tidymycloud import core, gui, sistema  # noqa: E402
-from tidymycloud.base import temi  # noqa: E402
+from tidymycloud.base import accesso, temi  # noqa: E402
 
 SCHERMATE = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 sistema.output_sicuro()
@@ -120,11 +120,11 @@ if sistema.WINDOWS:
     fatti, errori = sistema.nel_cestino([prova])
     controlla(fatti == 1 and not errori and not prova.exists(), f"Cestino di Windows: {fatti} {errori}")
     print("cartelle OneDrive:", sistema.cartelle_onedrive())
-    print("avvio automatico prima:", sistema.avvio_windows_attivo())
-    sistema.imposta_avvio_windows(True)
-    controlla(sistema.avvio_windows_attivo(), "avvio automatico attivato")
-    sistema.imposta_avvio_windows(False)
-    controlla(not sistema.avvio_windows_attivo(), "avvio automatico disattivato")
+    print("avvio automatico prima:", accesso.attivo())
+    accesso.imposta(True)
+    controlla(accesso.attivo(), "avvio automatico attivato")
+    accesso.imposta(False)
+    controlla(not accesso.attivo(), "avvio automatico disattivato")
 print("TUTTO OK")
 w._esci = True
 w.close()

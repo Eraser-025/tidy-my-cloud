@@ -19,7 +19,9 @@ Copy-Item tidy-my-cloud "$build\tidy_my_cloud_cli.py"
 $comuni = @("--noconfirm", "--clean", "--distpath", "$build\dist", "--workpath", "$build\work", "--specpath", $build,
             "--paths", "$radice", "--add-data", "$radice\VERSION;.",
             "--add-data", "$radice\tidymycloud\icone;tidymycloud\icone",
-            "--add-data", "$radice\tidymycloud\fonts;tidymycloud\fonts",
+            "--add-data", "$radice\tidymycloud\base\fonts;tidymycloud\base\fonts",
+            "--add-data", "$radice\tidymycloud\base\temi;tidymycloud\base\temi",
+            "--add-data", "$radice\tidymycloud\programma.json;tidymycloud",
             "--add-data", "$radice\tidymycloud\lang;tidymycloud\lang",
             "--icon", "$build\tidymycloud.ico")
 # finestra (senza console)

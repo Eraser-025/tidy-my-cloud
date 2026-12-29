@@ -20,7 +20,6 @@ STRUMENTO = RADICE.parent / "App Base/strumento/base.py"
 
 try:
     from PyQt6.QtCore import QEvent
-    from PyQt6.QtNetwork import QLocalServer
     from PyQt6.QtWidgets import QApplication
 except ImportError:
     raise unittest.SkipTest("serve PyQt6") from None
@@ -93,19 +92,30 @@ class Base(unittest.TestCase):
         self.assertIn('"tidy-my-cloud-sessione-nascosta", "sessione.json")', testo)
 
     def test_versione_vecchia_ancora_aperta(self):
+        """La finestra vecchia è un altro programma: riceve «mostra» e viene avanti."""
         nome = f"tidy-my-cloud-prova-{os.getpid()}"
-        ricevuto = []
-        s = QLocalServer()
-        self.assertTrue(s.listen(nome))
-        self.addCleanup(s.close)
+        vecchia = subprocess.Popen([sys.executable, "-c", f"""
+from PyQt6.QtCore import QCoreApplication
+from PyQt6.QtNetwork import QLocalServer
+app = QCoreApplication([])
+s = QLocalServer()
+assert s.listen({nome!r})
+def nuova():
+    c = s.nextPendingConnection()
+    c.readyRead.connect(lambda: (print(bytes(c.readAll()).decode(), flush=True), app.quit()))
+    if c.bytesAvailable():
+        c.readyRead.emit()
+s.newConnection.connect(nuova)
+print("pronta", flush=True)
+app.exec()
+"""], stdout=subprocess.PIPE, text=True)
+        self.addCleanup(vecchia.stdout.close)
+        self.addCleanup(vecchia.kill)
+        self.assertEqual(vecchia.stdout.readline().strip(), "pronta")
         vero = gui.QLocalSocket.connectToServer
         with mock.patch.object(gui.QLocalSocket, "connectToServer", lambda k, _n: vero(k, nome)):
             self.assertTrue(gui._versione_vecchia_aperta())
-        s.waitForNewConnection(200)
-        while c := s.nextPendingConnection():
-            c.waitForReadyRead(200)
-            ricevuto.append(bytes(c.readAll()))
-        self.assertEqual(ricevuto, [b"mostra"])
+        self.assertEqual(vecchia.communicate(timeout=10)[0].strip(), "mostra")
 
 
 class Aggiornamento(unittest.TestCase):

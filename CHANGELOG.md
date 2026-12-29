@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0 — 2026-12-29
+- **La finestra nuova arriva anche su Windows**: temi, ⚙ Impostazioni, protezione dell'app con password, tray e avvio con il PC.
+  Aggiornando dalla 0.13.0 sessioni e scelte restano al loro posto. Le chiavi di sicurezza su Windows non funzionano ancora.
+- La finestra ⚙ Impostazioni si allarga da sola quando i testi sono lunghi.
+
 ## 0.14.3 — 2026-12-29
 - In arabo la prima sessione dell'elenco è già scelta, come nelle altre lingue.
 

@@ -294,6 +294,10 @@
    "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py tidymycloud/gui.py"
   },
   {
+   "text": "On Windows only the password works, for now.",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
    "text": "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).",
    "where": "tidymycloud/base/blocco_qt.py"
   },

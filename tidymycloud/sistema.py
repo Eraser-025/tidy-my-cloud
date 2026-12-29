@@ -3,8 +3,7 @@
 - cartelle dei dati e delle impostazioni;
 - file «solo online» di OneDrive per Windows (segnaposto di File su richiesta): mai aperti, perché
   leggerli li farebbe scaricare;
-- cestino del sistema (gio trash su Linux, Cestino di Windows con SHFileOperationW);
-- avvio automatico all'accesso.
+- cestino del sistema (gio trash su Linux, Cestino di Windows con SHFileOperationW).
 Il resto del programma non deve chiedersi su che sistema gira: usa queste funzioni.
 """
 
@@ -13,11 +12,6 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-
-
-def _(testo):
-    from .lingua import _ as tradotto      # qui e non in cima: lingua usa le cartelle di questo modulo
-    return tradotto(testo)
 
 
 
@@ -233,39 +227,3 @@ def output_sicuro():
 def senza_console():
     """Argomenti per subprocess: su Windows niente finestra nera per ogni comando (rclone, git)."""
     return {"creationflags": 0x08000000} if WINDOWS else {}     # CREATE_NO_WINDOW
-
-
-# ---------------------------------------------------------------- avvio automatico (Windows)
-
-_CHIAVE_RUN = r"Software\Microsoft\Windows\CurrentVersion\Run"
-_VALORE_RUN = "Tidy My Cloud"
-
-
-def comando_avvio_windows():
-    if CONGELATO:
-        return f'"{sys.executable}" --tray'
-    gui = Path(__file__).resolve().parents[1] / "tidy-my-cloud-gui"
-    pythonw = Path(sys.executable).with_name("pythonw.exe")
-    return f'"{pythonw if pythonw.exists() else sys.executable}" "{gui}" --tray'
-
-
-def avvio_windows_attivo():
-    import winreg
-    try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _CHIAVE_RUN) as k:
-            winreg.QueryValueEx(k, _VALORE_RUN)
-            return True
-    except OSError:
-        return False
-
-
-def imposta_avvio_windows(attivo):
-    import winreg
-    with winreg.CreateKey(winreg.HKEY_CURRENT_USER, _CHIAVE_RUN) as k:
-        if attivo:
-            winreg.SetValueEx(k, _VALORE_RUN, 0, winreg.REG_SZ, comando_avvio_windows())
-        else:
-            try:
-                winreg.DeleteValue(k, _VALORE_RUN)
-            except OSError:
-                pass

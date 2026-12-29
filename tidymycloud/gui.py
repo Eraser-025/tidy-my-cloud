@@ -3581,11 +3581,14 @@ def icona():
 def _versione_vecchia_aperta():
     """Aggiornato con la finestra della 0.13 (o prima) ancora aperta: la si porta davanti, due insieme rovinerebbero la sessione."""
     s = QLocalSocket()
-    s.connectToServer(f"tidy-my-cloud-{os.getuid()}")
+    utente = os.getuid() if hasattr(os, "getuid") else re.sub(r"\W", "_", os.environ.get("USERNAME", "utente"))      # Windows
+    s.connectToServer(f"tidy-my-cloud-{utente}")
     if not s.waitForConnected(300):
         return False
     s.write(b"mostra")
     s.waitForBytesWritten(300)
+    s.disconnectFromServer()
+    s.waitForDisconnected(1000)         # su Windows chiudere subito butta via ciò che l'altra non ha ancora letto
     return True
 
 
