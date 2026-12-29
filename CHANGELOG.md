@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.1 — 2026-12-29
+- Il programma non cambia: le prove automatiche passano anche dove PyQt6 non c'è, e sono passate su Debian 12 e 13.
+
 ## 0.14.0 — 2026-12-29
 Solo per Linux: su Windows resta la 0.13.0.
 - **Finestra nuova, comune alle altre app**: ⚙ Impostazioni in alto, con lingua, tray, avvio con il PC, icona, cassaforte

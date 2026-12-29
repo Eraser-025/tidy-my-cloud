@@ -1,4 +1,5 @@
 """Comando «opzioni» (per Eraser Launcher): il programma vero, con HOME e cartelle temporanee."""
+import importlib.util
 import json
 import os
 import subprocess
@@ -10,6 +11,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parents[1]
 
 
+@unittest.skipUnless(importlib.util.find_spec("PyQt6"), "serve PyQt6: fra le voci ci sono i temi della finestra")
 @unittest.skipIf(sys.platform == "win32", "su Windows si prova il programma compilato (windows.yml)")
 class Opzioni(unittest.TestCase):
     def setUp(self):
