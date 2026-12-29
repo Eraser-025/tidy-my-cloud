@@ -3254,11 +3254,11 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "中断された実行を破棄します。すでに実行された操作がある場合は、新しいプランの前に再スキャンが必要です。"
   ],
-  "Vault": [
-   "ヴォールト"
-  ],
   "Wait for the current operation to finish.": [
    "現在実行中の操作が完了するまでお待ちください。"
+  ],
+  "Vault": [
+   "ヴォールト"
   ],
   "There is an interrupted execution: you can resume it": [
    "中断された処理があります。再開できます"

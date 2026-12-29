@@ -4355,12 +4355,12 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "Прерванное выполнение сбрасывается. Если что-то уже было сделано, перед новым планом потребуется заново запустить сканирование."
 
 #: tidymycloud/gui.py
-msgid "Vault"
-msgstr "Хранилище"
-
-#: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
 msgstr "Дождитесь окончания текущей операции."
+
+#: tidymycloud/gui.py
+msgid "Vault"
+msgstr "Хранилище"
 
 #: tidymycloud/gui.py
 msgid "There is an interrupted execution: you can resume it"

@@ -682,7 +682,7 @@ class DialogoSessioni(QDialog):
                            x["remote"], data_breve(x["aggiornata"])] for x in el],
                          dati=[x["nome"] for x in el])
         if el:
-            self.tab.selectRow(0)
+            self.tab.setCurrentIndex(self.tab.model().index(0, 0))       # non selectRow: in arabo non sceglie niente
 
     def apri(self, *_x):
         n = self.tab.dato_selezionato()

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.3 — 2026-12-29
+- In arabo la prima sessione dell'elenco è già scelta, come nelle altre lingue.
+
 ## 0.14.2 — 2026-12-29
 - **«Chiudi tutto adesso»** (⚙ Impostazioni → Cassaforte) lascia prima la sessione protetta in uso. Nella 0.14.0 e 0.14.1 una scelta
   fatta dopo veniva salvata in chiaro nella cartella temporanea invece che nella sessione protetta.

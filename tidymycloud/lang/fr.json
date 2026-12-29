@@ -3258,11 +3258,11 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "Abandon de l'exécution interrompue. Si des modifications ont déjà été effectuées, tu devras relancer l'analyse avant de créer un nouveau plan."
   ],
-  "Vault": [
-   "Coffre-fort"
-  ],
   "Wait for the current operation to finish.": [
    "Attends la fin de l'opération en cours."
+  ],
+  "Vault": [
+   "Coffre-fort"
   ],
   "There is an interrupted execution: you can resume it": [
    "Il y a une exécution interrompue : tu peux la reprendre"

@@ -4367,12 +4367,12 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "جاري تجاهل التنفيذ المقاطع. إذا تم تنفيذ أي شيء مسبقاً، فسيتعين عليك إعادة الفحص قبل إنشاء خطة جديدة."
 
 #: tidymycloud/gui.py
-msgid "Vault"
-msgstr "الخزنة"
-
-#: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
 msgstr "انتظر حتى تنتهي العملية الحالية."
+
+#: tidymycloud/gui.py
+msgid "Vault"
+msgstr "الخزنة"
 
 #: tidymycloud/gui.py
 msgid "There is an interrupted execution: you can resume it"

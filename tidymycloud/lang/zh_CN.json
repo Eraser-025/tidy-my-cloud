@@ -3254,11 +3254,11 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "正在丢弃中断的执行。如果已有任何操作完成，您需要在制定新计划之前重新扫描。"
   ],
-  "Vault": [
-   "保险库"
-  ],
   "Wait for the current operation to finish.": [
    "请等待当前操作完成。"
+  ],
+  "Vault": [
+   "保险库"
   ],
   "There is an interrupted execution: you can resume it": [
    "有一个中断的运行：你可以恢复它"

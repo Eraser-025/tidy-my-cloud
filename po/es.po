@@ -4351,12 +4351,12 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "Descartando la ejecución interrumpida. Si ya se había hecho algo, tendrás que volver a escanear antes de un nuevo plan."
 
 #: tidymycloud/gui.py
-msgid "Vault"
-msgstr "Almacén"
-
-#: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
 msgstr "Espera a que termine la operación actual."
+
+#: tidymycloud/gui.py
+msgid "Vault"
+msgstr "Almacén"
 
 #: tidymycloud/gui.py
 msgid "There is an interrupted execution: you can resume it"

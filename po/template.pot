@@ -4351,11 +4351,11 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr ""
 
 #: tidymycloud/gui.py
-msgid "Vault"
+msgid "Wait for the current operation to finish."
 msgstr ""
 
 #: tidymycloud/gui.py
-msgid "Wait for the current operation to finish."
+msgid "Vault"
 msgstr ""
 
 #: tidymycloud/gui.py

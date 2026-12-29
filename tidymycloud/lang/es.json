@@ -3258,11 +3258,11 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "Descartando la ejecución interrumpida. Si ya se había hecho algo, tendrás que volver a escanear antes de un nuevo plan."
   ],
-  "Vault": [
-   "Almacén"
-  ],
   "Wait for the current operation to finish.": [
    "Espera a que termine la operación actual."
+  ],
+  "Vault": [
+   "Almacén"
   ],
   "There is an interrupted execution: you can resume it": [
    "Hay una ejecución interrumpida: puedes reanudarla"

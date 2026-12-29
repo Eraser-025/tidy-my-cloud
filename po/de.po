@@ -4351,12 +4351,12 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "Unterbrochene Ausführung wird verworfen. Falls bereits etwas erledigt wurde, musst du vor einem neuen Plan erneut scannen."
 
 #: tidymycloud/gui.py
-msgid "Vault"
-msgstr "Tresor"
-
-#: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
 msgstr "Warte, bis der aktuelle Vorgang abgeschlossen ist."
+
+#: tidymycloud/gui.py
+msgid "Vault"
+msgstr "Tresor"
 
 #: tidymycloud/gui.py
 msgid "There is an interrupted execution: you can resume it"

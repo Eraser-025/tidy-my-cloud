@@ -3258,11 +3258,11 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "Unterbrochene Ausführung wird verworfen. Falls bereits etwas erledigt wurde, musst du vor einem neuen Plan erneut scannen."
   ],
-  "Vault": [
-   "Tresor"
-  ],
   "Wait for the current operation to finish.": [
    "Warte, bis der aktuelle Vorgang abgeschlossen ist."
+  ],
+  "Vault": [
+   "Tresor"
   ],
   "There is an interrupted execution: you can resume it": [
    "Es gibt eine unterbrochene Sitzung: Du kannst sie fortsetzen"

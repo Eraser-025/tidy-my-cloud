@@ -118,6 +118,15 @@ class TestFinestra(unittest.TestCase):
         self.assertEqual(len(self.detto), 2)
         self.assertIsNone(self.s.d["esecuzione"])
 
+    def test_prima_sessione_scelta_anche_in_arabo(self):
+        from PyQt6.QtCore import Qt
+        from PyQt6.QtWidgets import QApplication, QDialog
+        QApplication.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+        self.addCleanup(QApplication.setLayoutDirection, Qt.LayoutDirection.LeftToRight)
+        d = self.gui.DialogoSessioni(self.w)
+        self.addCleanup(QDialog.close, d)
+        self.assertEqual(d.tab.dato_selezionato(), self.s.nome)
+
     def test_eliminare_la_sessione_aperta(self):
         from PyQt6.QtWidgets import QDialog
         d = self.gui.DialogoSessioni(self.w)

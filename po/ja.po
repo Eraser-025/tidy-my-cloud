@@ -4347,12 +4347,12 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "中断された実行を破棄します。すでに実行された操作がある場合は、新しいプランの前に再スキャンが必要です。"
 
 #: tidymycloud/gui.py
-msgid "Vault"
-msgstr "ヴォールト"
-
-#: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
 msgstr "現在実行中の操作が完了するまでお待ちください。"
+
+#: tidymycloud/gui.py
+msgid "Vault"
+msgstr "ヴォールト"
 
 #: tidymycloud/gui.py
 msgid "There is an interrupted execution: you can resume it"
