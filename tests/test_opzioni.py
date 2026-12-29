@@ -33,9 +33,9 @@ class Opzioni(unittest.TestCase):
 
     def test_legge_e_cambia(self):
         prima = self.valori()
-        self.assertEqual(set(prima), {"lingua", "avvio", "chiudi_in_tray", "cerca_aggiornamenti", "barra_sistema"})
+        self.assertEqual(set(prima), {"lingua", "avvio", "chiudi_in_tray", "cerca_aggiornamenti", "tema_auto", "tema", "barra"})
         self.assertFalse(prima["avvio"])
-        for chiave, valore in [x for x in prima.items() if x[0] != "lingua"]:
+        for chiave, valore in [x for x in prima.items() if isinstance(x[1], bool)]:
             nuovo = not valore
             atteso = {**prima, chiave: nuovo}
             self.assertEqual(self.valori(f"{chiave}={str(nuovo).lower()}"), atteso)
@@ -43,6 +43,22 @@ class Opzioni(unittest.TestCase):
             self.assertEqual(self.valori(f"{chiave}={str(valore).lower()}"), prima)
         self.assertEqual(self.valori("lingua=de")["lingua"], "de")
         self.assertEqual(self.valori("lingua="), prima)
+
+    def test_scelte_della_versione_di_prima(self):
+        """Fino alla 0.13: lingua e finestra in file separati, barra del titolo sì/no."""
+        conf = self.casa / "conf/tidy-my-cloud"
+        conf.mkdir(parents=True)
+        (conf / "impostazioni.json").write_text(json.dumps({"icona": "5-spunta", "chiudi_in_tray": False, "cerca_aggiornamenti": False,
+                                                            "barra_sistema": True, "esclusioni": {"schemi": ["*.tmp"]}}))
+        (conf / "lingua.json").write_text(json.dumps({"lingua": "de", "aggiorna_lingue": False}))
+        (conf / "gui.json").write_text(json.dumps({"geometria": "01d9", "pagina": 2}))
+        v = self.valori()
+        self.assertEqual((v["lingua"], v["barra"], v["chiudi_in_tray"], v["cerca_aggiornamenti"]), ("de", "sistema", False, False))
+        self.valori("chiudi_in_tray=true")
+        d = json.loads((conf / "impostazioni.json").read_text())
+        self.assertEqual((d["icona"], d["esclusioni"], d["lingua"], d["aggiorna_lingue"], d["geometria"], d["chiudi_in_tray"]),
+                         ("5-spunta", {"schemi": ["*.tmp"]}, "de", False, "01d9", True))
+        self.assertEqual(self.valori("lingua=")["lingua"], "")             # il file vecchio non torna a comandare
 
     def test_avvio(self):
         self.valori("avvio=true")

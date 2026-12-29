@@ -2,602 +2,1333 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: tidymycloud/caveau.py
-msgid "to open «{nome}» you need the password or the security key"
-msgstr "pour ouvrir «{nome}», tu as besoin du mot de passe ou de la clé de sécurité"
+#: tidymycloud/base/aggiornamenti.py
+msgid "GitHub is not reachable: {e}"
+msgstr "GitHub ne répond pas : {e}"
 
-#: tidymycloud/caveau.py
-msgid "The item is protected and must be unlocked (password or key) before opening."
-msgstr "L'élément est protégé et doit être déverrouillé (mot de passe ou clé) avant d'être ouvert."
+#: tidymycloud/base/aggiornamenti.py
+msgid "GitHub is not reachable or access denied:"
+msgstr "GitHub est injoignable ou l'accès est refusé :"
 
-#: tidymycloud/caveau.py
-msgid "Locked"
-msgstr "Verrouillé"
+#: tidymycloud/base/aggiornamenti.py
+msgid "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)"
+msgstr "les versions sur GitHub ne peuvent pas être lues (l'invitation et « gh auth login » sont requises)"
 
-#: tidymycloud/caveau.py
-msgid "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"
-msgstr "Programme d'installation de Dokany introuvable : télécharge-le sur github.com/dokan-dev/dokany/releases"
+#: tidymycloud/base/aggiornamenti.py
+msgid "this is the development folder: it does not update itself"
+msgstr "ceci est le dossier de développement : il ne se met pas à jour tout seul"
 
-#: tidymycloud/caveau.py
-msgid "(code {returncode})"
-msgstr "(code {returncode})"
+#: tidymycloud/base/aggiornamenti.py
+msgid "the update failed:"
+msgstr "échec de la mise à jour :"
 
-#: tidymycloud/caveau.py
-msgid "(permission denied?)"
-msgstr "(permission refusée ?)"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Color theme"
+msgstr "Thème de couleurs"
 
-#: tidymycloud/caveau.py
-msgid "Dokany not installed"
-msgstr "Dokany n'est pas installé"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Dark theme"
+msgstr "Thème sombre"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs is missing"
-msgstr "cppcryptfs est absent"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Light theme"
+msgstr "Thème clair"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs failed to start"
-msgstr "Échec du démarrage de cppcryptfs"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+#: tidymycloud/base/languages_qt.py
+msgid "Language"
+msgstr "Langue"
 
-#: tidymycloud/caveau.py
-msgid "incorrect password"
-msgstr "mot de passe incorrect"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Language of the system"
+msgstr "Langue du système"
 
-#: tidymycloud/caveau.py
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Start at system login (hidden in tray)"
+msgstr "Lancer à la connexion du système (masqué dans la zone de notification)"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "✕ hides it in the tray instead of closing it"
+msgstr "✕ le réduit dans la barre des tâches au lieu de le fermer"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Look for a new version every time the app opens"
+msgstr "Rechercher une nouvelle version à chaque ouverture de l'application"
+
+#: tidymycloud/base/avvio.py
+msgid "Change of theme"
+msgstr "Changement de thème"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Title bar"
+msgstr "Barre de titre"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/finestra_qt.py
+msgid "{nome} is protected: your authorization is needed to open it."
+msgstr "{nome} est protégé : votre autorisation est requise pour l'ouvrir."
+
+#: tidymycloud/base/blocco.py
+msgid "the password must have at least {MIN_PASSWORD} characters"
+msgstr "le mot de passe doit comporter au moins {MIN_PASSWORD} caractères"
+
+#: tidymycloud/base/blocco.py
+msgid "time's up: the key was not touched"
+msgstr "temps écoulé : la clé n'a pas été touchée"
+
+#: tidymycloud/base/blocco.py
+msgid "this key wants its PIN: write it and try again"
+msgstr "cette clé requiert son PIN : saisissez-le et réessayez"
+
+#: tidymycloud/base/blocco.py
+msgid "wrong PIN (after too many attempts the key locks itself)"
+msgstr "PIN erroné (après trop de tentatives, la clé se verrouille)"
+
+#: tidymycloud/base/blocco.py
+msgid "PIN locked: unplug the key and plug it in again, or it has to be reset"
+msgstr "PIN verrouillé : débranchez et rebranchez la clé, ou réinitialisez-la"
+
+#: tidymycloud/base/blocco.py
+msgid "this key is not among the registered ones"
+msgstr "cette clé ne fait pas partie des clés enregistrées"
+
+#: tidymycloud/base/blocco.py
+msgid "the key was not touched in time"
+msgstr "la clé n'a pas été touchée à temps"
+
+#: tidymycloud/base/blocco.py tidymycloud/base/caveau.py
 msgid "no message"
 msgstr "aucun message"
 
-#: tidymycloud/caveau.py
-msgid "{cosa} failed (cppcryptfs): {ultima}"
-msgstr "{cosa} a échoué (cppcryptfs) : {ultima}"
+#: tidymycloud/base/blocco.py
+msgid "the key did not reply: {x}"
+msgstr "la clé n'a pas répondu : {x}"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs opened the vault but is not responding"
-msgstr "cppcryptfs a ouvert le coffre mais ne répond pas"
+#: tidymycloud/base/blocco.py
+msgid "the reply of the key is not valid: {x}"
+msgstr "la réponse de la clé n'est pas valide : {x}"
 
-#: tidymycloud/caveau.py
-msgid "incorrect recovery key (or from another vault)"
-msgstr "clé de récupération incorrecte (ou d'un autre coffre)"
+#: tidymycloud/base/blocco.py
+msgid "this key is not among the registered ones (no PIN was sent)"
+msgstr "cette clé ne fait pas partie des clés enregistrées (aucun PIN envoyé)"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection"
-msgstr "cppcryptfs est absent (github.com/bailey27/cppcryptfs) : requis pour la protection"
+#: tidymycloud/base/blocco.py
+msgid "the PIN of the key is needed too"
+msgstr "le PIN de la clé est également requis"
 
-#: tidymycloud/caveau.py
-msgid "Dokany is missing, the driver required by cppcryptfs to open protected folders"
-msgstr "Dokany est absent, le pilote requis par cppcryptfs pour ouvrir les dossiers protégés"
+#: tidymycloud/base/blocco.py
+msgid "the signature of the key is not valid"
+msgstr "la signature de la clé n'est pas valide"
 
-#: tidymycloud/caveau.py
-msgid "protection is only available on Linux and Windows"
-msgstr "la protection n'est disponible que sur Linux et Windows"
+#: tidymycloud/base/blocco_qt.py
+msgid "authorization"
+msgstr "autorisation"
 
-#: tidymycloud/caveau.py
-msgid "gocryptfs is missing («gocryptfs» package): required for protection"
-msgstr "gocryptfs est absent (paquet « gocryptfs ») : requis pour la protection"
+#: tidymycloud/base/blocco_qt.py
+msgid "Authorization"
+msgstr "Autorisation"
 
-#: tidymycloud/caveau.py
-msgid "FUSE is missing («fuse3» package): required to open protected folders"
-msgstr "FUSE est absent (paquet « fuse3 ») : requis pour ouvrir les dossiers protégés"
+#: tidymycloud/base/blocco_qt.py
+msgid "Both are needed: the password and the security key."
+msgstr "Les deux sont requis : le mot de passe et la clé de sécurité."
 
-#: tidymycloud/caveau.py
-msgid "«script» is missing («util-linux» package): required to provide the password to gocryptfs"
-msgstr "« script » est absent (paquet « util-linux ») : requis pour fournir le mot de passe à gocryptfs"
-
-#: tidymycloud/caveau.py
-msgid "no response in time (was the key touched?)"
-msgstr "aucune réponse dans les délais (la clé a-t-elle été touchée ?)"
-
-#: tidymycloud/caveau.py
-msgid "touch the security key (it is blinking)"
-msgstr "touchez la clé de sécurité (elle clignote)"
-
-#: tidymycloud/caveau.py
-msgid "gocryptfs is requesting a PIN or password that was not provided:"
-msgstr "gocryptfs demande un code PIN ou un mot de passe qui n'a pas été fourni :"
-
-#: tidymycloud/caveau.py
-msgid "incorrect key PIN (after too many attempts the key will lock)"
-msgstr "PIN de clé incorrect (après trop de tentatives, la clé se bloquera)"
-
-#: tidymycloud/caveau.py
-msgid "{cosa} failed (gocryptfs {codice}): {x}"
-msgstr "{cosa} failed (gocryptfs {codice}): {x}"
-
-#: tidymycloud/caveau.py
-msgid "no security key connected (YubiKey, Token2…): connect it and try again"
-msgstr "aucune clé de sécurité connectée (YubiKey, Token2…) : connectez-la et réessayez"
-
-#: tidymycloud/caveau.py
-msgid "the selected key is no longer connected: reconnect it and select it again"
-msgstr "la clé sélectionnée n'est plus connectée : reconnectez-la et sélectionnez-la à nouveau"
-
-#: tidymycloud/caveau.py
-msgid "multiple security keys are connected: choose which one to use"
-msgstr "plusieurs clés de sécurité sont connectées : choisissez laquelle utiliser"
-
-#: tidymycloud/caveau.py
-msgid "Which key to use? Number:"
-msgstr "Quelle clé utiliser ? Numéro :"
-
-#: tidymycloud/caveau.py
-msgid "no key selected: enter one of the numbers from the list"
-msgstr "aucune clé sélectionnée : entrez l'un des numéros de la liste"
-
-#: tidymycloud/caveau.py
-msgid "the selected key is incorrect (the PIN was not sent to it: no attempt used)"
-msgstr "la clé sélectionnée est incorrecte (le PIN ne lui a pas été envoyé : aucune tentative utilisée)"
-
-#: tidymycloud/caveau.py
-msgid "unknown protection method: {metodo}"
-msgstr "méthode de protection inconnue : {metodo}"
-
-#: tidymycloud/caveau.py
-msgid "the password must be at least 8 characters long"
-msgstr "le mot de passe doit contenir au moins 8 caractères"
-
-#: tidymycloud/caveau.py
-msgid "the password cannot contain a line break"
-msgstr "le mot de passe ne peut pas contenir de saut de ligne"
-
-#: tidymycloud/caveau.py
-msgid "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"
-msgstr "sous Windows, la protection n'est prise en charge qu'avec un mot de passe (cppcryptfs ne prend pas en charge les clés de sécurité)"
-
-#: tidymycloud/caveau.py
-msgid "on Windows, the password cannot contain these characters: {strani}"
-msgstr "sous Windows, le mot de passe ne peut pas contenir ces caractères : {strani}"
-
-#: tidymycloud/caveau.py
-msgid "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"
-msgstr "la clé de récupération doit comporter 64 chiffres hexadécimaux (8 groupes de 8, avec des tirets)"
-
-#: tidymycloud/caveau.py
-msgid "vault creation"
-msgstr "création du coffre-fort"
-
-#: tidymycloud/caveau.py
-msgid "the vault is missing: {cif} (drive disconnected or folder moved?)"
-msgstr "le coffre est introuvable : {cif} (disque déconnecté ou dossier déplacé ?)"
-
-#: tidymycloud/caveau.py
-msgid "the opening folder {mp} is not empty"
-msgstr "le dossier d'ouverture {mp} n'est pas vide"
-
-#: tidymycloud/caveau.py
-msgid "it is protected with a security key: on Windows it only opens with the recovery key"
-msgstr "il est protégé par une clé de sécurité : sous Windows, il ne s'ouvre qu'avec la clé de récupération"
-
-#: tidymycloud/caveau.py
-msgid "the security key does not open this vault (is it the right one?)"
-msgstr "la clé de sécurité n'ouvre pas ce coffre (est-ce la bonne ?)"
-
-#: tidymycloud/caveau.py
-msgid "passwords can only be changed in password-protected vaults (for the key: «change method»)"
-msgstr "les mots de passe ne peuvent être modifiés que dans les coffres protégés par mot de passe (pour la clé : « changer de méthode »)"
-
-#: tidymycloud/caveau.py
-msgid "password change"
-msgstr "changement de mot de passe"
-
-#: tidymycloud/caveau.py
-msgid "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)"
-msgstr "espace insuffisant dans {p} : {libero} libres, environ {serve} requis (vous pouvez choisir un autre dossier pour le coffre)"
-
-#: tidymycloud/caveau.py
-msgid "operation cancelled: nothing changed"
-msgstr "opération annulée : rien n'a changé"
-
-#: tidymycloud/caveau.py
-msgid "{dst} already exists"
-msgstr "{dst} existe déjà"
-
-#: tidymycloud/caveau.py
-msgid "the copy of {src} does not match the original"
-msgstr "la copie de {src} ne correspond pas à l'original"
-
-#: tidymycloud/caveau.py
-msgid "it is still in use: close programs that have its files open and try again"
-msgstr "il est toujours en cours d'utilisation : fermez les programmes qui ont ses fichiers ouverts et réessayez"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is not protected"
-msgstr "« {nome} » n'est pas protégé"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is already protected"
-msgstr "« {nome} » est déjà protégé"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» does not exist"
-msgstr "« {nome} » n'existe pas"
-
-#: tidymycloud/caveau.py
-msgid "a folder «{name}» already exists in the vault: {cif}"
-msgstr "un dossier « {name} » existe déjà dans le coffre : {cif}"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is not protected (or is not open)"
-msgstr "« {nome} » n'est pas protégé (ou n'est pas ouvert)"
-
-#: tidymycloud/caveau.py
-msgid "only protected items can be hidden"
-msgstr "seuls les éléments protégés peuvent être masqués"
-
-#: tidymycloud/caveau.py
-msgid "{dest} already exists"
-msgstr "{dest} existe déjà"
-
-#: tidymycloud/caveau.py
-msgid "the name «{nuovo}» is not available: choose another one"
-msgstr "le nom « {nuovo} » n'est pas disponible : choisissez-en un autre"
-
-#: tidymycloud/caveau_qt.py
-msgid "Stop"
-msgstr "Arrêter"
-
-#: tidymycloud/caveau_qt.py
-msgid "Stops without changing anything"
-msgstr "S'arrête sans rien changer"
-
-#: tidymycloud/caveau_qt.py
-msgid "copying and checking {nome}  ·  {fatti} of {totale}"
-msgstr "copie et vérification de {nome}  ·  {fatti} sur {totale}"
-
-#: tidymycloud/caveau_qt.py
-msgid "stopping…"
-msgstr "stopping…"
-
-#: tidymycloud/caveau_qt.py
-msgid "choose the key…"
-msgstr "choisir la clé…"
-
-#: tidymycloud/caveau_qt.py
-msgid "no key connected: connect it and press ↻"
-msgstr "aucune clé connectée : connectez-la et appuyez sur ↻"
-
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
 msgid "Password"
 msgstr "Mot de passe"
 
-#: tidymycloud/caveau_qt.py
-msgid "Security key (YubiKey, Token2…: touch + PIN)"
-msgstr "Clé de sécurité (YubiKey, Token2… : toucher + PIN)"
+#: tidymycloud/base/blocco_qt.py
+msgid "Unlock"
+msgstr "Déverrouiller"
 
-#: tidymycloud/caveau_qt.py
-msgid "at least 8 characters"
-msgstr "au moins 8 caractères"
+#: tidymycloud/base/blocco_qt.py
+msgid "Security key"
+msgstr "Clé de sécurité"
 
-#: tidymycloud/caveau_qt.py
-msgid "repeat password"
-msgstr "répéter le mot de passe"
+#: tidymycloud/base/blocco_qt.py
+msgid "PIN of the key"
+msgstr "PIN de la clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "Repeat"
-msgstr "Repeat"
+#: tidymycloud/base/blocco_qt.py
+msgid "Press the name of your key, then touch it when it blinks."
+msgstr "Appuyez sur le nom de votre clé, puis touchez-la lorsqu'elle clignote."
 
-#: tidymycloud/caveau_qt.py tidymycloud/gui.py
-msgid "Key"
-msgstr "Clé"
+#: tidymycloud/base/blocco_qt.py
+msgid "↻ Look for the keys"
+msgstr "↻ Rechercher les clés"
 
-#: tidymycloud/caveau_qt.py
-msgid "Search for connected keys again"
-msgstr "Rechercher à nouveau les clés connectées"
+#: tidymycloud/base/blocco_qt.py
+msgid "I lost the password or the key"
+msgstr "J'ai perdu le mot de passe ou la clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "Key FIDO2 PIN"
-msgstr "PIN FIDO2 de la clé"
-
-#: tidymycloud/caveau_qt.py
-msgid "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."
-msgstr "Le PIN FIDO2 de la clé est requis (configurez-le avec Yubico Authenticator ou l'application Token2). Après « OK », touchez la clé lorsqu'elle clignote, même plusieurs fois. Son ouverture nécessitera la clé et son PIN."
-
-#: tidymycloud/caveau_qt.py
-msgid "Hide from the list (reopen with «Open hidden…» by typing the exact name)"
-msgstr "Masquer de la liste (rouvrir avec « Ouvrir masqué… » en tapant le nom exact)"
-
-#: tidymycloud/caveau_qt.py tidymycloud/gui.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
+#: tidymycloud/base/finestra_qt.py tidymycloud/gui.py
 msgid "Cancel"
 msgstr "Annuler"
 
-#: tidymycloud/caveau_qt.py
-msgid "The password must have at least 8 characters."
-msgstr "Le mot de passe doit comporter au moins 8 caractères."
+#: tidymycloud/base/blocco_qt.py
+msgid "Good. Now the password."
+msgstr "Bien. Maintenant, le mot de passe."
 
-#: tidymycloud/caveau_qt.py
-msgid "The two passwords do not match."
-msgstr "Les deux mots de passe ne correspondent pas."
+#: tidymycloud/base/blocco_qt.py
+msgid "Good. Now the security key."
+msgstr "Bien. Maintenant, la clé de sécurité."
 
-#: tidymycloud/caveau_qt.py
-msgid "Choose the key from the list (if it is not there, connect it and press ↻)."
-msgstr "Choisissez la clé dans la liste (si elle n'y est pas, connectez-la et appuyez sur ↻)."
+#: tidymycloud/base/blocco_qt.py
+msgid "No key plugged in."
+msgstr "Aucune clé branchée."
 
-#: tidymycloud/caveau_qt.py
-msgid "Type the key FIDO2 PIN (at least 4 characters)."
-msgstr "Tapez le PIN FIDO2 de la clé (au moins 4 caractères)."
+#: tidymycloud/base/blocco_qt.py
+msgid "Wrong password."
+msgstr "Mot de passe erroné."
 
-#: tidymycloud/caveau_qt.py
-msgid "Recovery key"
-msgstr "Clé de récupération"
+#: tidymycloud/base/blocco_qt.py
+msgid "Recovery code"
+msgstr "Code de récupération"
 
-#: tidymycloud/caveau_qt.py
-msgid "Recovery key · {nome}"
-msgstr "Clé de récupération · {nome}"
+#: tidymycloud/base/blocco_qt.py
+msgid "Write the recovery code you saved when you turned the protection on:"
+msgstr "Écrivez le code de récupération que vous avez enregistré lors de l'activation de la protection :"
 
-#: tidymycloud/caveau_qt.py
-msgid "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."
-msgstr "gocryptfs n'a pas affiché la clé de récupération : sans mot de passe ni clé de sécurité, il ne pourra pas être rouvert."
+#: tidymycloud/base/blocco_qt.py
+msgid "Wrong recovery code."
+msgstr "Code de récupération incorrect."
 
-#: tidymycloud/caveau_qt.py
-msgid "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file."
-msgstr "Écrivez-la sur papier et conservez-la dans un endroit sûr. Elle s'ouvre même si vous oubliez votre mot de passe ou perdez votre clé de sécurité. <b>Elle ne sera plus affichée.</b> Quiconque la possède peut tout lire : ne la sauvegardez pas dans un fichier texte brut."
+#: tidymycloud/base/blocco_qt.py
+msgid "Touch the security key (it is blinking)…"
+msgstr "Touchez la clé de sécurité (elle clignote)…"
 
-#: tidymycloud/caveau_qt.py
-msgid "⧉ Copy"
-msgstr "⧉ Copy"
+#: tidymycloud/base/blocco_qt.py
+msgid "Set password"
+msgstr "Définir le mot de passe"
 
-#: tidymycloud/caveau_qt.py
-msgid "Copy to clipboard (to print it or save it in a password manager)"
-msgstr "Copier dans le presse-papiers (pour l'imprimer ou l'enregistrer dans un gestionnaire de mots de passe)"
+#: tidymycloud/base/blocco_qt.py
+msgid "Remove password"
+msgstr "Supprimer le mot de passe"
 
-#: tidymycloud/caveau_qt.py
-msgid "I wrote down the recovery key in a safe place"
-msgstr "J'ai noté la clé de récupération dans un endroit sûr"
+#: tidymycloud/base/blocco_qt.py
+msgid "Security keys (YubiKey, Token2…)"
+msgstr "Clés de sécurité (YubiKey, Token2…)"
 
-#: tidymycloud/caveau_qt.py tidymycloud/cornice_qt.py tidymycloud/gui.py
-#: tidymycloud/lingua_qt.py
-msgid "Close"
-msgstr "Fermer"
+#: tidymycloud/base/blocco_qt.py
+msgid "+ Register a key"
+msgstr "+ Enregistrer une clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "Protected"
-msgstr "Protected"
+#: tidymycloud/base/blocco_qt.py
+msgid "With the security key ask for the PIN too, not only the touch"
+msgstr "Avec la clé de sécurité, demander aussi le PIN, pas seulement le contact tactile"
 
-#: tidymycloud/caveau_qt.py
-msgid "It is encrypted."
-msgstr "C'est chiffré."
+#: tidymycloud/base/blocco_qt.py
+msgid "When and how"
+msgstr "Quand et comment"
 
-#: tidymycloud/caveau_qt.py
-msgid "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key."
-msgstr "C'est protégé par une clé de sécurité, qui ne peut pas être utilisée sous Windows : cela s'ouvre avec la clé de récupération."
+#: tidymycloud/base/blocco_qt.py
+msgid "Ask to open {nome}"
+msgstr "Demander une autorisation pour ouvrir {nome}"
 
-#: tidymycloud/caveau_qt.py
-msgid "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes."
-msgstr "Choisissez la clé de sécurité que vous avez utilisée pour le protéger, entrez son PIN et appuyez sur « Ouvrir », puis touchez-la lorsqu'elle clignote."
+#: tidymycloud/base/blocco_qt.py
+msgid "One is enough: password or key"
+msgstr "Un seul suffit : le mot de passe ou la clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "Enter the password to open it."
-msgstr "Entrez le mot de passe pour l'ouvrir."
+#: tidymycloud/base/blocco_qt.py
+msgid "Both are needed: password and key"
+msgstr "Les deux sont requis : le mot de passe et la clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "Key PIN"
-msgstr "PIN de la clé"
+#: tidymycloud/base/blocco_qt.py
+msgid "New recovery code"
+msgstr "Nouveau code de récupération"
 
-#: tidymycloud/caveau_qt.py
-msgid "password"
-msgstr "mot de passe"
+#: tidymycloud/base/blocco_qt.py
+msgid "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}."
+msgstr "Elle tient à l'écart ceux qui utilisent votre ordinateur un instant. Elle ne chiffre pas les fichiers : ceux qui peuvent y accéder peuvent toujours les lire, et peuvent retirer la protection en supprimant {file}."
 
-#: tidymycloud/caveau_qt.py
-msgid "I lost the key or the PIN: use the recovery key"
-msgstr "J'ai perdu la clé ou le PIN : utiliser la clé de récupération"
+#: tidymycloud/base/blocco_qt.py
+msgid "To change the protection your authorization is needed."
+msgstr "Votre autorisation est requise pour modifier la protection."
 
-#: tidymycloud/caveau_qt.py
-msgid "I lost the password: use the recovery key"
-msgstr "J'ai perdu le mot de passe : utiliser la clé de récupération"
+#: tidymycloud/base/blocco_qt.py
+msgid "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now."
+msgstr "Notez ce code et conservez-le dans un endroit sûr : il ouvre {nome} si vous perdez le mot de passe ou la clé. Il n'est affiché que maintenant."
 
-#: tidymycloud/caveau_qt.py
-msgid "xxxxxxxx-xxxxxxxx-… (64 digits)"
-msgstr "xxxxxxxx-xxxxxxxx-… (64 chiffres)"
+#: tidymycloud/base/blocco_qt.py
+msgid "Copy and close"
+msgstr "Copier et fermer"
 
-#: tidymycloud/caveau_qt.py
-msgid "🔓 Open"
-msgstr "🔓 Open"
+#: tidymycloud/base/blocco_qt.py
+msgid "I wrote it down"
+msgstr "Je l'ai noté"
 
-#: tidymycloud/caveau_qt.py
-msgid "Enter the PIN of the chosen key (at least 4 characters)."
-msgstr "Entrez le PIN de la clé choisie (au moins 4 caractères)."
+#: tidymycloud/base/blocco_qt.py
+msgid "No password"
+msgstr "Aucun mot de passe"
 
-#: tidymycloud/caveau_qt.py
-msgid "Opening"
-msgstr "Ouverture"
+#: tidymycloud/base/blocco_qt.py
+msgid "Password set"
+msgstr "Mot de passe défini"
 
-#: tidymycloud/caveau_qt.py
-msgid "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»"
-msgstr "Ouvert avec la clé de récupération. Définissez immédiatement un nouveau mot de passe ou une nouvelle clé depuis « 🔒 Protégés »"
-
-#: tidymycloud/caveau_qt.py
-msgid "(«Change method or key»)."
-msgstr "(« Changer de méthode ou de clé »)."
-
-#: tidymycloud/caveau_qt.py
-msgid "(«New recovery key…»)."
-msgstr "(« Nouvelle clé de récupération… »)."
-
-#: tidymycloud/caveau_qt.py
-msgid "Exact name:"
-msgstr "Nom exact :"
-
-#: tidymycloud/caveau_qt.py
-msgid "Open hidden"
-msgstr "Ouvrir masqué"
-
-#: tidymycloud/caveau_qt.py
-msgid "Nothing hidden with this name."
-msgstr "Rien de masqué avec ce nom."
-
-#: tidymycloud/caveau_qt.py
-msgid "Protected · {nome}"
-msgstr "Protected · {nome}"
-
-#: tidymycloud/caveau_qt.py
-msgid "security key (FIDO2) + PIN"
-msgstr "clé de sécurité (FIDO2) + PIN"
-
-#: tidymycloud/caveau_qt.py
-msgid "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now»."
-msgstr "● protégé avec {metodo}. Il est ouvert (lisible en clair uniquement en mémoire, pour vous) : il se referme lorsque vous fermez le programme, en ouvrez un autre ou appuyez sur « Verrouiller maintenant »."
-
-#: tidymycloud/caveau_qt.py
-msgid "Encrypted vault"
-msgstr "Coffre-fort chiffré"
-
-#: tidymycloud/caveau_qt.py
-msgid "Closes it and makes it unreadable"
-msgstr "Le ferme et le rend illisible"
-
-#: tidymycloud/caveau_qt.py
-msgid "🔒 Lock now"
-msgstr "🔒 Verrouiller"
-
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
 msgid "Change password"
 msgstr "Modifier le mot de passe"
 
-#: tidymycloud/caveau_qt.py
-msgid "Change method or key…"
-msgstr "Changer de méthode ou de clé…"
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/languages_qt.py
+msgid "Remove"
+msgstr "Supprimer"
 
-#: tidymycloud/caveau_qt.py
-msgid "From password to security key (or vice versa), or another key"
-msgstr "Du mot de passe à la clé de sécurité (ou vice versa), ou une autre clé"
+#: tidymycloud/base/blocco_qt.py
+msgid "Protection off: set a password or register a key."
+msgstr "Protection désactivée : définissez un mot de passe ou enregistrez une clé."
 
-#: tidymycloud/caveau_qt.py
-msgid "New recovery key…"
-msgstr "Nouvelle clé de récupération…"
+#: tidymycloud/base/blocco_qt.py
+msgid "The box below is not ticked: the authorization is never asked for."
+msgstr "La case ci-dessous n'est pas cochée : l'autorisation n'est jamais demandée."
 
-#: tidymycloud/caveau_qt.py
-msgid "Recreates the vault with a new password and a new recovery key"
-msgstr "Recrée le coffre avec un nouveau mot de passe et une nouvelle clé de récupération"
+#: tidymycloud/base/blocco_qt.py
+msgid "New password (at least {MIN_PASSWORD} characters):"
+msgstr "Nouveau mot de passe (au moins {MIN_PASSWORD} caractères) :"
 
-#: tidymycloud/caveau_qt.py
-msgid "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."
-msgstr "● masqué : n'apparaît pas dans la liste ; rouvrez-le avec « Ouvrir masqué… » en tapant le nom exact."
+#: tidymycloud/base/blocco_qt.py
+msgid "Write it again:"
+msgstr "Réécrivez-le :"
 
-#: tidymycloud/caveau_qt.py
-msgid "Show in list"
-msgstr "Afficher dans la liste"
+#: tidymycloud/base/blocco_qt.py
+msgid "The two passwords are different."
+msgstr "Les deux mots de passe sont différents."
 
-#: tidymycloud/caveau_qt.py
-msgid "🙈 Hide from list and close"
-msgstr "🙈 Masquer de la liste et fermer"
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
+#: tidymycloud/gui.py
+msgid "Key"
+msgstr "Clé"
 
-#: tidymycloud/caveau_qt.py
-msgid "No longer appears in the list: the exact name is required to reopen it"
-msgstr "N'apparaît plus dans la liste : le nom exact est requis pour le rouvrir"
+#: tidymycloud/base/blocco_qt.py
+msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
+msgstr "Les outils libfido2 sont manquants (paquet « libfido2 » ou « fido2-tools »)."
 
-#: tidymycloud/caveau_qt.py
-msgid "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable."
-msgstr "En le protégeant, tout ce qui se trouve dans son dossier va dans un dossier chiffré (le coffre, AES-256) : sans mot de passe ni clé de sécurité, il est illisible."
+#: tidymycloud/base/blocco_qt.py
+msgid "No key plugged in: plug it in and try again."
+msgstr "Aucune clé branchée : branchez-la et réessayez."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py
+msgid "Register a key"
+msgstr "Enregistrer une clé"
+
+#: tidymycloud/base/blocco_qt.py
+msgid "Write the PIN if the key has one, then press its name and touch it when it blinks."
+msgstr "Écrivez le PIN si la clé en a un, puis appuyez sur son nom et touchez-la lorsqu'elle clignote."
+
+#: tidymycloud/base/blocco_qt.py
+msgid "PIN of the key (empty if it has none)"
+msgstr "PIN de la clé (vide si elle n'en a pas)"
+
+#: tidymycloud/base/blocco_qt.py
+msgid "Name to give it, for example “YubiKey of the key ring”"
+msgstr "Nom à lui donner, par exemple « YubiKey du trousseau de clés »"
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py
+msgid "Encrypted vault"
+msgstr "Coffre-fort chiffré"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Ready: what you protect becomes unreadable without its password or security key."
+msgstr "Prête : ce que vous protégez devient illisible sans son mot de passe ou sa clé de sécurité."
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py
 msgid "Vault folder"
 msgstr "Dossier du coffre-fort"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Usual folder"
+msgstr "Dossier habituel"
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/gui.py
+msgid "Choose…"
+msgstr "Choisir…"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "It is used for what you protect from now on: what is already protected stays where it is."
+msgstr "Cela s'applique à ce que vous protégez désormais : ce qui est déjà protégé reste en place."
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "🔒 Lock everything now"
+msgstr "🔒 Tout verrouiller maintenant"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Everything is locked."
+msgstr "Tout est verrouillé."
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Still open, some program is using them: {nomi}"
+msgstr "Encore ouverts, un programme les utilise : {nomi}"
+
+#: tidymycloud/base/caveau.py
+msgid "to open «{nome}» you need the password or the security key"
+msgstr "pour ouvrir «{nome}», tu as besoin du mot de passe ou de la clé de sécurité"
+
+#: tidymycloud/base/caveau.py
+msgid "The item is protected and must be unlocked (password or key) before opening."
+msgstr "L'élément est protégé et doit être déverrouillé (mot de passe ou clé) avant d'être ouvert."
+
+#: tidymycloud/base/caveau.py
+msgid "Locked"
+msgstr "Verrouillé"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"
+msgstr "Programme d'installation de Dokany introuvable : télécharge-le sur github.com/dokan-dev/dokany/releases"
+
+#: tidymycloud/base/caveau.py
+msgid "(code {returncode})"
+msgstr "(code {returncode})"
+
+#: tidymycloud/base/caveau.py
+msgid "(permission denied?)"
+msgstr "(permission refusée ?)"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany not installed"
+msgstr "Dokany n'est pas installé"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs is missing"
+msgstr "cppcryptfs est absent"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs failed to start"
+msgstr "Échec du démarrage de cppcryptfs"
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect password"
+msgstr "mot de passe incorrect"
+
+#: tidymycloud/base/caveau.py
+msgid "{cosa} failed (cppcryptfs): {ultima}"
+msgstr "{cosa} a échoué (cppcryptfs) : {ultima}"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs opened the vault but is not responding"
+msgstr "cppcryptfs a ouvert le coffre mais ne répond pas"
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect recovery key (or from another vault)"
+msgstr "clé de récupération incorrecte (ou d'un autre coffre)"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection"
+msgstr "cppcryptfs est absent (github.com/bailey27/cppcryptfs) : requis pour la protection"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany is missing, the driver required by cppcryptfs to open protected folders"
+msgstr "Dokany est absent, le pilote requis par cppcryptfs pour ouvrir les dossiers protégés"
+
+#: tidymycloud/base/caveau.py
+msgid "protection is only available on Linux and Windows"
+msgstr "la protection n'est disponible que sur Linux et Windows"
+
+#: tidymycloud/base/caveau.py
+msgid "gocryptfs is missing («gocryptfs» package): required for protection"
+msgstr "gocryptfs est absent (paquet « gocryptfs ») : requis pour la protection"
+
+#: tidymycloud/base/caveau.py
+msgid "FUSE is missing («fuse3» package): required to open protected folders"
+msgstr "FUSE est absent (paquet « fuse3 ») : requis pour ouvrir les dossiers protégés"
+
+#: tidymycloud/base/caveau.py
+msgid "«script» is missing («util-linux» package): required to provide the password to gocryptfs"
+msgstr "« script » est absent (paquet « util-linux ») : requis pour fournir le mot de passe à gocryptfs"
+
+#: tidymycloud/base/caveau.py
+msgid "no response in time (was the key touched?)"
+msgstr "aucune réponse dans les délais (la clé a-t-elle été touchée ?)"
+
+#: tidymycloud/base/caveau.py
+msgid "touch the security key (it is blinking)"
+msgstr "touchez la clé de sécurité (elle clignote)"
+
+#: tidymycloud/base/caveau.py
+msgid "gocryptfs is requesting a PIN or password that was not provided:"
+msgstr "gocryptfs demande un code PIN ou un mot de passe qui n'a pas été fourni :"
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect key PIN (after too many attempts the key will lock)"
+msgstr "PIN de clé incorrect (après trop de tentatives, la clé se bloquera)"
+
+#: tidymycloud/base/caveau.py
+msgid "{cosa} failed (gocryptfs {codice}): {x}"
+msgstr "{cosa} failed (gocryptfs {codice}): {x}"
+
+#: tidymycloud/base/caveau.py
+msgid "no security key connected (YubiKey, Token2…): connect it and try again"
+msgstr "aucune clé de sécurité connectée (YubiKey, Token2…) : connectez-la et réessayez"
+
+#: tidymycloud/base/caveau.py
+msgid "the selected key is no longer connected: reconnect it and select it again"
+msgstr "la clé sélectionnée n'est plus connectée : reconnectez-la et sélectionnez-la à nouveau"
+
+#: tidymycloud/base/caveau.py
+msgid "multiple security keys are connected: choose which one to use"
+msgstr "plusieurs clés de sécurité sont connectées : choisissez laquelle utiliser"
+
+#: tidymycloud/base/caveau.py
+msgid "Which key to use? Number:"
+msgstr "Quelle clé utiliser ? Numéro :"
+
+#: tidymycloud/base/caveau.py
+msgid "no key selected: enter one of the numbers from the list"
+msgstr "aucune clé sélectionnée : entrez l'un des numéros de la liste"
+
+#: tidymycloud/base/caveau.py
+msgid "the selected key is incorrect (the PIN was not sent to it: no attempt used)"
+msgstr "la clé sélectionnée est incorrecte (le PIN ne lui a pas été envoyé : aucune tentative utilisée)"
+
+#: tidymycloud/base/caveau.py
+msgid "unknown protection method: {metodo}"
+msgstr "méthode de protection inconnue : {metodo}"
+
+#: tidymycloud/base/caveau.py
+msgid "the password must be at least 8 characters long"
+msgstr "le mot de passe doit contenir au moins 8 caractères"
+
+#: tidymycloud/base/caveau.py
+msgid "the password cannot contain a line break"
+msgstr "le mot de passe ne peut pas contenir de saut de ligne"
+
+#: tidymycloud/base/caveau.py
+msgid "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"
+msgstr "sous Windows, la protection n'est prise en charge qu'avec un mot de passe (cppcryptfs ne prend pas en charge les clés de sécurité)"
+
+#: tidymycloud/base/caveau.py
+msgid "on Windows, the password cannot contain these characters: {strani}"
+msgstr "sous Windows, le mot de passe ne peut pas contenir ces caractères : {strani}"
+
+#: tidymycloud/base/caveau.py
+msgid "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"
+msgstr "la clé de récupération doit comporter 64 chiffres hexadécimaux (8 groupes de 8, avec des tirets)"
+
+#: tidymycloud/base/caveau.py
+msgid "vault creation"
+msgstr "création du coffre-fort"
+
+#: tidymycloud/base/caveau.py
+msgid "the vault is missing: {cif} (drive disconnected or folder moved?)"
+msgstr "le coffre est introuvable : {cif} (disque déconnecté ou dossier déplacé ?)"
+
+#: tidymycloud/base/caveau.py
+msgid "the opening folder {mp} is not empty"
+msgstr "le dossier d'ouverture {mp} n'est pas vide"
+
+#: tidymycloud/base/caveau.py
+msgid "it is protected with a security key: on Windows it only opens with the recovery key"
+msgstr "il est protégé par une clé de sécurité : sous Windows, il ne s'ouvre qu'avec la clé de récupération"
+
+#: tidymycloud/base/caveau.py
+msgid "the security key does not open this vault (is it the right one?)"
+msgstr "la clé de sécurité n'ouvre pas ce coffre (est-ce la bonne ?)"
+
+#: tidymycloud/base/caveau.py
+msgid "passwords can only be changed in password-protected vaults (for the key: «change method»)"
+msgstr "les mots de passe ne peuvent être modifiés que dans les coffres protégés par mot de passe (pour la clé : « changer de méthode »)"
+
+#: tidymycloud/base/caveau.py
+msgid "password change"
+msgstr "changement de mot de passe"
+
+#: tidymycloud/base/caveau.py
+msgid "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)"
+msgstr "espace insuffisant dans {p} : {libero} libres, environ {serve} requis (vous pouvez choisir un autre dossier pour le coffre)"
+
+#: tidymycloud/base/caveau.py
+msgid "operation cancelled: nothing changed"
+msgstr "opération annulée : rien n'a changé"
+
+#: tidymycloud/base/caveau.py
+msgid "{dst} already exists"
+msgstr "{dst} existe déjà"
+
+#: tidymycloud/base/caveau.py
+msgid "the copy of {src} does not match the original"
+msgstr "la copie de {src} ne correspond pas à l'original"
+
+#: tidymycloud/base/caveau.py
+msgid "it is still in use: close programs that have its files open and try again"
+msgstr "il est toujours en cours d'utilisation : fermez les programmes qui ont ses fichiers ouverts et réessayez"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is not protected"
+msgstr "« {nome} » n'est pas protégé"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is already protected"
+msgstr "« {nome} » est déjà protégé"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» does not exist"
+msgstr "« {nome} » n'existe pas"
+
+#: tidymycloud/base/caveau.py
+msgid "a folder «{name}» already exists in the vault: {cif}"
+msgstr "un dossier « {name} » existe déjà dans le coffre : {cif}"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is not protected (or is not open)"
+msgstr "« {nome} » n'est pas protégé (ou n'est pas ouvert)"
+
+#: tidymycloud/base/caveau.py
+msgid "only protected items can be hidden"
+msgstr "seuls les éléments protégés peuvent être masqués"
+
+#: tidymycloud/base/caveau.py
+msgid "{dest} already exists"
+msgstr "{dest} existe déjà"
+
+#: tidymycloud/base/caveau.py
+msgid "the name «{nuovo}» is not available: choose another one"
+msgstr "le nom « {nuovo} » n'est pas disponible : choisissez-en un autre"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Stop"
+msgstr "Arrêter"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Stops without changing anything"
+msgstr "S'arrête sans rien changer"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "copying and checking {nome}  ·  {fatti} of {totale}"
+msgstr "copie et vérification de {nome}  ·  {fatti} sur {totale}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "stopping…"
+msgstr "stopping…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "choose the key…"
+msgstr "choisir la clé…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "no key connected: connect it and press ↻"
+msgstr "aucune clé connectée : connectez-la et appuyez sur ↻"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Security key (YubiKey, Token2…: touch + PIN)"
+msgstr "Clé de sécurité (YubiKey, Token2… : toucher + PIN)"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "at least 8 characters"
+msgstr "au moins 8 caractères"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "repeat password"
+msgstr "répéter le mot de passe"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Repeat"
+msgstr "Repeat"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Search for connected keys again"
+msgstr "Rechercher à nouveau les clés connectées"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Key FIDO2 PIN"
+msgstr "PIN FIDO2 de la clé"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."
+msgstr "Le PIN FIDO2 de la clé est requis (configurez-le avec Yubico Authenticator ou l'application Token2). Après « OK », touchez la clé lorsqu'elle clignote, même plusieurs fois. Son ouverture nécessitera la clé et son PIN."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Hide from the list (reopen with «Open hidden…» by typing the exact name)"
+msgstr "Masquer de la liste (rouvrir avec « Ouvrir masqué… » en tapant le nom exact)"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The password must have at least 8 characters."
+msgstr "Le mot de passe doit comporter au moins 8 caractères."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The two passwords do not match."
+msgstr "Les deux mots de passe ne correspondent pas."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Choose the key from the list (if it is not there, connect it and press ↻)."
+msgstr "Choisissez la clé dans la liste (si elle n'y est pas, connectez-la et appuyez sur ↻)."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Type the key FIDO2 PIN (at least 4 characters)."
+msgstr "Tapez le PIN FIDO2 de la clé (au moins 4 caractères)."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recovery key"
+msgstr "Clé de récupération"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recovery key · {nome}"
+msgstr "Clé de récupération · {nome}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."
+msgstr "gocryptfs n'a pas affiché la clé de récupération : sans mot de passe ni clé de sécurité, il ne pourra pas être rouvert."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file."
+msgstr "Écrivez-la sur papier et conservez-la dans un endroit sûr. Elle s'ouvre même si vous oubliez votre mot de passe ou perdez votre clé de sécurité. <b>Elle ne sera plus affichée.</b> Quiconque la possède peut tout lire : ne la sauvegardez pas dans un fichier texte brut."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "⧉ Copy"
+msgstr "⧉ Copy"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Copy to clipboard (to print it or save it in a password manager)"
+msgstr "Copier dans le presse-papiers (pour l'imprimer ou l'enregistrer dans un gestionnaire de mots de passe)"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I wrote down the recovery key in a safe place"
+msgstr "J'ai noté la clé de récupération dans un endroit sûr"
+
+#: tidymycloud/base/caveau_qt.py tidymycloud/base/cornice_qt.py
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/gui.py
+msgid "Close"
+msgstr "Fermer"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Protected"
+msgstr "Protected"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "It is encrypted."
+msgstr "C'est chiffré."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key."
+msgstr "C'est protégé par une clé de sécurité, qui ne peut pas être utilisée sous Windows : cela s'ouvre avec la clé de récupération."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes."
+msgstr "Choisissez la clé de sécurité que vous avez utilisée pour le protéger, entrez son PIN et appuyez sur « Ouvrir », puis touchez-la lorsqu'elle clignote."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Enter the password to open it."
+msgstr "Entrez le mot de passe pour l'ouvrir."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Key PIN"
+msgstr "PIN de la clé"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "password"
+msgstr "mot de passe"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I lost the key or the PIN: use the recovery key"
+msgstr "J'ai perdu la clé ou le PIN : utiliser la clé de récupération"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I lost the password: use the recovery key"
+msgstr "J'ai perdu le mot de passe : utiliser la clé de récupération"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "xxxxxxxx-xxxxxxxx-… (64 digits)"
+msgstr "xxxxxxxx-xxxxxxxx-… (64 chiffres)"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🔓 Open"
+msgstr "🔓 Open"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Enter the PIN of the chosen key (at least 4 characters)."
+msgstr "Entrez le PIN de la clé choisie (au moins 4 caractères)."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Opening"
+msgstr "Ouverture"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»"
+msgstr "Ouvert avec la clé de récupération. Définissez immédiatement un nouveau mot de passe ou une nouvelle clé depuis « 🔒 Protégés »"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "(«Change method or key»)."
+msgstr "(« Changer de méthode ou de clé »)."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "(«New recovery key…»)."
+msgstr "(« Nouvelle clé de récupération… »)."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Exact name:"
+msgstr "Nom exact :"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Open hidden"
+msgstr "Ouvrir masqué"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Nothing hidden with this name."
+msgstr "Rien de masqué avec ce nom."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Protected · {nome}"
+msgstr "Protected · {nome}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "security key (FIDO2) + PIN"
+msgstr "clé de sécurité (FIDO2) + PIN"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now»."
+msgstr "● protégé avec {metodo}. Il est ouvert (lisible en clair uniquement en mémoire, pour vous) : il se referme lorsque vous fermez le programme, en ouvrez un autre ou appuyez sur « Verrouiller maintenant »."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Closes it and makes it unreadable"
+msgstr "Le ferme et le rend illisible"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🔒 Lock now"
+msgstr "🔒 Verrouiller"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Change method or key…"
+msgstr "Changer de méthode ou de clé…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "From password to security key (or vice versa), or another key"
+msgstr "Du mot de passe à la clé de sécurité (ou vice versa), ou une autre clé"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "New recovery key…"
+msgstr "Nouvelle clé de récupération…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recreates the vault with a new password and a new recovery key"
+msgstr "Recrée le coffre avec un nouveau mot de passe et une nouvelle clé de récupération"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."
+msgstr "● masqué : n'apparaît pas dans la liste ; rouvrez-le avec « Ouvrir masqué… » en tapant le nom exact."
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Show in list"
+msgstr "Afficher dans la liste"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🙈 Hide from list and close"
+msgstr "🙈 Masquer de la liste et fermer"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "No longer appears in the list: the exact name is required to reopen it"
+msgstr "N'apparaît plus dans la liste : le nom exact est requis pour le rouvrir"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable."
+msgstr "En le protégeant, tout ce qui se trouve dans son dossier va dans un dossier chiffré (le coffre, AES-256) : sans mot de passe ni clé de sécurité, il est illisible."
+
+#: tidymycloud/base/caveau_qt.py
 msgid "🔒 Protect…"
 msgstr "🔒 Protect…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Install Dokany…"
 msgstr "Installer Dokany…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "The driver required to open protected folders (requests administrator permission)"
 msgstr "Le pilote requis pour ouvrir les dossiers protégés (demande l'autorisation d'administrateur)"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotect…"
 msgstr "Unprotect…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Installing Dokany"
 msgstr "Installation de Dokany"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Dokany installed: you can now protect."
 msgstr "Dokany installé : vous pouvez désormais protéger."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Please wait for the current operation to finish."
 msgstr "Veuillez patienter jusqu'à la fin de l'opération en cours."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Choose how to open it from now on."
 msgstr "Choisissez comment l'ouvrir désormais."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protect"
 msgstr "Protect"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protecting"
 msgstr "Protecting"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Not protected, nothing has changed:\n{e}"
 msgstr "Non protégé, rien n'a changé :\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Current password:"
 msgstr "Mot de passe actuel :"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Password changed. The recovery key remains the same."
 msgstr "Mot de passe modifié. La clé de récupération reste la même."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Change method or key"
 msgstr "Changer de méthode ou de clé"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Recreate vault"
 msgstr "Recréer le coffre-fort"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work."
 msgstr "Le coffre-fort sera recréé avec la nouvelle méthode (tout est copié, puis échangé) : vous recevrez une NOUVELLE clé de récupération, et l'ancienne ne fonctionnera plus."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Recreating vault"
 msgstr "Recréation du coffre-fort"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Method not changed:\n{e}"
 msgstr "Méthode inchangée :\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Hide"
 msgstr "Masquer"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?"
 msgstr "« {nome} » va disparaître de la liste et se fermer. Pour le rouvrir : « Ouvrir masqué… » et le nom EXACT (majuscules comprises), puis le mot de passe ou la clé.\n\nSi vous oubliez le nom, le programme ne le retrouvera plus. Continuer ?"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Back in the list."
 msgstr "De retour dans la liste."
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?"
 msgstr "Il retournera non chiffré dans son dossier, et le coffre-fort chiffré sera supprimé. Continuer ?"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotect"
 msgstr "Désactiver la protection"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotecting"
 msgstr "Désactivation de la protection"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protection not removed, nothing has changed:\n{e}"
 msgstr "Protection non retirée, rien n'a changé :\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Back in the clear."
 msgstr "De retour en clair."
+
+#: tidymycloud/base/cornice_qt.py
+msgid "Maximize / restore"
+msgstr "Agrandir / Restaurer"
+
+#: tidymycloud/base/cornice_qt.py
+msgid "Minimize"
+msgstr "Minimiser"
+
+#: tidymycloud/base/errori_qt.py
+msgid "{nome}: unexpected error"
+msgstr "{nome} : erreur inattendue"
+
+#: tidymycloud/base/errori_qt.py
+msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
+msgstr "Un problème est survenu, mais {nome} reste ouvert.\n\n{breve}\n\nDétails dans {registro}"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "⚙ Settings"
+msgstr "⚙ Paramètres"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Show / hide"
+msgstr "Afficher / masquer"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Settings…"
+msgstr "Paramètres…"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Exit"
+msgstr "Quitter"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "{nome} {versione} is up to date."
+msgstr "{nome} {versione} est à jour."
+
+#: tidymycloud/base/finestra_qt.py
+msgid "New version"
+msgstr "Nouvelle version"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "{nome} {ultima} is available (here: {versione})."
+msgstr "{nome} {ultima} est disponible (ici : {versione})."
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "updating…"
+msgstr "mise à jour…"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Done. Open {nome} again now, to use the new version?"
+msgstr "Terminé. Rouvrir {nome} maintenant pour utiliser la nouvelle version ?"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
+msgstr "En cours dans la zone de notification : clique sur l'icône pour rouvrir, clic droit → Quitter pour fermer."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Opening and closing"
+msgstr "Ouverture et fermeture"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "To close it for good: right-click on the icon in the tray → Exit."
+msgstr "Pour la fermer définitivement : clic droit sur l'icône dans la zone de notification → Quitter."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Change"
+msgstr "Modifier"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Theme"
+msgstr "Thème"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Dark from"
+msgstr "Sombre de"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "until"
+msgstr "jusqu'à"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "+ New theme from this one"
+msgstr "+ Nouveau thème à partir de celui-ci"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "Dossier des thèmes"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Window"
+msgstr "Fenêtre"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Size of the text (not with the theme of the system)"
+msgstr "Taille du texte (ne s'applique pas avec le thème du système)"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "More languages…"
+msgstr "Plus de langues…"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Add a language with your own AI key, and look for corrected translations"
+msgstr "Ajouter une langue avec votre propre clé IA et rechercher des traductions corrigées"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Valid from the next time you open the app."
+msgstr "Valable dès la prochaine ouverture de l'application."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Press a small square to change that color."
+msgstr "Appuyez sur un petit carré pour changer cette couleur."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "To change the colors create a theme of yours from this one."
+msgstr "Pour changer les couleurs, créez votre propre thème à partir de celui-ci."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Name of the theme:"
+msgstr "Nom du thème :"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New theme"
+msgstr "Nouveau thème"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Languages"
+msgstr "Langues"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Look for updates now"
+msgstr "Rechercher des mises à jour maintenant"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "This copy ({cartella}) does not update itself."
+msgstr "Cette copie ({cartella}) ne se met pas à jour d'elle-même."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Settings"
+msgstr "Paramètres"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "General"
+msgstr "Général"
+
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/scorciatoie_qt.py
+msgid "Keys"
+msgstr "Touches"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Appearance"
+msgstr "Apparence"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Protection"
+msgstr "Protection"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Version"
+msgstr "Version"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "Obtenir des traductions nouvelles et corrigées depuis GitHub"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "Rechercher maintenant"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Add a language"
+msgstr "Ajouter une langue"
+
+#: tidymycloud/base/languages_qt.py
+msgid "New language:"
+msgstr "Nouvelle langue :"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Translated by:"
+msgstr "Traduit par :"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Forget the key"
+msgstr "Oublier la clé"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Get one"
+msgstr "En obtenir une"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Your key:"
+msgstr "Votre clé :"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Translate and add"
+msgstr "Traduire et ajouter"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "Les textes de l'application sont envoyés au service de votre choix, avec votre clé : les frais éventuels sont à votre charge. La langue reste sur cet ordinateur."
+
+#: tidymycloud/base/languages_qt.py
+msgid "Change the key…"
+msgstr "Modifier la clé…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Enter the key…"
+msgstr "Saisir la clé…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1 (textes en anglais : %2)"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Complete"
+msgstr "Compléter"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Save to a file…"
+msgstr "Enregistrer dans un fichier…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The key is not valid."
+msgstr "La clé n’est pas valide."
+
+#: tidymycloud/base/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "Le service est surchargé : réessayez dans un moment."
+
+#: tidymycloud/base/languages_qt.py
+msgid "The credit is over."
+msgstr "Le crédit est épuisé."
+
+#: tidymycloud/base/languages_qt.py
+msgid "The key is missing."
+msgstr "La clé est manquante."
+
+#: tidymycloud/base/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "La limite de cette clé est atteinte : réessayez plus tard."
+
+#: tidymycloud/base/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "Échec de l’opération : réessayez ou utilisez un autre service."
+
+#: tidymycloud/base/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "Aucune réponse : vérifiez la connexion."
+
+#: tidymycloud/base/languages_qt.py
+msgid "Working…"
+msgstr "En cours…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Updated: %1"
+msgstr "Mis à jour : %1"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The translations are up to date."
+msgstr "Les traductions sont à jour."
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "%1 ajouté. Textes encore en anglais : %2."
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 est prêt : sélectionnez-le ci-dessus."
+
+#: tidymycloud/base/languages_qt.py
+msgid "API key of %1:"
+msgstr "Clé API de %1 :"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "Clé enregistrée dans le trousseau de clés."
+
+#: tidymycloud/base/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "Aucun trousseau de clés disponible : la clé est enregistrée dans un fichier accessible uniquement par vous."
+
+#: tidymycloud/base/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "Où enregistrer la langue ?"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Language saved."
+msgstr "Langue enregistrée."
+
+#: tidymycloud/base/opzioni.py
+msgid "invalid value for {id}: {testo}"
+msgstr "valeur non valide pour {id} : {testo}"
+
+#: tidymycloud/base/opzioni.py
+msgid "unknown option: {a}"
+msgstr "option inconnue : {a}"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Click a box and press the keys you want. Two for each command; Delete empties the box."
+msgstr "Cliquez sur une case et appuyez sur les touches souhaitées. Deux pour chaque commande ; Supprimer vide la case."
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Command"
+msgstr "Commande"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Or"
+msgstr "Ou"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Back to the original keys"
+msgstr "Revenir aux touches d'origine"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Those keys were of “{nome}”: now it does not have them any more."
+msgstr "Ces touches appartenaient à « {nome} » : elles ne lui sont plus attribuées."
+
+#: tidymycloud/base/temi.py
+msgid "Background"
+msgstr "Arrière-plan"
+
+#: tidymycloud/base/temi.py
+msgid "Borders"
+msgstr "Bordures"
+
+#: tidymycloud/base/temi.py
+msgid "Fields"
+msgstr "Champs"
+
+#: tidymycloud/base/temi.py
+msgid "Panels"
+msgstr "Panneaux"
+
+#: tidymycloud/base/temi.py
+msgid "Primary"
+msgstr "Principal"
+
+#: tidymycloud/base/temi.py
+msgid "Accent"
+msgstr "Accent"
+
+#: tidymycloud/base/temi.py
+msgid "Buttons"
+msgstr "Boutons"
+
+#: tidymycloud/base/temi.py
+msgid "Danger"
+msgstr "Danger"
+
+#: tidymycloud/base/temi.py
+msgid "Good"
+msgstr "Bien"
+
+#: tidymycloud/base/temi.py
+msgid "Warning"
+msgstr "Avertissement"
+
+#: tidymycloud/base/temi.py
+msgid "Faint text"
+msgstr "Texte atténué"
+
+#: tidymycloud/base/temi.py
+msgid "Text"
+msgstr "Texte"
+
+#: tidymycloud/base/temi.py
+msgid "Text on the primary color"
+msgstr "Texte sur la couleur principale"
+
+#: tidymycloud/base/temi.py
+msgid "Always the same"
+msgstr "Toujours le même"
+
+#: tidymycloud/base/temi.py
+msgid "Light or dark by the clock"
+msgstr "Clair ou sombre selon l'heure"
+
+#: tidymycloud/base/temi.py
+msgid "Light or dark like the system"
+msgstr "Clair ou sombre comme le système"
+
+#: tidymycloud/base/temi.py
+msgid "Like the theme"
+msgstr "Comme le thème"
+
+#: tidymycloud/base/temi.py
+msgid "Of the app"
+msgstr "De l'application"
+
+#: tidymycloud/base/temi.py
+msgid "Of the system"
+msgstr "Du système"
+
+#: tidymycloud/base/temi.py
+msgid "The one of the system"
+msgstr "Celui du système"
 
 #: tidymycloud/cli.py
 msgid "duplicates · structure · minimal ai   v{VERSIONE}"
@@ -1935,43 +2666,6 @@ msgstr "polygonal"
 msgid "sparkles"
 msgstr "étincelles"
 
-#: tidymycloud/core.py tidymycloud/gui.py tidymycloud/languages_qt.py
-#: tidymycloud/lingua_qt.py
-msgid "Language"
-msgstr "Langue"
-
-#: tidymycloud/core.py
-msgid "Start at system login (hidden in tray)"
-msgstr "Lancer à la connexion du système (masqué dans la zone de notification)"
-
-#: tidymycloud/core.py
-msgid "✕ hides it in the tray instead of closing it"
-msgstr "✕ le réduit dans la barre des tâches au lieu de le fermer"
-
-#: tidymycloud/core.py
-msgid "Check for updates on startup"
-msgstr "Vérifier les mises à jour au démarrage"
-
-#: tidymycloud/core.py
-msgid "System window title bar (from next start)"
-msgstr "Barre de titre de la fenêtre système (au prochain démarrage)"
-
-#: tidymycloud/cornice_qt.py
-msgid "Maximize / restore"
-msgstr "Agrandir / Restaurer"
-
-#: tidymycloud/cornice_qt.py
-msgid "Minimize"
-msgstr "Minimiser"
-
-#: tidymycloud/errori_qt.py
-msgid "{nome}: unexpected error"
-msgstr "{nome} : erreur inattendue"
-
-#: tidymycloud/errori_qt.py
-msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
-msgstr "Un problème est survenu, mais {nome} reste ouvert.\n\n{breve}\n\nDétails dans {registro}"
-
 #: tidymycloud/gui.py
 msgid "📂 Open Path"
 msgstr "📂 Ouvrir le chemin"
@@ -1979,10 +2673,6 @@ msgstr "📂 Ouvrir le chemin"
 #: tidymycloud/gui.py
 msgid "Open in file manager (PC folder or cloud mounted by Cloud-sync)"
 msgstr "Ouvrir dans le gestionnaire de fichiers (dossier PC ou cloud monté par Cloud-sync)"
-
-#: tidymycloud/gui.py
-msgid "SESSION  ·  REMOTE"
-msgstr "SESSION  ·  DISTANT"
 
 #: tidymycloud/gui.py
 msgid "○ NO SESSION"
@@ -2237,116 +2927,8 @@ msgid "Apply"
 msgstr "Appliquer"
 
 #: tidymycloud/gui.py
-msgid "Options"
-msgstr "Options"
-
-#: tidymycloud/gui.py
 msgid "Icon"
 msgstr "Icône"
-
-#: tidymycloud/gui.py
-msgid "Language…"
-msgstr "Langue…"
-
-#: tidymycloud/gui.py
-msgid "Choose the language of the program, or add one"
-msgstr "Choisissez la langue du programme ou ajoutez-en une"
-
-#: tidymycloud/gui.py
-msgid "Behavior"
-msgstr "Comportement"
-
-#: tidymycloud/gui.py
-msgid "When I press X, send to tray instead of closing (running operations continue)"
-msgstr "En appuyant sur X, réduire dans la boîte à miniatures au lieu de fermer (les opérations en cours continuent)"
-
-#: tidymycloud/gui.py
-msgid "Start at system login (starts hidden in the tray)"
-msgstr "Lancer à la session (démarre masqué dans la boîte à miniatures)"
-
-#: tidymycloud/gui.py
-msgid "The system tray is not available in this session."
-msgstr "La boîte à miniatures du système n'est pas disponible pour cette session."
-
-#: tidymycloud/gui.py
-msgid "To actually exit: tray menu → Exit (or Ctrl+Q)."
-msgstr "Pour vraiment quitter : menu de la boîte à miniatures → Quitter (ou Ctrl+Q)."
-
-#: tidymycloud/gui.py
-msgid "Use system window title bar instead of themed buttons (takes effect from next start)"
-msgstr "Utiliser la barre de titre de fenêtre du système au lieu des boutons thématisés (prend effet au prochain démarrage)"
-
-#: tidymycloud/gui.py
-msgid "Updates"
-msgstr "Mises à jour"
-
-#: tidymycloud/gui.py
-msgid "Installed version: {VERSIONE}"
-msgstr "Version installée : {VERSIONE}"
-
-#: tidymycloud/gui.py
-msgid "↻ Check for updates"
-msgstr "↻ Vérifier les mises à jour"
-
-#: tidymycloud/gui.py
-msgid "Check on GitHub if there is a new version (does not modify anything)"
-msgstr "Vérifier sur GitHub si une nouvelle version est disponible (ne modifie rien)"
-
-#: tidymycloud/gui.py
-msgid "Install and restart"
-msgstr "Installer et redémarrer"
-
-#: tidymycloud/gui.py
-msgid "Download new commits and reinstall (without sudo); sessions and key remain"
-msgstr "Télécharger les nouveaux commits et réinstaller (sans sudo) ; les sessions et la clé sont conservées"
-
-#: tidymycloud/gui.py
-msgid "Check for updates at startup (if a new version is available, ask to install it)"
-msgstr "Vérifier les mises à jour au démarrage (si une nouvelle version est disponible, proposer de l'installer)"
-
-#: tidymycloud/gui.py
-msgid "Save"
-msgstr "Enregistrer"
-
-#: tidymycloud/gui.py
-msgid "Checking on GitHub…"
-msgstr "Vérification sur GitHub…"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata})."
-msgstr "<span style='color:{GRN}'>✔ Tidy My Cloud est à jour</span> (version {installata})."
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
-msgstr "<span style='color:{YEL}'>Version {ultima} disponible</span> (installée : {installata}).<br><span style='color:{DIM}'>{novita}</span>"
-
-#: tidymycloud/gui.py
-msgid "Install {ultima} and restart"
-msgstr "Installer {ultima} et redémarrer"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{RED}'>Check failed:</span> {e}"
-msgstr "<span style='color:{RED}'>Échec de la vérification :</span> {e}"
-
-#: tidymycloud/gui.py
-msgid "An operation is in progress (scan, execution…): wait for it to finish, then update."
-msgstr "Une opération est en cours (analyse, exécution…) : attends qu'elle se termine, puis mets à jour."
-
-#: tidymycloud/gui.py
-msgid "Updating…"
-msgstr "Mise à jour en cours…"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>"
-msgstr "<span style='color:{GRN}'>✔ Mis à jour : Tidy My Cloud redémarre…</span>"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{RED}'>Update failed:</span> {e}"
-msgstr "<span style='color:{RED}'>Échec de la mise à jour :</span> {e}"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>"
-msgstr "<span style='color:{GRN}'>✔ Téléchargé : installation et réouverture…</span>"
 
 #: tidymycloud/gui.py
 msgid "Exclusions"
@@ -2375,6 +2957,10 @@ msgstr "Exclure les fichiers de plus de"
 #: tidymycloud/gui.py
 msgid "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid."
 msgstr "Les fichiers exclus ne sont jamais supprimés en tant que doublons, homonymes ou fichiers inutiles ; si une seule copie reste dans un groupe, le groupe disparaît. Les dossiers sont tout de même déplacés avec leur structure. La requête pour l'IA ne change pas : la réponse enregistrée reste valide."
+
+#: tidymycloud/gui.py
+msgid "Save"
+msgstr "Enregistrer"
 
 #: tidymycloud/gui.py
 msgid "Not duplicates"
@@ -2445,12 +3031,12 @@ msgid "Sessions…"
 msgstr "Sessions…"
 
 #: tidymycloud/gui.py
-msgid "🔒 Protected"
-msgstr "🔒 Protégé"
-
-#: tidymycloud/gui.py
 msgid "Protects the session with a password or security key (encrypted)"
 msgstr "Protège la session par un mot de passe ou une clé de sécurité (chiffré)"
+
+#: tidymycloud/gui.py
+msgid "🔒 Protected"
+msgstr "🔒 Protégé"
 
 #: tidymycloud/gui.py
 msgid "Cloud inventory"
@@ -2507,10 +3093,6 @@ msgstr "Tu as modifié quelque chose manuellement ? Réanalyse uniquement ces do
 #: tidymycloud/gui.py
 msgid "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5"
 msgstr "dossiers séparés par ;   ex.  Photos/2014; Sauvegarde téléphone/Nexus 5"
-
-#: tidymycloud/gui.py
-msgid "Choose…"
-msgstr "Choisir…"
 
 #: tidymycloud/gui.py
 msgid "↻ Rescan folders"
@@ -3769,24 +4351,8 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "Abandon de l'exécution interrompue. Si des modifications ont déjà été effectuées, tu devras relancer l'analyse avant de créer un nouveau plan."
 
 #: tidymycloud/gui.py
-msgid "Icon, tray, start with system"
-msgstr "Icône, zone de notification, démarrer avec le système"
-
-#: tidymycloud/gui.py
-msgid "⚙ Options"
-msgstr "⚙ Options"
-
-#: tidymycloud/gui.py
-msgid "Show / hide"
-msgstr "Afficher / masquer"
-
-#: tidymycloud/gui.py
-msgid "Options…"
-msgstr "Options…"
-
-#: tidymycloud/gui.py
-msgid "Exit"
-msgstr "Quitter"
+msgid "Vault"
+msgstr "Coffre-fort"
 
 #: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
@@ -3827,34 +4393,6 @@ msgstr "FAIT"
 #: tidymycloud/gui.py
 msgid "READY"
 msgstr "PRÊT"
-
-#: tidymycloud/gui.py
-msgid "Tidy My Cloud {ultima} is available (installed: {installata})."
-msgstr "Tidy My Cloud {ultima} est disponible (installée : {installata})."
-
-#: tidymycloud/gui.py
-msgid "\n\nWhat's new:\n{novita}"
-msgstr "\n\nNouveautés :\n{novita}"
-
-#: tidymycloud/gui.py
-msgid "\n\nUpdate now? Tidy My Cloud will restart on the same session."
-msgstr "\n\nMettre à jour maintenant ? Tidy My Cloud redémarrera sur la même session."
-
-#: tidymycloud/gui.py
-msgid "Update"
-msgstr "Mettre à jour"
-
-#: tidymycloud/gui.py
-msgid "Update available"
-msgstr "Mise à jour disponible"
-
-#: tidymycloud/gui.py
-msgid "options saved · does not start with the system"
-msgstr "options enregistrées · ne se lance pas avec le système"
-
-#: tidymycloud/gui.py
-msgid "options saved · starts with the system"
-msgstr "options enregistrées · se lance avec le système"
 
 #: tidymycloud/gui.py
 msgid "opening only the first 20 of {percorsi}"
@@ -3925,172 +4463,12 @@ msgid "invalid path: {strip}"
 msgstr "chemin non valide : {strip}"
 
 #: tidymycloud/gui.py
-msgid "<span style='color:{CYA}'>▸</span> {t}"
-msgstr "<span style='color:{CYA}'>▸</span> {t}"
-
-#: tidymycloud/gui.py
-msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
-msgstr "En cours dans la zone de notification : clique sur l'icône pour rouvrir, clic droit → Quitter pour fermer."
-
-#: tidymycloud/gui.py
 msgid "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?"
 msgstr "Une opération est en cours. La fermer l'interrompra ; tes choix sont déjà enregistrés et tu pourras reprendre l'exécution plus tard. Fermer ?"
 
 #: tidymycloud/gui.py
 msgid "Operation in Progress"
 msgstr "Opération en cours"
-
-#: tidymycloud/languages_qt.py
-msgid "Get new and corrected translations from GitHub"
-msgstr "Obtenir des traductions nouvelles et corrigées depuis GitHub"
-
-#: tidymycloud/languages_qt.py
-msgid "Look for them now"
-msgstr "Rechercher maintenant"
-
-#: tidymycloud/languages_qt.py
-msgid "Add a language"
-msgstr "Ajouter une langue"
-
-#: tidymycloud/languages_qt.py
-msgid "New language:"
-msgstr "Nouvelle langue :"
-
-#: tidymycloud/languages_qt.py
-msgid "Translated by:"
-msgstr "Traduit par :"
-
-#: tidymycloud/languages_qt.py
-msgid "Forget the key"
-msgstr "Oublier la clé"
-
-#: tidymycloud/languages_qt.py
-msgid "Get one"
-msgstr "En obtenir une"
-
-#: tidymycloud/languages_qt.py
-msgid "Your key:"
-msgstr "Votre clé :"
-
-#: tidymycloud/languages_qt.py
-msgid "Translate and add"
-msgstr "Traduire et ajouter"
-
-#: tidymycloud/languages_qt.py
-msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
-msgstr "Les textes de l'application sont envoyés au service de votre choix, avec votre clé : les frais éventuels sont à votre charge. La langue reste sur cet ordinateur."
-
-#: tidymycloud/languages_qt.py
-msgid "Change the key…"
-msgstr "Modifier la clé…"
-
-#: tidymycloud/languages_qt.py
-msgid "Enter the key…"
-msgstr "Saisir la clé…"
-
-#: tidymycloud/languages_qt.py
-msgid "%1 (texts in English: %2)"
-msgstr "%1 (textes en anglais : %2)"
-
-#: tidymycloud/languages_qt.py
-msgid "Complete"
-msgstr "Compléter"
-
-#: tidymycloud/languages_qt.py
-msgid "Save to a file…"
-msgstr "Enregistrer dans un fichier…"
-
-#: tidymycloud/languages_qt.py
-msgid "Remove"
-msgstr "Supprimer"
-
-#: tidymycloud/languages_qt.py
-msgid "The key is not valid."
-msgstr "La clé n’est pas valide."
-
-#: tidymycloud/languages_qt.py
-msgid "The service is overloaded: try again in a while."
-msgstr "Le service est surchargé : réessayez dans un moment."
-
-#: tidymycloud/languages_qt.py
-msgid "The credit is over."
-msgstr "Le crédit est épuisé."
-
-#: tidymycloud/languages_qt.py
-msgid "The key is missing."
-msgstr "La clé est manquante."
-
-#: tidymycloud/languages_qt.py
-msgid "The limit of this key is reached: try again later."
-msgstr "La limite de cette clé est atteinte : réessayez plus tard."
-
-#: tidymycloud/languages_qt.py
-msgid "It did not work: try again, or with another service."
-msgstr "Échec de l’opération : réessayez ou utilisez un autre service."
-
-#: tidymycloud/languages_qt.py
-msgid "No answer: check the connection."
-msgstr "Aucune réponse : vérifiez la connexion."
-
-#: tidymycloud/languages_qt.py
-msgid "Working…"
-msgstr "En cours…"
-
-#: tidymycloud/languages_qt.py
-msgid "Updated: %1"
-msgstr "Mis à jour : %1"
-
-#: tidymycloud/languages_qt.py
-msgid "The translations are up to date."
-msgstr "Les traductions sont à jour."
-
-#: tidymycloud/languages_qt.py
-msgid "%1 added. Texts still in English: %2."
-msgstr "%1 ajouté. Textes encore en anglais : %2."
-
-#: tidymycloud/languages_qt.py
-msgid "%1 is ready: choose it above."
-msgstr "%1 est prêt : sélectionnez-le ci-dessus."
-
-#: tidymycloud/languages_qt.py
-msgid "API key of %1:"
-msgstr "Clé API de %1 :"
-
-#: tidymycloud/languages_qt.py
-msgid "Key saved in the keyring."
-msgstr "Clé enregistrée dans le trousseau de clés."
-
-#: tidymycloud/languages_qt.py
-msgid "There is no keyring: the key is in a file only you can read."
-msgstr "Aucun trousseau de clés disponible : la clé est enregistrée dans un fichier accessible uniquement par vous."
-
-#: tidymycloud/languages_qt.py
-msgid "Where should the language be saved?"
-msgstr "Où enregistrer la langue ?"
-
-#: tidymycloud/languages_qt.py
-msgid "Language saved."
-msgstr "Langue enregistrée."
-
-#: tidymycloud/lingua.py
-msgid "Language of the system"
-msgstr "Langue du système"
-
-#: tidymycloud/lingua_qt.py
-msgid "Valid from the next time you open the program."
-msgstr "Valable dès la prochaine ouverture du programme."
-
-#: tidymycloud/lingua_qt.py
-msgid "The language was not saved:\n{e}"
-msgstr "La langue n'a pas été enregistrée :\n{e}"
-
-#: tidymycloud/opzioni.py
-msgid "invalid value for {id}: {testo}"
-msgstr "valeur non valide pour {id} : {testo}"
-
-#: tidymycloud/opzioni.py
-msgid "unknown option: {a}"
-msgstr "option inconnue : {a}"
 
 #: tidymycloud/sistema.py
 msgid "rclone already present"
@@ -4111,3 +4489,31 @@ msgstr "Corbeille de Windows : erreur {codice} (lot de {blocco} fichiers)"
 #: tidymycloud/sistema.py
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "la commande 'gio' est absente (paquet glib2) : aucun fichier touché"
+
+#: tidymycloud/base/temi/allerta.json
+msgid "Red alert"
+msgstr "Alerte rouge"
+
+#: tidymycloud/base/temi/ambra.json
+msgid "Amber watch"
+msgstr "Surveillance orange"
+
+#: tidymycloud/base/temi/fosforo.json
+msgid "Green phosphor"
+msgstr "Phosphore vert"
+
+#: tidymycloud/base/temi/magma.json
+msgid "Purple magma"
+msgstr "Magma violet"
+
+#: tidymycloud/base/temi/neon-chiaro.json
+msgid "Cyberpunk light"
+msgstr "Cyberpunk clair"
+
+#: tidymycloud/base/temi/neon.json
+msgid "Cyberpunk"
+msgstr "Cyberpunk"
+
+#: tidymycloud/programma.json
+msgid "Duplicates and tidying of the cloud folders"
+msgstr "Doublons et rangement des dossiers du cloud"

@@ -1,7 +1,271 @@
 {
  "language": "de",
- "revision": 11,
+ "revision": 14,
  "texts": {
+  "GitHub is not reachable: {e}": [
+   "GitHub ist nicht erreichbar: {e}"
+  ],
+  "GitHub is not reachable or access denied:": [
+   "GitHub ist nicht erreichbar oder der Zugriff wurde verweigert:"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "Die Versionen auf GitHub können nicht gelesen werden (Einladung und „gh auth login“ erforderlich)"
+  ],
+  "this is the development folder: it does not update itself": [
+   "Dies ist der Entwicklungsordner: Er aktualisiert sich nicht selbst"
+  ],
+  "the update failed:": [
+   "Das Update ist fehlgeschlagen:"
+  ],
+  "Color theme": [
+   "Farbdesign"
+  ],
+  "Dark theme": [
+   "Dunkles Design"
+  ],
+  "Light theme": [
+   "Helles Design"
+  ],
+  "Language": [
+   "Sprache"
+  ],
+  "Language of the system": [
+   "Systemsprache"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Bei der Systemanmeldung starten (im Systembereich ausgeblendet)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ versteckt es im Systemabschnitt der Kontrollleiste (Tray), anstatt es zu schließen"
+  ],
+  "Look for a new version every time the app opens": [
+   "Bei jedem Öffnen der App nach einer neuen Version suchen"
+  ],
+  "Change of theme": [
+   "Themenwechsel"
+  ],
+  "Title bar": [
+   "Titelleiste"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} ist geschützt: Zum Öffnen ist deine Autorisierung erforderlich."
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "Das Passwort muss mindestens {MIN_PASSWORD} Zeichen lang sein."
+  ],
+  "time's up: the key was not touched": [
+   "Zeit abgelaufen: Der Schlüssel wurde nicht berührt."
+  ],
+  "this key wants its PIN: write it and try again": [
+   "Dieser Schlüssel benötigt eine PIN: Bitte eingeben und erneut versuchen."
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "Falsche PIN (nach zu vielen Versuchen sperrt sich der Schlüssel selbst)."
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN gesperrt: Zieh den Schlüssel ab und steck ihn wieder ein, sonst muss er zurückgesetzt werden."
+  ],
+  "this key is not among the registered ones": [
+   "Dieser Schlüssel gehört nicht zu den registrierten."
+  ],
+  "the key was not touched in time": [
+   "Der Schlüssel wurde nicht rechtzeitig berührt."
+  ],
+  "no message": [
+   "Keine Nachricht"
+  ],
+  "the key did not reply: {x}": [
+   "Der Schlüssel hat nicht geantwortet: {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "Die Antwort des Schlüssels ist ungültig: {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "Dieser Schlüssel gehört nicht zu den registrierten (es wurde keine PIN gesendet)."
+  ],
+  "the PIN of the key is needed too": [
+   "Die PIN des Schlüssels wird ebenfalls benötigt."
+  ],
+  "the signature of the key is not valid": [
+   "Die Signatur des Schlüssels ist ungültig."
+  ],
+  "authorization": [
+   "Autorisierung"
+  ],
+  "Authorization": [
+   "Autorisierung"
+  ],
+  "Both are needed: the password and the security key.": [
+   "Beides ist erforderlich: das Passwort und der Sicherheitsschlüssel."
+  ],
+  "Password": [
+   "Passwort"
+  ],
+  "Unlock": [
+   "Entsperren"
+  ],
+  "Security key": [
+   "Sicherheitsschlüssel"
+  ],
+  "PIN of the key": [
+   "PIN des Schlüssels"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "Klicke auf den Namen deines Schlüssels und berühre ihn, wenn er blinkt."
+  ],
+  "↻ Look for the keys": [
+   "↻ Nach Schlüsseln suchen"
+  ],
+  "I lost the password or the key": [
+   "Ich habe das Passwort oder den Schlüssel verloren"
+  ],
+  "Cancel": [
+   "Abbrechen"
+  ],
+  "Good. Now the password.": [
+   "Gut. Nun das Passwort."
+  ],
+  "Good. Now the security key.": [
+   "Gut. Nun der Sicherheitsschlüssel."
+  ],
+  "No key plugged in.": [
+   "Kein Schlüssel angeschlossen."
+  ],
+  "Wrong password.": [
+   "Falsches Passwort."
+  ],
+  "Recovery code": [
+   "Wiederherstellungscode"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "Gib den Wiederherstellungscode ein, den du beim Aktivieren des Schutzes gespeichert hast:"
+  ],
+  "Wrong recovery code.": [
+   "Falscher Wiederherstellungscode."
+  ],
+  "Touch the security key (it is blinking)…": [
+   "Sicherheitsschlüssel berühren (er blinkt)…"
+  ],
+  "Set password": [
+   "Passwort festlegen"
+  ],
+  "Remove password": [
+   "Passwort entfernen"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "Sicherheitsschlüssel (YubiKey, Token2…)"
+  ],
+  "+ Register a key": [
+   "+ Schlüssel registrieren"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "Bei Verwendung des Sicherheitsschlüssels auch nach der PIN fragen, nicht nur nach der Berührung"
+  ],
+  "When and how": [
+   "Wann und wie"
+  ],
+  "Ask to open {nome}": [
+   "Beim Öffnen von {nome} nachfragen"
+  ],
+  "One is enough: password or key": [
+   "Eines reicht: Passwort oder Schlüssel"
+  ],
+  "Both are needed: password and key": [
+   "Beides ist erforderlich: Passwort und Schlüssel"
+  ],
+  "New recovery code": [
+   "Neuer Wiederherstellungscode"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "Hält diejenigen fern, die deinen PC kurzzeitig nutzen. Verschlüsselt die Dateien nicht: Wer darauf zugreifen kann, kann sie weiterhin lesen und den Schutz durch Löschen von {file} aufheben."
+  ],
+  "To change the protection your authorization is needed.": [
+   "Um den Schutz zu ändern, ist deine Autorisierung erforderlich."
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "Notiere dir diesen Code und bewahre ihn an einem sicheren Ort auf: Er öffnet {nome}, falls du das Passwort oder den Schlüssel verlierst. Er wird nur jetzt angezeigt."
+  ],
+  "Copy and close": [
+   "Kopieren und schließen"
+  ],
+  "I wrote it down": [
+   "Ich habe ihn notiert"
+  ],
+  "No password": [
+   "Kein Passwort"
+  ],
+  "Password set": [
+   "Passwort festgelegt"
+  ],
+  "Change password": [
+   "Passwort ändern"
+  ],
+  "Remove": [
+   "Entfernen"
+  ],
+  "Protection off: set a password or register a key.": [
+   "Schutz aus: Lege ein Passwort fest oder registriere einen Schlüssel."
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "Das Kontrollkästchen unten ist nicht aktiviert: Es wird nie nach der Autorisierung gefragt."
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "Neues Passwort (mindestens {MIN_PASSWORD} Zeichen):"
+  ],
+  "Write it again:": [
+   "Erneut eingeben:"
+  ],
+  "The two passwords are different.": [
+   "Die beiden Passwörter stimmen nicht überein."
+  ],
+  "Key": [
+   "Schlüssel"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "Die Werkzeuge von libfido2 fehlen (Paket „libfido2“ oder „fido2-tools“)."
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "Kein Schlüssel angeschlossen: Bitte anschließen und erneut versuchen."
+  ],
+  "Register a key": [
+   "Schlüssel registrieren"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "Gib die PIN ein, falls der Schlüssel eine hat, klicke dann auf seinen Namen und berühre ihn, wenn er blinkt."
+  ],
+  "PIN of the key (empty if it has none)": [
+   "PIN des Schlüssels (leer lassen, wenn keine vorhanden ist)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "Name für den Schlüssel, zum Beispiel „YubiKey vom Schlüsselbund“"
+  ],
+  "Encrypted vault": [
+   "Verschlüsselter Tresor"
+  ],
+  "Ready: what you protect becomes unreadable without its password or security key.": [
+   "Bereit: Was du schützt, wird ohne dein Passwort oder deinen Sicherheitsschlüssel unlesbar."
+  ],
+  "Vault folder": [
+   "Tresor-Ordner"
+  ],
+  "Usual folder": [
+   "Üblicher Ordner"
+  ],
+  "Choose…": [
+   "Auswählen…"
+  ],
+  "It is used for what you protect from now on: what is already protected stays where it is.": [
+   "Gilt für alles, was du ab jetzt schützt: Bereits geschütztes Material bleibt, wo es ist."
+  ],
+  "🔒 Lock everything now": [
+   "🔒 Alles jetzt sperren"
+  ],
+  "Everything is locked.": [
+   "Alles ist gesperrt."
+  ],
+  "Still open, some program is using them: {nomi}": [
+   "Noch geöffnet, wird von einem Programm verwendet: {nomi}"
+  ],
   "to open «{nome}» you need the password or the security key": [
    "um «{nome}» zu öffnen, benötigst du das Passwort oder den Sicherheitsschlüssel"
   ],
@@ -31,9 +295,6 @@
   ],
   "incorrect password": [
    "Falsches Passwort"
-  ],
-  "no message": [
-   "Keine Nachricht"
   ],
   "{cosa} failed (cppcryptfs): {ultima}": [
    "{cosa} fehlgeschlagen (cppcryptfs): {ultima}"
@@ -191,9 +452,6 @@
   "no key connected: connect it and press ↻": [
    "Kein Schlüssel verbunden: verbinde ihn und drücke ↻"
   ],
-  "Password": [
-   "Passwort"
-  ],
   "Security key (YubiKey, Token2…: touch + PIN)": [
    "Sicherheitsschlüssel (YubiKey, Token2…: Berührung + PIN)"
   ],
@@ -206,9 +464,6 @@
   "Repeat": [
    "Wiederholen"
   ],
-  "Key": [
-   "Schlüssel"
-  ],
   "Search for connected keys again": [
    "Erneut nach verbundenen Schlüsseln suchen"
   ],
@@ -220,9 +475,6 @@
   ],
   "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
    "Aus der Liste ausblenden (mit „Versteckte öffnen…“ durch Eingabe des exakten Namens wieder öffnen)"
-  ],
-  "Cancel": [
-   "Abbrechen"
   ],
   "The password must have at least 8 characters.": [
    "Das Passwort muss mindestens 8 Zeichen lang sein."
@@ -326,17 +578,11 @@
   "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
    "● geschützt mit {metodo}. Es ist jetzt geöffnet (nur im Arbeitsspeicher für dich lesbar): Es schließt sich wieder, wenn du das Programm schließt, ein anderes öffnest oder auf „Jetzt sperren“ klickst."
   ],
-  "Encrypted vault": [
-   "Verschlüsselter Tresor"
-  ],
   "Closes it and makes it unreadable": [
    "Schließt ihn und macht ihn unlesbar"
   ],
   "🔒 Lock now": [
    "🔒 Jetzt sperren"
-  ],
-  "Change password": [
-   "Passwort ändern"
   ],
   "Change method or key…": [
    "Methode oder Schlüssel ändern…"
@@ -364,9 +610,6 @@
   ],
   "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
    "Durch den Schutz landet alles in seinem Ordner in einem verschlüsselten Ordner (dem Tresor, AES-256): Ohne Passwort oder Sicherheitsschlüssel ist er unlesbar."
-  ],
-  "Vault folder": [
-   "Tresor-Ordner"
   ],
   "🔒 Protect…": [
    "🔒 Schützen…"
@@ -448,6 +691,309 @@
   ],
   "Back in the clear.": [
    "Wieder im Klartext."
+  ],
+  "Maximize / restore": [
+   "Maximieren / Wiederherstellen"
+  ],
+  "Minimize": [
+   "Minimieren"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: Unerwarteter Fehler"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Etwas ist schiefgelaufen, aber {nome} bleibt geöffnet.\n\n{breve}\n\nDetails in {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ Einstellungen"
+  ],
+  "Show / hide": [
+   "Ein-/Ausblenden"
+  ],
+  "Settings…": [
+   "Einstellungen…"
+  ],
+  "Exit": [
+   "Beenden"
+  ],
+  "Updates": [
+   "Aktualisierungen"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} ist aktuell."
+  ],
+  "New version": [
+   "Neue Version"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} ist verfügbar (aktuell: {versione})."
+  ],
+  "Update": [
+   "Aktualisieren"
+  ],
+  "updating…": [
+   "Aktualisierung läuft…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "Fertig. {nome} jetzt neu öffnen, um die neue Version zu verwenden?"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "Läuft im Infobereich: Klicke auf das Symbol zum Öffnen, Rechtsklick → Beenden zum Schließen."
+  ],
+  "Opening and closing": [
+   "Öffnen und Schließen"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "Zum endgültigen Beenden: Rechtsklick auf das Symbol im Systemabschnitt → Beenden."
+  ],
+  "Change": [
+   "Ändern"
+  ],
+  "Theme": [
+   "Design"
+  ],
+  "Dark from": [
+   "Dunkel von"
+  ],
+  "until": [
+   "bis"
+  ],
+  "+ New theme from this one": [
+   "+ Neues Design aus diesem erstellen"
+  ],
+  "Folder of the themes": [
+   "Ordner der Designs"
+  ],
+  "Window": [
+   "Fenster"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "Textgröße (gilt nicht beim Systemthema)"
+  ],
+  "More languages…": [
+   "Weitere Sprachen…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "Füge eine Sprache mit deinem eigenen KI-Schlüssel hinzu und suche nach korrigierten Übersetzungen"
+  ],
+  "Valid from the next time you open the app.": [
+   "Gültig ab dem nächsten Öffnen der App."
+  ],
+  "Press a small square to change that color.": [
+   "Klicke auf ein kleines Quadrat, um diese Farbe zu ändern."
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "Um die Farben zu ändern, erstelle basierend auf diesem Thema dein eigenes."
+  ],
+  "Name of the theme:": [
+   "Name des Designs:"
+  ],
+  "New theme": [
+   "Neues Design"
+  ],
+  "Languages": [
+   "Sprachen"
+  ],
+  "Look for updates now": [
+   "Jetzt nach Updates suchen"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "Diese Kopie ({cartella}) aktualisiert sich nicht selbst."
+  ],
+  "Settings": [
+   "Einstellungen"
+  ],
+  "General": [
+   "Allgemein"
+  ],
+  "Keys": [
+   "Tasten"
+  ],
+  "Appearance": [
+   "Erscheinungsbild"
+  ],
+  "Protection": [
+   "Schutz"
+  ],
+  "Version": [
+   "Version"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Neue und korrigierte Übersetzungen von GitHub abrufen"
+  ],
+  "Look for them now": [
+   "Jetzt suchen"
+  ],
+  "Add a language": [
+   "Sprache hinzufügen"
+  ],
+  "New language:": [
+   "Neue Sprache:"
+  ],
+  "Translated by:": [
+   "Übersetzt von:"
+  ],
+  "Forget the key": [
+   "Schlüssel vergessen"
+  ],
+  "Get one": [
+   "Schlüssel besorgen"
+  ],
+  "Your key:": [
+   "Dein Schlüssel:"
+  ],
+  "Translate and add": [
+   "Übersetzen und hinzufügen"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "Die Texte der App gehen mit deinem Schlüssel an den von dir gewählten Dienst; etwaige Kosten trägst du. Die Sprache bleibt auf diesem Computer."
+  ],
+  "Change the key…": [
+   "Schlüssel ändern…"
+  ],
+  "Enter the key…": [
+   "Schlüssel eingeben…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (Englische Texte: %2)"
+  ],
+  "Complete": [
+   "Vervollständigen"
+  ],
+  "Save to a file…": [
+   "In Datei speichern…"
+  ],
+  "The key is not valid.": [
+   "Der Schlüssel ist ungültig."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Der Dienst ist überlastet: Versuche es später noch einmal."
+  ],
+  "The credit is over.": [
+   "Das Guthaben ist aufgebraucht."
+  ],
+  "The key is missing.": [
+   "Der Schlüssel fehlt."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Das Limit dieses Schlüssels ist erreicht: Versuche es später noch einmal."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Es hat nicht funktioniert: Versuche es noch einmal oder mit einem anderen Dienst."
+  ],
+  "No answer: check the connection.": [
+   "Keine Antwort: Überprüfe die Verbindung."
+  ],
+  "Working…": [
+   "Wird ausgeführt…"
+  ],
+  "Updated: %1": [
+   "Aktualisiert: %1"
+  ],
+  "The translations are up to date.": [
+   "Die Übersetzungen sind auf dem neuesten Stand."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 hinzugefügt. Texte noch auf Englisch: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 ist bereit: Wähle es oben aus."
+  ],
+  "API key of %1:": [
+   "API-Schlüssel von %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Schlüssel im Schlüsselbund gespeichert."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Es gibt keinen Schlüsselbund: Der Schlüssel befindet sich in einer Datei, die nur du lesen kannst."
+  ],
+  "Where should the language be saved?": [
+   "Wo soll die Sprache gespeichert werden?"
+  ],
+  "Language saved.": [
+   "Sprache gespeichert."
+  ],
+  "invalid value for {id}: {testo}": [
+   "Ungültiger Wert für {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "Unbekannte Option: {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "Klicke in ein Feld und drücke die gewünschten Tasten. Zwei pro Befehl; Entf leert das Feld."
+  ],
+  "Command": [
+   "Befehl"
+  ],
+  "Or": [
+   "Oder"
+  ],
+  "Back to the original keys": [
+   "Zurück zu den Originaltasten"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "Diese Tasten gehörten zu „{nome}“: Jetzt sind sie dort nicht mehr belegt."
+  ],
+  "Background": [
+   "Hintergrund"
+  ],
+  "Borders": [
+   "Ränder"
+  ],
+  "Fields": [
+   "Felder"
+  ],
+  "Panels": [
+   "Paneele"
+  ],
+  "Primary": [
+   "Primär"
+  ],
+  "Accent": [
+   "Akzent"
+  ],
+  "Buttons": [
+   "Schaltflächen"
+  ],
+  "Danger": [
+   "Gefahr"
+  ],
+  "Good": [
+   "Gut"
+  ],
+  "Warning": [
+   "Warnung"
+  ],
+  "Faint text": [
+   "Blasser Text"
+  ],
+  "Text": [
+   "Text"
+  ],
+  "Text on the primary color": [
+   "Text auf Primärfarbe"
+  ],
+  "Always the same": [
+   "Immer gleich"
+  ],
+  "Light or dark by the clock": [
+   "Hell oder dunkel nach Uhrzeit"
+  ],
+  "Light or dark like the system": [
+   "Hell oder dunkel wie das System"
+  ],
+  "Like the theme": [
+   "Wie das Thema"
+  ],
+  "Of the app": [
+   "Der App"
+  ],
+  "Of the system": [
+   "Des Systems"
+  ],
+  "The one of the system": [
+   "Das des Systems"
   ],
   "duplicates · structure · minimal ai   v{VERSIONE}": [
    "Dubletten · Struktur · Minimal-KI   v{VERSIONE}"
@@ -1451,41 +1997,11 @@
   "sparkles": [
    "Glanz"
   ],
-  "Language": [
-   "Sprache"
-  ],
-  "Start at system login (hidden in tray)": [
-   "Bei der Systemanmeldung starten (im Systembereich ausgeblendet)"
-  ],
-  "✕ hides it in the tray instead of closing it": [
-   "✕ versteckt es im Systemabschnitt der Kontrollleiste (Tray), anstatt es zu schließen"
-  ],
-  "Check for updates on startup": [
-   "Beim Start nach Updates suchen"
-  ],
-  "System window title bar (from next start)": [
-   "System-Fenstertitelleiste (ab dem nächsten Start)"
-  ],
-  "Maximize / restore": [
-   "Maximieren / Wiederherstellen"
-  ],
-  "Minimize": [
-   "Minimieren"
-  ],
-  "{nome}: unexpected error": [
-   "{nome}: Unerwarteter Fehler"
-  ],
-  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
-   "Etwas ist schiefgelaufen, aber {nome} bleibt geöffnet.\n\n{breve}\n\nDetails in {registro}"
-  ],
   "📂 Open Path": [
    "📂 Pfad öffnen"
   ],
   "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
    "Im Dateimanager öffnen (PC-Ordner oder von Cloud-sync eingehängte Cloud)"
-  ],
-  "SESSION  ·  REMOTE": [
-   "SESSION  ·  REMOTE"
   ],
   "○ NO SESSION": [
    "○ KEINE SITZUNG"
@@ -1676,89 +2192,8 @@
   "Apply": [
    "Anwenden"
   ],
-  "Options": [
-   "Optionen"
-  ],
   "Icon": [
    "Symbol"
-  ],
-  "Language…": [
-   "Sprache…"
-  ],
-  "Choose the language of the program, or add one": [
-   "Wähle die Sprache des Programms oder füge eine hinzu"
-  ],
-  "Behavior": [
-   "Verhalten"
-  ],
-  "When I press X, send to tray instead of closing (running operations continue)": [
-   "Beim Drücken von X in den Systembereich minimieren statt schließen (laufende Aktionen werden fortgesetzt)"
-  ],
-  "Start at system login (starts hidden in the tray)": [
-   "Bei der Anmeldung starten (minimiert im Systembereich)"
-  ],
-  "The system tray is not available in this session.": [
-   "Der Systembereich ist in dieser Sitzung nicht verfügbar."
-  ],
-  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
-   "Zum Beenden: Menü im Systembereich → Beenden (oder Strg+Q)."
-  ],
-  "Use system window title bar instead of themed buttons (takes effect from next start)": [
-   "System-Titelleiste statt angepasster Schaltflächen verwenden (wirksam ab dem nächsten Start)"
-  ],
-  "Updates": [
-   "Aktualisierungen"
-  ],
-  "Installed version: {VERSIONE}": [
-   "Installierte Version: {VERSIONE}"
-  ],
-  "↻ Check for updates": [
-   "↻ Nach Updates suchen"
-  ],
-  "Check on GitHub if there is a new version (does not modify anything)": [
-   "Auf GitHub nach einer neuen Version suchen (ändert nichts)"
-  ],
-  "Install and restart": [
-   "Installieren und neu starten"
-  ],
-  "Download new commits and reinstall (without sudo); sessions and key remain": [
-   "Neue Commits herunterladen und neu installieren (ohne sudo); Sitzungen und Schlüssel bleiben erhalten"
-  ],
-  "Check for updates at startup (if a new version is available, ask to install it)": [
-   "Beim Start nach Updates suchen (bei verfügbarer neuer Version Installation vorschlagen)"
-  ],
-  "Save": [
-   "Speichern"
-  ],
-  "Checking on GitHub…": [
-   "Suche auf GitHub…"
-  ],
-  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
-   "<span style='color:{GRN}'>✔ Tidy My Cloud ist aktuell</span> (Version {installata})."
-  ],
-  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
-   "<span style='color:{YEL}'>Version {ultima} verfügbar</span> (installiert: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
-  ],
-  "Install {ultima} and restart": [
-   "{ultima} installieren und neu starten"
-  ],
-  "<span style='color:{RED}'>Check failed:</span> {e}": [
-   "<span style='color:{RED}'>Überprüfung fehlgeschlagen:</span> {e}"
-  ],
-  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
-   "Ein Vorgang läuft (Scan, Ausführung…): bitte warten, bis er abgeschlossen ist, dann aktualisieren."
-  ],
-  "Updating…": [
-   "Wird aktualisiert…"
-  ],
-  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
-   "<span style='color:{GRN}'>✔ Aktualisiert: Tidy My Cloud wird neu gestartet…</span>"
-  ],
-  "<span style='color:{RED}'>Update failed:</span> {e}": [
-   "<span style='color:{RED}'>Aktualisierung fehlgeschlagen:</span> {e}"
-  ],
-  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
-   "<span style='color:{GRN}'>✔ Heruntergeladen: wird installiert und neu geöffnet…</span>"
   ],
   "Exclusions": [
    "Ausnahmen"
@@ -1780,6 +2215,9 @@
   ],
   "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
    "Ausgeschlossene Dateien werden nie als Duplikate, gleichnamige Dateien oder Junk gelöscht; bleibt in einer Gruppe nur eine Kopie übrig, verschwindet die Gruppe. Ordner werden weiterhin samt ihrer Struktur verschoben. Die KI-Anfrage ändert sich nicht: die gespeicherte Antwort bleibt gültig."
+  ],
+  "Save": [
+   "Speichern"
   ],
   "Not duplicates": [
    "Keine Duplikate"
@@ -1831,11 +2269,11 @@
   "Sessions…": [
    "Sitzungen…"
   ],
-  "🔒 Protected": [
-   "🔒 Geschützt"
-  ],
   "Protects the session with a password or security key (encrypted)": [
    "Schützt die Sitzung mit einem Passwort oder Sicherheitsschlüssel (verschlüsselt)"
+  ],
+  "🔒 Protected": [
+   "🔒 Geschützt"
   ],
   "Cloud inventory": [
    "Cloud-Inventar"
@@ -1878,9 +2316,6 @@
   ],
   "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
    "Ordner getrennt durch ;   z. B.  Fotos/2014; Handy-Backup/Nexus 5"
-  ],
-  "Choose…": [
-   "Auswählen…"
   ],
   "↻ Rescan folders": [
    "↻ Ordner erneut scannen"
@@ -2823,20 +3258,8 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "Unterbrochene Ausführung wird verworfen. Falls bereits etwas erledigt wurde, musst du vor einem neuen Plan erneut scannen."
   ],
-  "Icon, tray, start with system": [
-   "Symbol, Info-Bereich, mit System starten"
-  ],
-  "⚙ Options": [
-   "⚙ Optionen"
-  ],
-  "Show / hide": [
-   "Ein-/Ausblenden"
-  ],
-  "Options…": [
-   "Optionen…"
-  ],
-  "Exit": [
-   "Beenden"
+  "Vault": [
+   "Tresor"
   ],
   "Wait for the current operation to finish.": [
    "Warte, bis der aktuelle Vorgang abgeschlossen ist."
@@ -2867,27 +3290,6 @@
   ],
   "READY": [
    "BEREIT"
-  ],
-  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
-   "Tidy My Cloud {ultima} ist verfügbar (installiert: {installata})."
-  ],
-  "\n\nWhat's new:\n{novita}": [
-   "\n\nNeuigkeiten:\n{novita}"
-  ],
-  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
-   "\n\nJetzt aktualisieren? Tidy My Cloud wird in derselben Sitzung neu gestartet."
-  ],
-  "Update": [
-   "Aktualisieren"
-  ],
-  "Update available": [
-   "Aktualisierung verfügbar"
-  ],
-  "options saved · does not start with the system": [
-   "Optionen gespeichert · startet nicht mit dem System"
-  ],
-  "options saved · starts with the system": [
-   "Optionen gespeichert · startet mit dem System"
   ],
   "opening only the first 20 of {percorsi}": [
    "öffne nur die ersten 20 von {percorsi}"
@@ -2940,131 +3342,11 @@
   "invalid path: {strip}": [
    "ungültiger Pfad: {strip}"
   ],
-  "<span style='color:{CYA}'>▸</span> {t}": [
-   "<span style='color:{CYA}'>▸</span> {t}"
-  ],
-  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
-   "Läuft im Infobereich: Klicke auf das Symbol zum Öffnen, Rechtsklick → Beenden zum Schließen."
-  ],
   "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
    "Ein Vorgang wird ausgeführt. Das Schließen bricht ihn ab; deine Auswahl ist bereits gespeichert und du kannst die Ausführung später fortsetzen. Schließen?"
   ],
   "Operation in Progress": [
    "Vorgang wird ausgeführt"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "Neue und korrigierte Übersetzungen von GitHub abrufen"
-  ],
-  "Look for them now": [
-   "Jetzt suchen"
-  ],
-  "Add a language": [
-   "Sprache hinzufügen"
-  ],
-  "New language:": [
-   "Neue Sprache:"
-  ],
-  "Translated by:": [
-   "Übersetzt von:"
-  ],
-  "Forget the key": [
-   "Schlüssel vergessen"
-  ],
-  "Get one": [
-   "Schlüssel besorgen"
-  ],
-  "Your key:": [
-   "Dein Schlüssel:"
-  ],
-  "Translate and add": [
-   "Übersetzen und hinzufügen"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "Die Texte der App gehen mit deinem Schlüssel an den von dir gewählten Dienst; etwaige Kosten trägst du. Die Sprache bleibt auf diesem Computer."
-  ],
-  "Change the key…": [
-   "Schlüssel ändern…"
-  ],
-  "Enter the key…": [
-   "Schlüssel eingeben…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (Englische Texte: %2)"
-  ],
-  "Complete": [
-   "Vervollständigen"
-  ],
-  "Save to a file…": [
-   "In Datei speichern…"
-  ],
-  "Remove": [
-   "Entfernen"
-  ],
-  "The key is not valid.": [
-   "Der Schlüssel ist ungültig."
-  ],
-  "The service is overloaded: try again in a while.": [
-   "Der Dienst ist überlastet: Versuche es später noch einmal."
-  ],
-  "The credit is over.": [
-   "Das Guthaben ist aufgebraucht."
-  ],
-  "The key is missing.": [
-   "Der Schlüssel fehlt."
-  ],
-  "The limit of this key is reached: try again later.": [
-   "Das Limit dieses Schlüssels ist erreicht: Versuche es später noch einmal."
-  ],
-  "It did not work: try again, or with another service.": [
-   "Es hat nicht funktioniert: Versuche es noch einmal oder mit einem anderen Dienst."
-  ],
-  "No answer: check the connection.": [
-   "Keine Antwort: Überprüfe die Verbindung."
-  ],
-  "Working…": [
-   "Wird ausgeführt…"
-  ],
-  "Updated: %1": [
-   "Aktualisiert: %1"
-  ],
-  "The translations are up to date.": [
-   "Die Übersetzungen sind auf dem neuesten Stand."
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "%1 hinzugefügt. Texte noch auf Englisch: %2."
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 ist bereit: Wähle es oben aus."
-  ],
-  "API key of %1:": [
-   "API-Schlüssel von %1:"
-  ],
-  "Key saved in the keyring.": [
-   "Schlüssel im Schlüsselbund gespeichert."
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "Es gibt keinen Schlüsselbund: Der Schlüssel befindet sich in einer Datei, die nur du lesen kannst."
-  ],
-  "Where should the language be saved?": [
-   "Wo soll die Sprache gespeichert werden?"
-  ],
-  "Language saved.": [
-   "Sprache gespeichert."
-  ],
-  "Language of the system": [
-   "Systemsprache"
-  ],
-  "Valid from the next time you open the program.": [
-   "Gültig ab dem nächsten Öffnen des Programms."
-  ],
-  "The language was not saved:\n{e}": [
-   "Die Sprache wurde nicht gespeichert:\n{e}"
-  ],
-  "invalid value for {id}: {testo}": [
-   "Ungültiger Wert für {id}: {testo}"
-  ],
-  "unknown option: {a}": [
-   "Unbekannte Option: {a}"
   ],
   "rclone already present": [
    "rclone bereits vorhanden"
@@ -3080,6 +3362,27 @@
   ],
   "the 'gio' command is missing (glib2 package): no files touched": [
    "Der Befehl „gio“ fehlt (Paket glib2): keine Dateien geändert"
+  ],
+  "Red alert": [
+   "Roter Alarm"
+  ],
+  "Amber watch": [
+   "Bernsteinfarbene Überwachung"
+  ],
+  "Green phosphor": [
+   "Grüner Phosphor"
+  ],
+  "Purple magma": [
+   "Lila Magma"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk hell"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Duplicates and tidying of the cloud folders": [
+   "Duplikate finden und Cloud-Ordner aufräumen"
   ]
  }
 }

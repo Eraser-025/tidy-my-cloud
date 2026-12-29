@@ -1,6 +1,6 @@
 """Un errore imprevisto non chiude il programma: si avvisa e si scrive nel registro.
 
-Stesso file in Transcriber, Tidy My Cloud, Audio-Guida-Generator e Soul Spark (se si cambia, ricopiarlo).
+Viene da App Base.
 
 Perché serve: con PyQt6 un'eccezione non prevista in un pulsante chiude di colpo tutto il programma (abort), senza
 messaggi e perdendo il lavoro aperto. I testi sono in inglese: `errori_qt.traduci = _` li fa passare dalle traduzioni dell'app.

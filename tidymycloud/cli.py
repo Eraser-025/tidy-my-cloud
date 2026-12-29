@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import core, lingua, opzioni, sistema
+from . import core, lingua, sistema
 from .lingua import _
 from .core import Errore, Sessione, human
 
@@ -652,7 +652,13 @@ def cmd_esegui(a):
 
 
 def cmd_opzioni(a):
-    sys.exit(opzioni.comando(a.cambi + (["--su", a.su] if a.su else []), core.voci_opzioni()))
+    from .base import avvio, opzioni
+    try:
+        voci = avvio.voci_opzioni()
+    except (Errore, ImportError) as e:
+        print(e, file=sys.stderr)
+        sys.exit(1)
+    sys.exit(opzioni.comando(a.cambi + (["--su", a.su] if a.su else []), voci))
 
 
 def cmd_gui(a):
@@ -661,7 +667,7 @@ def cmd_gui(a):
     except ImportError as e:
         errore(_("graphical interface not available ({e}): please install python-pyqt6").format(e=e))
         sys.exit(1)
-    sys.exit(gui.main(a.sessione))
+    sys.exit(gui.main(["--sessione", a.sessione] if a.sessione else []))
 
 
 # ------------------------------------------------------------------ menu

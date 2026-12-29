@@ -1,6 +1,6 @@
 """Niente scritte tagliate: dialoghi e pop-up non scendono sotto lo spazio che serve a quello che contengono.
 
-Stesso file in Transcriber, Tidy My Cloud e Audio-Guida-Generator (se si cambia, ricopiarlo).
+Viene da App Base.
 
 Perché serve: una larghezza minima messa a mano scavalca quella calcolata da Qt, e l'altezza minima di Qt non conta
 le righe dei testi a capo: rimpicciolendo la finestra sparivano delle righe (anche metà della chiave di recupero).

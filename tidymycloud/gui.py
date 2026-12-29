@@ -1,4 +1,6 @@
-"""Finestra grafica di Tidy My Cloud (PyQt6), stile cyberpunk.
+"""Finestra grafica di Tidy My Cloud (PyQt6).
+
+Avvio, temi, impostazioni comuni, protezione, tray e aggiornamenti vengono da App Base (base/).
 
 Ogni scelta viene scritta subito nella sessione (core.Sessione.salva, scrittura atomica):
 chiudere la finestra, un crash o uno spegnimento non fanno perdere nulla, e le risposte
@@ -8,32 +10,33 @@ dell'IA restano salvate, quindi non vanno richieste di nuovo.
 import html
 import json
 import os
-import random
 import re
 import sys
 import time
 from pathlib import Path
 
+from PyQt6 import sip
 from PyQt6.QtCore import (QAbstractTableModel, QByteArray, QModelIndex, QSize, QPointF, QProcess, QRectF,
                           QSortFilterProxyModel, Qt, QThread, QTimer, QUrl, pyqtSignal)
-from PyQt6.QtGui import (QAction, QBrush, QColor, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
+from PyQt6.QtGui import (QAction, QBrush, QDesktopServices, QFont, QFontMetrics, QGuiApplication, QIcon,
                          QKeySequence, QPainter, QPen, QPixmap, QPolygonF)
 from PyQt6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
                              QCompleter, QDialog, QDialogButtonBox, QFileDialog, QFrame, QGridLayout, QHBoxLayout,
-                             QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMenu,
+                             QHeaderView, QLabel, QLineEdit, QListWidget, QListWidgetItem, QMenu,
                              QMessageBox, QPlainTextEdit, QProgressBar, QPushButton, QRadioButton,
                              QSpinBox, QSplitter, QStackedWidget, QStyledItemDelegate, QTableView,
-                             QSystemTrayIcon, QTabWidget, QToolButton, QTreeWidget, QTreeWidgetItem,
+                             QTabWidget, QToolButton, QTreeWidget, QTreeWidgetItem,
                              QVBoxLayout, QWidget)
-from PyQt6.QtNetwork import QLocalServer, QLocalSocket
+from PyQt6.QtNetwork import QLocalSocket
 
-from . import caveau_qt, core, cornice_qt, errori_qt, lingua_qt, misure_qt, sistema, stile
+from . import core, sistema, stile
+from .base import avvio, cassaforte_qt, caveau_qt, finestra_qt, temi
+from .base.pezzi_qt import dopo
 from .core import Errore, Sessione, human, nome, padre, parts
 from .lingua import _, ngettext
-from .stile import BG, BORDO, CYA, DIM, GRN, MAG, ORG, PANEL, RED, TXT, YEL, colore
+from .stile import CYA, DIM, GRN, MAG, ORG, PANEL, PIENO, RED, SU_PIENO, TXT, YEL, carattere, colore
 
 GUI_CONF = core.CONF / "gui.json"
-ATTESA_AGGIORNAMENTI_MS = 10_000   # controllo all'avvio: dopo l'accesso la rete deve avere il tempo di salire
 
 
 # ====================================================================== mattoncini
@@ -70,6 +73,8 @@ def bottone_apri(win, vista, prendi, testo=_("📂 Open Path")):
     b.setEnabled(False)
 
     def aggiorna(*_x):
+        if sip.isdeleted(b) or sip.isdeleted(vista):         # aggiornamento rimasto in coda mentre la finestra si chiudeva
+            return
         try:
             b.setEnabled(bool(prendi()))
         except (RuntimeError, AttributeError):
@@ -122,107 +127,28 @@ def angolo_tagliato(r, t=12):
                       QPointF(r.left(), r.bottom() - t)])
 
 
-class Sfondo(QWidget):
-    """Griglia leggera e strisce diagonali nell'angolo: lo sfondo dell'intera finestra."""
-
-    def paintEvent(self, e):
-        p = QPainter(self)
-        p.fillRect(self.rect(), QColor(BG))
-        p.setPen(QPen(colore(CYA, 10), 1))
-        for x in range(0, self.width(), 40):
-            p.drawLine(x, 0, x, self.height())
-        for y in range(0, self.height(), 40):
-            p.drawLine(0, y, self.width(), y)
-        p.setPen(QPen(colore(YEL, 22), 6))
-        w, h = self.width(), self.height()
-        for i in range(6):
-            o = i * 16
-            p.drawLine(w - 140 + o, h, w + o - 40, h - 100)
-
-
-class Intestazione(QWidget):
-    """Testata con il titolo al neon (sfarfalla all'avvio e ogni tanto ha un glitch)."""
+class InfoSessione(QWidget):
+    """Nella testata: che sessione è aperta, su quale cloud, e a che ora è stata salvata."""
 
     def __init__(self):
         super().__init__()
-        self.setFixedHeight(78)
-        self.setLayoutDirection(Qt.LayoutDirection.LeftToRight)       # disegnata a mano: resta così anche in arabo
-        self.sessione = "—"
-        self.remote = ""
-        self.tipo = "CLOUD"
-        self.salvato = ""
-        self.acceso = True
-        self.glitch = 0
-        self._t0 = time.time()
-        self.timer = QTimer(self, timeout=self._tick, interval=60)
-        self.timer.start()
+        v = QVBoxLayout(self)
+        v.setContentsMargins(0, 0, 0, 0)
+        v.setSpacing(0)
+        self.quale, self.salvata = QLabel(), QLabel()
+        for l in (self.quale, self.salvata):
+            l.setTextFormat(Qt.TextFormat.RichText)
+            l.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            v.addWidget(l)
+        self.sessione, self.remote, self.tipo, self.salvato = "—", "", "CLOUD", ""
 
-    def _tick(self):
-        t = time.time() - self._t0
-        if t < 1.6:
-            self.acceso = not any(a <= t < b for a, b in ((0.1, 0.18), (0.35, 0.4), (0.9, 0.97), (1.05, 1.2)))
-        else:
-            self.acceso = True
-            if self.glitch:
-                self.glitch -= 1
-            elif random.random() < 0.006:
-                self.glitch = 3
-            if t > 2 and not self.glitch:
-                self.timer.setInterval(250)
-        self.update()
-
-    def paintEvent(self, e):
-        p = QPainter(self)
-        p.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        r = QRectF(self.rect()).adjusted(0, 0, -1, -1)
-        p.fillRect(r, QColor(PANEL))
-        # blocco giallo tagliato
-        poly = QPolygonF([QPointF(0, 0), QPointF(330, 0), QPointF(300, r.height()), QPointF(0, r.height())])
-        p.setBrush(QColor(YEL) if self.acceso else colore(YEL, 60))
-        p.setPen(Qt.PenStyle.NoPen)
-        p.drawPolygon(poly)
-        # righe di scansione
-        p.setPen(QPen(colore("#000000", 30), 1))
-        for y in range(0, int(r.height()), 3):
-            p.drawLine(0, y, 330, y)
-        titolo = "TIDY MY CLOUD"
-        dim = 21
-        while dim > 12:
-            f = QFont(stile.TITOLO, dim, QFont.Weight.Black)
-            f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
-            if QFontMetrics(f).horizontalAdvance(titolo) <= 268:
-                break
-            dim -= 1
-        p.setFont(f)
-        if self.glitch:
-            p.setPen(colore(CYA, 200))
-            p.drawText(QRectF(22 + random.randint(-4, 4), 10, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
-            p.setPen(colore(MAG, 200))
-            p.drawText(QRectF(18 + random.randint(-4, 4), 12, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
-        p.setPen(QColor(BG))
-        p.drawText(QRectF(20, 11, 300, 40), Qt.AlignmentFlag.AlignLeft, titolo)
-        f2 = QFont(stile.TITOLO, 9, QFont.Weight.Bold)
-        f2.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 4)
-        p.setFont(f2)
-        p.drawText(QRectF(22, 48, 300, 20), Qt.AlignmentFlag.AlignLeft, f"//{self.tipo}  " + core.VERSIONE)
-        # linea inferiore neon
-        p.setPen(QPen(colore(CYA, 160), 2))
-        p.drawLine(QPointF(300, r.height() - 1), QPointF(r.width(), r.height() - 1))
-        # info sessione a destra
-        p.setFont(QFont(stile.UI, 11, QFont.Weight.Bold))
-        p.setPen(QColor(DIM))
-        dx = r.width() - 520 - cornice_qt.margine()     # a sinistra dei pulsanti della finestra
-        p.drawText(QRectF(dx, 12, 500, 20), Qt.AlignmentFlag.AlignRight, _("SESSION  ·  REMOTE"))
-        f3 = QFont(stile.TITOLO, 12, QFont.Weight.Bold)
-        p.setFont(f3)
-        p.setPen(QColor(CYA))
-        testo = QFontMetrics(f3).elidedText(f"{self.sessione}  ·  {self.remote}", Qt.TextElideMode.ElideMiddle, 500)
-        p.drawText(QRectF(dx, 30, 500, 22), Qt.AlignmentFlag.AlignRight, testo)
-        p.setFont(QFont(stile.MONO, 9))
-        p.setPen(QColor(GRN) if self.salvato else QColor(DIM))
-        p.drawText(QRectF(dx, 54, 500, 18), Qt.AlignmentFlag.AlignRight,
-                   _("● SAVED {salvato}").format(salvato=self.salvato) if self.salvato else _("○ NO SESSION"))
+    def scrivi(self):
+        corto = self.fontMetrics().elidedText(f"{self.sessione}  ·  {self.remote}", Qt.TextElideMode.ElideMiddle, 420)
+        self.quale.setText(f"<span style='color:{DIM}'>{html.escape(self.tipo)}</span>&nbsp; <b style='color:{CYA}'>{html.escape(corto)}</b>")
+        self.quale.setToolTip(html.escape(f"{self.sessione}  ·  {self.remote}"))
+        self.salvata.setText("<span style='color:{c}'>{t}</span>".format(
+            c=GRN if self.salvato else DIM,
+            t=_("● SAVED {salvato}").format(salvato=self.salvato) if self.salvato else _("○ NO SESSION")))
 
 
 class Card(QWidget):
@@ -244,22 +170,22 @@ class Card(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         r = QRectF(self.rect()).adjusted(1, 1, -2, -2)
-        p.setBrush(QColor(PANEL))
+        p.setBrush(colore(PANEL))
         p.setPen(QPen(colore(self.accento, 150), 1))
         p.drawPolygon(angolo_tagliato(r, 14))
         p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(self.accento))
+        p.setBrush(colore(self.accento))
         p.drawRect(QRectF(r.left(), r.top() + 14, 3, r.height() - 28))
-        p.setPen(QColor(DIM))
-        f = QFont(stile.UI, 10, QFont.Weight.Bold)
+        p.setPen(colore(DIM))
+        f = carattere("UI", 10, QFont.Weight.Bold)
         f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
         p.setFont(f)
         p.drawText(QRectF(14, 8, r.width() - 20, 18), Qt.AlignmentFlag.AlignLeft, self.titolo)
-        p.setPen(QColor(self.accento))
-        p.setFont(QFont(stile.TITOLO, 17, QFont.Weight.Bold))
+        p.setPen(colore(self.accento))
+        p.setFont(carattere("TITOLO", 17, QFont.Weight.Bold))
         p.drawText(QRectF(14, 26, r.width() - 20, 32), Qt.AlignmentFlag.AlignLeft, self.valore)
-        p.setPen(QColor(DIM))
-        p.setFont(QFont(stile.MONO, 9))
+        p.setPen(colore(DIM))
+        p.setFont(carattere("MONO", 9))
         p.drawText(QRectF(14, 60, r.width() - 20, 18), Qt.AlignmentFlag.AlignLeft, self.sotto)
 
 
@@ -280,27 +206,27 @@ class DelegatoNav(QStyledItemDelegate):
         num, testo = idx.data(Qt.ItemDataRole.UserRole), idx.data()
         badge, col_badge = idx.data(Qt.ItemDataRole.UserRole + 1) or "", idx.data(Qt.ItemDataRole.UserRole + 2)
         if sel:
-            p.setBrush(QColor(YEL))
+            p.setBrush(colore(PIENO))
             p.setPen(Qt.PenStyle.NoPen)
             p.drawPolygon(angolo_tagliato(r, 10))
         elif hover:
             p.setBrush(colore(CYA, 18))
             p.setPen(QPen(colore(CYA, 90), 1))
             p.drawPolygon(angolo_tagliato(r, 10))
-        p.setFont(QFont(stile.TITOLO, 10, QFont.Weight.Bold))
-        p.setPen(QColor(BG) if sel else colore(CYA, 200))
+        p.setFont(carattere("TITOLO", 10, QFont.Weight.Bold))
+        p.setPen(colore(SU_PIENO) if sel else colore(CYA, 200))
         rov = opt.direction == Qt.LayoutDirection.RightToLeft          # arabo: numero a destra, segno a sinistra
         inizio = Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignAbsolute | (Qt.AlignmentFlag.AlignRight if rov else Qt.AlignmentFlag.AlignLeft)
         fine = Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignAbsolute | (Qt.AlignmentFlag.AlignLeft if rov else Qt.AlignmentFlag.AlignRight)
         p.drawText(r.adjusted(12, 0, -12, 0), inizio, num)
-        f = QFont(stile.UI, 12, QFont.Weight.Bold)
+        f = carattere("UI", 12, QFont.Weight.Bold)
         f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
         p.setFont(f)
-        p.setPen(QColor(BG) if sel else QColor(TXT))
+        p.setPen(colore(SU_PIENO) if sel else colore(TXT))
         p.drawText(r.adjusted(46, 0, -46, 0) if rov else r.adjusted(46, 0, 0, 0), inizio, testo)
         if badge:
-            p.setFont(QFont(stile.MONO, 9, QFont.Weight.Bold))
-            p.setPen(QColor(BG) if sel else QColor(col_badge or DIM))
+            p.setFont(carattere("MONO", 9, QFont.Weight.Bold))
+            p.setPen(colore(SU_PIENO) if sel else colore(col_badge or DIM))
             p.drawText(r.adjusted(12, 0, -12, 0), fine, badge)
         p.restore()
 
@@ -348,8 +274,8 @@ class Modello(QAbstractTableModel):
             return Qt.CheckState.Checked if self.check[r].get(c) else Qt.CheckState.Unchecked
         if role == Qt.ItemDataRole.ForegroundRole and self.colori[r]:
             col = self.colori[r]
-            return QBrush(QColor(col.get(c, col.get(-1)))) if isinstance(col, dict) and col.get(c, col.get(-1)) \
-                else (QBrush(QColor(col)) if isinstance(col, str) else None)
+            return QBrush(colore(col.get(c, col.get(-1)))) if isinstance(col, dict) and col.get(c, col.get(-1)) \
+                else (QBrush(colore(col)) if isinstance(col, str) else None)
         if role == Qt.ItemDataRole.ToolTipRole:
             return self.tips[r] or (str(v) if isinstance(v, str) and len(v) > 40 else None)
         if role == Qt.ItemDataRole.UserRole:
@@ -551,7 +477,7 @@ def messaggio(parent, testo, errore=False):
     box.exec()
 
 
-caveau_qt.usa(bottone=bottone, sezione=sezione, etichetta=etichetta, riga=riga, messaggio=messaggio)
+caveau_qt.usa(bottone=bottone, sezione=sezione, etichetta=etichetta, riga=riga, messaggio=lambda *a, **k: messaggio(*a, **k))
 
 
 # ====================================================================== dialoghi sessione
@@ -597,7 +523,7 @@ class DialogoSessioni(QDialog):
         self.sotto.setPlaceholderText(_("subfolder (empty = all)"))
         self.b_sfoglia = bottone(_("Browse…"), None, self._sfoglia, _("Choose the subfolder by browsing"))
         self.b_radice = bottone("", "magenta", self._usa_radice)
-        self.b_radice.setStyleSheet("text-transform:none; letter-spacing:0;")
+        self.b_radice.setObjectName("percorso")
         self.b_radice.hide()
         g = QGridLayout()
         g.addWidget(etichetta(_("Name")), 0, 0)
@@ -636,7 +562,7 @@ class DialogoSessioni(QDialog):
         for r in [x for x in self.remoti if x["tipo"] == "onedrive"]:
             b = bottone(f"☁ {r['nome']}", "magenta", lambda _x=False, r=r: self._scegli_remote(r["remote"]),
                         _("Check this OneDrive from the cloud: all the files, nothing downloaded"))
-            b.setStyleSheet("text-transform:none; letter-spacing:0;")
+            b.setObjectName("percorso")
             self.riga_od.addWidget(b)
         self.riga_od.addWidget(bottone(_("＋ Connect OneDrive…"), None, self._collega_onedrive,
                                        _("Microsoft login in browser: then your OneDrive will appear here")))
@@ -921,7 +847,7 @@ class DialogoDestinazione(QDialog):
             h = QHBoxLayout()
             for s in suggerimenti[:5]:
                 b = bottone(s, "magenta", lambda _x=False, s=s: self.campo.setText(s))
-                b.setStyleSheet("text-transform:none; letter-spacing:0;")
+                b.setObjectName("percorso")
                 h.addWidget(b)
             h.addStretch(1)
             v.addLayout(h)
@@ -960,128 +886,32 @@ class DialogoDestinazione(QDialog):
         return {self.sorgenti[0]: base}
 
 
-class DialogoOpzioni(QDialog):
-    def __init__(self, parent, tray_disponibile):
-        super().__init__(parent)
-        self.setWindowTitle(_("Options"))
-        self.resize(760, 560)
-        imp = core.impostazioni()
+class SchedaIcona(QWidget):
+    """⚙ Impostazioni → Icona: le varianti disegnate per il programma."""
+
+    def __init__(self, win):
+        super().__init__()
         v = QVBoxLayout(self)
+        v.setContentsMargins(16, 10, 16, 14)
         v.addWidget(sezione(_("Icon")))
         griglia = QGridLayout()
         self.gr = QButtonGroup(self)
+        adesso = core.impostazioni()["icona"]
         for i, (nome_i, etich) in enumerate(core.icone_disponibili()):
             b = QToolButton()
+            b.setObjectName("icona")
             b.setCheckable(True)
             b.setIcon(QIcon(str(core.file_icona(nome_i))))
             b.setIconSize(QSize(64, 64))
             b.setText(f"{nome_i.split('-')[0]} · {etich}")
             b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
             b.setMinimumSize(128, 104)
-            b.setStyleSheet(f"QToolButton {{ background:{PANEL}; border:1px solid {BORDO}; color:{TXT}; "
-                            f"font-weight:600; padding:6px; }} QToolButton:hover {{ border-color:{CYA}; }} "
-                            f"QToolButton:checked {{ border:2px solid {YEL}; background:rgba(252,238,9,0.10); "
-                            f"color:{YEL}; }}")
-            b.setProperty("nome_icona", nome_i)
-            b.setChecked(nome_i == imp["icona"])
+            b.setChecked(nome_i == adesso)
+            b.clicked.connect(lambda _on, n=nome_i: (core.scegli_icona(n), win.mostra_icona()))
             self.gr.addButton(b)
             griglia.addWidget(b, i // 5, i % 5)
         v.addLayout(griglia)
-        v.addWidget(sezione(_("Language")))
-        v.addLayout(riga(bottone("🌐 " + _("Language…"), None, lambda: lingua_qt.DialogoLingua(self).exec(),
-                                 _("Choose the language of the program, or add one"))))
-        v.addWidget(sezione(_("Behavior")))
-        self.cb_tray = QCheckBox(_("When I press X, send to tray instead of closing (running operations continue)"))
-        self.cb_tray.setChecked(imp["chiudi_in_tray"] and tray_disponibile)
-        self.cb_tray.setEnabled(tray_disponibile)
-        v.addWidget(self.cb_tray)
-        self.cb_avvio = QCheckBox(_("Start at system login (starts hidden in the tray)"))
-        self.cb_avvio.setChecked(core.avvio_automatico_attivo())
-        v.addWidget(self.cb_avvio)
-        if not tray_disponibile:
-            v.addWidget(etichetta(_("The system tray is not available in this session."), "avviso"))
-        v.addWidget(etichetta(_("To actually exit: tray menu → Exit (or Ctrl+Q)."), "nota"))
-        self.cb_barra = QCheckBox(_("Use system window title bar instead of themed buttons (takes effect from next start)"))
-        self.cb_barra.setChecked(bool(imp.get("barra_sistema")))
-        v.addWidget(self.cb_barra)
-        v.addWidget(sezione(_("Updates")))
-        self.agg_stato = etichetta(_("Installed version: {VERSIONE}").format(VERSIONE=core.VERSIONE), wrap=True)
-        self.b_verifica = bottone(_("↻ Check for updates"), None, self._verifica,
-                                  _("Check on GitHub if there is a new version (does not modify anything)"))
-        self.b_installa = bottone(_("Install and restart"), "primario", self._installa,
-                                  _("Download new commits and reinstall (without sudo); sessions and key remain"))
-        self.b_installa.hide()
-        self.cb_aggiornamenti = QCheckBox(_("Check for updates at startup (if a new version is available, ask to install it)"))
-        self.cb_aggiornamenti.setChecked(imp["cerca_aggiornamenti"])
-        v.addWidget(self.agg_stato)
-        v.addLayout(riga(self.b_verifica, self.b_installa))
-        v.addWidget(self.cb_aggiornamenti)
         v.addStretch(1)
-        bb = QDialogButtonBox()
-        bb.addButton(bottone(_("Save"), "primario"), QDialogButtonBox.ButtonRole.AcceptRole)
-        bb.addButton(bottone(_("Cancel")), QDialogButtonBox.ButtonRole.RejectRole)
-        bb.accepted.connect(self.accept)
-        bb.rejected.connect(self.reject)
-        v.addWidget(bb)
-
-    def _verifica(self):
-        self.b_verifica.setEnabled(False)
-        self.b_installa.hide()
-        self.agg_stato.setText(_("Checking on GitHub…"))
-
-        def ok(info):
-            self.b_verifica.setEnabled(True)
-            if not info["disponibile"]:
-                self.agg_stato.setText(_("<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).").format(GRN=GRN, installata=info['installata']))
-                return
-            novita = "<br>".join("· " + n.split(" ", 1)[-1] for n in info["novita"][:8])
-            self.agg_stato.setText(_("<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span "
-                                     "style='color:{DIM}'>{novita}</span>").format(YEL=YEL, ultima=info['ultima'], installata=info['installata'], DIM=DIM, novita=novita))
-            if info["aggiornabile"]:
-                self.b_installa.setText(_("Install {ultima} and restart").format(ultima=info['ultima']))
-                self.b_installa.show()
-
-        def ko(e):
-            self.b_verifica.setEnabled(True)
-            self.agg_stato.setText(_("<span style='color:{RED}'>Check failed:</span> {e}").format(RED=RED, e=e))
-
-        self.parent().lavora(core.controlla_aggiornamenti, ok, ko)
-
-    def _installa(self):
-        win = self.parent()
-        if win._occupato:
-            return messaggio(self, _("An operation is in progress (scan, execution…): wait for it to finish, then update."), True)
-        self.b_installa.setEnabled(False)
-        self.b_verifica.setEnabled(False)
-        self.agg_stato.setText(_("Updating…"))
-
-        def ok(_uscita):
-            self.agg_stato.setText(_("<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>").format(GRN=GRN))
-            self.reject()                       # chiude le Opzioni prima di riavviare
-            QTimer.singleShot(600, win.riavvia)
-
-        def ko(e):
-            self.b_installa.setEnabled(True)
-            self.b_verifica.setEnabled(True)
-            self.agg_stato.setText(_("<span style='color:{RED}'>Update failed:</span> {e}").format(RED=RED, e=e))
-
-        if sistema.CONGELATO:
-            # Windows: si scarica l'installatore, si chiude e lui installa e riapre il programma
-            def ok_setup(setup):
-                self.agg_stato.setText(_("<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>").format(GRN=GRN))
-                self.reject()
-                QProcess.startDetached(str(setup), ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
-                                                    "/CLOSEAPPLICATIONS"])
-                QTimer.singleShot(300, win.esci)
-            win.lavora(core.scarica_installatore, ok_setup, ko)
-            return
-        win.lavora(core.installa_aggiornamento, ok, ko)
-
-    def valori(self):
-        b = self.gr.checkedButton()
-        return {"icona": b.property("nome_icona") if b else core.ICONA_PREDEFINITA,
-                "chiudi_in_tray": self.cb_tray.isChecked(), "barra_sistema": self.cb_barra.isChecked(),
-                "cerca_aggiornamenti": self.cb_aggiornamenti.isChecked()}, self.cb_avvio.isChecked()
 
 
 class DialogoEsclusioni(QDialog):
@@ -1217,10 +1047,11 @@ class PaginaScansione(Pagina):
         super().__init__(win)
         self.v.addWidget(sezione(_("Session")))
         self.info_sess = etichetta("", wrap=True)
-        self.v.addWidget(pannello(riga(self.info_sess, None, bottone(_("Sessions…"), None, win.dialogo_sessioni),
-                                       bottone(_("🔒 Protected"), None, win.dialogo_protetti,
-                                               _("Protects the session with a password or security key (encrypted)")),
-                                       stretch_fine=False)))
+        r = riga(self.info_sess, bottone(_("Sessions…"), None, win.dialogo_sessioni),
+                 bottone(_("🔒 Protected"), None, win.dialogo_protetti, _("Protects the session with a password or security key (encrypted)")),
+                 stretch_fine=False)
+        r.setStretch(0, 1)
+        self.v.addWidget(pannello(r))
         self.tit_inv = sezione(_("Cloud inventory"))
         self.v.addWidget(self.tit_inv)
         self.nota_inv = etichetta("", "nota", True)
@@ -1692,9 +1523,9 @@ class PaginaAnalisi(Pagina):
             for col in (1, 2, 4):
                 it.setTextAlignment(col, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             if st["dup"]:
-                it.setForeground(4, QBrush(QColor(MAG)))
+                it.setForeground(4, QBrush(colore(MAG)))
             if ind:
-                it.setForeground(5, QBrush(QColor(YEL if "?" not in ind else DIM)))
+                it.setForeground(5, QBrush(colore(YEL if "?" not in ind else DIM)))
             (nodi.get(padre(p)) or self.albero.invisibleRootItem()).addChild(it)
             nodi[p] = it
         n = len(s.prompt())
@@ -2204,9 +2035,8 @@ class PaginaDoppioni(Pagina):
                           bottone(_("No copies"), "magenta", self._nessuna,
                                   _("Delete all copies when running the plan (asks for confirmation)")),
                           bottone(_("Not duplicates"), None, self._segna_non_doppioni,
-                                  _("Do not suggest selected groups again in any session (e.g. an intentional backup)")),
-                          None,
-                          bottone_apri(self.win, self.t_cp, self.t_cp.dati_selezionati),
+                                  _("Do not suggest selected groups again in any session (e.g. an intentional backup)"))))
+        vb.addLayout(riga(None, bottone_apri(self.win, self.t_cp, self.t_cp.dati_selezionati),
                           bottone(_("🗑 Delete now"), "pericolo",
                                   lambda: self.win.elimina_subito(self.t_cp.dati_selezionati()),
                                   _("Delete the selected copies now (they go to the trash of the cloud or of the PC)")),
@@ -2687,19 +2517,19 @@ class PaginaStruttura(Pagina):
             for col_ in (1, 2):
                 it.setTextAlignment(col_, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             if st.get("dup"):
-                it.setForeground(2, QBrush(QColor(MAG)))
+                it.setForeground(2, QBrush(colore(MAG)))
             if r:
                 col = YEL if r.get("origine") == "manuale" else CYA
-                it.setForeground(4, QBrush(QColor(col)))
-                it.setForeground(0, QBrush(QColor(col)))
+                it.setForeground(4, QBrush(colore(col)))
+                it.setForeground(0, QBrush(colore(col)))
                 it.setToolTip(4, r.get("motivo", ""))
             elif stato == "incerta":
-                it.setForeground(0, QBrush(QColor(MAG)))
+                it.setForeground(0, QBrush(colore(MAG)))
                 it.setText(4, "? " + incerte[p])
-                it.setForeground(4, QBrush(QColor(MAG)))
+                it.setForeground(4, QBrush(colore(MAG)))
                 it.setToolTip(0, incerte[p])
             if ind:
-                it.setForeground(3, QBrush(QColor(DIM if "?" in ind else ORG)))
+                it.setForeground(3, QBrush(colore(DIM if "?" in ind else ORG)))
             genitore = nodi.get(padre(p)) if f == 0 and not q else None
             (genitore or self.albero.invisibleRootItem()).addChild(it)
             nodi[p] = it
@@ -2720,7 +2550,7 @@ class PaginaStruttura(Pagina):
             for c in (1, 2):
                 it.setTextAlignment(c, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             if len(parts(p)) == 1:
-                it.setForeground(0, QBrush(QColor(YEL)))
+                it.setForeground(0, QBrush(colore(YEL)))
             (nodi.get(padre(p)) or self.anteprima.invisibleRootItem()).addChild(it)
             nodi[p] = it
         msg = list(pl.errori)
@@ -2948,7 +2778,7 @@ class PaginaEsegui(Pagina):
         self.console = QPlainTextEdit()
         self.console.setReadOnly(True)
         self.console.setMaximumBlockCount(5000)
-        self.console.setStyleSheet(f"color:{GRN}; background:#05070a;")
+        self.console.setObjectName("console")
         sp.addWidget(self.console)
         sp.setSizes([420, 700])
         self.v.addWidget(sp, 1)
@@ -3024,7 +2854,7 @@ class PaginaEsegui(Pagina):
             else:
                 seg, col = "○", DIM
             it = QListWidgetItem(f"{seg}  {op['desc']}")
-            it.setForeground(QBrush(QColor(col)))
+            it.setForeground(QBrush(colore(col)))
             it.setToolTip(("Tidy My Cloud: " + op["azione"] if op.get("programma") == "locale" else "rclone")
                           + " " + " ".join(op["args"]))
             self.lista.addItem(it)
@@ -3240,11 +3070,14 @@ class PaginaEsegui(Pagina):
 
 # ====================================================================== finestra
 
-class Finestra(QMainWindow):
-    def __init__(self, nome_sessione=None, nascosta=False):
-        super().__init__()
-        self.setWindowTitle("Tidy My Cloud")
-        self.resize(1360, 860)
+class Finestra(finestra_qt.FinestraBase):
+    sessione_chiesta = None      # --sessione NOME
+
+    def __init__(self, gestore_temi):
+        temi.aggiunte(stile.foglio)
+        gestore_temi.applica(True)
+        super().__init__(gestore_temi, (1360, 860), (900, 600))
+        del self.lavora          # quello della base: qui c'è il nostro, che segna la finestra come occupata
         self.sess = None
         self.analisi = None
         self._piano = None
@@ -3253,37 +3086,17 @@ class Finestra(QMainWindow):
         self._occupato = 0
 
         STATI_COLONNE.update(self._conf().get("colonne", {}))
-        sfondo = Sfondo()
-        self.setCentralWidget(sfondo)
-        v = QVBoxLayout(sfondo)
-        v.setContentsMargins(0, 0, 0, 0)
-        v.setSpacing(0)
-        self.testata = Intestazione()
-        v.addWidget(self.testata)
+        self.info = InfoSessione()
+        self.testata.aggiungi(self.info)
         corpo = QHBoxLayout()
-        corpo.setContentsMargins(0, 0, 0, 0)
-        corpo.setSpacing(0)
-        v.addLayout(corpo, 1)
+        corpo.setSpacing(10)
+        self.corpo.addLayout(corpo, 1)
 
         self.nav = QListWidget()
+        self.nav.setObjectName("nav")
         self.nav.setItemDelegate(DelegatoNav())
         self.nav.setMouseTracking(True)
-        self.nav.setStyleSheet(f"QListWidget {{ background: rgba(13,16,25,0.92); border: none; "
-                               f"border-right: 1px solid {BORDO}; padding-top: 10px; }}")
-        lato = QWidget()
-        lato.setObjectName("lato")
-        lato.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        # solo #lato: senza selettore lo sfondo e il bordo destro passavano anche al pulsante Opzioni
-        lato.setStyleSheet(f"#lato {{ background: rgba(13,16,25,0.92); border-right: 1px solid {BORDO}; }}")
-        vl = QVBoxLayout(lato)
-        vl.setContentsMargins(0, 0, 1, 10)      # 1 px a destra: il pulsante non copre la linea divisoria
-        vl.addWidget(self.nav, 1)
-        self.b_opzioni = bottone(_("⚙ Options"), None, self.opzioni, _("Icon, tray, start with system"))
-        bo = QHBoxLayout()
-        bo.setContentsMargins(12, 0, 12, 0)
-        bo.addWidget(self.b_opzioni)
-        vl.addLayout(bo)
-        corpo.addWidget(lato)
+        corpo.addWidget(self.nav)
         self.stack = QStackedWidget()
         corpo.addWidget(self.stack, 1)
         self.pagine = [PaginaScansione(self), PaginaAnalisi(self), PaginaIA(self), PaginaDoppioni(self),
@@ -3294,16 +3107,9 @@ class Finestra(QMainWindow):
             self.nav.addItem(it)
             self.stack.addWidget(p)
         self.nav.currentRowChanged.connect(self._vai)
-        f = QFont(stile.UI, 12, QFont.Weight.Bold)
-        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
-        # larga quanto le scritte: in certe lingue sono più lunghe
-        voci = max(QFontMetrics(f).horizontalAdvance(p.titolo) for p in self.pagine) + 46 + 110
-        self.nav.setFixedWidth(max(236, voci, self.b_opzioni.sizeHint().width() + 26))
-        lato.setFixedWidth(self.nav.width())
-
-        self.barra_stato = etichetta("", "nota")
-        self.barra_stato.setStyleSheet(f"padding: 4px 14px; background:{PANEL}; border-top:1px solid {BORDO};")
-        v.addWidget(self.barra_stato)
+        self._larghezza_nav()
+        self.barra_stato = etichetta("", "stato")
+        self.corpo.addWidget(self.barra_stato)
 
         self.t_piano = QTimer(self, singleShot=True, interval=250, timeout=self._ricalcola)
         self.t_salva = QTimer(self, timeout=self.intestazione_salvata, interval=3000)
@@ -3316,36 +3122,61 @@ class Finestra(QMainWindow):
             a.triggered.connect(lambda _x=False, i=i: self.nav.setCurrentRow(i))
             self.addAction(a)
 
-        self._esci = False
-        self._avvisato_tray = False
-        self.tray = None
-        if QSystemTrayIcon.isSystemTrayAvailable():
-            self.tray = QSystemTrayIcon(icona(), self)
-            self.tray.setToolTip("Tidy My Cloud")
-            m = QMenu(self)
-            m.addAction(_("Show / hide"), self.mostra_nascondi)
-            m.addAction(_("Options…"), self.opzioni)
-            m.addSeparator()
-            m.addAction(_("Exit"), self.esci)
-            self.tray.setContextMenu(m)
-            self.tray.activated.connect(
-                lambda r: self.mostra_nascondi() if r == QSystemTrayIcon.ActivationReason.Trigger else None)
-            self.tray.show()
         esci_a = QAction(self)
         esci_a.setShortcut(QKeySequence("Ctrl+Q"))
         esci_a.triggered.connect(self.esci)
         self.addAction(esci_a)
-        cornice = cornice_qt.applica(self, trascina=[self.testata], attiva=not core.impostazioni().get("barra_sistema"))
-        if cornice:
-            cornice.pulsanti.setLayoutDirection(self.testata.layoutDirection())
-        self._carica_geometria()
-        self.pannello_chiesto = False        # --impostazioni: le Opzioni, dopo l'eventuale password della sessione
-        # partito con il sistema, nascosto: la sessione si apre alla prima apertura della finestra (può servire la password)
-        self._da_aprire = [nome_sessione] if nascosta and self.tray else []
-        if not self._da_aprire:
-            QTimer.singleShot(50, lambda: (self._avvio(nome_sessione), self.pannello_chiesto and self.apri_pannello()))
-        if core.impostazioni()["cerca_aggiornamenti"]:
-            QTimer.singleShot(ATTESA_AGGIORNAMENTI_MS, self._cerca_aggiornamenti_avvio)
+        self.mostra_icona()
+        self.info.scrivi()
+        self._da_aprire = True           # la sessione si apre quando la finestra si vede (può servire la password)
+        self._poi_impostazioni = False
+
+    # --- quello che chiede la base
+    def schede(self):
+        return [(_("Icon"), SchedaIcona(self)), (_("Vault"), cassaforte_qt.SchedaCassaforte(core.CUSTODE))]
+
+    def mostra(self):
+        if not super().mostra():
+            return False
+        if self._da_aprire:
+            self._da_aprire = False
+            dopo(self, 50, self._prima_apertura)
+        return True
+
+    def _prima_apertura(self):
+        self._avvio(self.sessione_chiesta)
+        if self._poi_impostazioni:
+            self._poi_impostazioni = False
+            self.richiesta("impostazioni", [])
+
+    def richiesta(self, fai, file):
+        if fai == "impostazioni" and self._da_aprire:
+            fai, self._poi_impostazioni = "mostra", True         # prima la sessione, che può chiedere la password
+        super().richiesta(fai, file)
+
+    def tema_cambiato(self):
+        self._larghezza_nav()
+        self.info.scrivi()
+        self.notifica("")
+        if not self._occupato:                                   # le pagine tengono da parte scritte colorate
+            if isinstance(self.pagine[2], PaginaIA):
+                self.pagine[2]._salva_istr()
+            self.aggiorna_tutto()
+
+    def mostra_icona(self):
+        ic = icona()
+        QApplication.instance().setWindowIcon(ic)
+        self.setWindowIcon(ic)
+        self.testata.logo.setPixmap(ic.pixmap(32, 32))
+        if self.tray:
+            self.tray.setIcon(ic)
+
+    def _larghezza_nav(self):
+        """Larga quanto le scritte: in certe lingue sono più lunghe."""
+        f = carattere("UI", 12, QFont.Weight.Bold)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 2)
+        self.nav.setFixedWidth(max(236, max(QFontMetrics(f).horizontalAdvance(p.titolo) for p in self.pagine) + 46 + 110))
+        self.nav.scheduleDelayedItemsLayout()
 
     # --- sessione
     def _avvio(self, nome_sessione):
@@ -3377,8 +3208,8 @@ class Finestra(QMainWindow):
         self.sess = s
         self.analisi = None
         self._piano = None
-        self.testata.sessione, self.testata.remote = s.nome, s.remote
-        self.testata.tipo = "PC" if s.locale else core.NOMI_TIPO.get(s.tipo, s.tipo or "cloud").upper()
+        self.info.sessione, self.info.remote = s.nome, s.remote
+        self.info.tipo = "PC" if s.locale else core.NOMI_TIPO.get(s.tipo, s.tipo or "cloud").upper()
         self.intestazione_salvata()
         if s.inv.exists():
             self.nuova_analisi(vai=None)
@@ -3394,7 +3225,7 @@ class Finestra(QMainWindow):
         """Lascia la sessione aperta (e la richiude se è protetta)."""
         s = self.sess
         self.sess, self.analisi, self._piano = None, None, None
-        self.testata.sessione, self.testata.remote, self.testata.tipo = "—", "", "CLOUD"
+        self.info.sessione, self.info.remote, self.info.tipo = "—", "", "CLOUD"
         self.aggiorna_tutto()
         if s and s.protetta:
             core.CUSTODE.blocca(s.nome)
@@ -3495,91 +3326,6 @@ class Finestra(QMainWindow):
             it = self.nav.item(i)
             it.setData(Qt.ItemDataRole.UserRole + 1, t)
             it.setData(Qt.ItemDataRole.UserRole + 2, c)
-
-    # --- tray e opzioni
-    def mostra(self):
-        self.showNormal()
-        self.raise_()
-        self.activateWindow()
-        if self._da_aprire:
-            self._avvio(self._da_aprire.pop())
-
-    def mostra_nascondi(self):
-        if self.isVisible() and not self.isMinimized():
-            self.hide()
-        else:
-            self.mostra()
-
-    # --- aggiornamenti all'avvio
-    def _cerca_aggiornamenti_avvio(self):
-        """Controllo in sottofondo: non segna la finestra come occupata e, senza rete o senza novità,
-        non mostra niente."""
-        w = Lavoratore(core.controlla_aggiornamenti)
-        self._lavori.append(w)
-
-        def fine():
-            if w in self._lavori:
-                self._lavori.remove(w)
-
-        w.finito.connect(lambda info: (fine(), self._proponi_aggiornamento(info)))
-        w.fallito.connect(lambda _e: fine())
-        w.start()
-
-    def _proponi_aggiornamento(self, info):
-        if not info.get("disponibile") or not info.get("aggiornabile"):
-            return
-        novita = "\n".join("· " + n.split(" ", 1)[-1] if not n.startswith("·") else n
-                           for n in info.get("novita", [])[:8])
-        testo = (_("Tidy My Cloud {ultima} is available (installed: {installata}).").format(ultima=info['ultima'], installata=info['installata'])
-                 + (_("\n\nWhat's new:\n{novita}").format(novita=novita) if novita else "")
-                 + _("\n\nUpdate now? Tidy My Cloud will restart on the same session."))
-        if chiedi_scelta(self, _("Update available"), testo, _("Update")):
-            self.opzioni(installa=True)
-
-    def riavvia(self):
-        """Riparte con il codice nuovo sulla stessa sessione. La nuova istanza (--dopo-riavvio) aspetta che
-        questa chiuda, perché la finestra è a istanza unica. Uguale su Linux e Windows."""
-        if sistema.CONGELATO:
-            programma, args = sys.executable, []
-        else:
-            programma, args = sys.executable, [str(core.SORGENTE / "tidy-my-cloud-gui")]
-        args += ["--dopo-riavvio"] + (["--sessione", self.sess.nome] if self.sess else [])
-        QProcess.startDetached(programma, args)
-        self.esci()
-
-    def esci(self):
-        self._esci = True
-        if self.close():
-            QApplication.quit()
-        else:
-            self._esci = False
-
-    def apri_pannello(self):
-        """Le Opzioni chieste da fuori (--impostazioni): non sopra un'altra finestra di dialogo."""
-        if QApplication.activeModalWidget() is None:
-            self.opzioni()
-
-    def opzioni(self, installa=False):
-        """Finestra ⚙ Opzioni; installa=True parte subito con l'aggiornamento (domanda all'avvio)."""
-        d = DialogoOpzioni(self, self.tray is not None)
-        if installa:
-            QTimer.singleShot(0, d._installa)
-        if d.exec() != QDialog.DialogCode.Accepted:
-            return
-        imp, avvio = d.valori()
-        # si uniscono alle impostazioni salvate: le esclusioni globali stanno nello stesso file
-        tutte = core.impostazioni()
-        tutte.update(imp)
-        imp = tutte
-        core.salva_impostazioni(imp)
-        core.imposta_avvio_automatico(avvio)
-        core.installa_icona_menu(imp["icona"])
-        ic = icona()
-        QApplication.instance().setWindowIcon(ic)
-        self.setWindowIcon(ic)
-        if self.tray:
-            self.tray.setIcon(ic)
-        self.notifica(_("options saved · starts with the system") if avvio else _("options saved · does not start with the system"))
 
     def apri_percorsi(self, percorsi):
         """Mostra nel file manager i file (selezionati) o le cartelle, sul PC o nel cloud montato."""
@@ -3719,23 +3465,18 @@ class Finestra(QMainWindow):
         self._occupato = max(0, self._occupato)
 
     def notifica(self, t):
-        self.barra_stato.setText(_("<span style='color:{CYA}'>▸</span> {t}").format(CYA=CYA, t=t))
+        self.barra_stato.setText(f"<span style='color:{CYA}'>▸</span> {t}" if t else "")
 
     def intestazione_salvata(self):
         if self.sess and self.sess.file.exists():
-            self.testata.salvato = time.strftime("%H:%M:%S", time.localtime(self.sess.file.stat().st_mtime))
-        self.testata.update()
+            self.info.salvato = time.strftime("%H:%M:%S", time.localtime(self.sess.file.stat().st_mtime))
+        self.info.scrivi()
 
     def _conf(self):
         try:
             return json.loads(GUI_CONF.read_text())
         except (OSError, json.JSONDecodeError):
             return {}
-
-    def _carica_geometria(self):
-        g = self._conf().get("geometria")
-        if g:
-            self.restoreGeometry(bytes.fromhex(g))
 
     def _ferma_tutto(self, attesa=30):
         """Prima di chiudere: ferma rclone e aspetta i lavori in corso (un file sul PC non resta a metà)."""
@@ -3754,19 +3495,11 @@ class Finestra(QMainWindow):
             if w.isRunning():
                 w.wait(int(max(0.0, fine - time.time()) * 1000))
 
-    def closeEvent(self, e):
-        if not self._esci and self.tray and core.impostazioni()["chiudi_in_tray"]:
-            e.ignore()
-            self.hide()
-            if not self._avvisato_tray:
-                self.tray.showMessage("Tidy My Cloud", _("Running in the tray: click the icon to reopen, right-click → Exit to close."), icona(), 4000)
-                self._avvisato_tray = True
-            return
+    def puo_chiudere(self):
         if self._occupato and not chiedi_conferma(
                 self, _("Operation in Progress"), _("An operation is in progress. Closing will interrupt it; your choices are already saved and you can "
                                                "resume the run later. Close?")):
-            e.ignore()
-            return
+            return False
         self.hide()
         self._ferma_tutto()
         if isinstance(self.pagine[2], PaginaIA):
@@ -3779,15 +3512,16 @@ class Finestra(QMainWindow):
                         colonne[k] = bytes(hh.saveState()).hex()
                     except RuntimeError:     # tabella di un dialogo già chiuso
                         pass
-            core.scrivi_atomico(GUI_CONF, json.dumps({"geometria": bytes(self.saveGeometry()).hex(),
-                                                      "pagina": self.nav.currentRow(), "colonne": colonne}))
+            core.scrivi_atomico(GUI_CONF, json.dumps({"pagina": self.nav.currentRow(), "colonne": colonne}))
         except OSError:
             pass
-        if self.tray:
-            self.tray.hide()
         core.CUSTODE.blocca_tutti()          # le sessioni protette si richiudono
-        e.accept()
-        QApplication.quit()
+        return True
+
+    def uscita(self):
+        if any(x.isRunning() for x in self._lavori):
+            # una richiesta di rete ancora in attesa: tutto è già salvato, e distruggere il suo thread farebbe crash
+            os._exit(0)
 
 
 def mostra_nel_file_manager(percorsi):
@@ -3824,65 +3558,33 @@ def icona():
     if not ic.isNull():
         return ic
     pm = QPixmap(64, 64)
-    pm.fill(QColor(YEL))
+    pm.fill(colore(YEL))
     return QIcon(pm)
 
 
-def main(nome_sessione=None, tray=False, pannello=False):
-    core.migra_dal_vecchio_nome()
-    app = QApplication.instance() or QApplication(sys.argv[:1])
-    app.setApplicationName("tidy-my-cloud")
-    app.setDesktopFileName("tidy-my-cloud")
-    lingua_qt.avvia(app)
-    # una sola finestra: se è già aperta (anche nascosta nella tray) la si mostra e basta
-    utente = os.getuid() if hasattr(os, "getuid") else re.sub(r"\W", "_", os.environ.get("USERNAME", "utente"))
-    nome_server = f"tidy-my-cloud-{utente}"
-    if "--dopo-riavvio" in sys.argv:
-        # dopo un aggiornamento: si aspetta (al massimo 20 s) che la vecchia istanza abbia chiuso
-        fine = time.time() + 20
-        while time.time() < fine:
-            prova_ = QLocalSocket()
-            prova_.connectToServer(nome_server)
-            if not prova_.waitForConnected(200):
-                break
-            prova_.disconnectFromServer()
-            time.sleep(0.5)
-    sock = QLocalSocket()
-    sock.connectToServer(nome_server)
-    if sock.waitForConnected(300):
-        sock.write(b"impostazioni" if pannello else b"mostra")
-        sock.flush()
-        sock.waitForBytesWritten(300)
-        return 0
-    QLocalServer.removeServer(nome_server)
-    server = QLocalServer()
-    server.listen(nome_server)
-    app.setStyle("Fusion")
-    stile.carica_caratteri()
-    app.setStyleSheet(stile.foglio())
-    misure_qt.applica(app)
-    errori_qt.installa("Tidy My Cloud", core.DATI / "errori.log")
-    app.setWindowIcon(icona())
-    w = Finestra(nome_sessione, nascosta=tray)
+def _versione_vecchia_aperta():
+    """Aggiornato con la finestra della 0.13 (o prima) ancora aperta: la si porta davanti, due insieme rovinerebbero la sessione."""
+    s = QLocalSocket()
+    s.connectToServer(f"tidy-my-cloud-{os.getuid()}")
+    if not s.waitForConnected(300):
+        return False
+    s.write(b"mostra")
+    s.waitForBytesWritten(300)
+    return True
 
-    def messaggio():
-        c = server.nextPendingConnection()
-        if c is None:
-            return
-        c.waitForReadyRead(300)
-        testo = bytes(c.readAll())
-        c.close()
-        w.mostra()
-        if testo == b"impostazioni":
-            w.apri_pannello()
-    server.newConnection.connect(messaggio)
-    if w.tray:
-        app.setQuitOnLastWindowClosed(False)
-    if not (tray and w.tray):
-        w.show()
-    w.pannello_chiesto = pannello
-    codice = app.exec()
-    if any(x.isRunning() for x in w._lavori):
-        # una richiesta di rete ancora in attesa: tutto è già salvato, e distruggere il suo thread farebbe crash
-        os._exit(codice)
-    return codice
+
+def main(argomenti=None):
+    a = list(sys.argv[1:] if argomenti is None else argomenti)
+    if "--sessione" in a[:-1]:
+        i = a.index("--sessione")
+        Finestra.sessione_chiesta = a[i + 1]
+        del a[i:i + 2]
+    if not {"opzioni", "--versione", "--version"} & set(a[:1]):
+        core.migra_dal_vecchio_nome()
+        # «--dopo-riavvio»: la versione vecchia si è appena aggiornata e sta chiudendo
+        fine = time.time() + (20 if "--dopo-riavvio" in a else 0)
+        while _versione_vecchia_aperta():
+            if time.time() >= fine:
+                return 0
+            time.sleep(0.5)
+    return avvio.main(Finestra, [x for x in a if x != "--dopo-riavvio"])

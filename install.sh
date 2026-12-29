@@ -19,7 +19,13 @@ fi
 
 command -v rclone >/dev/null || echo "ATTENZIONE: rclone non trovato (serve per scansione ed esecuzione)."
 python3 -c "import PyQt6.QtWidgets" 2>/dev/null || echo "ATTENZIONE: manca PyQt6 per la finestra (pacman -S python-pyqt6)."
-command -v gocryptfs >/dev/null || echo "Per le sessioni protette (facoltativo): pacman -S gocryptfs fuse3 libfido2."
+command -v gocryptfs >/dev/null || echo "Per le sessioni protette (facoltativo): pacman -S gocryptfs fuse3 libfido2 (libfido2 anche per aprire il programma con una chiave di sicurezza)."
+
+# file delle versioni fino alla 0.13: chi si aggiorna dalle release li ha ancora accanto ai nuovi (ora stanno in base/)
+for f in caveau caveau_qt cornice_qt errori_qt languages languages_qt lingua_qt misure_qt opzioni; do
+    rm -f "$QUI/tidymycloud/$f.py"
+done
+rm -rf "$QUI/tidymycloud/fonts"
 
 mkdir -p "$BIN" "$APP" "$ICO"
 # nome precedente (Riordina OneDrive, fino alla 0.3.0): via comandi, voce di menu e icona vecchi.

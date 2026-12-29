@@ -2,602 +2,1333 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
-#: tidymycloud/caveau.py
-msgid "to open «{nome}» you need the password or the security key"
-msgstr "打开 «{nome}» 需要密码或安全密钥"
+#: tidymycloud/base/aggiornamenti.py
+msgid "GitHub is not reachable: {e}"
+msgstr "GitHub 无法访问：{e}"
 
-#: tidymycloud/caveau.py
-msgid "The item is protected and must be unlocked (password or key) before opening."
-msgstr "此项目受保护，打开前必须先解锁（密码或密钥）。"
+#: tidymycloud/base/aggiornamenti.py
+msgid "GitHub is not reachable or access denied:"
+msgstr "GitHub 无法访问或访问被拒绝："
 
-#: tidymycloud/caveau.py
-msgid "Locked"
-msgstr "已锁定"
+#: tidymycloud/base/aggiornamenti.py
+msgid "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)"
+msgstr "无法读取 GitHub 上的版本（需要邀请和 “gh auth login”）"
 
-#: tidymycloud/caveau.py
-msgid "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"
-msgstr "未找到 Dokany 安装程序：请从 github.com/dokan-dev/dokany/releases 下载"
+#: tidymycloud/base/aggiornamenti.py
+msgid "this is the development folder: it does not update itself"
+msgstr "这是开发文件夹：不会自动更新"
 
-#: tidymycloud/caveau.py
-msgid "(code {returncode})"
-msgstr "({returncode} 代码)"
+#: tidymycloud/base/aggiornamenti.py
+msgid "the update failed:"
+msgstr "更新失败："
 
-#: tidymycloud/caveau.py
-msgid "(permission denied?)"
-msgstr "(拒绝访问？)"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Color theme"
+msgstr "颜色主题"
 
-#: tidymycloud/caveau.py
-msgid "Dokany not installed"
-msgstr "未安装 Dokany"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Dark theme"
+msgstr "深色主题"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs is missing"
-msgstr "缺少 cppcryptfs"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Light theme"
+msgstr "浅色主题"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs failed to start"
-msgstr "cppcryptfs 启动失败"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+#: tidymycloud/base/languages_qt.py
+msgid "Language"
+msgstr "语言"
 
-#: tidymycloud/caveau.py
-msgid "incorrect password"
-msgstr "密码错误"
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Language of the system"
+msgstr "系统语言"
 
-#: tidymycloud/caveau.py
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Start at system login (hidden in tray)"
+msgstr "在系统登录时启动（在托盘中隐藏）"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "✕ hides it in the tray instead of closing it"
+msgstr "点击 ✕ 时最小化到系统托盘而不是关闭"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Look for a new version every time the app opens"
+msgstr "每次打开应用时检查新版本"
+
+#: tidymycloud/base/avvio.py
+msgid "Change of theme"
+msgstr "更改主题"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py
+msgid "Title bar"
+msgstr "标题栏"
+
+#: tidymycloud/base/avvio.py tidymycloud/base/finestra_qt.py
+msgid "{nome} is protected: your authorization is needed to open it."
+msgstr "{nome} 已受保护：需要您的授权才能打开。"
+
+#: tidymycloud/base/blocco.py
+msgid "the password must have at least {MIN_PASSWORD} characters"
+msgstr "密码必须包含至少 {MIN_PASSWORD} 个字符"
+
+#: tidymycloud/base/blocco.py
+msgid "time's up: the key was not touched"
+msgstr "超时：安全密钥未被触摸"
+
+#: tidymycloud/base/blocco.py
+msgid "this key wants its PIN: write it and try again"
+msgstr "此密钥需要输入 PIN：请输入后重试"
+
+#: tidymycloud/base/blocco.py
+msgid "wrong PIN (after too many attempts the key locks itself)"
+msgstr "PIN 错误（尝试次数过多后密钥将被锁定）"
+
+#: tidymycloud/base/blocco.py
+msgid "PIN locked: unplug the key and plug it in again, or it has to be reset"
+msgstr "PIN 已锁定：请拔下密钥并重新插入，或者需要重置"
+
+#: tidymycloud/base/blocco.py
+msgid "this key is not among the registered ones"
+msgstr "此密钥不在已注册的密钥列表中"
+
+#: tidymycloud/base/blocco.py
+msgid "the key was not touched in time"
+msgstr "未能在规定时间内触摸密钥"
+
+#: tidymycloud/base/blocco.py tidymycloud/base/caveau.py
 msgid "no message"
 msgstr "无消息"
 
-#: tidymycloud/caveau.py
-msgid "{cosa} failed (cppcryptfs): {ultima}"
-msgstr "{cosa} 失败 (cppcryptfs): {ultima}"
+#: tidymycloud/base/blocco.py
+msgid "the key did not reply: {x}"
+msgstr "密钥未响应：{x}"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs opened the vault but is not responding"
-msgstr "cppcryptfs 已打开保险库但无响应"
+#: tidymycloud/base/blocco.py
+msgid "the reply of the key is not valid: {x}"
+msgstr "密钥的回复无效：{x}"
 
-#: tidymycloud/caveau.py
-msgid "incorrect recovery key (or from another vault)"
-msgstr "恢复密钥错误（或属于其他保险库）"
+#: tidymycloud/base/blocco.py
+msgid "this key is not among the registered ones (no PIN was sent)"
+msgstr "此密钥不在已注册的密钥列表中（未发送 PIN）"
 
-#: tidymycloud/caveau.py
-msgid "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection"
-msgstr "缺少 cppcryptfs (github.com/bailey27/cppcryptfs)：保护功能所需"
+#: tidymycloud/base/blocco.py
+msgid "the PIN of the key is needed too"
+msgstr "同时需要该密钥的 PIN"
 
-#: tidymycloud/caveau.py
-msgid "Dokany is missing, the driver required by cppcryptfs to open protected folders"
-msgstr "缺少 Dokany，这是 cppcryptfs 打开受保护文件夹所需的驱动程序"
+#: tidymycloud/base/blocco.py
+msgid "the signature of the key is not valid"
+msgstr "密钥签名无效"
 
-#: tidymycloud/caveau.py
-msgid "protection is only available on Linux and Windows"
-msgstr "保护功能仅在 Linux 和 Windows 上可用"
+#: tidymycloud/base/blocco_qt.py
+msgid "authorization"
+msgstr "授权"
 
-#: tidymycloud/caveau.py
-msgid "gocryptfs is missing («gocryptfs» package): required for protection"
-msgstr "缺少 gocryptfs（“gocryptfs”软件包）：保护功能所需"
+#: tidymycloud/base/blocco_qt.py
+msgid "Authorization"
+msgstr "授权"
 
-#: tidymycloud/caveau.py
-msgid "FUSE is missing («fuse3» package): required to open protected folders"
-msgstr "缺少 FUSE（“fuse3”软件包）：打开受保护文件夹所需"
+#: tidymycloud/base/blocco_qt.py
+msgid "Both are needed: the password and the security key."
+msgstr "两者均必需：密码和安全密钥。"
 
-#: tidymycloud/caveau.py
-msgid "«script» is missing («util-linux» package): required to provide the password to gocryptfs"
-msgstr "缺少 “script”（“util-linux”软件包）：向 gocryptfs 提供密码所需"
-
-#: tidymycloud/caveau.py
-msgid "no response in time (was the key touched?)"
-msgstr "未及时响应（是否触摸了密钥？）"
-
-#: tidymycloud/caveau.py
-msgid "touch the security key (it is blinking)"
-msgstr "请触摸安全密钥（正在闪烁）"
-
-#: tidymycloud/caveau.py
-msgid "gocryptfs is requesting a PIN or password that was not provided:"
-msgstr "gocryptfs 请求未提供的 PIN 或密码："
-
-#: tidymycloud/caveau.py
-msgid "incorrect key PIN (after too many attempts the key will lock)"
-msgstr "密钥 PIN 错误（尝试次数过多后密钥将被锁定）"
-
-#: tidymycloud/caveau.py
-msgid "{cosa} failed (gocryptfs {codice}): {x}"
-msgstr "{cosa} 失败 (gocryptfs {codice}): {x}"
-
-#: tidymycloud/caveau.py
-msgid "no security key connected (YubiKey, Token2…): connect it and try again"
-msgstr "未连接安全密钥 (YubiKey, Token2…)：请连接后重试"
-
-#: tidymycloud/caveau.py
-msgid "the selected key is no longer connected: reconnect it and select it again"
-msgstr "所选密钥已断开连接：请重新连接并重新选择"
-
-#: tidymycloud/caveau.py
-msgid "multiple security keys are connected: choose which one to use"
-msgstr "已连接多个安全密钥：请选择要使用的密钥"
-
-#: tidymycloud/caveau.py
-msgid "Which key to use? Number:"
-msgstr "使用哪个密钥？编号："
-
-#: tidymycloud/caveau.py
-msgid "no key selected: enter one of the numbers from the list"
-msgstr "未选择密钥：请输入列表中的一个编号"
-
-#: tidymycloud/caveau.py
-msgid "the selected key is incorrect (the PIN was not sent to it: no attempt used)"
-msgstr "所选密钥不正确（未向其发送 PIN：未消耗尝试次数）"
-
-#: tidymycloud/caveau.py
-msgid "unknown protection method: {metodo}"
-msgstr "未知保护方法：{metodo}"
-
-#: tidymycloud/caveau.py
-msgid "the password must be at least 8 characters long"
-msgstr "密码长度必须至少为 8 个字符"
-
-#: tidymycloud/caveau.py
-msgid "the password cannot contain a line break"
-msgstr "密码不能包含换行符"
-
-#: tidymycloud/caveau.py
-msgid "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"
-msgstr "在 Windows 上，仅支持使用密码保护（cppcryptfs 不支持安全密钥）"
-
-#: tidymycloud/caveau.py
-msgid "on Windows, the password cannot contain these characters: {strani}"
-msgstr "在 Windows 上，密码不能包含这些字符：{strani}"
-
-#: tidymycloud/caveau.py
-msgid "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"
-msgstr "恢复密钥必须是 64 位十六进制数字（8 个一组，每组 8 位，带连字符）"
-
-#: tidymycloud/caveau.py
-msgid "vault creation"
-msgstr "创建保险库"
-
-#: tidymycloud/caveau.py
-msgid "the vault is missing: {cif} (drive disconnected or folder moved?)"
-msgstr "保险库丢失：{cif}（驱动器已断开或文件夹已移动？）"
-
-#: tidymycloud/caveau.py
-msgid "the opening folder {mp} is not empty"
-msgstr "打开文件夹 {mp} 不为空"
-
-#: tidymycloud/caveau.py
-msgid "it is protected with a security key: on Windows it only opens with the recovery key"
-msgstr "已受安全密钥保护：在 Windows 上只能使用恢复密钥打开"
-
-#: tidymycloud/caveau.py
-msgid "the security key does not open this vault (is it the right one?)"
-msgstr "安全密钥无法打开此保险库（是正确的密钥吗？）"
-
-#: tidymycloud/caveau.py
-msgid "passwords can only be changed in password-protected vaults (for the key: «change method»)"
-msgstr "密码只能在密码保护的保险库中更改（对于密钥：使用“更改方法”）"
-
-#: tidymycloud/caveau.py
-msgid "password change"
-msgstr "更改密码"
-
-#: tidymycloud/caveau.py
-msgid "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)"
-msgstr "{p} 空间不足：可用 {libero}，约需 {serve}（你可以为保险库选择其他文件夹）"
-
-#: tidymycloud/caveau.py
-msgid "operation cancelled: nothing changed"
-msgstr "操作已取消：未作任何更改"
-
-#: tidymycloud/caveau.py
-msgid "{dst} already exists"
-msgstr "{dst} 已存在"
-
-#: tidymycloud/caveau.py
-msgid "the copy of {src} does not match the original"
-msgstr "{src} 的副本与原件不符"
-
-#: tidymycloud/caveau.py
-msgid "it is still in use: close programs that have its files open and try again"
-msgstr "仍在占用中：请关闭打开其文件的程序后重试"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is not protected"
-msgstr "“{nome}”未受保护"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is already protected"
-msgstr "“{nome}”已受保护"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» does not exist"
-msgstr "“{nome}”不存在"
-
-#: tidymycloud/caveau.py
-msgid "a folder «{name}» already exists in the vault: {cif}"
-msgstr "保险库中已存在名为“{name}”的文件夹：{cif}"
-
-#: tidymycloud/caveau.py
-msgid "«{nome}» is not protected (or is not open)"
-msgstr "“{nome}”未受保护（或未打开）"
-
-#: tidymycloud/caveau.py
-msgid "only protected items can be hidden"
-msgstr "只能隐藏受保护的项目"
-
-#: tidymycloud/caveau.py
-msgid "{dest} already exists"
-msgstr "{dest} 已存在"
-
-#: tidymycloud/caveau.py
-msgid "the name «{nuovo}» is not available: choose another one"
-msgstr "名称“{nuovo}”不可用：请选择其他名称"
-
-#: tidymycloud/caveau_qt.py
-msgid "Stop"
-msgstr "停止"
-
-#: tidymycloud/caveau_qt.py
-msgid "Stops without changing anything"
-msgstr "停止且不作任何更改"
-
-#: tidymycloud/caveau_qt.py
-msgid "copying and checking {nome}  ·  {fatti} of {totale}"
-msgstr "正在复制并检查 {nome}  ·  {fatti} / {totale}"
-
-#: tidymycloud/caveau_qt.py
-msgid "stopping…"
-msgstr "正在停止…"
-
-#: tidymycloud/caveau_qt.py
-msgid "choose the key…"
-msgstr "选择密钥…"
-
-#: tidymycloud/caveau_qt.py
-msgid "no key connected: connect it and press ↻"
-msgstr "未连接密钥：请连接并按 ↻"
-
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
 msgid "Password"
 msgstr "密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Security key (YubiKey, Token2…: touch + PIN)"
-msgstr "安全密钥 (YubiKey, Token2…：触摸 + PIN)"
+#: tidymycloud/base/blocco_qt.py
+msgid "Unlock"
+msgstr "解锁"
 
-#: tidymycloud/caveau_qt.py
-msgid "at least 8 characters"
-msgstr "至少 8 个字符"
+#: tidymycloud/base/blocco_qt.py
+msgid "Security key"
+msgstr "安全密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "repeat password"
-msgstr "重复密码"
+#: tidymycloud/base/blocco_qt.py
+msgid "PIN of the key"
+msgstr "密钥的 PIN"
 
-#: tidymycloud/caveau_qt.py
-msgid "Repeat"
-msgstr "重复"
+#: tidymycloud/base/blocco_qt.py
+msgid "Press the name of your key, then touch it when it blinks."
+msgstr "点击你的密钥名称，然后在它闪烁时触摸它。"
 
-#: tidymycloud/caveau_qt.py tidymycloud/gui.py
-msgid "Key"
-msgstr "密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "↻ Look for the keys"
+msgstr "↻ 查找密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "Search for connected keys again"
-msgstr "重新搜索已连接的密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "I lost the password or the key"
+msgstr "我丢失了密码或密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "Key FIDO2 PIN"
-msgstr "密钥 FIDO2 PIN"
-
-#: tidymycloud/caveau_qt.py
-msgid "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."
-msgstr "需要密钥 FIDO2 PIN（使用 Yubico Authenticator 或 Token2 应用设置）。点击“OK”后，请在密钥闪烁时触摸它，甚至可以多次触摸。打开它需要密钥及其 PIN。"
-
-#: tidymycloud/caveau_qt.py
-msgid "Hide from the list (reopen with «Open hidden…» by typing the exact name)"
-msgstr "从列表中隐藏（通过输入准确名称使用“打开隐藏…”重新打开）"
-
-#: tidymycloud/caveau_qt.py tidymycloud/gui.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
+#: tidymycloud/base/finestra_qt.py tidymycloud/gui.py
 msgid "Cancel"
 msgstr "取消"
 
-#: tidymycloud/caveau_qt.py
-msgid "The password must have at least 8 characters."
-msgstr "密码必须至少包含 8 个字符。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Good. Now the password."
+msgstr "很好。现在请输入密码。"
 
-#: tidymycloud/caveau_qt.py
-msgid "The two passwords do not match."
-msgstr "两次输入的密码不一致。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Good. Now the security key."
+msgstr "很好。现在请使用安全密钥。"
 
-#: tidymycloud/caveau_qt.py
-msgid "Choose the key from the list (if it is not there, connect it and press ↻)."
-msgstr "从列表中选择密钥（如果不在列表中，请连接它并按 ↻）。"
+#: tidymycloud/base/blocco_qt.py
+msgid "No key plugged in."
+msgstr "未插入密钥。"
 
-#: tidymycloud/caveau_qt.py
-msgid "Type the key FIDO2 PIN (at least 4 characters)."
-msgstr "输入密钥 FIDO2 PIN（至少 4 个字符）。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Wrong password."
+msgstr "密码错误。"
 
-#: tidymycloud/caveau_qt.py
-msgid "Recovery key"
-msgstr "恢复密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "Recovery code"
+msgstr "恢复代码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Recovery key · {nome}"
-msgstr "恢复密钥 · {nome}"
+#: tidymycloud/base/blocco_qt.py
+msgid "Write the recovery code you saved when you turned the protection on:"
+msgstr "请填写您在启用保护时保存的恢复代码："
 
-#: tidymycloud/caveau_qt.py
-msgid "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."
-msgstr "gocryptfs 未显示恢复密钥：如果没有密码或安全密钥，将无法重新打开。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Wrong recovery code."
+msgstr "恢复代码错误。"
 
-#: tidymycloud/caveau_qt.py
-msgid "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file."
-msgstr "请将其写在纸上并妥善保管。即使您忘记密码或丢失安全密钥，它也能打开。<b>它将不再显示。</b>拥有它的人可以读取所有内容：请勿将其保存在纯文本文件中。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Touch the security key (it is blinking)…"
+msgstr "请触摸安全密钥（它正在闪烁）…"
 
-#: tidymycloud/caveau_qt.py
-msgid "⧉ Copy"
-msgstr "⧉ 复制"
+#: tidymycloud/base/blocco_qt.py
+msgid "Set password"
+msgstr "设置密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Copy to clipboard (to print it or save it in a password manager)"
-msgstr "复制到剪贴板（用于打印或保存在密码管理器中）"
+#: tidymycloud/base/blocco_qt.py
+msgid "Remove password"
+msgstr "移除密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "I wrote down the recovery key in a safe place"
-msgstr "我已将恢复密钥写在安全的地方"
+#: tidymycloud/base/blocco_qt.py
+msgid "Security keys (YubiKey, Token2…)"
+msgstr "安全密钥（YubiKey、Token2…）"
 
-#: tidymycloud/caveau_qt.py tidymycloud/cornice_qt.py tidymycloud/gui.py
-#: tidymycloud/lingua_qt.py
-msgid "Close"
-msgstr "关闭"
+#: tidymycloud/base/blocco_qt.py
+msgid "+ Register a key"
+msgstr "+ 注册密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "Protected"
-msgstr "受保护"
+#: tidymycloud/base/blocco_qt.py
+msgid "With the security key ask for the PIN too, not only the touch"
+msgstr "使用安全密钥时同时要求输入 PIN，而不只是触摸"
 
-#: tidymycloud/caveau_qt.py
-msgid "It is encrypted."
-msgstr "已加密。"
+#: tidymycloud/base/blocco_qt.py
+msgid "When and how"
+msgstr "何时及如何"
 
-#: tidymycloud/caveau_qt.py
-msgid "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key."
-msgstr "它受安全密钥保护，该密钥无法在 Windows 上使用：请使用恢复密钥打开。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Ask to open {nome}"
+msgstr "打开 {nome} 时要求授权"
 
-#: tidymycloud/caveau_qt.py
-msgid "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes."
-msgstr "选择用于保护它的安全密钥，输入其 PIN，然后按“OPEN”：接着在其闪烁时触摸它。"
+#: tidymycloud/base/blocco_qt.py
+msgid "One is enough: password or key"
+msgstr "满足一个即可：密码或密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "Enter the password to open it."
-msgstr "输入密码以打开。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Both are needed: password and key"
+msgstr "两者均必需：密码和密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "Key PIN"
-msgstr "密钥 PIN"
+#: tidymycloud/base/blocco_qt.py
+msgid "New recovery code"
+msgstr "新恢复代码"
 
-#: tidymycloud/caveau_qt.py
-msgid "password"
-msgstr "密码"
+#: tidymycloud/base/blocco_qt.py
+msgid "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}."
+msgstr "这可以防止他人趁您离开电脑时临时访问。它不会加密文件：能够访问文件的人仍然可以读取它们，并且可以通过删除 {file} 来解除保护。"
 
-#: tidymycloud/caveau_qt.py
-msgid "I lost the key or the PIN: use the recovery key"
-msgstr "我丢失了密钥或 PIN：使用恢复密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "To change the protection your authorization is needed."
+msgstr "更改此保护需要您的授权。"
 
-#: tidymycloud/caveau_qt.py
-msgid "I lost the password: use the recovery key"
-msgstr "我忘记了密码：使用恢复密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now."
+msgstr "请记下此代码并妥善保管：如果您丢失了密码或密钥，可以用它来打开 {nome}。此代码仅显示这一次。"
 
-#: tidymycloud/caveau_qt.py
-msgid "xxxxxxxx-xxxxxxxx-… (64 digits)"
-msgstr "xxxxxxxx-xxxxxxxx-…（64 位数字）"
+#: tidymycloud/base/blocco_qt.py
+msgid "Copy and close"
+msgstr "复制并关闭"
 
-#: tidymycloud/caveau_qt.py
-msgid "🔓 Open"
-msgstr "🔓 打开"
+#: tidymycloud/base/blocco_qt.py
+msgid "I wrote it down"
+msgstr "我已记录"
 
-#: tidymycloud/caveau_qt.py
-msgid "Enter the PIN of the chosen key (at least 4 characters)."
-msgstr "输入所选密钥的 PIN（至少 4 个字符）。"
+#: tidymycloud/base/blocco_qt.py
+msgid "No password"
+msgstr "无密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Opening"
-msgstr "打开"
+#: tidymycloud/base/blocco_qt.py
+msgid "Password set"
+msgstr "已设置密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»"
-msgstr "已使用恢复密钥打开。请立即从“🔒 Protected”设置新密码或密钥"
-
-#: tidymycloud/caveau_qt.py
-msgid "(«Change method or key»)."
-msgstr "(“更改方法或密钥”)。"
-
-#: tidymycloud/caveau_qt.py
-msgid "(«New recovery key…»)."
-msgstr "(“新恢复密钥…”)。"
-
-#: tidymycloud/caveau_qt.py
-msgid "Exact name:"
-msgstr "准确名称："
-
-#: tidymycloud/caveau_qt.py
-msgid "Open hidden"
-msgstr "打开隐藏项"
-
-#: tidymycloud/caveau_qt.py
-msgid "Nothing hidden with this name."
-msgstr "没有以此名称隐藏的内容。"
-
-#: tidymycloud/caveau_qt.py
-msgid "Protected · {nome}"
-msgstr "受保护 · {nome}"
-
-#: tidymycloud/caveau_qt.py
-msgid "security key (FIDO2) + PIN"
-msgstr "安全密钥 (FIDO2) + PIN"
-
-#: tidymycloud/caveau_qt.py
-msgid "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now»."
-msgstr "● 使用 {metodo} 保护。现已打开（仅在内存中明文存在，仅对您可见）：关闭程序、打开另一个程序或按“立即锁定”时将再次关闭。"
-
-#: tidymycloud/caveau_qt.py
-msgid "Encrypted vault"
-msgstr "加密保险库"
-
-#: tidymycloud/caveau_qt.py
-msgid "Closes it and makes it unreadable"
-msgstr "将其关闭并使其无法读取"
-
-#: tidymycloud/caveau_qt.py
-msgid "🔒 Lock now"
-msgstr "🔒 立即锁定"
-
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
 msgid "Change password"
 msgstr "更改密码"
 
-#: tidymycloud/caveau_qt.py
-msgid "Change method or key…"
-msgstr "更改方法或密钥…"
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/languages_qt.py
+msgid "Remove"
+msgstr "移除"
 
-#: tidymycloud/caveau_qt.py
-msgid "From password to security key (or vice versa), or another key"
-msgstr "从密码更改为安全密钥（反之亦然），或更换其他密钥"
+#: tidymycloud/base/blocco_qt.py
+msgid "Protection off: set a password or register a key."
+msgstr "保护已关闭：请设置密码或注册密钥。"
 
-#: tidymycloud/caveau_qt.py
-msgid "New recovery key…"
-msgstr "新恢复密钥…"
+#: tidymycloud/base/blocco_qt.py
+msgid "The box below is not ticked: the authorization is never asked for."
+msgstr "未勾选下方的复选框：将从不询问授权。"
 
-#: tidymycloud/caveau_qt.py
-msgid "Recreates the vault with a new password and a new recovery key"
-msgstr "使用新密码和新恢复密钥重建保险库"
+#: tidymycloud/base/blocco_qt.py
+msgid "New password (at least {MIN_PASSWORD} characters):"
+msgstr "新密码（至少 {MIN_PASSWORD} 个字符）："
 
-#: tidymycloud/caveau_qt.py
-msgid "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."
-msgstr "● 已隐藏：不会显示在列表中；通过输入准确名称使用“打开隐藏…”重新打开它。"
+#: tidymycloud/base/blocco_qt.py
+msgid "Write it again:"
+msgstr "请再次输入："
 
-#: tidymycloud/caveau_qt.py
-msgid "Show in list"
-msgstr "在列表中显示"
+#: tidymycloud/base/blocco_qt.py
+msgid "The two passwords are different."
+msgstr "两次输入的密码不一致。"
 
-#: tidymycloud/caveau_qt.py
-msgid "🙈 Hide from list and close"
-msgstr "🙈 从列表中隐藏并关闭"
+#: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
+#: tidymycloud/gui.py
+msgid "Key"
+msgstr "密钥"
 
-#: tidymycloud/caveau_qt.py
-msgid "No longer appears in the list: the exact name is required to reopen it"
-msgstr "不再显示在列表中：需要准确名称才能重新打开"
+#: tidymycloud/base/blocco_qt.py
+msgid "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”)."
+msgstr "缺少 libfido2 工具（软件包“libfido2”或“fido2-tools”）。"
 
-#: tidymycloud/caveau_qt.py
-msgid "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable."
-msgstr "通过保护它，其文件夹中的所有内容都会进入加密文件夹（保险库，AES-256）：如果没有密码或安全密钥，它将无法读取。"
+#: tidymycloud/base/blocco_qt.py
+msgid "No key plugged in: plug it in and try again."
+msgstr "未插入密钥：请插入密钥后重试。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/blocco_qt.py
+msgid "Register a key"
+msgstr "注册密钥"
+
+#: tidymycloud/base/blocco_qt.py
+msgid "Write the PIN if the key has one, then press its name and touch it when it blinks."
+msgstr "如果密钥有 PIN 码请输入，然后点击其名称并在闪烁时触摸它。"
+
+#: tidymycloud/base/blocco_qt.py
+msgid "PIN of the key (empty if it has none)"
+msgstr "密钥的 PIN 码（如果没有则留空）"
+
+#: tidymycloud/base/blocco_qt.py
+msgid "Name to give it, for example “YubiKey of the key ring”"
+msgstr "为此密钥起个名字，例如“钥匙串上的 YubiKey”"
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py
+msgid "Encrypted vault"
+msgstr "加密保险库"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Ready: what you protect becomes unreadable without its password or security key."
+msgstr "就绪：如果没有密码或安全密钥，你保护的内容将无法读取。"
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py
 msgid "Vault folder"
 msgstr "保险库文件夹"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Usual folder"
+msgstr "常用文件夹"
+
+#: tidymycloud/base/cassaforte_qt.py tidymycloud/gui.py
+msgid "Choose…"
+msgstr "请选择…"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "It is used for what you protect from now on: what is already protected stays where it is."
+msgstr "它将用于你从今以后保护的内容：已经保护的内容保持原样。"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "🔒 Lock everything now"
+msgstr "🔒 立即锁定所有内容"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Everything is locked."
+msgstr "所有内容已锁定。"
+
+#: tidymycloud/base/cassaforte_qt.py
+msgid "Still open, some program is using them: {nomi}"
+msgstr "仍处于打开状态，某些程序正在使用它们：{nomi}"
+
+#: tidymycloud/base/caveau.py
+msgid "to open «{nome}» you need the password or the security key"
+msgstr "打开 «{nome}» 需要密码或安全密钥"
+
+#: tidymycloud/base/caveau.py
+msgid "The item is protected and must be unlocked (password or key) before opening."
+msgstr "此项目受保护，打开前必须先解锁（密码或密钥）。"
+
+#: tidymycloud/base/caveau.py
+msgid "Locked"
+msgstr "已锁定"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases"
+msgstr "未找到 Dokany 安装程序：请从 github.com/dokan-dev/dokany/releases 下载"
+
+#: tidymycloud/base/caveau.py
+msgid "(code {returncode})"
+msgstr "({returncode} 代码)"
+
+#: tidymycloud/base/caveau.py
+msgid "(permission denied?)"
+msgstr "(拒绝访问？)"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany not installed"
+msgstr "未安装 Dokany"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs is missing"
+msgstr "缺少 cppcryptfs"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs failed to start"
+msgstr "cppcryptfs 启动失败"
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect password"
+msgstr "密码错误"
+
+#: tidymycloud/base/caveau.py
+msgid "{cosa} failed (cppcryptfs): {ultima}"
+msgstr "{cosa} 失败 (cppcryptfs): {ultima}"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs opened the vault but is not responding"
+msgstr "cppcryptfs 已打开保险库但无响应"
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect recovery key (or from another vault)"
+msgstr "恢复密钥错误（或属于其他保险库）"
+
+#: tidymycloud/base/caveau.py
+msgid "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection"
+msgstr "缺少 cppcryptfs (github.com/bailey27/cppcryptfs)：保护功能所需"
+
+#: tidymycloud/base/caveau.py
+msgid "Dokany is missing, the driver required by cppcryptfs to open protected folders"
+msgstr "缺少 Dokany，这是 cppcryptfs 打开受保护文件夹所需的驱动程序"
+
+#: tidymycloud/base/caveau.py
+msgid "protection is only available on Linux and Windows"
+msgstr "保护功能仅在 Linux 和 Windows 上可用"
+
+#: tidymycloud/base/caveau.py
+msgid "gocryptfs is missing («gocryptfs» package): required for protection"
+msgstr "缺少 gocryptfs（“gocryptfs”软件包）：保护功能所需"
+
+#: tidymycloud/base/caveau.py
+msgid "FUSE is missing («fuse3» package): required to open protected folders"
+msgstr "缺少 FUSE（“fuse3”软件包）：打开受保护文件夹所需"
+
+#: tidymycloud/base/caveau.py
+msgid "«script» is missing («util-linux» package): required to provide the password to gocryptfs"
+msgstr "缺少 “script”（“util-linux”软件包）：向 gocryptfs 提供密码所需"
+
+#: tidymycloud/base/caveau.py
+msgid "no response in time (was the key touched?)"
+msgstr "未及时响应（是否触摸了密钥？）"
+
+#: tidymycloud/base/caveau.py
+msgid "touch the security key (it is blinking)"
+msgstr "请触摸安全密钥（正在闪烁）"
+
+#: tidymycloud/base/caveau.py
+msgid "gocryptfs is requesting a PIN or password that was not provided:"
+msgstr "gocryptfs 请求未提供的 PIN 或密码："
+
+#: tidymycloud/base/caveau.py
+msgid "incorrect key PIN (after too many attempts the key will lock)"
+msgstr "密钥 PIN 错误（尝试次数过多后密钥将被锁定）"
+
+#: tidymycloud/base/caveau.py
+msgid "{cosa} failed (gocryptfs {codice}): {x}"
+msgstr "{cosa} 失败 (gocryptfs {codice}): {x}"
+
+#: tidymycloud/base/caveau.py
+msgid "no security key connected (YubiKey, Token2…): connect it and try again"
+msgstr "未连接安全密钥 (YubiKey, Token2…)：请连接后重试"
+
+#: tidymycloud/base/caveau.py
+msgid "the selected key is no longer connected: reconnect it and select it again"
+msgstr "所选密钥已断开连接：请重新连接并重新选择"
+
+#: tidymycloud/base/caveau.py
+msgid "multiple security keys are connected: choose which one to use"
+msgstr "已连接多个安全密钥：请选择要使用的密钥"
+
+#: tidymycloud/base/caveau.py
+msgid "Which key to use? Number:"
+msgstr "使用哪个密钥？编号："
+
+#: tidymycloud/base/caveau.py
+msgid "no key selected: enter one of the numbers from the list"
+msgstr "未选择密钥：请输入列表中的一个编号"
+
+#: tidymycloud/base/caveau.py
+msgid "the selected key is incorrect (the PIN was not sent to it: no attempt used)"
+msgstr "所选密钥不正确（未向其发送 PIN：未消耗尝试次数）"
+
+#: tidymycloud/base/caveau.py
+msgid "unknown protection method: {metodo}"
+msgstr "未知保护方法：{metodo}"
+
+#: tidymycloud/base/caveau.py
+msgid "the password must be at least 8 characters long"
+msgstr "密码长度必须至少为 8 个字符"
+
+#: tidymycloud/base/caveau.py
+msgid "the password cannot contain a line break"
+msgstr "密码不能包含换行符"
+
+#: tidymycloud/base/caveau.py
+msgid "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)"
+msgstr "在 Windows 上，仅支持使用密码保护（cppcryptfs 不支持安全密钥）"
+
+#: tidymycloud/base/caveau.py
+msgid "on Windows, the password cannot contain these characters: {strani}"
+msgstr "在 Windows 上，密码不能包含这些字符：{strani}"
+
+#: tidymycloud/base/caveau.py
+msgid "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)"
+msgstr "恢复密钥必须是 64 位十六进制数字（8 个一组，每组 8 位，带连字符）"
+
+#: tidymycloud/base/caveau.py
+msgid "vault creation"
+msgstr "创建保险库"
+
+#: tidymycloud/base/caveau.py
+msgid "the vault is missing: {cif} (drive disconnected or folder moved?)"
+msgstr "保险库丢失：{cif}（驱动器已断开或文件夹已移动？）"
+
+#: tidymycloud/base/caveau.py
+msgid "the opening folder {mp} is not empty"
+msgstr "打开文件夹 {mp} 不为空"
+
+#: tidymycloud/base/caveau.py
+msgid "it is protected with a security key: on Windows it only opens with the recovery key"
+msgstr "已受安全密钥保护：在 Windows 上只能使用恢复密钥打开"
+
+#: tidymycloud/base/caveau.py
+msgid "the security key does not open this vault (is it the right one?)"
+msgstr "安全密钥无法打开此保险库（是正确的密钥吗？）"
+
+#: tidymycloud/base/caveau.py
+msgid "passwords can only be changed in password-protected vaults (for the key: «change method»)"
+msgstr "密码只能在密码保护的保险库中更改（对于密钥：使用“更改方法”）"
+
+#: tidymycloud/base/caveau.py
+msgid "password change"
+msgstr "更改密码"
+
+#: tidymycloud/base/caveau.py
+msgid "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)"
+msgstr "{p} 空间不足：可用 {libero}，约需 {serve}（你可以为保险库选择其他文件夹）"
+
+#: tidymycloud/base/caveau.py
+msgid "operation cancelled: nothing changed"
+msgstr "操作已取消：未作任何更改"
+
+#: tidymycloud/base/caveau.py
+msgid "{dst} already exists"
+msgstr "{dst} 已存在"
+
+#: tidymycloud/base/caveau.py
+msgid "the copy of {src} does not match the original"
+msgstr "{src} 的副本与原件不符"
+
+#: tidymycloud/base/caveau.py
+msgid "it is still in use: close programs that have its files open and try again"
+msgstr "仍在占用中：请关闭打开其文件的程序后重试"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is not protected"
+msgstr "“{nome}”未受保护"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is already protected"
+msgstr "“{nome}”已受保护"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» does not exist"
+msgstr "“{nome}”不存在"
+
+#: tidymycloud/base/caveau.py
+msgid "a folder «{name}» already exists in the vault: {cif}"
+msgstr "保险库中已存在名为“{name}”的文件夹：{cif}"
+
+#: tidymycloud/base/caveau.py
+msgid "«{nome}» is not protected (or is not open)"
+msgstr "“{nome}”未受保护（或未打开）"
+
+#: tidymycloud/base/caveau.py
+msgid "only protected items can be hidden"
+msgstr "只能隐藏受保护的项目"
+
+#: tidymycloud/base/caveau.py
+msgid "{dest} already exists"
+msgstr "{dest} 已存在"
+
+#: tidymycloud/base/caveau.py
+msgid "the name «{nuovo}» is not available: choose another one"
+msgstr "名称“{nuovo}”不可用：请选择其他名称"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Stop"
+msgstr "停止"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Stops without changing anything"
+msgstr "停止且不作任何更改"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "copying and checking {nome}  ·  {fatti} of {totale}"
+msgstr "正在复制并检查 {nome}  ·  {fatti} / {totale}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "stopping…"
+msgstr "正在停止…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "choose the key…"
+msgstr "选择密钥…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "no key connected: connect it and press ↻"
+msgstr "未连接密钥：请连接并按 ↻"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Security key (YubiKey, Token2…: touch + PIN)"
+msgstr "安全密钥 (YubiKey, Token2…：触摸 + PIN)"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "at least 8 characters"
+msgstr "至少 8 个字符"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "repeat password"
+msgstr "重复密码"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Repeat"
+msgstr "重复"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Search for connected keys again"
+msgstr "重新搜索已连接的密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Key FIDO2 PIN"
+msgstr "密钥 FIDO2 PIN"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN."
+msgstr "需要密钥 FIDO2 PIN（使用 Yubico Authenticator 或 Token2 应用设置）。点击“OK”后，请在密钥闪烁时触摸它，甚至可以多次触摸。打开它需要密钥及其 PIN。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Hide from the list (reopen with «Open hidden…» by typing the exact name)"
+msgstr "从列表中隐藏（通过输入准确名称使用“打开隐藏…”重新打开）"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The password must have at least 8 characters."
+msgstr "密码必须至少包含 8 个字符。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "The two passwords do not match."
+msgstr "两次输入的密码不一致。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Choose the key from the list (if it is not there, connect it and press ↻)."
+msgstr "从列表中选择密钥（如果不在列表中，请连接它并按 ↻）。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Type the key FIDO2 PIN (at least 4 characters)."
+msgstr "输入密钥 FIDO2 PIN（至少 4 个字符）。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recovery key"
+msgstr "恢复密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recovery key · {nome}"
+msgstr "恢复密钥 · {nome}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened."
+msgstr "gocryptfs 未显示恢复密钥：如果没有密码或安全密钥，将无法重新打开。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file."
+msgstr "请将其写在纸上并妥善保管。即使您忘记密码或丢失安全密钥，它也能打开。<b>它将不再显示。</b>拥有它的人可以读取所有内容：请勿将其保存在纯文本文件中。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "⧉ Copy"
+msgstr "⧉ 复制"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Copy to clipboard (to print it or save it in a password manager)"
+msgstr "复制到剪贴板（用于打印或保存在密码管理器中）"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I wrote down the recovery key in a safe place"
+msgstr "我已将恢复密钥写在安全的地方"
+
+#: tidymycloud/base/caveau_qt.py tidymycloud/base/cornice_qt.py
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/gui.py
+msgid "Close"
+msgstr "关闭"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Protected"
+msgstr "受保护"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "It is encrypted."
+msgstr "已加密。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key."
+msgstr "它受安全密钥保护，该密钥无法在 Windows 上使用：请使用恢复密钥打开。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes."
+msgstr "选择用于保护它的安全密钥，输入其 PIN，然后按“OPEN”：接着在其闪烁时触摸它。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Enter the password to open it."
+msgstr "输入密码以打开。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Key PIN"
+msgstr "密钥 PIN"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "password"
+msgstr "密码"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I lost the key or the PIN: use the recovery key"
+msgstr "我丢失了密钥或 PIN：使用恢复密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "I lost the password: use the recovery key"
+msgstr "我忘记了密码：使用恢复密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "xxxxxxxx-xxxxxxxx-… (64 digits)"
+msgstr "xxxxxxxx-xxxxxxxx-…（64 位数字）"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🔓 Open"
+msgstr "🔓 打开"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Enter the PIN of the chosen key (at least 4 characters)."
+msgstr "输入所选密钥的 PIN（至少 4 个字符）。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Opening"
+msgstr "打开"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»"
+msgstr "已使用恢复密钥打开。请立即从“🔒 Protected”设置新密码或密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "(«Change method or key»)."
+msgstr "(“更改方法或密钥”)。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "(«New recovery key…»)."
+msgstr "(“新恢复密钥…”)。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Exact name:"
+msgstr "准确名称："
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Open hidden"
+msgstr "打开隐藏项"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Nothing hidden with this name."
+msgstr "没有以此名称隐藏的内容。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Protected · {nome}"
+msgstr "受保护 · {nome}"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "security key (FIDO2) + PIN"
+msgstr "安全密钥 (FIDO2) + PIN"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now»."
+msgstr "● 使用 {metodo} 保护。现已打开（仅在内存中明文存在，仅对您可见）：关闭程序、打开另一个程序或按“立即锁定”时将再次关闭。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Closes it and makes it unreadable"
+msgstr "将其关闭并使其无法读取"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🔒 Lock now"
+msgstr "🔒 立即锁定"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Change method or key…"
+msgstr "更改方法或密钥…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "From password to security key (or vice versa), or another key"
+msgstr "从密码更改为安全密钥（反之亦然），或更换其他密钥"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "New recovery key…"
+msgstr "新恢复密钥…"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Recreates the vault with a new password and a new recovery key"
+msgstr "使用新密码和新恢复密钥重建保险库"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name."
+msgstr "● 已隐藏：不会显示在列表中；通过输入准确名称使用“打开隐藏…”重新打开它。"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "Show in list"
+msgstr "在列表中显示"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "🙈 Hide from list and close"
+msgstr "🙈 从列表中隐藏并关闭"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "No longer appears in the list: the exact name is required to reopen it"
+msgstr "不再显示在列表中：需要准确名称才能重新打开"
+
+#: tidymycloud/base/caveau_qt.py
+msgid "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable."
+msgstr "通过保护它，其文件夹中的所有内容都会进入加密文件夹（保险库，AES-256）：如果没有密码或安全密钥，它将无法读取。"
+
+#: tidymycloud/base/caveau_qt.py
 msgid "🔒 Protect…"
 msgstr "🔒 保护…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Install Dokany…"
 msgstr "安装 Dokany…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "The driver required to open protected folders (requests administrator permission)"
 msgstr "打开受保护文件夹所需的驱动程序（需要管理员权限）"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotect…"
 msgstr "取消保护…"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Installing Dokany"
 msgstr "正在安装 Dokany"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Dokany installed: you can now protect."
 msgstr "Dokany 已安装：现在可以进行保护。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Please wait for the current operation to finish."
 msgstr "请等待当前操作完成。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Choose how to open it from now on."
 msgstr "选择从今以后如何打开它。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protect"
 msgstr "保护"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protecting"
 msgstr "正在保护"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Not protected, nothing has changed:\n{e}"
 msgstr "未受保护，未作任何更改：\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Current password:"
 msgstr "当前密码："
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "New password"
 msgstr "新密码"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Password changed. The recovery key remains the same."
 msgstr "密码已更改。恢复密钥保持不变。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Change method or key"
 msgstr "更改方法或密钥"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Recreate vault"
 msgstr "重新创建保险库"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work."
 msgstr "将使用新方法重新创建保险库（复制所有内容然后进行交换）：您将收到一个新恢复密钥，旧密钥将失效。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Recreating vault"
 msgstr "正在重新创建保险库"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Method not changed:\n{e}"
 msgstr "方法未更改：\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Hide"
 msgstr "隐藏"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?"
 msgstr "«{nome}» 将从列表中消失并关闭。若要重新打开：选择「打开隐藏…」并输入准确的名称（包括大小写），然后输入密码或密钥。\n\n如果您忘记了名称，程序将无法再找到它。是否继续？"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Back in the list."
 msgstr "已返回列表。"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?"
 msgstr "它将以未加密状态返回其文件夹，并且加密的保险库将被删除。是否继续？"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotect"
 msgstr "取消保护"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Unprotecting"
 msgstr "正在取消保护"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Protection not removed, nothing has changed:\n{e}"
 msgstr "保护未移除，没有任何更改：\n{e}"
 
-#: tidymycloud/caveau_qt.py
+#: tidymycloud/base/caveau_qt.py
 msgid "Back in the clear."
 msgstr "已恢复明文状态。"
+
+#: tidymycloud/base/cornice_qt.py
+msgid "Maximize / restore"
+msgstr "最大化 / 还原"
+
+#: tidymycloud/base/cornice_qt.py
+msgid "Minimize"
+msgstr "最小化"
+
+#: tidymycloud/base/errori_qt.py
+msgid "{nome}: unexpected error"
+msgstr "{nome}：发生意外错误"
+
+#: tidymycloud/base/errori_qt.py
+msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
+msgstr "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "⚙ Settings"
+msgstr "⚙ 设置"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Show / hide"
+msgstr "显示 / 隐藏"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Settings…"
+msgstr "设置…"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Exit"
+msgstr "退出"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Updates"
+msgstr "更新"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "{nome} {versione} is up to date."
+msgstr "{nome} {versione} 已是最新版本。"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "New version"
+msgstr "新版本"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "{nome} {ultima} is available (here: {versione})."
+msgstr "{nome} {ultima} 可用（当前版本：{versione}）。"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Update"
+msgstr "更新"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "updating…"
+msgstr "正在更新…"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Done. Open {nome} again now, to use the new version?"
+msgstr "完成。现在重新打开 {nome} 以使用新版本吗？"
+
+#: tidymycloud/base/finestra_qt.py
+msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
+msgstr "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Opening and closing"
+msgstr "打开和关闭"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "To close it for good: right-click on the icon in the tray → Exit."
+msgstr "彻底关闭：右键点击托盘图标 → 退出。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Change"
+msgstr "更改"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Theme"
+msgstr "主题"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Dark from"
+msgstr "深色模式开始时间"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "until"
+msgstr "到"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "+ New theme from this one"
+msgstr "+ 基于此主题创建新主题"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "主题文件夹"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Window"
+msgstr "窗口"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Size of the text (not with the theme of the system)"
+msgstr "文字大小（对系统主题无效）"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "More languages…"
+msgstr "更多语言…"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Add a language with your own AI key, and look for corrected translations"
+msgstr "使用您自己的 AI 密钥添加语言，并查找更正后的翻译"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Valid from the next time you open the app."
+msgstr "自下次打开应用时生效。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Press a small square to change that color."
+msgstr "点击一个小方块以更改该颜色。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "To change the colors create a theme of yours from this one."
+msgstr "若要更改颜色，请基于当前主题创建您自己的主题。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Name of the theme:"
+msgstr "主题名称："
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New theme"
+msgstr "新主题"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Languages"
+msgstr "语言"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Look for updates now"
+msgstr "立即检查更新"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "This copy ({cartella}) does not update itself."
+msgstr "此副本 ({cartella}) 不会自动更新。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Settings"
+msgstr "设置"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "General"
+msgstr "常规"
+
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/scorciatoie_qt.py
+msgid "Keys"
+msgstr "快捷键"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Appearance"
+msgstr "外观"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Protection"
+msgstr "保护"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Version"
+msgstr "版本"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Get new and corrected translations from GitHub"
+msgstr "从 GitHub 获取最新及更正的翻译"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "立即检查"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Add a language"
+msgstr "添加语言"
+
+#: tidymycloud/base/languages_qt.py
+msgid "New language:"
+msgstr "新语言："
+
+#: tidymycloud/base/languages_qt.py
+msgid "Translated by:"
+msgstr "翻译者："
+
+#: tidymycloud/base/languages_qt.py
+msgid "Forget the key"
+msgstr "清除密钥"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Get one"
+msgstr "获取密钥"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Your key:"
+msgstr "您的密钥："
+
+#: tidymycloud/base/languages_qt.py
+msgid "Translate and add"
+msgstr "翻译并添加"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
+msgstr "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Change the key…"
+msgstr "更改密钥…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Enter the key…"
+msgstr "输入密钥…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 (texts in English: %2)"
+msgstr "%1（英文文本：%2）"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Complete"
+msgstr "补全"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Save to a file…"
+msgstr "保存到文件…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The key is not valid."
+msgstr "密钥无效。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The service is overloaded: try again in a while."
+msgstr "服务负载过高：请稍后重试。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The credit is over."
+msgstr "额度已用完。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The key is missing."
+msgstr "缺少密钥。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The limit of this key is reached: try again later."
+msgstr "此密钥已达到使用限制：请稍后重试。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "It did not work: try again, or with another service."
+msgstr "操作失败：请重试，或更换其他服务。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "No answer: check the connection."
+msgstr "无响应：请检查网络连接。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Working…"
+msgstr "处理中…"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Updated: %1"
+msgstr "已更新：%1"
+
+#: tidymycloud/base/languages_qt.py
+msgid "The translations are up to date."
+msgstr "翻译已是最新。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 added. Texts still in English: %2."
+msgstr "已添加 %1。仍为英文的文本：%2。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "%1 is ready: choose it above."
+msgstr "%1 已就绪：请在上方选择。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "API key of %1:"
+msgstr "%1 的 API 密钥："
+
+#: tidymycloud/base/languages_qt.py
+msgid "Key saved in the keyring."
+msgstr "密钥已保存在密钥环中。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "There is no keyring: the key is in a file only you can read."
+msgstr "未找到密钥环：密钥已保存在仅您可读的文件中。"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Where should the language be saved?"
+msgstr "语言文件应保存到哪里？"
+
+#: tidymycloud/base/languages_qt.py
+msgid "Language saved."
+msgstr "语言已保存。"
+
+#: tidymycloud/base/opzioni.py
+msgid "invalid value for {id}: {testo}"
+msgstr "{id} 的值无效：{testo}"
+
+#: tidymycloud/base/opzioni.py
+msgid "unknown option: {a}"
+msgstr "未知选项：{a}"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Click a box and press the keys you want. Two for each command; Delete empties the box."
+msgstr "点击一个框并按下您想要的按键。每个命令两个按键；按 Delete 键可清空。"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Command"
+msgstr "命令"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Or"
+msgstr "或"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Back to the original keys"
+msgstr "恢复默认快捷键"
+
+#: tidymycloud/base/scorciatoie_qt.py
+msgid "Those keys were of “{nome}”: now it does not have them any more."
+msgstr "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
+
+#: tidymycloud/base/temi.py
+msgid "Background"
+msgstr "背景"
+
+#: tidymycloud/base/temi.py
+msgid "Borders"
+msgstr "边框"
+
+#: tidymycloud/base/temi.py
+msgid "Fields"
+msgstr "字段"
+
+#: tidymycloud/base/temi.py
+msgid "Panels"
+msgstr "面板"
+
+#: tidymycloud/base/temi.py
+msgid "Primary"
+msgstr "主要"
+
+#: tidymycloud/base/temi.py
+msgid "Accent"
+msgstr "强调色"
+
+#: tidymycloud/base/temi.py
+msgid "Buttons"
+msgstr "按钮"
+
+#: tidymycloud/base/temi.py
+msgid "Danger"
+msgstr "危险"
+
+#: tidymycloud/base/temi.py
+msgid "Good"
+msgstr "好"
+
+#: tidymycloud/base/temi.py
+msgid "Warning"
+msgstr "警告"
+
+#: tidymycloud/base/temi.py
+msgid "Faint text"
+msgstr "淡色文本"
+
+#: tidymycloud/base/temi.py
+msgid "Text"
+msgstr "文本"
+
+#: tidymycloud/base/temi.py
+msgid "Text on the primary color"
+msgstr "主要颜色上的文本"
+
+#: tidymycloud/base/temi.py
+msgid "Always the same"
+msgstr "始终保持一致"
+
+#: tidymycloud/base/temi.py
+msgid "Light or dark by the clock"
+msgstr "根据时间自动切换浅色或深色"
+
+#: tidymycloud/base/temi.py
+msgid "Light or dark like the system"
+msgstr "跟随系统自动切换浅色或深色"
+
+#: tidymycloud/base/temi.py
+msgid "Like the theme"
+msgstr "跟随主题"
+
+#: tidymycloud/base/temi.py
+msgid "Of the app"
+msgstr "应用自带"
+
+#: tidymycloud/base/temi.py
+msgid "Of the system"
+msgstr "系统自带"
+
+#: tidymycloud/base/temi.py
+msgid "The one of the system"
+msgstr "系统默认"
 
 #: tidymycloud/cli.py
 msgid "duplicates · structure · minimal ai   v{VERSIONE}"
@@ -1935,43 +2666,6 @@ msgstr "多边形"
 msgid "sparkles"
 msgstr "闪光"
 
-#: tidymycloud/core.py tidymycloud/gui.py tidymycloud/languages_qt.py
-#: tidymycloud/lingua_qt.py
-msgid "Language"
-msgstr "语言"
-
-#: tidymycloud/core.py
-msgid "Start at system login (hidden in tray)"
-msgstr "在系统登录时启动（在托盘中隐藏）"
-
-#: tidymycloud/core.py
-msgid "✕ hides it in the tray instead of closing it"
-msgstr "点击 ✕ 时最小化到系统托盘而不是关闭"
-
-#: tidymycloud/core.py
-msgid "Check for updates on startup"
-msgstr "启动时检查更新"
-
-#: tidymycloud/core.py
-msgid "System window title bar (from next start)"
-msgstr "系统窗口标题栏（从下次启动开始）"
-
-#: tidymycloud/cornice_qt.py
-msgid "Maximize / restore"
-msgstr "最大化 / 还原"
-
-#: tidymycloud/cornice_qt.py
-msgid "Minimize"
-msgstr "最小化"
-
-#: tidymycloud/errori_qt.py
-msgid "{nome}: unexpected error"
-msgstr "{nome}：发生意外错误"
-
-#: tidymycloud/errori_qt.py
-msgid "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}"
-msgstr "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
-
 #: tidymycloud/gui.py
 msgid "📂 Open Path"
 msgstr "📂 打开路径"
@@ -1979,10 +2673,6 @@ msgstr "📂 打开路径"
 #: tidymycloud/gui.py
 msgid "Open in file manager (PC folder or cloud mounted by Cloud-sync)"
 msgstr "在文件管理器中打开（电脑文件夹或由 Cloud-sync 挂载的云盘）"
-
-#: tidymycloud/gui.py
-msgid "SESSION  ·  REMOTE"
-msgstr "会话  ·  远程"
 
 #: tidymycloud/gui.py
 msgid "○ NO SESSION"
@@ -2237,116 +2927,8 @@ msgid "Apply"
 msgstr "应用"
 
 #: tidymycloud/gui.py
-msgid "Options"
-msgstr "选项"
-
-#: tidymycloud/gui.py
 msgid "Icon"
 msgstr "图标"
-
-#: tidymycloud/gui.py
-msgid "Language…"
-msgstr "语言…"
-
-#: tidymycloud/gui.py
-msgid "Choose the language of the program, or add one"
-msgstr "选择程序语言或添加新语言"
-
-#: tidymycloud/gui.py
-msgid "Behavior"
-msgstr "行为"
-
-#: tidymycloud/gui.py
-msgid "When I press X, send to tray instead of closing (running operations continue)"
-msgstr "当我按下 X 时，最小化到托盘而不是关闭（运行中的操作将继续）"
-
-#: tidymycloud/gui.py
-msgid "Start at system login (starts hidden in the tray)"
-msgstr "开机时自动启动（在托盘中隐藏启动）"
-
-#: tidymycloud/gui.py
-msgid "The system tray is not available in this session."
-msgstr "当前会话不可用系统托盘。"
-
-#: tidymycloud/gui.py
-msgid "To actually exit: tray menu → Exit (or Ctrl+Q)."
-msgstr "实际退出：托盘菜单 → 退出（或按 Ctrl+Q）。"
-
-#: tidymycloud/gui.py
-msgid "Use system window title bar instead of themed buttons (takes effect from next start)"
-msgstr "使用系统窗口标题栏代替主题按钮（将在下次启动时生效）"
-
-#: tidymycloud/gui.py
-msgid "Updates"
-msgstr "更新"
-
-#: tidymycloud/gui.py
-msgid "Installed version: {VERSIONE}"
-msgstr "已安装版本：{VERSIONE}"
-
-#: tidymycloud/gui.py
-msgid "↻ Check for updates"
-msgstr "↻ 检查更新"
-
-#: tidymycloud/gui.py
-msgid "Check on GitHub if there is a new version (does not modify anything)"
-msgstr "在 GitHub 上检查是否有新版本（不会修改任何内容）"
-
-#: tidymycloud/gui.py
-msgid "Install and restart"
-msgstr "安装并重启"
-
-#: tidymycloud/gui.py
-msgid "Download new commits and reinstall (without sudo); sessions and key remain"
-msgstr "下载新提交并重新安装（无需 sudo）；会话和密钥将保留"
-
-#: tidymycloud/gui.py
-msgid "Check for updates at startup (if a new version is available, ask to install it)"
-msgstr "启动时检查更新（如果有新版本可用，则询问是否安装）"
-
-#: tidymycloud/gui.py
-msgid "Save"
-msgstr "保存"
-
-#: tidymycloud/gui.py
-msgid "Checking on GitHub…"
-msgstr "正在 GitHub 上检查…"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata})."
-msgstr "<span style='color:{GRN}'>✔ Tidy My Cloud 已是最新版本</span>（版本 {installata}）。"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
-msgstr "<span style='color:{YEL}'>可用版本 {ultima}</span>（已安装：{installata}）。<br><span style='color:{DIM}'>{novita}</span>"
-
-#: tidymycloud/gui.py
-msgid "Install {ultima} and restart"
-msgstr "安装 {ultima} 并重启"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{RED}'>Check failed:</span> {e}"
-msgstr "<span style='color:{RED}'>检查失败：</span> {e}"
-
-#: tidymycloud/gui.py
-msgid "An operation is in progress (scan, execution…): wait for it to finish, then update."
-msgstr "有操作正在进行中（扫描、执行…）：请等待其完成后再更新。"
-
-#: tidymycloud/gui.py
-msgid "Updating…"
-msgstr "正在更新…"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>"
-msgstr "<span style='color:{GRN}'>✔ 已更新：Tidy My Cloud 正在重启…</span>"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{RED}'>Update failed:</span> {e}"
-msgstr "<span style='color:{RED}'>更新失败：</span> {e}"
-
-#: tidymycloud/gui.py
-msgid "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>"
-msgstr "<span style='color:{GRN}'>✔ 已下载：正在安装并重新打开…</span>"
 
 #: tidymycloud/gui.py
 msgid "Exclusions"
@@ -2375,6 +2957,10 @@ msgstr "排除大于以下大小的文件"
 #: tidymycloud/gui.py
 msgid "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid."
 msgstr "被排除的文件绝不会被当作重复项、同名文件或垃圾清理；如果某个组中只剩下一个副本，该组将消失。文件夹仍会按结构移动。AI 请求不会改变：保存的响应依然有效。"
+
+#: tidymycloud/gui.py
+msgid "Save"
+msgstr "保存"
 
 #: tidymycloud/gui.py
 msgid "Not duplicates"
@@ -2443,12 +3029,12 @@ msgid "Sessions…"
 msgstr "会话…"
 
 #: tidymycloud/gui.py
-msgid "🔒 Protected"
-msgstr "🔒 已保护"
-
-#: tidymycloud/gui.py
 msgid "Protects the session with a password or security key (encrypted)"
 msgstr "使用密码或安全密钥保护会话（已加密）"
+
+#: tidymycloud/gui.py
+msgid "🔒 Protected"
+msgstr "🔒 已保护"
 
 #: tidymycloud/gui.py
 msgid "Cloud inventory"
@@ -2505,10 +3091,6 @@ msgstr "你手动更改了某些内容吗？仅重新扫描这些文件夹：它
 #: tidymycloud/gui.py
 msgid "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5"
 msgstr "文件夹用 ; 分隔   例如：Photos/2014; Phone backup/Nexus 5"
-
-#: tidymycloud/gui.py
-msgid "Choose…"
-msgstr "请选择…"
 
 #: tidymycloud/gui.py
 msgid "↻ Rescan folders"
@@ -3765,24 +4347,8 @@ msgid "Discarding the interrupted execution. If anything was already done you wi
 msgstr "正在丢弃中断的执行。如果已有任何操作完成，您需要在制定新计划之前重新扫描。"
 
 #: tidymycloud/gui.py
-msgid "Icon, tray, start with system"
-msgstr "图标、托盘、随系统启动"
-
-#: tidymycloud/gui.py
-msgid "⚙ Options"
-msgstr "⚙ 选项"
-
-#: tidymycloud/gui.py
-msgid "Show / hide"
-msgstr "显示 / 隐藏"
-
-#: tidymycloud/gui.py
-msgid "Options…"
-msgstr "选项…"
-
-#: tidymycloud/gui.py
-msgid "Exit"
-msgstr "退出"
+msgid "Vault"
+msgstr "保险库"
 
 #: tidymycloud/gui.py
 msgid "Wait for the current operation to finish."
@@ -3823,34 +4389,6 @@ msgstr "完成"
 #: tidymycloud/gui.py
 msgid "READY"
 msgstr "就绪"
-
-#: tidymycloud/gui.py
-msgid "Tidy My Cloud {ultima} is available (installed: {installata})."
-msgstr "Tidy My Cloud {ultima} 可用（已安装：{installata}）。"
-
-#: tidymycloud/gui.py
-msgid "\n\nWhat's new:\n{novita}"
-msgstr "\n\n更新内容：\n{novita}"
-
-#: tidymycloud/gui.py
-msgid "\n\nUpdate now? Tidy My Cloud will restart on the same session."
-msgstr "\n\n现在更新？Tidy My Cloud 将在同一会话上重启。"
-
-#: tidymycloud/gui.py
-msgid "Update"
-msgstr "更新"
-
-#: tidymycloud/gui.py
-msgid "Update available"
-msgstr "有可用更新"
-
-#: tidymycloud/gui.py
-msgid "options saved · does not start with the system"
-msgstr "选项已保存 · 不随系统启动"
-
-#: tidymycloud/gui.py
-msgid "options saved · starts with the system"
-msgstr "选项已保存 · 随系统启动"
 
 #: tidymycloud/gui.py
 msgid "opening only the first 20 of {percorsi}"
@@ -3921,172 +4459,12 @@ msgid "invalid path: {strip}"
 msgstr "无效路径：{strip}"
 
 #: tidymycloud/gui.py
-msgid "<span style='color:{CYA}'>▸</span> {t}"
-msgstr "<span style='color:{CYA}'>▸</span> {t}"
-
-#: tidymycloud/gui.py
-msgid "Running in the tray: click the icon to reopen, right-click → Exit to close."
-msgstr "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
-
-#: tidymycloud/gui.py
 msgid "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?"
 msgstr "有一项操作正在进行中。关闭将中断它；你的选择已保存，你可以稍后恢复运行。要关闭吗？"
 
 #: tidymycloud/gui.py
 msgid "Operation in Progress"
 msgstr "操作进行中"
-
-#: tidymycloud/languages_qt.py
-msgid "Get new and corrected translations from GitHub"
-msgstr "从 GitHub 获取最新及更正的翻译"
-
-#: tidymycloud/languages_qt.py
-msgid "Look for them now"
-msgstr "立即检查"
-
-#: tidymycloud/languages_qt.py
-msgid "Add a language"
-msgstr "添加语言"
-
-#: tidymycloud/languages_qt.py
-msgid "New language:"
-msgstr "新语言："
-
-#: tidymycloud/languages_qt.py
-msgid "Translated by:"
-msgstr "翻译者："
-
-#: tidymycloud/languages_qt.py
-msgid "Forget the key"
-msgstr "清除密钥"
-
-#: tidymycloud/languages_qt.py
-msgid "Get one"
-msgstr "获取密钥"
-
-#: tidymycloud/languages_qt.py
-msgid "Your key:"
-msgstr "您的密钥："
-
-#: tidymycloud/languages_qt.py
-msgid "Translate and add"
-msgstr "翻译并添加"
-
-#: tidymycloud/languages_qt.py
-msgid "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer."
-msgstr "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
-
-#: tidymycloud/languages_qt.py
-msgid "Change the key…"
-msgstr "更改密钥…"
-
-#: tidymycloud/languages_qt.py
-msgid "Enter the key…"
-msgstr "输入密钥…"
-
-#: tidymycloud/languages_qt.py
-msgid "%1 (texts in English: %2)"
-msgstr "%1（英文文本：%2）"
-
-#: tidymycloud/languages_qt.py
-msgid "Complete"
-msgstr "补全"
-
-#: tidymycloud/languages_qt.py
-msgid "Save to a file…"
-msgstr "保存到文件…"
-
-#: tidymycloud/languages_qt.py
-msgid "Remove"
-msgstr "移除"
-
-#: tidymycloud/languages_qt.py
-msgid "The key is not valid."
-msgstr "密钥无效。"
-
-#: tidymycloud/languages_qt.py
-msgid "The service is overloaded: try again in a while."
-msgstr "服务负载过高：请稍后重试。"
-
-#: tidymycloud/languages_qt.py
-msgid "The credit is over."
-msgstr "额度已用完。"
-
-#: tidymycloud/languages_qt.py
-msgid "The key is missing."
-msgstr "缺少密钥。"
-
-#: tidymycloud/languages_qt.py
-msgid "The limit of this key is reached: try again later."
-msgstr "此密钥已达到使用限制：请稍后重试。"
-
-#: tidymycloud/languages_qt.py
-msgid "It did not work: try again, or with another service."
-msgstr "操作失败：请重试，或更换其他服务。"
-
-#: tidymycloud/languages_qt.py
-msgid "No answer: check the connection."
-msgstr "无响应：请检查网络连接。"
-
-#: tidymycloud/languages_qt.py
-msgid "Working…"
-msgstr "处理中…"
-
-#: tidymycloud/languages_qt.py
-msgid "Updated: %1"
-msgstr "已更新：%1"
-
-#: tidymycloud/languages_qt.py
-msgid "The translations are up to date."
-msgstr "翻译已是最新。"
-
-#: tidymycloud/languages_qt.py
-msgid "%1 added. Texts still in English: %2."
-msgstr "已添加 %1。仍为英文的文本：%2。"
-
-#: tidymycloud/languages_qt.py
-msgid "%1 is ready: choose it above."
-msgstr "%1 已就绪：请在上方选择。"
-
-#: tidymycloud/languages_qt.py
-msgid "API key of %1:"
-msgstr "%1 的 API 密钥："
-
-#: tidymycloud/languages_qt.py
-msgid "Key saved in the keyring."
-msgstr "密钥已保存在密钥环中。"
-
-#: tidymycloud/languages_qt.py
-msgid "There is no keyring: the key is in a file only you can read."
-msgstr "未找到密钥环：密钥已保存在仅您可读的文件中。"
-
-#: tidymycloud/languages_qt.py
-msgid "Where should the language be saved?"
-msgstr "语言文件应保存到哪里？"
-
-#: tidymycloud/languages_qt.py
-msgid "Language saved."
-msgstr "语言已保存。"
-
-#: tidymycloud/lingua.py
-msgid "Language of the system"
-msgstr "系统语言"
-
-#: tidymycloud/lingua_qt.py
-msgid "Valid from the next time you open the program."
-msgstr "将在下次打开程序时生效。"
-
-#: tidymycloud/lingua_qt.py
-msgid "The language was not saved:\n{e}"
-msgstr "语言设置保存失败：\n{e}"
-
-#: tidymycloud/opzioni.py
-msgid "invalid value for {id}: {testo}"
-msgstr "{id} 的值无效：{testo}"
-
-#: tidymycloud/opzioni.py
-msgid "unknown option: {a}"
-msgstr "未知选项：{a}"
 
 #: tidymycloud/sistema.py
 msgid "rclone already present"
@@ -4107,3 +4485,31 @@ msgstr "Windows 回收站：错误 {codice}（共 {blocco} 个文件的批次）
 #: tidymycloud/sistema.py
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "缺少 'gio' 命令（glib2 软件包）：未修改任何文件"
+
+#: tidymycloud/base/temi/allerta.json
+msgid "Red alert"
+msgstr "红色警报"
+
+#: tidymycloud/base/temi/ambra.json
+msgid "Amber watch"
+msgstr "琥珀色警示"
+
+#: tidymycloud/base/temi/fosforo.json
+msgid "Green phosphor"
+msgstr "绿色荧光"
+
+#: tidymycloud/base/temi/magma.json
+msgid "Purple magma"
+msgstr "紫色岩浆"
+
+#: tidymycloud/base/temi/neon-chiaro.json
+msgid "Cyberpunk light"
+msgstr "Cyberpunk 浅色"
+
+#: tidymycloud/base/temi/neon.json
+msgid "Cyberpunk"
+msgstr "Cyberpunk"
+
+#: tidymycloud/programma.json
+msgid "Duplicates and tidying of the cloud folders"
+msgstr "查找重复文件并整理云端文件夹"

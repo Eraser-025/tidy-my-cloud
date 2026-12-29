@@ -1,7 +1,271 @@
 {
  "language": "ja",
- "revision": 11,
+ "revision": 14,
  "texts": {
+  "GitHub is not reachable: {e}": [
+   "GitHubに接続できません：{e}"
+  ],
+  "GitHub is not reachable or access denied:": [
+   "GitHub に接続できないか、アクセスが拒否されました:"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "GitHub上のバージョンを読み込めません（招待と「gh auth login」が必要です）"
+  ],
+  "this is the development folder: it does not update itself": [
+   "ここは開発用フォルダーです：自動的には更新されません"
+  ],
+  "the update failed:": [
+   "アップデートに失敗しました:"
+  ],
+  "Color theme": [
+   "カラーテーマ"
+  ],
+  "Dark theme": [
+   "ダークテーマ"
+  ],
+  "Light theme": [
+   "ライトテーマ"
+  ],
+  "Language": [
+   "言語"
+  ],
+  "Language of the system": [
+   "システムの言語"
+  ],
+  "Start at system login (hidden in tray)": [
+   "システムログイン時に起動 (トレイに非表示)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "✕ で閉じずにトレイに隠す"
+  ],
+  "Look for a new version every time the app opens": [
+   "アプリ起動時に毎回新しいバージョンを確認する"
+  ],
+  "Change of theme": [
+   "テーマの変更"
+  ],
+  "Title bar": [
+   "タイトルバー"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} は保護されています：開くには認証が必要です。"
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "パスワードは {MIN_PASSWORD} 文字以上である必要があります"
+  ],
+  "time's up: the key was not touched": [
+   "時間切れです: セキュリティキーがタッチされませんでした"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "このキーには PIN が必要です: 入力してもう一度やり直してください"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "間違った PIN です (試行回数が多すぎるとキーがロックされます)"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN がロックされました: キーを一度抜いてからもう一度挿すか、リセットする必要があります"
+  ],
+  "this key is not among the registered ones": [
+   "このキーは登録されていません"
+  ],
+  "the key was not touched in time": [
+   "制限時間内にキーがタッチされませんでした"
+  ],
+  "no message": [
+   "メッセージはありません"
+  ],
+  "the key did not reply: {x}": [
+   "キーが応答しませんでした: {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "キーからの応答が無効です: {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "このキーは登録されていません (PIN が送信されませんでした)"
+  ],
+  "the PIN of the key is needed too": [
+   "キーの PIN も必要です"
+  ],
+  "the signature of the key is not valid": [
+   "キーの署名が無効です"
+  ],
+  "authorization": [
+   "認証"
+  ],
+  "Authorization": [
+   "認証"
+  ],
+  "Both are needed: the password and the security key.": [
+   "パスワードとセキュリティキーの両方が必要です。"
+  ],
+  "Password": [
+   "パスワード"
+  ],
+  "Unlock": [
+   "ロック解除"
+  ],
+  "Security key": [
+   "セキュリティキー"
+  ],
+  "PIN of the key": [
+   "キーの PIN"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "お使いのキーの名前を押して、点滅したらタッチしてください。"
+  ],
+  "↻ Look for the keys": [
+   "↻ キーを検索"
+  ],
+  "I lost the password or the key": [
+   "パスワードまたはキーを紛失しました"
+  ],
+  "Cancel": [
+   "キャンセル"
+  ],
+  "Good. Now the password.": [
+   "完了しました。次はパスワードを入力してください。"
+  ],
+  "Good. Now the security key.": [
+   "完了しました。次はセキュリティキーを使用してください。"
+  ],
+  "No key plugged in.": [
+   "キーが接続されていません。"
+  ],
+  "Wrong password.": [
+   "パスワードが間違っています。"
+  ],
+  "Recovery code": [
+   "回復コード"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "保護を有効にしたときに保存した回復コードを入力してください："
+  ],
+  "Wrong recovery code.": [
+   "回復コードが間違っています。"
+  ],
+  "Touch the security key (it is blinking)…": [
+   "セキュリティキーをタッチしてください (点滅しています)…"
+  ],
+  "Set password": [
+   "パスワードを設定"
+  ],
+  "Remove password": [
+   "パスワードを削除"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "セキュリティキー (YubiKey、Token2 など)"
+  ],
+  "+ Register a key": [
+   "+ キーを登録"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "セキュリティキーを使用する際、タッチだけでなく PIN も要求する"
+  ],
+  "When and how": [
+   "タイミングと方法"
+  ],
+  "Ask to open {nome}": [
+   "{nome} を開くときに認証を求める"
+  ],
+  "One is enough: password or key": [
+   "パスワードまたはキーのいずれか1つで十分です"
+  ],
+  "Both are needed: password and key": [
+   "パスワードとキーの両方が必要です"
+  ],
+  "New recovery code": [
+   "新しい回復コード"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "ちょっとの間PCから離れるときに第三者を締め出します。ファイルは暗号化されません：アクセスできる人はファイルを読むことができ、{file} を削除して保護を解除することも可能です。"
+  ],
+  "To change the protection your authorization is needed.": [
+   "保護設定を変更するには、ご本人の認証が必要です。"
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "このコードを書き留めて安全な場所に保管してください：パスワードやキーを紛失した場合に {nome} を開くことができます。これは今しか表示されません。"
+  ],
+  "Copy and close": [
+   "コピーして閉じる"
+  ],
+  "I wrote it down": [
+   "書き留めました"
+  ],
+  "No password": [
+   "パスワードなし"
+  ],
+  "Password set": [
+   "パスワード設定済み"
+  ],
+  "Change password": [
+   "パスワードを変更"
+  ],
+  "Remove": [
+   "削除"
+  ],
+  "Protection off: set a password or register a key.": [
+   "保護が無効です: パスワードを設定するか、キーを登録してください。"
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "下のチェックボックスがオフになっています：認証は要求されません。"
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "新しいパスワード ({MIN_PASSWORD} 文字以上):"
+  ],
+  "Write it again:": [
+   "もう一度入力してください:"
+  ],
+  "The two passwords are different.": [
+   "入力された 2 つのパスワードが一致しません。"
+  ],
+  "Key": [
+   "キー"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "libfido2 のツールが見つかりません（「libfido2」または「fido2-tools」パッケージが必要です）。"
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "キーが接続されていません: 接続してもう一度やり直してください。"
+  ],
+  "Register a key": [
+   "キーを登録"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "キーに PIN がある場合は入力し、名前を押してから、点滅したらキーに触れてください。"
+  ],
+  "PIN of the key (empty if it has none)": [
+   "キーの PIN (設定していない場合は空欄)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "キーに付ける名前（例：「キーホルダーの YubiKey」）"
+  ],
+  "Encrypted vault": [
+   "暗号化されたヴォールト"
+  ],
+  "Ready: what you protect becomes unreadable without its password or security key.": [
+   "準備完了：保護したものは、パスワードやセキュリティキーなしでは読み取れなくなります。"
+  ],
+  "Vault folder": [
+   "ヴォールトフォルダ"
+  ],
+  "Usual folder": [
+   "通常のフォルダ"
+  ],
+  "Choose…": [
+   "選択…"
+  ],
+  "It is used for what you protect from now on: what is already protected stays where it is.": [
+   "これは今後保護するものに適用されます：すでに保護されているものはそのままになります。"
+  ],
+  "🔒 Lock everything now": [
+   "🔒 すべて今すぐロック"
+  ],
+  "Everything is locked.": [
+   "すべてロックされました。"
+  ],
+  "Still open, some program is using them: {nomi}": [
+   "まだ開いています。以下のプログラムが使用しています：{nomi}"
+  ],
   "to open «{nome}» you need the password or the security key": [
    "「{nome}」を開くにはパスワードまたはセキュリティキーが必要です"
   ],
@@ -31,9 +295,6 @@
   ],
   "incorrect password": [
    "パスワードが間違っています"
-  ],
-  "no message": [
-   "メッセージはありません"
   ],
   "{cosa} failed (cppcryptfs): {ultima}": [
    "{cosa}に失敗しました (cppcryptfs): {ultima}"
@@ -191,9 +452,6 @@
   "no key connected: connect it and press ↻": [
    "キーが接続されていません: 接続して ↻ を押してください"
   ],
-  "Password": [
-   "パスワード"
-  ],
   "Security key (YubiKey, Token2…: touch + PIN)": [
    "セキュリティキー (YubiKey, Token2…: タッチ + PIN)"
   ],
@@ -206,9 +464,6 @@
   "Repeat": [
    "再入力"
   ],
-  "Key": [
-   "キー"
-  ],
   "Search for connected keys again": [
    "接続されたキーを再検索"
   ],
@@ -220,9 +475,6 @@
   ],
   "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
    "リストから非表示にする（正確な名前を入力して「非表示を開く…」から再オープン）"
-  ],
-  "Cancel": [
-   "キャンセル"
   ],
   "The password must have at least 8 characters.": [
    "パスワードは8文字以上である必要があります。"
@@ -326,17 +578,11 @@
   "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
    "● {metodo} で保護されています。現在開いています（メモリ内でのみ読み取り可能）: プログラムを閉じるか、別のファイルを開くか、「今すぐロック」を押すと再度閉じます。"
   ],
-  "Encrypted vault": [
-   "暗号化されたヴォールト"
-  ],
   "Closes it and makes it unreadable": [
    "閉じて読み取り不可にします"
   ],
   "🔒 Lock now": [
    "🔒 今すぐロック"
-  ],
-  "Change password": [
-   "パスワードを変更"
   ],
   "Change method or key…": [
    "メソッドまたはキーを変更…"
@@ -364,9 +610,6 @@
   ],
   "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
    "保護すると、そのフォルダ内のすべてが暗号化フォルダ（ヴォールト、AES-256）に移動します。パスワードやセキュリティキーがないと読み取れません。"
-  ],
-  "Vault folder": [
-   "ヴォールトフォルダ"
   ],
   "🔒 Protect…": [
    "🔒 保護…"
@@ -448,6 +691,309 @@
   ],
   "Back in the clear.": [
    "暗号化が解除されました。"
+  ],
+  "Maximize / restore": [
+   "最大化 / 元に戻す"
+  ],
+  "Minimize": [
+   "最小化"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: 予期せぬエラー"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "問題が発生しましたが、{nome} は開いたままになります。\n\n{breve}\n\n詳細は {registro} を確認してください"
+  ],
+  "⚙ Settings": [
+   "⚙ 設定"
+  ],
+  "Show / hide": [
+   "表示 / 非表示"
+  ],
+  "Settings…": [
+   "設定…"
+  ],
+  "Exit": [
+   "終了"
+  ],
+  "Updates": [
+   "アップデート"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} は最新です。"
+  ],
+  "New version": [
+   "新しいバージョン"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} が利用可能です（現在のバージョン：{versione}）。"
+  ],
+  "Update": [
+   "アップデート"
+  ],
+  "updating…": [
+   "アップデート中…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "完了しました。新しいバージョンを使用するために、今すぐ {nome} を再起動しますか？"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "トレイで実行中: アイコンをクリックして再開、右クリック → 終了 で閉じます。"
+  ],
+  "Opening and closing": [
+   "開くときと閉じるとき"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "完全に終了するには：トレイアイコンを右クリック → 終了"
+  ],
+  "Change": [
+   "変更"
+  ],
+  "Theme": [
+   "テーマ"
+  ],
+  "Dark from": [
+   "ダークモード開始時刻："
+  ],
+  "until": [
+   "終了時刻"
+  ],
+  "+ New theme from this one": [
+   "+ このテーマを元に新しいテーマを作成"
+  ],
+  "Folder of the themes": [
+   "テーマのフォルダ"
+  ],
+  "Window": [
+   "ウィンドウ"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "テキストサイズ（システムのテーマを使用しない場合）"
+  ],
+  "More languages…": [
+   "その他の言語…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "自分のAIキーを使用して言語を追加し、修正された翻訳を探す"
+  ],
+  "Valid from the next time you open the app.": [
+   "アプリを次に開いたときから有効になります。"
+  ],
+  "Press a small square to change that color.": [
+   "色を変更するには、小さな四角形をクリックしてください。"
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
+  ],
+  "Name of the theme:": [
+   "テーマの名前:"
+  ],
+  "New theme": [
+   "新しいテーマ"
+  ],
+  "Languages": [
+   "言語"
+  ],
+  "Look for updates now": [
+   "今すぐアップデートを確認"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "このコピー（{cartella}）は自動更新されません。"
+  ],
+  "Settings": [
+   "設定"
+  ],
+  "General": [
+   "一般"
+  ],
+  "Keys": [
+   "ショートカットキー"
+  ],
+  "Appearance": [
+   "外観"
+  ],
+  "Protection": [
+   "保護"
+  ],
+  "Version": [
+   "バージョン"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "GitHubから新しい修正された翻訳を取得する"
+  ],
+  "Look for them now": [
+   "今すぐ確認する"
+  ],
+  "Add a language": [
+   "言語を追加"
+  ],
+  "New language:": [
+   "新しい言語:"
+  ],
+  "Translated by:": [
+   "翻訳者:"
+  ],
+  "Forget the key": [
+   "キーを忘れる"
+  ],
+  "Get one": [
+   "取得する"
+  ],
+  "Your key:": [
+   "あなたのキー:"
+  ],
+  "Translate and add": [
+   "翻訳して追加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "アプリのテキストは、お使いのキーを使用して選択したサービスに送信されます。費用は自己負担となります。言語はこのコンピューター上に保持されます。"
+  ],
+  "Change the key…": [
+   "キーを変更…"
+  ],
+  "Enter the key…": [
+   "キーを入力…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (英語テキスト: %2)"
+  ],
+  "Complete": [
+   "残りを翻訳"
+  ],
+  "Save to a file…": [
+   "ファイルに保存…"
+  ],
+  "The key is not valid.": [
+   "キーが無効です。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "サービスが混雑しています。しばらくしてからもう一度お試しください。"
+  ],
+  "The credit is over.": [
+   "クレジットが終了しました。"
+  ],
+  "The key is missing.": [
+   "キーがありません。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "このキーの制限に達しました。後で再度お試しください。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "機能しませんでした。もう一度試すか、別のサービスを使用してください。"
+  ],
+  "No answer: check the connection.": [
+   "応答がありません。接続を確認してください。"
+  ],
+  "Working…": [
+   "処理中…"
+  ],
+  "Updated: %1": [
+   "更新日: %1"
+  ],
+  "The translations are up to date.": [
+   "翻訳は最新の状態です。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 が追加されました。まだ英語のテキスト: %2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 の準備ができました: 上から選択してください。"
+  ],
+  "API key of %1:": [
+   "%1 のAPIキー:"
+  ],
+  "Key saved in the keyring.": [
+   "キーがキーリングに保存されました。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "キーリングがありません。キーはあなただけが読み取れるファイルに保存されます。"
+  ],
+  "Where should the language be saved?": [
+   "言語をどこに保存しますか？"
+  ],
+  "Language saved.": [
+   "言語が保存されました。"
+  ],
+  "invalid value for {id}: {testo}": [
+   "{id} の値が無効です: {testo}"
+  ],
+  "unknown option: {a}": [
+   "不明なオプション: {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "ボックスをクリックして、希望のキーを押してください。各コマンドに2つまで設定できます。「Delete」キーでボックスを空にします。"
+  ],
+  "Command": [
+   "コマンド"
+  ],
+  "Or": [
+   "または"
+  ],
+  "Back to the original keys": [
+   "元のキーに戻す"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "これらのキーは「{nome}」に割り当てられていましたが、現在は割り当てが解除されています。"
+  ],
+  "Background": [
+   "背景"
+  ],
+  "Borders": [
+   "境界線"
+  ],
+  "Fields": [
+   "入力欄"
+  ],
+  "Panels": [
+   "パネル"
+  ],
+  "Primary": [
+   "プライマリ"
+  ],
+  "Accent": [
+   "アクセント"
+  ],
+  "Buttons": [
+   "ボタン"
+  ],
+  "Danger": [
+   "危険"
+  ],
+  "Good": [
+   "良好"
+  ],
+  "Warning": [
+   "警告"
+  ],
+  "Faint text": [
+   "薄いテキスト"
+  ],
+  "Text": [
+   "テキスト"
+  ],
+  "Text on the primary color": [
+   "プライマリカラー上のテキスト"
+  ],
+  "Always the same": [
+   "常に同じ"
+  ],
+  "Light or dark by the clock": [
+   "時刻に応じてライト/ダークを切り替え"
+  ],
+  "Light or dark like the system": [
+   "システムに合わせてライト/ダークを切り替え"
+  ],
+  "Like the theme": [
+   "テーマに従う"
+  ],
+  "Of the app": [
+   "アプリのもの"
+  ],
+  "Of the system": [
+   "システムのもの"
+  ],
+  "The one of the system": [
+   "システムのもの"
   ],
   "duplicates · structure · minimal ai   v{VERSIONE}": [
    "重複 · 構造 · ミニマル AI   v{VERSIONE}"
@@ -1451,41 +1997,11 @@
   "sparkles": [
    "きらめき"
   ],
-  "Language": [
-   "言語"
-  ],
-  "Start at system login (hidden in tray)": [
-   "システムログイン時に起動 (トレイに非表示)"
-  ],
-  "✕ hides it in the tray instead of closing it": [
-   "✕ で閉じずにトレイに隠す"
-  ],
-  "Check for updates on startup": [
-   "起動時にアップデートを確認"
-  ],
-  "System window title bar (from next start)": [
-   "システムのウィンドウタイトルバー（次回起動時から）"
-  ],
-  "Maximize / restore": [
-   "最大化 / 元に戻す"
-  ],
-  "Minimize": [
-   "最小化"
-  ],
-  "{nome}: unexpected error": [
-   "{nome}: 予期せぬエラー"
-  ],
-  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
-   "問題が発生しましたが、{nome} は開いたままになります。\n\n{breve}\n\n詳細は {registro} を確認してください"
-  ],
   "📂 Open Path": [
    "📂 パスを開く"
   ],
   "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
    "ファイルマネージャで開く (PC フォルダまたは Cloud-sync でマウントされたクラウド)"
-  ],
-  "SESSION  ·  REMOTE": [
-   "セッション · リモート"
   ],
   "○ NO SESSION": [
    "○ セッションなし"
@@ -1676,89 +2192,8 @@
   "Apply": [
    "適用"
   ],
-  "Options": [
-   "Options"
-  ],
   "Icon": [
    "アイコン"
-  ],
-  "Language…": [
-   "言語…"
-  ],
-  "Choose the language of the program, or add one": [
-   "プログラムの言語を選択するか、追加する"
-  ],
-  "Behavior": [
-   "動作"
-  ],
-  "When I press X, send to tray instead of closing (running operations continue)": [
-   "Xボタンを押したとき、終了する代わりにトレイに格納する (実行中の操作は継続)"
-  ],
-  "Start at system login (starts hidden in the tray)": [
-   "システムのログイン時に起動 (トレイに隠して起動)"
-  ],
-  "The system tray is not available in this session.": [
-   "このセッションではシステムトレイを利用できません。"
-  ],
-  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
-   "完全に終了するには: トレイメニュー → 終了 (または Ctrl+Q)。"
-  ],
-  "Use system window title bar instead of themed buttons (takes effect from next start)": [
-   "テーマ付きボタンの代わりにシステムのウィンドウタイトルバーを使用 (次回起動時に適用)"
-  ],
-  "Updates": [
-   "アップデート"
-  ],
-  "Installed version: {VERSIONE}": [
-   "インストール済みバージョン: {VERSIONE}"
-  ],
-  "↻ Check for updates": [
-   "↻ 更新を確認"
-  ],
-  "Check on GitHub if there is a new version (does not modify anything)": [
-   "GitHubで新しいバージョンがないか確認する (何も変更されません)"
-  ],
-  "Install and restart": [
-   "インストールして再起動"
-  ],
-  "Download new commits and reinstall (without sudo); sessions and key remain": [
-   "新しいコミットをダウンロードして再インストール (sudoなし); セッションとキーは保持されます"
-  ],
-  "Check for updates at startup (if a new version is available, ask to install it)": [
-   "起動時に更新を確認 (新しいバージョンがある場合はインストールの確認を表示)"
-  ],
-  "Save": [
-   "保存"
-  ],
-  "Checking on GitHub…": [
-   "GitHubを確認中…"
-  ],
-  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
-   "<span style='color:{GRN}'>✔ Tidy My Cloud は最新です</span> (バージョン {installata})。"
-  ],
-  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
-   "<span style='color:{YEL}'>バージョン {ultima} が利用可能</span> (インストール済み: {installata})。<br><span style='color:{DIM}'>{novita}</span>"
-  ],
-  "Install {ultima} and restart": [
-   "{ultima} をインストールして再起動"
-  ],
-  "<span style='color:{RED}'>Check failed:</span> {e}": [
-   "<span style='color:{RED}'>確認に失敗しました:</span> {e}"
-  ],
-  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
-   "操作が進行中です (スキャン、実行など)。完了してから更新してください。"
-  ],
-  "Updating…": [
-   "アップデート中…"
-  ],
-  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
-   "<span style='color:{GRN}'>✔ 更新完了: Tidy My Cloud を再起動しています…</span>"
-  ],
-  "<span style='color:{RED}'>Update failed:</span> {e}": [
-   "<span style='color:{RED}'>更新に失敗しました:</span> {e}"
-  ],
-  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
-   "<span style='color:{GRN}'>✔ ダウンロード完了: インストールして再開しています…</span>"
   ],
   "Exclusions": [
    "除外"
@@ -1780,6 +2215,9 @@
   ],
   "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
    "除外されたファイルは、重複、同名ファイル、ジャンクファイルとして削除されることはありません。グループ内に1つのコピーしか残らない場合、そのグループは消去されます。フォルダーは構造を維持したまま移動されます。AIへのリクエストは変更されず、保存された応答は有効なまま保持されます。"
+  ],
+  "Save": [
+   "保存"
   ],
   "Not duplicates": [
    "重複ではない"
@@ -1829,11 +2267,11 @@
   "Sessions…": [
    "セッション…"
   ],
-  "🔒 Protected": [
-   "🔒 保護済み"
-  ],
   "Protects the session with a password or security key (encrypted)": [
    "パスワードまたはセキュリティキーでセッションを保護する (暗号化)"
+  ],
+  "🔒 Protected": [
+   "🔒 保護済み"
   ],
   "Cloud inventory": [
    "クラウドインベントリ"
@@ -1876,9 +2314,6 @@
   ],
   "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
    "「;」で区切られたフォルダー  例: Photos/2014; Phone backup/Nexus 5"
-  ],
-  "Choose…": [
-   "選択…"
   ],
   "↻ Rescan folders": [
    "↻ フォルダーを再スキャン"
@@ -2819,20 +3254,8 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "中断された実行を破棄します。すでに実行された操作がある場合は、新しいプランの前に再スキャンが必要です。"
   ],
-  "Icon, tray, start with system": [
-   "アイコン、トレイ、システム起動時に開始"
-  ],
-  "⚙ Options": [
-   "⚙ オプション"
-  ],
-  "Show / hide": [
-   "表示 / 非表示"
-  ],
-  "Options…": [
-   "オプション…"
-  ],
-  "Exit": [
-   "終了"
+  "Vault": [
+   "ヴォールト"
   ],
   "Wait for the current operation to finish.": [
    "現在実行中の操作が完了するまでお待ちください。"
@@ -2863,27 +3286,6 @@
   ],
   "READY": [
    "準備完了"
-  ],
-  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
-   "Tidy My Cloud {ultima} が利用可能です（インストール済み: {installata}）。"
-  ],
-  "\n\nWhat's new:\n{novita}": [
-   "\n\n新機能:\n{novita}"
-  ],
-  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
-   "\n\n今すぐアップデートしますか？ Tidy My Cloud は同じセッションで再起動します。"
-  ],
-  "Update": [
-   "アップデート"
-  ],
-  "Update available": [
-   "アップデートがあります"
-  ],
-  "options saved · does not start with the system": [
-   "オプションを保存しました · システム起動時に開始しません"
-  ],
-  "options saved · starts with the system": [
-   "オプションを保存しました · システム起動時に開始"
   ],
   "opening only the first 20 of {percorsi}": [
    "{percorsi} 件中最初の20件のみを開いています"
@@ -2936,131 +3338,11 @@
   "invalid path: {strip}": [
    "無効なパス: {strip}"
   ],
-  "<span style='color:{CYA}'>▸</span> {t}": [
-   "<span style='color:{CYA}'>▸</span> {t}"
-  ],
-  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
-   "トレイで実行中: アイコンをクリックして再開、右クリック → 終了 で閉じます。"
-  ],
   "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
    "操作が実行中です。閉じると中断されます。選択内容は既に保存されているため、後で実行を再開できます。閉じますか？"
   ],
   "Operation in Progress": [
    "操作が進行中"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "GitHubから新しい修正された翻訳を取得する"
-  ],
-  "Look for them now": [
-   "今すぐ確認する"
-  ],
-  "Add a language": [
-   "言語を追加"
-  ],
-  "New language:": [
-   "新しい言語:"
-  ],
-  "Translated by:": [
-   "翻訳者:"
-  ],
-  "Forget the key": [
-   "キーを忘れる"
-  ],
-  "Get one": [
-   "取得する"
-  ],
-  "Your key:": [
-   "あなたのキー:"
-  ],
-  "Translate and add": [
-   "翻訳して追加"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "アプリのテキストは、お使いのキーを使用して選択したサービスに送信されます。費用は自己負担となります。言語はこのコンピューター上に保持されます。"
-  ],
-  "Change the key…": [
-   "キーを変更…"
-  ],
-  "Enter the key…": [
-   "キーを入力…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (英語テキスト: %2)"
-  ],
-  "Complete": [
-   "残りを翻訳"
-  ],
-  "Save to a file…": [
-   "ファイルに保存…"
-  ],
-  "Remove": [
-   "削除"
-  ],
-  "The key is not valid.": [
-   "キーが無効です。"
-  ],
-  "The service is overloaded: try again in a while.": [
-   "サービスが混雑しています。しばらくしてからもう一度お試しください。"
-  ],
-  "The credit is over.": [
-   "クレジットが終了しました。"
-  ],
-  "The key is missing.": [
-   "キーがありません。"
-  ],
-  "The limit of this key is reached: try again later.": [
-   "このキーの制限に達しました。後で再度お試しください。"
-  ],
-  "It did not work: try again, or with another service.": [
-   "機能しませんでした。もう一度試すか、別のサービスを使用してください。"
-  ],
-  "No answer: check the connection.": [
-   "応答がありません。接続を確認してください。"
-  ],
-  "Working…": [
-   "処理中…"
-  ],
-  "Updated: %1": [
-   "更新日: %1"
-  ],
-  "The translations are up to date.": [
-   "翻訳は最新の状態です。"
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "%1 が追加されました。まだ英語のテキスト: %2。"
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 の準備ができました: 上から選択してください。"
-  ],
-  "API key of %1:": [
-   "%1 のAPIキー:"
-  ],
-  "Key saved in the keyring.": [
-   "キーがキーリングに保存されました。"
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "キーリングがありません。キーはあなただけが読み取れるファイルに保存されます。"
-  ],
-  "Where should the language be saved?": [
-   "言語をどこに保存しますか？"
-  ],
-  "Language saved.": [
-   "言語が保存されました。"
-  ],
-  "Language of the system": [
-   "システムの言語"
-  ],
-  "Valid from the next time you open the program.": [
-   "プログラムを次回起動したときから有効になります。"
-  ],
-  "The language was not saved:\n{e}": [
-   "言語が保存されませんでした:\n{e}"
-  ],
-  "invalid value for {id}: {testo}": [
-   "{id} の値が無効です: {testo}"
-  ],
-  "unknown option: {a}": [
-   "不明なオプション: {a}"
   ],
   "rclone already present": [
    "rclone は既に存在しています"
@@ -3076,6 +3358,27 @@
   ],
   "the 'gio' command is missing (glib2 package): no files touched": [
    "'gio' コマンドがありません（glib2 パッケージ）: ファイルは変更されていません"
+  ],
+  "Red alert": [
+   "レッドアラート"
+  ],
+  "Amber watch": [
+   "アンバーウォッチ"
+  ],
+  "Green phosphor": [
+   "グリーン蛍光"
+  ],
+  "Purple magma": [
+   "パープルマグマ"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk light"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Duplicates and tidying of the cloud folders": [
+   "クラウドのフォルダーの重複検出と整理"
   ]
  }
 }

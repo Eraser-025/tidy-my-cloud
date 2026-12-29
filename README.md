@@ -20,14 +20,18 @@ git clone https://github.com/Eraser-025/tidy-my-cloud ~/.local/src/tidy-my-cloud
 `tidy-my-cloud-update` in `~/.local/bin` e aggiunge la voce «Tidy My Cloud» nel menu.
 Servono `rclone` e, per la finestra, `python-pyqt6`. Per le cartelle del PC serve `gio` (glib2, quasi sempre già presente).
 
-- **Aggiornare:** ⚙ Opzioni → *Verifica aggiornamenti* (poi *Installa e riavvia*), oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque. A ogni avvio il programma controlla da solo e, se c'è una versione nuova, chiede se aggiornare o annullare (si spegne in ⚙ Opzioni).
+- **Aggiornare:** ⚙ Impostazioni → Versione → *Cerca aggiornamenti*, oppure `tidy-my-cloud aggiorna` o `tidy-my-cloud-update`. Scarica solo i commit nuovi e non tocca sessioni né chiave. `--force` reinstalla comunque. A ogni avvio il programma controlla da solo e, se c'è una versione nuova, chiede se aggiornare o annullare (si spegne in ⚙ Impostazioni).
 - **Rimuovere:** `~/.local/src/tidy-my-cloud/install.sh --rimuovi`.
 - **Cartelle del PC**: scansione, spostamenti e cestino li fa Tidy My Cloud stesso (rinomine sullo stesso disco, mai copie né sovrascritture; cestino del sistema). Annullare: pulsante *Annulla spostamenti* in ESEGUI o `tidy-my-cloud annulla`.
 - **Restore:** il programma è nella sezione 6 (app personali da GitHub) e `sys-update` lo aggiorna insieme agli altri.
 
 ## Windows
 
-Scarica `TidyMyCloud-Setup-X.exe` dalla pagina delle Release e avvialo: si installa solo per il tuo
+**Su Windows la versione è la 0.13.0**: la finestra nuova della 0.14 (temi, protezione dell'app) per ora è solo per Linux.
+L'installatore si prende dalla [Release 0.13.0](https://github.com/Eraser-025/tidy-my-cloud/releases/tag/v0.13.0), e le
+sessioni sono le stesse. Su Windows le impostazioni stanno in ⚙ Opzioni.
+
+Scarica `TidyMyCloud-Setup-0.13.0.exe` e avvialo: si installa solo per il tuo
 utente (niente permessi di amministratore), con la voce nel menu Start. Gli aggiornamenti si fanno da
 ⚙ Opzioni → *Verifica aggiornamenti*.
 
@@ -58,7 +62,7 @@ $a = (irm https://api.github.com/repos/Eraser-025/tidy-my-cloud/releases/latest)
 | 05 | **Struttura** | per ogni cartella scegli la destinazione (doppio clic, suggerimenti, selezione multipla); a destra l'anteprima della nuova struttura |
 | 06 | **Conflitti** | file diversi con lo stesso nome nella stessa destinazione: rinomina con (2), (3)… oppure tieni una sola versione |
 | — | **Altro** | tasto destro su file e cartelle: elimina subito (nel cestino), vedi i doppioni della cartella, riscansiona, copia il percorso. Colonne allargabili col mouse |
-| ⚙ | **Opzioni** | icona (10 varianti), «la X manda nella tray», «avvia all'accesso al sistema» (nascosta nella tray). Uscire davvero: tray → Esci o Ctrl+Q |
+| ⚙ | **Impostazioni** | lingua, «✕ manda nella tray», avvio con il PC (nascosta nella tray), temi e caratteri, protezione dell'app con password o chiave di sicurezza, icona (10 varianti), cassaforte, versione. Uscire davvero: tray → Esci o Ctrl+Q |
 | 07 | **Esegui** | prova (dry-run), poi esecuzione reale con conferma; una per una, riprendibile |
 
 ## Doppioni: scelte automatiche, esclusioni, «non sono doppioni»
@@ -120,7 +124,8 @@ Da terminale: `tidy-my-cloud analizza --regola recente --nome-pulito`, `tidy-my-
 - La cartella dei caveau si cambia con `"cartella_caveau"` in `impostazioni.json`.
 
 La finestra non ha la barra del sistema: riduci / ingrandisci / chiudi a tema in alto a destra, si sposta dalla
-testata e si ridimensiona dai bordi. In ⚙ Opzioni si torna alla barra del sistema (dal prossimo avvio).
+testata e si ridimensiona dai bordi. In ⚙ Impostazioni → Aspetto si torna alla barra del
+sistema e si sceglie il tema: Cyberpunk, Cyberpunk chiaro, altri quattro, quello del sistema o uno tuo.
 Le scelte più semplici si cambiano anche da Eraser Launcher (`tidy-my-cloud opzioni`).
 
 ## Sicurezza
@@ -157,7 +162,7 @@ Per le scelte caso per caso, cioè su gruppi, cartelle gemelle e conflitti, conv
 ## Lingua del programma
 
 Il programma parte nella lingua del sistema, fra dieci: italiano, inglese, tedesco, francese, spagnolo, portoghese, russo,
-arabo, cinese e giapponese. Si cambia in OPZIONI → «🌐 Lingua…» e vale dalla prossima apertura. Dalla stessa finestra si
+arabo, cinese e giapponese. Si cambia in ⚙ Impostazioni e vale dalla prossima apertura. Dalla stessa finestra si
 aggiunge una lingua con la propria chiave e si scaricano le traduzioni corrette. L'IA risponde nella stessa lingua.
 I nomi dei comandi da terminale e le intestazioni dei file CSV restano in italiano.
 
@@ -170,10 +175,10 @@ python3 -B -m unittest discover -s tests -v   # dati finti, niente rete né clou
 Variabili utili per le prove: `TMC_DATI` e `TMC_CONF` (cartelle separate), `RCLONE_CONFIG`
 (un file vuoto, insieme a una cartella locale usata come remote), `TMC_GEMINI_MODEL` e `ERASER_LINGUA` (es. `de`).
 
-`languages.py`, `languages_qt.py`, `lang/` e `po/` vengono dal progetto Eraser Lingue; `lingua.py` e `lingua_qt.py`
-scelgono la lingua e mostrano la finestra.
+La finestra poggia su App Base (`tidymycloud/base/`: temi, impostazioni, protezione, tray, aggiornamenti), copiata dal suo
+progetto e mai modificata qui. `lang/` e `po/` vengono dal progetto Eraser Lingue; `lingua.py` sceglie la lingua.
 
-I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (`tidymycloud/fonts/OFL-*.txt`).
+I caratteri Orbitron e Rajdhani sono inclusi con licenza SIL OFL (in `tidymycloud/base/`).
 
 ## Sostienimi
 

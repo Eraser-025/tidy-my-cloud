@@ -2,600 +2,1331 @@
  "language": "en",
  "texts": [
   {
-   "text": "to open «{nome}» you need the password or the security key",
-   "where": "tidymycloud/caveau.py"
+   "text": "GitHub is not reachable: {e}",
+   "where": "tidymycloud/base/aggiornamenti.py"
   },
   {
-   "text": "The item is protected and must be unlocked (password or key) before opening.",
-   "where": "tidymycloud/caveau.py"
+   "text": "GitHub is not reachable or access denied:",
+   "where": "tidymycloud/base/aggiornamenti.py"
   },
   {
-   "text": "Locked",
-   "where": "tidymycloud/caveau.py"
+   "text": "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)",
+   "where": "tidymycloud/base/aggiornamenti.py"
   },
   {
-   "text": "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases",
-   "where": "tidymycloud/caveau.py"
+   "text": "this is the development folder: it does not update itself",
+   "where": "tidymycloud/base/aggiornamenti.py"
   },
   {
-   "text": "(code {returncode})",
-   "where": "tidymycloud/caveau.py"
+   "text": "the update failed:",
+   "where": "tidymycloud/base/aggiornamenti.py"
   },
   {
-   "text": "(permission denied?)",
-   "where": "tidymycloud/caveau.py"
+   "text": "Color theme",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
   },
   {
-   "text": "Dokany not installed",
-   "where": "tidymycloud/caveau.py"
+   "text": "Dark theme",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
   },
   {
-   "text": "cppcryptfs is missing",
-   "where": "tidymycloud/caveau.py"
+   "text": "Light theme",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
   },
   {
-   "text": "cppcryptfs failed to start",
-   "where": "tidymycloud/caveau.py"
+   "text": "Language",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py"
   },
   {
-   "text": "incorrect password",
-   "where": "tidymycloud/caveau.py"
+   "text": "Language of the system",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Start at system login (hidden in tray)",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "✕ hides it in the tray instead of closing it",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Look for a new version every time the app opens",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Change of theme",
+   "where": "tidymycloud/base/avvio.py"
+  },
+  {
+   "text": "Title bar",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "{nome} is protected: your authorization is needed to open it.",
+   "where": "tidymycloud/base/avvio.py tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "the password must have at least {MIN_PASSWORD} characters",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "time's up: the key was not touched",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "this key wants its PIN: write it and try again",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "wrong PIN (after too many attempts the key locks itself)",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "PIN locked: unplug the key and plug it in again, or it has to be reset",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "this key is not among the registered ones",
+   "where": "tidymycloud/base/blocco.py"
+  },
+  {
+   "text": "the key was not touched in time",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
    "text": "no message",
-   "where": "tidymycloud/caveau.py"
+   "where": "tidymycloud/base/blocco.py tidymycloud/base/caveau.py"
   },
   {
-   "text": "{cosa} failed (cppcryptfs): {ultima}",
-   "where": "tidymycloud/caveau.py"
+   "text": "the key did not reply: {x}",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
-   "text": "cppcryptfs opened the vault but is not responding",
-   "where": "tidymycloud/caveau.py"
+   "text": "the reply of the key is not valid: {x}",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
-   "text": "incorrect recovery key (or from another vault)",
-   "where": "tidymycloud/caveau.py"
+   "text": "this key is not among the registered ones (no PIN was sent)",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
-   "text": "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection",
-   "where": "tidymycloud/caveau.py"
+   "text": "the PIN of the key is needed too",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
-   "text": "Dokany is missing, the driver required by cppcryptfs to open protected folders",
-   "where": "tidymycloud/caveau.py"
+   "text": "the signature of the key is not valid",
+   "where": "tidymycloud/base/blocco.py"
   },
   {
-   "text": "protection is only available on Linux and Windows",
-   "where": "tidymycloud/caveau.py"
+   "text": "authorization",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "gocryptfs is missing («gocryptfs» package): required for protection",
-   "where": "tidymycloud/caveau.py"
+   "text": "Authorization",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "FUSE is missing («fuse3» package): required to open protected folders",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "«script» is missing («util-linux» package): required to provide the password to gocryptfs",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "no response in time (was the key touched?)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "touch the security key (it is blinking)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "gocryptfs is requesting a PIN or password that was not provided:",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "incorrect key PIN (after too many attempts the key will lock)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "{cosa} failed (gocryptfs {codice}): {x}",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "no security key connected (YubiKey, Token2…): connect it and try again",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the selected key is no longer connected: reconnect it and select it again",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "multiple security keys are connected: choose which one to use",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "Which key to use? Number:",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "no key selected: enter one of the numbers from the list",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the selected key is incorrect (the PIN was not sent to it: no attempt used)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "unknown protection method: {metodo}",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the password must be at least 8 characters long",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the password cannot contain a line break",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "on Windows, the password cannot contain these characters: {strani}",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "vault creation",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the vault is missing: {cif} (drive disconnected or folder moved?)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the opening folder {mp} is not empty",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "it is protected with a security key: on Windows it only opens with the recovery key",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the security key does not open this vault (is it the right one?)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "passwords can only be changed in password-protected vaults (for the key: «change method»)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "password change",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "operation cancelled: nothing changed",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "{dst} already exists",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the copy of {src} does not match the original",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "it is still in use: close programs that have its files open and try again",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "«{nome}» is not protected",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "«{nome}» is already protected",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "«{nome}» does not exist",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "a folder «{name}» already exists in the vault: {cif}",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "«{nome}» is not protected (or is not open)",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "only protected items can be hidden",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "{dest} already exists",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "the name «{nuovo}» is not available: choose another one",
-   "where": "tidymycloud/caveau.py"
-  },
-  {
-   "text": "Stop",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Stops without changing anything",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "copying and checking {nome}  ·  {fatti} of {totale}",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "stopping…",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "choose the key…",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "no key connected: connect it and press ↻",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Both are needed: the password and the security key.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
    "text": "Password",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py"
   },
   {
-   "text": "Security key (YubiKey, Token2…: touch + PIN)",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Unlock",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "at least 8 characters",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Security key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "repeat password",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "PIN of the key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Repeat",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Press the name of your key, then touch it when it blinks.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Key",
-   "where": "tidymycloud/caveau_qt.py tidymycloud/gui.py"
+   "text": "↻ Look for the keys",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Search for connected keys again",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Key FIDO2 PIN",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Hide from the list (reopen with «Open hidden…» by typing the exact name)",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "I lost the password or the key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
    "text": "Cancel",
-   "where": "tidymycloud/caveau_qt.py tidymycloud/gui.py"
+   "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py tidymycloud/base/finestra_qt.py tidymycloud/gui.py"
   },
   {
-   "text": "The password must have at least 8 characters.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Good. Now the password.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "The two passwords do not match.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Good. Now the security key.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Choose the key from the list (if it is not there, connect it and press ↻).",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "No key plugged in.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Type the key FIDO2 PIN (at least 4 characters).",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Wrong password.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Recovery key",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Recovery code",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Recovery key · {nome}",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Write the recovery code you saved when you turned the protection on:",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Wrong recovery code.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Touch the security key (it is blinking)…",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "⧉ Copy",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Set password",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Copy to clipboard (to print it or save it in a password manager)",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Remove password",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "I wrote down the recovery key in a safe place",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Security keys (YubiKey, Token2…)",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Close",
-   "where": "tidymycloud/caveau_qt.py tidymycloud/cornice_qt.py tidymycloud/gui.py tidymycloud/lingua_qt.py"
+   "text": "+ Register a key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Protected",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "With the security key ask for the PIN too, not only the touch",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "It is encrypted.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "When and how",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Ask to open {nome}",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "One is enough: password or key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Enter the password to open it.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Both are needed: password and key",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Key PIN",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "New recovery code",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "password",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "I lost the key or the PIN: use the recovery key",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "To change the protection your authorization is needed.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "I lost the password: use the recovery key",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "xxxxxxxx-xxxxxxxx-… (64 digits)",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Copy and close",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "🔓 Open",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "I wrote it down",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Enter the PIN of the chosen key (at least 4 characters).",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "No password",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Opening",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "(«Change method or key»).",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "(«New recovery key…»).",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Exact name:",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Open hidden",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Nothing hidden with this name.",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Protected · {nome}",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "security key (FIDO2) + PIN",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Encrypted vault",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "Closes it and makes it unreadable",
-   "where": "tidymycloud/caveau_qt.py"
-  },
-  {
-   "text": "🔒 Lock now",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Password set",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
    "text": "Change password",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py"
   },
   {
-   "text": "Change method or key…",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Remove",
+   "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/languages_qt.py"
   },
   {
-   "text": "From password to security key (or vice versa), or another key",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Protection off: set a password or register a key.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "New recovery key…",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "The box below is not ticked: the authorization is never asked for.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Recreates the vault with a new password and a new recovery key",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "New password (at least {MIN_PASSWORD} characters):",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Write it again:",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "Show in list",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "The two passwords are different.",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "🙈 Hide from list and close",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "Key",
+   "where": "tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py tidymycloud/gui.py"
   },
   {
-   "text": "No longer appears in the list: the exact name is required to reopen it",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).",
+   "where": "tidymycloud/base/blocco_qt.py"
   },
   {
-   "text": "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.",
-   "where": "tidymycloud/caveau_qt.py"
+   "text": "No key plugged in: plug it in and try again.",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
+   "text": "Register a key",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
+   "text": "Write the PIN if the key has one, then press its name and touch it when it blinks.",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
+   "text": "PIN of the key (empty if it has none)",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
+   "text": "Name to give it, for example “YubiKey of the key ring”",
+   "where": "tidymycloud/base/blocco_qt.py"
+  },
+  {
+   "text": "Encrypted vault",
+   "where": "tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Ready: what you protect becomes unreadable without its password or security key.",
+   "where": "tidymycloud/base/cassaforte_qt.py"
   },
   {
    "text": "Vault folder",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/cassaforte_qt.py tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Usual folder",
+   "where": "tidymycloud/base/cassaforte_qt.py"
+  },
+  {
+   "text": "Choose…",
+   "where": "tidymycloud/base/cassaforte_qt.py tidymycloud/gui.py"
+  },
+  {
+   "text": "It is used for what you protect from now on: what is already protected stays where it is.",
+   "where": "tidymycloud/base/cassaforte_qt.py"
+  },
+  {
+   "text": "🔒 Lock everything now",
+   "where": "tidymycloud/base/cassaforte_qt.py"
+  },
+  {
+   "text": "Everything is locked.",
+   "where": "tidymycloud/base/cassaforte_qt.py"
+  },
+  {
+   "text": "Still open, some program is using them: {nomi}",
+   "where": "tidymycloud/base/cassaforte_qt.py"
+  },
+  {
+   "text": "to open «{nome}» you need the password or the security key",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "The item is protected and must be unlocked (password or key) before opening.",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Locked",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Dokany installer not found: download it from github.com/dokan-dev/dokany/releases",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "(code {returncode})",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "(permission denied?)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Dokany not installed",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "cppcryptfs is missing",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "cppcryptfs failed to start",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "incorrect password",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "{cosa} failed (cppcryptfs): {ultima}",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "cppcryptfs opened the vault but is not responding",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "incorrect recovery key (or from another vault)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "cppcryptfs is missing (github.com/bailey27/cppcryptfs): required for protection",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Dokany is missing, the driver required by cppcryptfs to open protected folders",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "protection is only available on Linux and Windows",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "gocryptfs is missing («gocryptfs» package): required for protection",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "FUSE is missing («fuse3» package): required to open protected folders",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "«script» is missing («util-linux» package): required to provide the password to gocryptfs",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "no response in time (was the key touched?)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "touch the security key (it is blinking)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "gocryptfs is requesting a PIN or password that was not provided:",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "incorrect key PIN (after too many attempts the key will lock)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "{cosa} failed (gocryptfs {codice}): {x}",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "no security key connected (YubiKey, Token2…): connect it and try again",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the selected key is no longer connected: reconnect it and select it again",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "multiple security keys are connected: choose which one to use",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Which key to use? Number:",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "no key selected: enter one of the numbers from the list",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the selected key is incorrect (the PIN was not sent to it: no attempt used)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "unknown protection method: {metodo}",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the password must be at least 8 characters long",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the password cannot contain a line break",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "on Windows, protection is only supported with a password (cppcryptfs does not support security keys)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "on Windows, the password cannot contain these characters: {strani}",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the recovery key must be 64 hexadecimal digits (8 groups of 8, with hyphens)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "vault creation",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the vault is missing: {cif} (drive disconnected or folder moved?)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the opening folder {mp} is not empty",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "it is protected with a security key: on Windows it only opens with the recovery key",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the security key does not open this vault (is it the right one?)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "passwords can only be changed in password-protected vaults (for the key: «change method»)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "password change",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "not enough space in {p}: {libero} free, about {serve} needed (you can choose another folder for the vault)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "operation cancelled: nothing changed",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "{dst} already exists",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the copy of {src} does not match the original",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "it is still in use: close programs that have its files open and try again",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "«{nome}» is not protected",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "«{nome}» is already protected",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "«{nome}» does not exist",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "a folder «{name}» already exists in the vault: {cif}",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "«{nome}» is not protected (or is not open)",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "only protected items can be hidden",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "{dest} already exists",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "the name «{nuovo}» is not available: choose another one",
+   "where": "tidymycloud/base/caveau.py"
+  },
+  {
+   "text": "Stop",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Stops without changing anything",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "copying and checking {nome}  ·  {fatti} of {totale}",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "stopping…",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "choose the key…",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "no key connected: connect it and press ↻",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Security key (YubiKey, Token2…: touch + PIN)",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "at least 8 characters",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "repeat password",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Repeat",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Search for connected keys again",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Key FIDO2 PIN",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "The key FIDO2 PIN is required (set it up with Yubico Authenticator or the Token2 app). After «OK» touch the key when it flashes, even multiple times. Opening it will require the key and its PIN.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Hide from the list (reopen with «Open hidden…» by typing the exact name)",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "The password must have at least 8 characters.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "The two passwords do not match.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Choose the key from the list (if it is not there, connect it and press ↻).",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Type the key FIDO2 PIN (at least 4 characters).",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Recovery key",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Recovery key · {nome}",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "gocryptfs did not show the recovery key: without a password or security key it cannot be reopened.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Write it on paper and keep it in a safe place. It opens even if you forget the password or lose the security key. <b>It will not be shown again.</b> Anyone who has it can read everything: do not save it in a plain text file.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "⧉ Copy",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Copy to clipboard (to print it or save it in a password manager)",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "I wrote down the recovery key in a safe place",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Close",
+   "where": "tidymycloud/base/caveau_qt.py tidymycloud/base/cornice_qt.py tidymycloud/base/impostazioni_qt.py tidymycloud/gui.py"
+  },
+  {
+   "text": "Protected",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "It is encrypted.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "It is protected with a security key, which cannot be used on Windows: it opens with the recovery key.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Choose the security key you used to protect it, enter its PIN, and press «Open»: then touch it when it flashes.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Enter the password to open it.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Key PIN",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "password",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "I lost the key or the PIN: use the recovery key",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "I lost the password: use the recovery key",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "xxxxxxxx-xxxxxxxx-… (64 digits)",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "🔓 Open",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Enter the PIN of the chosen key (at least 4 characters).",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Opening",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Opened with the recovery key. Set a new password or key immediately from «🔒 Protected»",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "(«Change method or key»).",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "(«New recovery key…»).",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Exact name:",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Open hidden",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Nothing hidden with this name.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Protected · {nome}",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "security key (FIDO2) + PIN",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Closes it and makes it unreadable",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "🔒 Lock now",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Change method or key…",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "From password to security key (or vice versa), or another key",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "New recovery key…",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Recreates the vault with a new password and a new recovery key",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "● hidden: does not appear in the list; reopen it with «Open hidden…» by typing the exact name.",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Show in list",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "🙈 Hide from list and close",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "No longer appears in the list: the exact name is required to reopen it",
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.",
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "🔒 Protect…",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Install Dokany…",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "The driver required to open protected folders (requests administrator permission)",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Unprotect…",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Installing Dokany",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Dokany installed: you can now protect.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Please wait for the current operation to finish.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Choose how to open it from now on.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Protect",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Protecting",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Not protected, nothing has changed:\n{e}",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Current password:",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "New password",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Password changed. The recovery key remains the same.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Change method or key",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Recreate vault",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "The vault will be recreated with the new method (everything is copied, then swapped): you will receive a NEW recovery key, and the old one will no longer work.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Recreating vault",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Method not changed:\n{e}",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Hide",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "«{nome}» will disappear from the list and close. To reopen it: «Open hidden…» and the EXACT name (including uppercase letters), then password or key.\n\nIf you forget the name, the program will no longer find it. Continue?",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Back in the list.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "It will return unencrypted to its folder, and the encrypted vault will be deleted. Continue?",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Unprotect",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Unprotecting",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Protection not removed, nothing has changed:\n{e}",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
   },
   {
    "text": "Back in the clear.",
-   "where": "tidymycloud/caveau_qt.py"
+   "where": "tidymycloud/base/caveau_qt.py"
+  },
+  {
+   "text": "Maximize / restore",
+   "where": "tidymycloud/base/cornice_qt.py"
+  },
+  {
+   "text": "Minimize",
+   "where": "tidymycloud/base/cornice_qt.py"
+  },
+  {
+   "text": "{nome}: unexpected error",
+   "where": "tidymycloud/base/errori_qt.py"
+  },
+  {
+   "text": "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}",
+   "where": "tidymycloud/base/errori_qt.py"
+  },
+  {
+   "text": "⚙ Settings",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Show / hide",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Settings…",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Exit",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Updates",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "{nome} {versione} is up to date.",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "New version",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "{nome} {ultima} is available (here: {versione}).",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Update",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "updating…",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Done. Open {nome} again now, to use the new version?",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Running in the tray: click the icon to reopen, right-click → Exit to close.",
+   "where": "tidymycloud/base/finestra_qt.py"
+  },
+  {
+   "text": "Opening and closing",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "To close it for good: right-click on the icon in the tray → Exit.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Change",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Theme",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Dark from",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "until",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "+ New theme from this one",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Folder of the themes",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Window",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Size of the text (not with the theme of the system)",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "More languages…",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Add a language with your own AI key, and look for corrected translations",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Valid from the next time you open the app.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Press a small square to change that color.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "To change the colors create a theme of yours from this one.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Name of the theme:",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "New theme",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Languages",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Look for updates now",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "This copy ({cartella}) does not update itself.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Settings",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "General",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Keys",
+   "where": "tidymycloud/base/impostazioni_qt.py tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Appearance",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Protection",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Version",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "Get new and corrected translations from GitHub",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Look for them now",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Add a language",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "New language:",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Translated by:",
+   "note": "followed by the name of an AI service",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Forget the key",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Get one",
+   "note": "an API key: opens the web page where it is made",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Your key:",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Translate and add",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Change the key…",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Enter the key…",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "%1 (texts in English: %2)",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Complete",
+   "note": "verb: translate the texts still missing",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Save to a file…",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The key is not valid.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The service is overloaded: try again in a while.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The credit is over.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The key is missing.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The limit of this key is reached: try again later.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "It did not work: try again, or with another service.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "No answer: check the connection.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Working…",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Updated: %1",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "The translations are up to date.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "%1 added. Texts still in English: %2.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "%1 is ready: choose it above.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "API key of %1:",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Key saved in the keyring.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "There is no keyring: the key is in a file only you can read.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Where should the language be saved?",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Language saved.",
+   "where": "tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "invalid value for {id}: {testo}",
+   "where": "tidymycloud/base/opzioni.py"
+  },
+  {
+   "text": "unknown option: {a}",
+   "where": "tidymycloud/base/opzioni.py"
+  },
+  {
+   "text": "Click a box and press the keys you want. Two for each command; Delete empties the box.",
+   "where": "tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Command",
+   "where": "tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Or",
+   "where": "tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Back to the original keys",
+   "where": "tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Those keys were of “{nome}”: now it does not have them any more.",
+   "where": "tidymycloud/base/scorciatoie_qt.py"
+  },
+  {
+   "text": "Background",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Borders",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Fields",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Panels",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Primary",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Accent",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Buttons",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Danger",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Good",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Warning",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Faint text",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Text",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Text on the primary color",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Always the same",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Light or dark by the clock",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Light or dark like the system",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Like the theme",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Of the app",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "Of the system",
+   "where": "tidymycloud/base/temi.py"
+  },
+  {
+   "text": "The one of the system",
+   "where": "tidymycloud/base/temi.py"
   },
   {
    "text": "duplicates · structure · minimal ai   v{VERSIONE}",
@@ -1934,51 +2665,11 @@
    "where": "tidymycloud/core.py"
   },
   {
-   "text": "Language",
-   "where": "tidymycloud/core.py tidymycloud/gui.py tidymycloud/languages_qt.py tidymycloud/lingua_qt.py"
-  },
-  {
-   "text": "Start at system login (hidden in tray)",
-   "where": "tidymycloud/core.py"
-  },
-  {
-   "text": "✕ hides it in the tray instead of closing it",
-   "where": "tidymycloud/core.py"
-  },
-  {
-   "text": "Check for updates on startup",
-   "where": "tidymycloud/core.py"
-  },
-  {
-   "text": "System window title bar (from next start)",
-   "where": "tidymycloud/core.py"
-  },
-  {
-   "text": "Maximize / restore",
-   "where": "tidymycloud/cornice_qt.py"
-  },
-  {
-   "text": "Minimize",
-   "where": "tidymycloud/cornice_qt.py"
-  },
-  {
-   "text": "{nome}: unexpected error",
-   "where": "tidymycloud/errori_qt.py"
-  },
-  {
-   "text": "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}",
-   "where": "tidymycloud/errori_qt.py"
-  },
-  {
    "text": "📂 Open Path",
    "where": "tidymycloud/gui.py"
   },
   {
    "text": "Open in file manager (PC folder or cloud mounted by Cloud-sync)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "SESSION  ·  REMOTE",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -2234,115 +2925,7 @@
    "where": "tidymycloud/gui.py"
   },
   {
-   "text": "Options",
-   "where": "tidymycloud/gui.py"
-  },
-  {
    "text": "Icon",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Language…",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Choose the language of the program, or add one",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Behavior",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "When I press X, send to tray instead of closing (running operations continue)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Start at system login (starts hidden in the tray)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "The system tray is not available in this session.",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "To actually exit: tray menu → Exit (or Ctrl+Q).",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Use system window title bar instead of themed buttons (takes effect from next start)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Updates",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Installed version: {VERSIONE}",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "↻ Check for updates",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Check on GitHub if there is a new version (does not modify anything)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Install and restart",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Download new commits and reinstall (without sudo); sessions and key remain",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Check for updates at startup (if a new version is available, ask to install it)",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Save",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Checking on GitHub…",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Install {ultima} and restart",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{RED}'>Check failed:</span> {e}",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "An operation is in progress (scan, execution…): wait for it to finish, then update.",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Updating…",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{RED}'>Update failed:</span> {e}",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -2371,6 +2954,10 @@
   },
   {
    "text": "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.",
+   "where": "tidymycloud/gui.py"
+  },
+  {
+   "text": "Save",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -2440,11 +3027,11 @@
    "where": "tidymycloud/gui.py"
   },
   {
-   "text": "🔒 Protected",
+   "text": "Protects the session with a password or security key (encrypted)",
    "where": "tidymycloud/gui.py"
   },
   {
-   "text": "Protects the session with a password or security key (encrypted)",
+   "text": "🔒 Protected",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -2502,10 +3089,6 @@
   },
   {
    "text": "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Choose…",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -3763,23 +4346,7 @@
    "where": "tidymycloud/gui.py"
   },
   {
-   "text": "Icon, tray, start with system",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "⚙ Options",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Show / hide",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Options…",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Exit",
+   "text": "Vault",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -3820,34 +4387,6 @@
   },
   {
    "text": "READY",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Tidy My Cloud {ultima} is available (installed: {installata}).",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "\n\nWhat's new:\n{novita}",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "\n\nUpdate now? Tidy My Cloud will restart on the same session.",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Update",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Update available",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "options saved · does not start with the system",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "options saved · starts with the system",
    "where": "tidymycloud/gui.py"
   },
   {
@@ -3919,175 +4458,12 @@
    "where": "tidymycloud/gui.py"
   },
   {
-   "text": "<span style='color:{CYA}'>▸</span> {t}",
-   "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Running in the tray: click the icon to reopen, right-click → Exit to close.",
-   "where": "tidymycloud/gui.py"
-  },
-  {
    "text": "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?",
    "where": "tidymycloud/gui.py"
   },
   {
    "text": "Operation in Progress",
    "where": "tidymycloud/gui.py"
-  },
-  {
-   "text": "Get new and corrected translations from GitHub",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Look for them now",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Add a language",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "New language:",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Translated by:",
-   "note": "followed by the name of an AI service",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Forget the key",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Get one",
-   "note": "an API key: opens the web page where it is made",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Your key:",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Translate and add",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Change the key…",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Enter the key…",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "%1 (texts in English: %2)",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Complete",
-   "note": "verb: translate the texts still missing",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Save to a file…",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Remove",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The key is not valid.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The service is overloaded: try again in a while.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The credit is over.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The key is missing.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The limit of this key is reached: try again later.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "It did not work: try again, or with another service.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "No answer: check the connection.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Working…",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Updated: %1",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "The translations are up to date.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "%1 added. Texts still in English: %2.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "%1 is ready: choose it above.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "API key of %1:",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Key saved in the keyring.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "There is no keyring: the key is in a file only you can read.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Where should the language be saved?",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Language saved.",
-   "where": "tidymycloud/languages_qt.py"
-  },
-  {
-   "text": "Language of the system",
-   "where": "tidymycloud/lingua.py"
-  },
-  {
-   "text": "Valid from the next time you open the program.",
-   "where": "tidymycloud/lingua_qt.py"
-  },
-  {
-   "text": "The language was not saved:\n{e}",
-   "where": "tidymycloud/lingua_qt.py"
-  },
-  {
-   "text": "invalid value for {id}: {testo}",
-   "where": "tidymycloud/opzioni.py"
-  },
-  {
-   "text": "unknown option: {a}",
-   "where": "tidymycloud/opzioni.py"
   },
   {
    "text": "rclone already present",
@@ -4108,6 +4484,34 @@
   {
    "text": "the 'gio' command is missing (glib2 package): no files touched",
    "where": "tidymycloud/sistema.py"
+  },
+  {
+   "text": "Red alert",
+   "where": "tidymycloud/base/temi/allerta.json"
+  },
+  {
+   "text": "Amber watch",
+   "where": "tidymycloud/base/temi/ambra.json"
+  },
+  {
+   "text": "Green phosphor",
+   "where": "tidymycloud/base/temi/fosforo.json"
+  },
+  {
+   "text": "Purple magma",
+   "where": "tidymycloud/base/temi/magma.json"
+  },
+  {
+   "text": "Cyberpunk light",
+   "where": "tidymycloud/base/temi/neon-chiaro.json"
+  },
+  {
+   "text": "Cyberpunk",
+   "where": "tidymycloud/base/temi/neon.json"
+  },
+  {
+   "text": "Duplicates and tidying of the cloud folders",
+   "where": "tidymycloud/programma.json"
   }
  ]
 }

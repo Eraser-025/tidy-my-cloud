@@ -21,12 +21,7 @@ ignore = [
 ignore_missing_imports = true
 explicit_package_bases = true
 
-# PyQt6 descrive male pyqtSignal («arguments» non è davvero obbligatorio); caveau_qt importa caveau in due modi
+# PyQt6 descrive male pyqtSignal («arguments» non è davvero obbligatorio); la base importa PyQt6 o PyQt5, e caveau in due modi
 [[tool.mypy.overrides]]
-module = ["tidymycloud.gui", "tidymycloud.caveau_qt"]
-disable_error_code = ["call-arg", "no-redef"]
-
-# Viene da Eraser Lingue: importa PyQt6 o, se manca, PyQt5
-[[tool.mypy.overrides]]
-module = ["tidymycloud.languages_qt"]
+module = ["tidymycloud.gui", "tidymycloud.base.*"]
 disable_error_code = ["call-arg", "no-redef"]

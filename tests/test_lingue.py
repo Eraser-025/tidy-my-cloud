@@ -15,8 +15,8 @@ APRI = """
 import os, sys, time
 from pathlib import Path
 from PyQt6.QtWidgets import QApplication
-from tidymycloud import core, gui, lingua, lingua_qt
-lingua.aggiornamenti = lambda: False
+from tidymycloud import core, gui, lingua
+from tidymycloud.base import avvio, impostazioni
 radice = Path(os.environ["TMC_DATI"]).parent / "roba"
 for n in ("a", "b"):
     (radice / n).mkdir(parents=True)
@@ -27,9 +27,10 @@ tmp = s.dir / "inv.tmp"
 s.registra_inventario(tmp, core.scansiona_locale(radice, tmp))
 s.completa_hash_locali()
 app = QApplication([])
-lingua_qt.avvia(app)
-core.salva_impostazioni({**core.impostazioni(), "cerca_aggiornamenti": False, "chiudi_in_tray": False})
-w = gui.Finestra("prova")
+impostazioni.imposta(cerca_aggiornamenti=False, chiudi_in_tray=False, aggiorna_lingue=False)
+gui.Finestra.sessione_chiesta = "prova"
+w = gui.Finestra(avvio.prepara(app))
+w.mostra()
 fine = time.time() + 20
 while w.analisi is None and time.time() < fine:
     app.processEvents(); time.sleep(.01)

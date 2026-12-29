@@ -1,6 +1,6 @@
 """Le impostazioni semplici del programma, leggibili e modificabili da Eraser Launcher.
 
-Stesso file in Tidy My Cloud, Transcriber, Soul Spark e Audio-Guida-Generator. Solo libreria standard.
+Viene da App Base. Solo libreria standard.
     <programma> opzioni                     elenco in JSON
     <programma> opzioni id=valore …         cambia e poi elenca (tutto o niente: un valore sbagliato non cambia nulla)
     <programma> opzioni … --su FILE         risposta in FILE (Windows: un programma senza console non ha uscita)
@@ -13,12 +13,15 @@ import os
 import sys
 from pathlib import Path
 
-try:
-    from .lingua import _
-except ImportError:          # programma senza pacchetto (Audio-Guida Generator)
-    from lingua import _  # type: ignore[no-redef]
+from .lingua import _
 
 VERO, FALSO = ("true", "1", "si", "sì"), ("false", "0", "no")
+
+
+def voce(chiave, nome, scelte=None):
+    """La Voce di una delle impostazioni dell'app."""
+    from . import impostazioni
+    return Voce(chiave, nome, lambda: impostazioni.leggi(chiave), lambda v: impostazioni.imposta(**{chiave: v}), scelte)
 
 
 class Voce:

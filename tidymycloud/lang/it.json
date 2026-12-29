@@ -1,7 +1,271 @@
 {
  "language": "it",
- "revision": 9,
+ "revision": 12,
  "texts": {
+  "GitHub is not reachable: {e}": [
+   "GitHub non risponde: {e}"
+  ],
+  "GitHub is not reachable or access denied:": [
+   "GitHub non raggiungibile o accesso negato:"
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "non riesco a leggere le versioni su GitHub (servono l'invito e «gh auth login»)"
+  ],
+  "this is the development folder: it does not update itself": [
+   "questa è la cartella di sviluppo: non si aggiorna da sola"
+  ],
+  "the update failed:": [
+   "aggiornamento non riuscito:"
+  ],
+  "Color theme": [
+   "Tema dei colori"
+  ],
+  "Dark theme": [
+   "Scuro"
+  ],
+  "Light theme": [
+   "Chiaro"
+  ],
+  "Language": [
+   "Lingua"
+  ],
+  "Language of the system": [
+   "Lingua del sistema"
+  ],
+  "Start at system login (hidden in tray)": [
+   "Parte all'accesso al sistema (nascosta nella tray)"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "Con ✕ va nella tray invece di chiudersi"
+  ],
+  "Look for a new version every time the app opens": [
+   "Cerca una versione nuova a ogni apertura"
+  ],
+  "Change of theme": [
+   "Cambio del tema"
+  ],
+  "Title bar": [
+   "Barra del titolo"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} è protetta: per aprirla serve la tua autorizzazione."
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "la password deve avere almeno {MIN_PASSWORD} caratteri"
+  ],
+  "time's up: the key was not touched": [
+   "tempo scaduto: la chiave non è stata toccata"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "questa chiave vuole il PIN: scrivilo e riprova"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "PIN sbagliato (dopo troppi tentativi la chiave si blocca)"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN bloccato: stacca e ricollega la chiave, oppure va reimpostata"
+  ],
+  "this key is not among the registered ones": [
+   "questa chiave non è tra quelle registrate"
+  ],
+  "the key was not touched in time": [
+   "la chiave non è stata toccata in tempo"
+  ],
+  "no message": [
+   "nessun messaggio"
+  ],
+  "the key did not reply: {x}": [
+   "la chiave non ha risposto: {x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "la risposta della chiave non è valida: {x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "questa chiave non è tra quelle registrate (nessun PIN mandato)"
+  ],
+  "the PIN of the key is needed too": [
+   "serve anche il PIN della chiave"
+  ],
+  "the signature of the key is not valid": [
+   "firma della chiave non valida"
+  ],
+  "authorization": [
+   "autorizzazione"
+  ],
+  "Authorization": [
+   "Autorizzazione"
+  ],
+  "Both are needed: the password and the security key.": [
+   "Servono tutte e due: la password e la chiave di sicurezza."
+  ],
+  "Password": [
+   "Password"
+  ],
+  "Unlock": [
+   "Sblocca"
+  ],
+  "Security key": [
+   "Chiave di sicurezza"
+  ],
+  "PIN of the key": [
+   "PIN della chiave"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "Premi il nome della tua chiave, poi toccala quando lampeggia."
+  ],
+  "↻ Look for the keys": [
+   "↻ Cerca le chiavi"
+  ],
+  "I lost the password or the key": [
+   "Ho perso la password o la chiave"
+  ],
+  "Cancel": [
+   "Annulla"
+  ],
+  "Good. Now the password.": [
+   "Bene. Ora la password."
+  ],
+  "Good. Now the security key.": [
+   "Bene. Ora la chiave di sicurezza."
+  ],
+  "No key plugged in.": [
+   "Nessuna chiave collegata."
+  ],
+  "Wrong password.": [
+   "Password sbagliata."
+  ],
+  "Recovery code": [
+   "Codice di recupero"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "Scrivi il codice di recupero che hai conservato quando hai acceso la protezione:"
+  ],
+  "Wrong recovery code.": [
+   "Codice di recupero sbagliato."
+  ],
+  "Touch the security key (it is blinking)…": [
+   "Tocca la chiave di sicurezza (lampeggia)…"
+  ],
+  "Set password": [
+   "Imposta password"
+  ],
+  "Remove password": [
+   "Togli password"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "Chiavi di sicurezza (YubiKey, Token2…)"
+  ],
+  "+ Register a key": [
+   "+ Registra una chiave"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "Con la chiave di sicurezza chiedi anche il PIN, non solo il tocco"
+  ],
+  "When and how": [
+   "Quando e come"
+  ],
+  "Ask to open {nome}": [
+   "Chiedi per aprire {nome}"
+  ],
+  "One is enough: password or key": [
+   "Ne basta una: password o chiave"
+  ],
+  "Both are needed: password and key": [
+   "Servono tutte e due: password e chiave"
+  ],
+  "New recovery code": [
+   "Nuovo codice di recupero"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "Tiene fuori chi usa il tuo PC al volo. Non cifra i file: chi può raggiungerli può leggerli lo stesso, e può togliere la protezione cancellando {file}."
+  ],
+  "To change the protection your authorization is needed.": [
+   "Per cambiare la protezione serve la tua autorizzazione."
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "Scrivi questo codice e conservalo in un posto sicuro: apre {nome} se perdi la password o la chiave. Si vede solo adesso."
+  ],
+  "Copy and close": [
+   "Copia e chiudi"
+  ],
+  "I wrote it down": [
+   "L'ho scritto"
+  ],
+  "No password": [
+   "Non impostata"
+  ],
+  "Password set": [
+   "Impostata"
+  ],
+  "Change password": [
+   "Cambia password"
+  ],
+  "Remove": [
+   "Togli"
+  ],
+  "Protection off: set a password or register a key.": [
+   "Protezione spenta: imposta una password o registra una chiave."
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "La casella qui sotto non è spuntata: l'autorizzazione non viene mai chiesta."
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "Nuova password (almeno {MIN_PASSWORD} caratteri):"
+  ],
+  "Write it again:": [
+   "Ripetila:"
+  ],
+  "The two passwords are different.": [
+   "Le due password sono diverse."
+  ],
+  "Key": [
+   "Chiave"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "Mancano gli strumenti di libfido2 (pacchetto «libfido2» o «fido2-tools»)."
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "Nessuna chiave collegata: inseriscila e riprova."
+  ],
+  "Register a key": [
+   "Registra una chiave"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "Scrivi il PIN se la chiave ne ha uno, poi premi il suo nome e toccala quando lampeggia."
+  ],
+  "PIN of the key (empty if it has none)": [
+   "PIN della chiave (vuoto se non ce l'ha)"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "Nome da darle, per esempio «YubiKey del portachiavi»"
+  ],
+  "Encrypted vault": [
+   "Caveau cifrato"
+  ],
+  "Ready: what you protect becomes unreadable without its password or security key.": [
+   "Pronta: ciò che proteggi diventa illeggibile senza la sua password o chiave di sicurezza."
+  ],
+  "Vault folder": [
+   "Cartella del caveau"
+  ],
+  "Usual folder": [
+   "Cartella solita"
+  ],
+  "Choose…": [
+   "Scegli…"
+  ],
+  "It is used for what you protect from now on: what is already protected stays where it is.": [
+   "Vale per ciò che proteggi da adesso: quello che è già protetto resta dov'è."
+  ],
+  "🔒 Lock everything now": [
+   "🔒 Blocca tutto adesso"
+  ],
+  "Everything is locked.": [
+   "È tutto bloccato."
+  ],
+  "Still open, some program is using them: {nomi}": [
+   "Ancora aperte, qualche programma le sta usando: {nomi}"
+  ],
   "to open «{nome}» you need the password or the security key": [
    "per aprire «{nome}» serve la password o la chiave di sicurezza"
   ],
@@ -31,9 +295,6 @@
   ],
   "incorrect password": [
    "password sbagliata"
-  ],
-  "no message": [
-   "nessun messaggio"
   ],
   "{cosa} failed (cppcryptfs): {ultima}": [
    "{cosa} non riuscito (cppcryptfs): {ultima}"
@@ -191,9 +452,6 @@
   "no key connected: connect it and press ↻": [
    "nessuna chiave collegata: collegala e premi ↻"
   ],
-  "Password": [
-   "Password"
-  ],
   "Security key (YubiKey, Token2…: touch + PIN)": [
    "Chiave di sicurezza (YubiKey, Token2…: tocco + PIN)"
   ],
@@ -206,9 +464,6 @@
   "Repeat": [
    "Ripeti"
   ],
-  "Key": [
-   "Chiave"
-  ],
   "Search for connected keys again": [
    "Cerca di nuovo le chiavi collegate"
   ],
@@ -220,9 +475,6 @@
   ],
   "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
    "Nascondi dall'elenco (si riapre con «Apri nascosto…» scrivendo il nome esatto)"
-  ],
-  "Cancel": [
-   "Annulla"
   ],
   "The password must have at least 8 characters.": [
    "La password deve avere almeno 8 caratteri."
@@ -326,17 +578,11 @@
   "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
    "● protetta con {metodo}. Ora è aperta (in chiaro solo in memoria, per te): si richiude chiudendo il programma, aprendone un'altra o con «Blocca ora»."
   ],
-  "Encrypted vault": [
-   "Caveau cifrato"
-  ],
   "Closes it and makes it unreadable": [
    "La chiude e la rende illeggibile"
   ],
   "🔒 Lock now": [
    "🔒 Blocca ora"
-  ],
-  "Change password": [
-   "Cambia password"
   ],
   "Change method or key…": [
    "Cambia metodo o chiave…"
@@ -364,9 +610,6 @@
   ],
   "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
    "Proteggendola, tutto quello che c'è nella sua cartella finisce in una cartella cifrata (il caveau, AES-256): senza password o chiave di sicurezza è illeggibile."
-  ],
-  "Vault folder": [
-   "Cartella del caveau"
   ],
   "🔒 Protect…": [
    "🔒 Proteggi…"
@@ -448,6 +691,309 @@
   ],
   "Back in the clear.": [
    "Di nuovo in chiaro."
+  ],
+  "Maximize / restore": [
+   "Ingrandisci / ripristina"
+  ],
+  "Minimize": [
+   "Riduci"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}: errore imprevisto"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "Qualcosa non è andato, ma {nome} resta aperto.\n\n{breve}\n\nDettagli in {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ Impostazioni"
+  ],
+  "Show / hide": [
+   "Mostra / nascondi"
+  ],
+  "Settings…": [
+   "Impostazioni…"
+  ],
+  "Exit": [
+   "Esci"
+  ],
+  "Updates": [
+   "Aggiornamenti"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} è aggiornata."
+  ],
+  "New version": [
+   "Versione nuova"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "È disponibile {nome} {ultima} (qui: {versione})."
+  ],
+  "Update": [
+   "Aggiorna"
+  ],
+  "updating…": [
+   "aggiornamento in corso…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "Fatto. Riapro {nome} adesso, per usare la versione nuova?"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "Continua nella tray: clic sull'icona per riaprire, tasto destro → Esci per chiudere."
+  ],
+  "Opening and closing": [
+   "Apertura e chiusura"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "Per chiuderla davvero: clic destro sull'icona nella tray → Esci."
+  ],
+  "Change": [
+   "Cambia"
+  ],
+  "Theme": [
+   "Tema"
+  ],
+  "Dark from": [
+   "Scuro dalle"
+  ],
+  "until": [
+   "alle"
+  ],
+  "+ New theme from this one": [
+   "+ Nuovo tema da questo"
+  ],
+  "Folder of the themes": [
+   "Cartella dei temi"
+  ],
+  "Window": [
+   "Finestra"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "Dimensione del testo (non vale col tema del sistema)"
+  ],
+  "More languages…": [
+   "Altre lingue…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "Aggiungi una lingua con la tua chiave IA, e cerca traduzioni corrette"
+  ],
+  "Valid from the next time you open the app.": [
+   "Vale dalla prossima apertura dell'app."
+  ],
+  "Press a small square to change that color.": [
+   "Premi un quadratino per cambiare quel colore."
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "Per cambiare i colori crea un tema tuo partendo da questo."
+  ],
+  "Name of the theme:": [
+   "Nome del tema:"
+  ],
+  "New theme": [
+   "Nuovo tema"
+  ],
+  "Languages": [
+   "Lingue"
+  ],
+  "Look for updates now": [
+   "Cerca aggiornamenti adesso"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "Questa copia ({cartella}) non si aggiorna da sola."
+  ],
+  "Settings": [
+   "Impostazioni"
+  ],
+  "General": [
+   "Generale"
+  ],
+  "Keys": [
+   "Tasti"
+  ],
+  "Appearance": [
+   "Aspetto"
+  ],
+  "Protection": [
+   "Protezione"
+  ],
+  "Version": [
+   "Versione"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "Prendi da GitHub le traduzioni nuove e corrette"
+  ],
+  "Look for them now": [
+   "Cerca adesso"
+  ],
+  "Add a language": [
+   "Aggiungi una lingua"
+  ],
+  "New language:": [
+   "Lingua nuova:"
+  ],
+  "Translated by:": [
+   "Tradotta da:"
+  ],
+  "Forget the key": [
+   "Dimentica la chiave"
+  ],
+  "Get one": [
+   "Procurane una"
+  ],
+  "Your key:": [
+   "La tua chiave:"
+  ],
+  "Translate and add": [
+   "Traduci e aggiungi"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "I testi dell'app vanno al servizio che scegli, con la tua chiave: gli eventuali costi sono tuoi. La lingua resta su questo computer."
+  ],
+  "Change the key…": [
+   "Cambia la chiave…"
+  ],
+  "Enter the key…": [
+   "Inserisci la chiave…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1 (testi in inglese: %2)"
+  ],
+  "Complete": [
+   "Completa"
+  ],
+  "Save to a file…": [
+   "Salva in un file…"
+  ],
+  "The key is not valid.": [
+   "La chiave non è valida."
+  ],
+  "The service is overloaded: try again in a while.": [
+   "Il servizio è sovraccarico: riprova tra un po'."
+  ],
+  "The credit is over.": [
+   "Il credito è finito."
+  ],
+  "The key is missing.": [
+   "Manca la chiave."
+  ],
+  "The limit of this key is reached: try again later.": [
+   "Questa chiave ha raggiunto il limite: riprova più tardi."
+  ],
+  "It did not work: try again, or with another service.": [
+   "Non ha funzionato: riprova, o prova con un altro servizio."
+  ],
+  "No answer: check the connection.": [
+   "Nessuna risposta: controlla la connessione."
+  ],
+  "Working…": [
+   "Al lavoro…"
+  ],
+  "Updated: %1": [
+   "Aggiornate: %1"
+  ],
+  "The translations are up to date.": [
+   "Le traduzioni sono aggiornate."
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "%1 aggiunta. Testi ancora in inglese: %2."
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 è pronta: sceglila qui sopra."
+  ],
+  "API key of %1:": [
+   "Chiave API di %1:"
+  ],
+  "Key saved in the keyring.": [
+   "Chiave salvata nel portachiavi."
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "Non c'è un portachiavi: la chiave è in un file che puoi leggere solo tu."
+  ],
+  "Where should the language be saved?": [
+   "Dove salvo la lingua?"
+  ],
+  "Language saved.": [
+   "Lingua salvata."
+  ],
+  "invalid value for {id}: {testo}": [
+   "valore non valido per {id}: {testo}"
+  ],
+  "unknown option: {a}": [
+   "opzione sconosciuta: {a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "Clicca una casella e premi i tasti che vuoi. Due per ogni comando; Canc svuota la casella."
+  ],
+  "Command": [
+   "Comando"
+  ],
+  "Or": [
+   "Oppure"
+  ],
+  "Back to the original keys": [
+   "Torna ai tasti originali"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "Quei tasti erano di «{nome}»: ora non li ha più."
+  ],
+  "Background": [
+   "Sfondo"
+  ],
+  "Borders": [
+   "Bordi"
+  ],
+  "Fields": [
+   "Campi"
+  ],
+  "Panels": [
+   "Pannelli"
+  ],
+  "Primary": [
+   "Principale"
+  ],
+  "Accent": [
+   "Accento"
+  ],
+  "Buttons": [
+   "Pulsanti"
+  ],
+  "Danger": [
+   "Pericolo"
+  ],
+  "Good": [
+   "Va bene"
+  ],
+  "Warning": [
+   "Avviso"
+  ],
+  "Faint text": [
+   "Testo tenue"
+  ],
+  "Text": [
+   "Testo"
+  ],
+  "Text on the primary color": [
+   "Testo sul principale"
+  ],
+  "Always the same": [
+   "Sempre lo stesso"
+  ],
+  "Light or dark by the clock": [
+   "Chiaro o scuro a orario"
+  ],
+  "Light or dark like the system": [
+   "Chiaro o scuro come il sistema"
+  ],
+  "Like the theme": [
+   "Come il tema"
+  ],
+  "Of the app": [
+   "Dell'app"
+  ],
+  "Of the system": [
+   "Del sistema"
+  ],
+  "The one of the system": [
+   "Quello del sistema"
   ],
   "duplicates · structure · minimal ai   v{VERSIONE}": [
    "doppioni · struttura · ia minima   v{VERSIONE}"
@@ -1451,41 +1997,11 @@
   "sparkles": [
    "scintille"
   ],
-  "Language": [
-   "Lingua"
-  ],
-  "Start at system login (hidden in tray)": [
-   "Parte all'accesso al sistema (nascosta nella tray)"
-  ],
-  "✕ hides it in the tray instead of closing it": [
-   "Con ✕ va nella tray invece di chiudersi"
-  ],
-  "Check for updates on startup": [
-   "Cerca aggiornamenti all'avvio"
-  ],
-  "System window title bar (from next start)": [
-   "Barra della finestra del sistema (dal prossimo avvio)"
-  ],
-  "Maximize / restore": [
-   "Ingrandisci / ripristina"
-  ],
-  "Minimize": [
-   "Riduci"
-  ],
-  "{nome}: unexpected error": [
-   "{nome}: errore imprevisto"
-  ],
-  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
-   "Qualcosa non è andato, ma {nome} resta aperto.\n\n{breve}\n\nDettagli in {registro}"
-  ],
   "📂 Open Path": [
    "📂 Apri percorso"
   ],
   "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
    "Apri nel file manager (cartella del PC o cloud montato da Cloud-sync)"
-  ],
-  "SESSION  ·  REMOTE": [
-   "SESSIONE  ·  REMOTE"
   ],
   "○ NO SESSION": [
    "○ NESSUNA SESSIONE"
@@ -1676,89 +2192,8 @@
   "Apply": [
    "Applica"
   ],
-  "Options": [
-   "Opzioni"
-  ],
   "Icon": [
    "Icona"
-  ],
-  "Language…": [
-   "Lingua…"
-  ],
-  "Choose the language of the program, or add one": [
-   "Scegli la lingua del programma, o aggiungine una"
-  ],
-  "Behavior": [
-   "Comportamento"
-  ],
-  "When I press X, send to tray instead of closing (running operations continue)": [
-   "Quando premo la X, mandala nella tray invece di chiuderla (le operazioni in corso continuano)"
-  ],
-  "Start at system login (starts hidden in the tray)": [
-   "Avvia all'accesso al sistema (parte nascosta nella tray)"
-  ],
-  "The system tray is not available in this session.": [
-   "La tray di sistema non è disponibile in questa sessione."
-  ],
-  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
-   "Per uscire davvero: menu della tray → Esci (oppure Ctrl+Q)."
-  ],
-  "Use system window title bar instead of themed buttons (takes effect from next start)": [
-   "Usa la barra della finestra del sistema invece dei pulsanti a tema (vale dal prossimo avvio)"
-  ],
-  "Updates": [
-   "Aggiornamenti"
-  ],
-  "Installed version: {VERSIONE}": [
-   "Versione installata: {VERSIONE}"
-  ],
-  "↻ Check for updates": [
-   "↻ Verifica aggiornamenti"
-  ],
-  "Check on GitHub if there is a new version (does not modify anything)": [
-   "Controlla su GitHub se c'è una versione nuova (non modifica nulla)"
-  ],
-  "Install and restart": [
-   "Installa e riavvia"
-  ],
-  "Download new commits and reinstall (without sudo); sessions and key remain": [
-   "Scarica i commit nuovi e reinstalla (senza sudo); sessioni e chiave restano"
-  ],
-  "Check for updates at startup (if a new version is available, ask to install it)": [
-   "Cerca aggiornamenti all'avvio (se c'è una versione nuova chiede se installarla)"
-  ],
-  "Save": [
-   "Salva"
-  ],
-  "Checking on GitHub…": [
-   "Controllo su GitHub…"
-  ],
-  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
-   "<span style='color:{GRN}'>✔ Tidy My Cloud è aggiornato</span> (versione {installata})."
-  ],
-  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
-   "<span style='color:{YEL}'>Disponibile la versione {ultima}</span> (installata: {installata}).<br><span style='color:{DIM}'>{novita}</span>"
-  ],
-  "Install {ultima} and restart": [
-   "Installa {ultima} e riavvia"
-  ],
-  "<span style='color:{RED}'>Check failed:</span> {e}": [
-   "<span style='color:{RED}'>Controllo non riuscito:</span> {e}"
-  ],
-  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
-   "C'è un'operazione in corso (scansione, esecuzione…): aspetta che finisca, poi aggiorna."
-  ],
-  "Updating…": [
-   "Aggiornamento in corso…"
-  ],
-  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
-   "<span style='color:{GRN}'>✔ Aggiornato: Tidy My Cloud si riavvia…</span>"
-  ],
-  "<span style='color:{RED}'>Update failed:</span> {e}": [
-   "<span style='color:{RED}'>Aggiornamento non riuscito:</span> {e}"
-  ],
-  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
-   "<span style='color:{GRN}'>✔ Scaricato: installo e riapro…</span>"
   ],
   "Exclusions": [
    "Esclusioni"
@@ -1780,6 +2215,9 @@
   ],
   "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
    "I file esclusi non vengono mai eliminati come doppioni, omonimi o spazzatura; se in un gruppo resta una sola copia, il gruppo sparisce. Le cartelle si spostano comunque con la struttura. La richiesta per l'IA non cambia: la risposta salvata resta valida."
+  ],
+  "Save": [
+   "Salva"
   ],
   "Not duplicates": [
    "Non sono doppioni"
@@ -1831,11 +2269,11 @@
   "Sessions…": [
    "Sessioni…"
   ],
-  "🔒 Protected": [
-   "🔒 Protetti"
-  ],
   "Protects the session with a password or security key (encrypted)": [
    "Protegge la sessione con password o chiave di sicurezza (cifrata)"
+  ],
+  "🔒 Protected": [
+   "🔒 Protetti"
   ],
   "Cloud inventory": [
    "Inventario del cloud"
@@ -1878,9 +2316,6 @@
   ],
   "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
    "cartelle separate da ;   es.  Foto/2014; Backup telefono/Nexus 5"
-  ],
-  "Choose…": [
-   "Scegli…"
   ],
   "↻ Rescan folders": [
    "↻ Riscansiona cartelle"
@@ -2823,20 +3258,8 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "Dimentico l'esecuzione interrotta. Se qualcosa era già stato fatto dovrai rifare la scansione prima di un nuovo piano."
   ],
-  "Icon, tray, start with system": [
-   "Icona, tray, avvio con il sistema"
-  ],
-  "⚙ Options": [
-   "⚙ Opzioni"
-  ],
-  "Show / hide": [
-   "Mostra / nascondi"
-  ],
-  "Options…": [
-   "Opzioni…"
-  ],
-  "Exit": [
-   "Esci"
+  "Vault": [
+   "Cassaforte"
   ],
   "Wait for the current operation to finish.": [
    "Attendi la fine dell'operazione in corso."
@@ -2867,27 +3290,6 @@
   ],
   "READY": [
    "PRONTO"
-  ],
-  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
-   "È disponibile Tidy My Cloud {ultima} (installata: {installata})."
-  ],
-  "\n\nWhat's new:\n{novita}": [
-   "\n\nNovità:\n{novita}"
-  ],
-  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
-   "\n\nAggiornare ora? Tidy My Cloud si riavvia sulla stessa sessione."
-  ],
-  "Update": [
-   "Aggiorna"
-  ],
-  "Update available": [
-   "Aggiornamento disponibile"
-  ],
-  "options saved · does not start with the system": [
-   "opzioni salvate · non parte con il sistema"
-  ],
-  "options saved · starts with the system": [
-   "opzioni salvate · parte con il sistema"
   ],
   "opening only the first 20 of {percorsi}": [
    "apro solo i primi 20 di {percorsi}"
@@ -2940,131 +3342,11 @@
   "invalid path: {strip}": [
    "percorso non valido: {strip}"
   ],
-  "<span style='color:{CYA}'>▸</span> {t}": [
-   "<span style='color:{CYA}'>▸</span> {t}"
-  ],
-  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
-   "Continua nella tray: clic sull'icona per riaprire, tasto destro → Esci per chiudere."
-  ],
   "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
    "C'è un'operazione in corso. Chiudendo si interrompe; le scelte sono già salvate e un'esecuzione si potrà riprendere. Chiudere?"
   ],
   "Operation in Progress": [
    "Operazione in corso"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "Prendi da GitHub le traduzioni nuove e corrette"
-  ],
-  "Look for them now": [
-   "Cerca adesso"
-  ],
-  "Add a language": [
-   "Aggiungi una lingua"
-  ],
-  "New language:": [
-   "Lingua nuova:"
-  ],
-  "Translated by:": [
-   "Tradotta da:"
-  ],
-  "Forget the key": [
-   "Dimentica la chiave"
-  ],
-  "Get one": [
-   "Procurane una"
-  ],
-  "Your key:": [
-   "La tua chiave:"
-  ],
-  "Translate and add": [
-   "Traduci e aggiungi"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "I testi dell'app vanno al servizio che scegli, con la tua chiave: gli eventuali costi sono tuoi. La lingua resta su questo computer."
-  ],
-  "Change the key…": [
-   "Cambia la chiave…"
-  ],
-  "Enter the key…": [
-   "Inserisci la chiave…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1 (testi in inglese: %2)"
-  ],
-  "Complete": [
-   "Completa"
-  ],
-  "Save to a file…": [
-   "Salva in un file…"
-  ],
-  "Remove": [
-   "Togli"
-  ],
-  "The key is not valid.": [
-   "La chiave non è valida."
-  ],
-  "The service is overloaded: try again in a while.": [
-   "Il servizio è sovraccarico: riprova tra un po'."
-  ],
-  "The credit is over.": [
-   "Il credito è finito."
-  ],
-  "The key is missing.": [
-   "Manca la chiave."
-  ],
-  "The limit of this key is reached: try again later.": [
-   "Questa chiave ha raggiunto il limite: riprova più tardi."
-  ],
-  "It did not work: try again, or with another service.": [
-   "Non ha funzionato: riprova, o prova con un altro servizio."
-  ],
-  "No answer: check the connection.": [
-   "Nessuna risposta: controlla la connessione."
-  ],
-  "Working…": [
-   "Al lavoro…"
-  ],
-  "Updated: %1": [
-   "Aggiornate: %1"
-  ],
-  "The translations are up to date.": [
-   "Le traduzioni sono aggiornate."
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "%1 aggiunta. Testi ancora in inglese: %2."
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 è pronta: sceglila qui sopra."
-  ],
-  "API key of %1:": [
-   "Chiave API di %1:"
-  ],
-  "Key saved in the keyring.": [
-   "Chiave salvata nel portachiavi."
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "Non c'è un portachiavi: la chiave è in un file che puoi leggere solo tu."
-  ],
-  "Where should the language be saved?": [
-   "Dove salvo la lingua?"
-  ],
-  "Language saved.": [
-   "Lingua salvata."
-  ],
-  "Language of the system": [
-   "Lingua del sistema"
-  ],
-  "Valid from the next time you open the program.": [
-   "Vale dalla prossima apertura del programma."
-  ],
-  "The language was not saved:\n{e}": [
-   "La lingua non è stata salvata:\n{e}"
-  ],
-  "invalid value for {id}: {testo}": [
-   "valore non valido per {id}: {testo}"
-  ],
-  "unknown option: {a}": [
-   "opzione sconosciuta: {a}"
   ],
   "rclone already present": [
    "rclone già presente"
@@ -3080,6 +3362,27 @@
   ],
   "the 'gio' command is missing (glib2 package): no files touched": [
    "manca il comando 'gio' (pacchetto glib2): nessun file toccato"
+  ],
+  "Red alert": [
+   "Allerta rossa"
+  ],
+  "Amber watch": [
+   "Ambra di guardia"
+  ],
+  "Green phosphor": [
+   "Fosfori verdi"
+  ],
+  "Purple magma": [
+   "Magma viola"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk chiaro"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Duplicates and tidying of the cloud folders": [
+   "Doppioni e riordino delle cartelle nel cloud"
   ]
  }
 }

@@ -30,7 +30,9 @@ class TestFinestra(unittest.TestCase):
         from tidymycloud import core, gui
         self.core, self.gui = core, gui
         self.app = QApplication.instance() or QApplication(sys.argv[:1])
-        core.salva_impostazioni({**core.impostazioni(), "cerca_aggiornamenti": False, "chiudi_in_tray": False})
+        from tidymycloud.base import impostazioni, temi
+        impostazioni.imposta(cerca_aggiornamenti=False, chiudi_in_tray=False)
+        self.gestore = getattr(self.app, "_temi", None) or temi.avvia(self.app)
         self.detto = []
         for nome, finto in (("messaggio", lambda _p, t, _e=False: self.detto.append(t)),
                             ("chiedi_conferma", lambda *a, **_k: self.detto.append(a[2]) or True)):
@@ -45,14 +47,15 @@ class TestFinestra(unittest.TestCase):
         tmp = self.s.dir / "inv.tmp"
         self.s.registra_inventario(tmp, core.scansiona_locale(self.radice, tmp))
         self.s.completa_hash_locali()
-        self.w = gui.Finestra(self.s.nome)
+        gui.Finestra.sessione_chiesta = self.s.nome
+        self.w = gui.Finestra(self.gestore)
+        self.w.mostra()
         self.addCleanup(self.chiudi)
         self.aspetta(lambda: self.w.analisi is not None)
         self.s = self.w.sess
 
     def chiudi(self):
-        self.w._esci = True
-        self.w.close()
+        self.w.esci()
 
     def aspetta(self, vero, secondi=10):
         fine = time.time() + secondi
@@ -71,8 +74,7 @@ class TestFinestra(unittest.TestCase):
         with mock.patch.object(self.core.sistema, "nel_cestino", lento):
             pag.avvia(False)
             self.assertEqual(pag.proc, "locale")
-            self.w._esci = True
-            self.assertTrue(self.w.close())
+            self.assertTrue(self.w.esci())
         self.assertEqual(finito, [1])                       # il blocco in corso è arrivato in fondo
         self.assertFalse(any(x.isRunning() for x in self.w._lavori))
         self.assertTrue(self.core.Sessione.apri(self.s.nome).d["esecuzione"]["avviata"])

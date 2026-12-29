@@ -25,14 +25,11 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import lingua, opzioni, sistema
+from . import lingua, sistema
+from .base import FILE_IMPOSTAZIONI, VERSIONE, Errore, accesso, caveau
+from .base import impostazioni as scelte
+from .base.cassaforte import Bloccato
 from .lingua import _
-
-try:
-    VERSIONE = (Path(__file__).resolve().parents[1] / "VERSION").read_text().strip()
-except OSError:
-    VERSIONE = "0.2.0"
-
 
 _XDG_DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 _XDG_CONF = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
@@ -54,7 +51,7 @@ def migra_dal_vecchio_nome():
     v_auto = _XDG_CONF / "autostart" / f"{_VECCHIO}.desktop"
     if v_auto.exists():
         v_auto.unlink()
-        imposta_avvio_automatico(True)
+        accesso.imposta(True)
         fatto.append(_("automatic startup"))
     return fatto
 CHIAVE_GEMINI = CONF / "gemini.key"
@@ -123,20 +120,6 @@ REGOLE PER LA RISPOSTA:
 RIEPILOGO:
 {riepilogo}
 """
-
-
-class Errore(Exception):
-    """Errore da mostrare all'utente così com'è."""
-
-
-class Interrotto(Errore):
-    """Operazione fermata dall'utente: niente è cambiato."""
-
-
-from . import caveau  # noqa: E402 - usa le classi d'errore appena definite
-
-caveau.configura(Errore, Interrotto)
-Bloccato = caveau.Bloccato      # sessione protetta e chiusa: serve password o chiave
 
 
 def cartella_caveau():
@@ -1224,11 +1207,9 @@ def esclusioni():
 
 
 def salva_esclusioni(e):
-    d = impostazioni()
     schemi = [x.strip().strip("/") for x in e.get("schemi", []) if x and x.strip().strip("/")]
-    d["esclusioni"] = {"schemi": list(dict.fromkeys(schemi)), "nascosti": bool(e.get("nascosti")),
-                       "max_mb": max(0, int(e.get("max_mb") or 0))}
-    salva_impostazioni(d)
+    scelte.imposta(esclusioni={"schemi": list(dict.fromkeys(schemi)), "nascosti": bool(e.get("nascosti")),
+                               "max_mb": max(0, int(e.get("max_mb") or 0))})
 
 
 def filtro_esclusioni(e=None):
@@ -2564,7 +2545,7 @@ def installa_aggiornamento(da=None):
     script = SORGENTE / "tidy-my-cloud-update"
     if not script.exists():
         raise Errore(_("tidy-my-cloud-update is missing from the installed copy"))
-    env = dict(os.environ, TMC_SRC=str(SORGENTE))
+    env = dict(os.environ, ERASER_SRC=str(SORGENTE))
     if (da or _FONTE["da"]) == "org":     # con git lo script sceglie da sé (e ripiega sull'organizzazione)
         env["ERASER_FONTE"] = "org"
     try:
@@ -2579,11 +2560,10 @@ def installa_aggiornamento(da=None):
 
 # ================================================================ impostazioni dell'app (finestra)
 
-IMPOSTAZIONI = CONF / "impostazioni.json"
+IMPOSTAZIONI = FILE_IMPOSTAZIONI
 ICONE_DIR = Path(__file__).resolve().parent / "icone"
 ICONA_PREDEFINITA = "3-glitch"
 NOME_APP = "tidy-my-cloud"
-AUTOSTART = _XDG_CONF / "autostart" / f"{NOME_APP}.desktop"
 ICONA_MENU = _XDG_DATA / "icons/hicolor/scalable/apps" / f"{NOME_APP}.svg"
 
 
@@ -2600,21 +2580,20 @@ def icone_disponibili():
     return [(s, e) for _x, s, e in sorted(out)]
 
 
+scelte.predefinite(icona=ICONA_PREDEFINITA, esclusioni={})
+
+
 def impostazioni():
-    d = {"icona": ICONA_PREDEFINITA, "chiudi_in_tray": True, "cerca_aggiornamenti": True, "barra_sistema": False}
-    try:
-        d.update(json.loads(IMPOSTAZIONI.read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        pass
+    d = scelte.tutte()
     if not (ICONE_DIR / f"{d['icona']}.svg").exists():
         d["icona"] = ICONA_PREDEFINITA
     return d
 
 
-def salva_impostazioni(d):
-    scrivi_atomico(IMPOSTAZIONI, json.dumps(d, ensure_ascii=False, indent=1))
-    # copia semplice per install.sh (che è in sh e non legge JSON)
-    scrivi_atomico(CONF / "icona", d["icona"] + "\n")
+def scegli_icona(nome):
+    scelte.imposta(icona=nome)
+    scrivi_atomico(CONF / "icona", nome + "\n")          # copia semplice per install.sh (che è in sh e non legge JSON)
+    installa_icona_menu(nome)
 
 
 def file_icona(nome=None):
@@ -2631,41 +2610,3 @@ def installa_icona_menu(nome):
         shutil.copyfile(file_icona(nome), ICONA_MENU)
     except OSError:
         pass
-
-
-def voci_opzioni():
-    """Le impostazioni semplici che Eraser Launcher può mostrare e cambiare (comando «opzioni»)."""
-    def voce(chiave, etichetta):
-        # si rilegge ogni volta: nello stesso file ci sono anche icona ed esclusioni
-        return opzioni.Voce(chiave, etichetta, lambda: impostazioni()[chiave],
-                            lambda si: salva_impostazioni({**impostazioni(), chiave: si}))
-    return [opzioni.Voce("lingua", _("Language"), lingua.scelta, lambda v: lingua.salva(lingua=v), lingua.possibili()),
-            opzioni.Voce("avvio", _("Start at system login (hidden in tray)"),
-                         avvio_automatico_attivo, imposta_avvio_automatico),
-            voce("chiudi_in_tray", _("✕ hides it in the tray instead of closing it")),
-            voce("cerca_aggiornamenti", _("Check for updates on startup")),
-            voce("barra_sistema", _("System window title bar (from next start)"))]
-
-
-def avvio_automatico_attivo():
-    if sistema.WINDOWS:
-        return sistema.avvio_windows_attivo()
-    return AUTOSTART.exists()
-
-
-def imposta_avvio_automatico(attivo):
-    """Avvio all'accesso: parte nascosta nella tray. Percorso con $HOME: vale su ogni PC (restore)."""
-    if sistema.WINDOWS:
-        return sistema.imposta_avvio_windows(attivo)
-    if not attivo:
-        AUTOSTART.unlink(missing_ok=True)
-        return
-    scrivi_atomico(AUTOSTART, f"""[Desktop Entry]
-Type=Application
-Name=Tidy My Cloud
-Comment=Avvio nascosto nella tray
-Exec=sh -c 'exec "$HOME/.local/bin/{NOME_APP}-gui" --tray'
-Icon={NOME_APP}
-Terminal=false
-X-GNOME-Autostart-enabled=true
-""")

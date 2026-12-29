@@ -18,7 +18,7 @@ except ImportError:
 class TestSizes(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        from tidymycloud import misure_qt
+        from tidymycloud.base import misure_qt
         cls.app = QApplication.instance() or QApplication(["test"])
         misure_qt.applica(cls.app)
 

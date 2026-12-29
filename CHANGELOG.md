@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.0 — 2026-12-29
+Solo per Linux: su Windows resta la 0.13.0.
+- **Finestra nuova, comune alle altre app**: ⚙ Impostazioni in alto, con lingua, tray, avvio con il PC, icona, cassaforte
+  e versione. Sessioni, scelte, esclusioni e impostazioni di prima restano al loro posto.
+- **Temi**: Cyberpunk, Cyberpunk chiaro, altri quattro, quello del sistema, oppure uno tuo; si cambiano senza riavviare,
+  anche da soli (chiaro o scuro come il sistema, o a orario).
+- **Protezione dell'app**: si può chiedere una password o una chiave di sicurezza per aprire la finestra. Le sessioni
+  protette restano com'erano.
+- **Una finestra sola**: riaprendo il programma torna davanti quella già aperta.
+- Partita con il PC resta nella tray, e la sessione si apre solo quando apri la finestra.
+
 ## 0.13.0 — 2026-12-29
 - **Dieci lingue**: italiano, inglese, tedesco, francese, spagnolo, portoghese, russo, arabo, cinese e giapponese, nella
   finestra e nel terminale. Il programma parte nella lingua del sistema; si cambia in OPZIONI → «🌐 Lingua…» o da Eraser

@@ -28,13 +28,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from PyQt6.QtWidgets import QApplication  # noqa: E402
 
-from tidymycloud import core, gui, sistema, stile  # noqa: E402
+from tidymycloud import core, gui, sistema  # noqa: E402
+from tidymycloud.base import temi  # noqa: E402
 
 SCHERMATE = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 sistema.output_sicuro()
 app = QApplication(sys.argv[:1])
-stile.carica_caratteri()
-app.setStyleSheet(stile.foglio())
+gestore = temi.avvia(app)
 gui.messaggio = lambda *a, **k: print("MESSAGGIO:", a[1:])
 gui.chiedi_conferma = lambda *a, **k: True
 
@@ -71,9 +71,10 @@ for rel, contenuto in {"Foto/vacanze.jpg": dati, "Backup vecchio/Foto/vacanze.jp
 print(f"sistema: {sys.platform}, Windows={sistema.WINDOWS}, dati in {core.DATI}")
 controlla(core.e_locale(str(radice)), f"cartella riconosciuta come locale: {radice}")
 s = core.Sessione.nuova("fumo", str(radice))
-w = gui.Finestra("fumo")
+gui.Finestra.sessione_chiesta = "fumo"
+w = gui.Finestra(gestore)
 w.resize(1400, 860)
-w.show()
+w.mostra()
 controlla(attendi(lambda: w.sess is not None, 30), "finestra aperta sulla sessione")
 pag = w.pagine[0]
 pag.avvia()

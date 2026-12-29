@@ -754,7 +754,7 @@ class TestAggiornamenti(unittest.TestCase):
         lavoro = self.base / "lavoro"
         self.git("clone", "-q", str(self.base / "origin.git"), str(lavoro), cwd=self.base)
         (lavoro / "VERSION").write_text("1.0.0\n")
-        (lavoro / "tidy-my-cloud-update").write_text('#!/bin/sh\ngit -C "$TMC_SRC" pull -q --ff-only\necho FATTO\n')
+        (lavoro / "tidy-my-cloud-update").write_text('#!/bin/sh\ngit -C "$ERASER_SRC" pull -q --ff-only\necho FATTO\n')
         self.git("add", ".", cwd=lavoro)
         self.git("commit", "-qm", "primo", cwd=lavoro)
         self.git("push", "-q", "origin", "HEAD:main", cwd=lavoro)

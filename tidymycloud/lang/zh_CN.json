@@ -1,7 +1,271 @@
 {
  "language": "zh_CN",
- "revision": 11,
+ "revision": 14,
  "texts": {
+  "GitHub is not reachable: {e}": [
+   "GitHub 无法访问：{e}"
+  ],
+  "GitHub is not reachable or access denied:": [
+   "GitHub 无法访问或访问被拒绝："
+  ],
+  "the versions on GitHub cannot be read (you need the invitation and “gh auth login”)": [
+   "无法读取 GitHub 上的版本（需要邀请和 “gh auth login”）"
+  ],
+  "this is the development folder: it does not update itself": [
+   "这是开发文件夹：不会自动更新"
+  ],
+  "the update failed:": [
+   "更新失败："
+  ],
+  "Color theme": [
+   "颜色主题"
+  ],
+  "Dark theme": [
+   "深色主题"
+  ],
+  "Light theme": [
+   "浅色主题"
+  ],
+  "Language": [
+   "语言"
+  ],
+  "Language of the system": [
+   "系统语言"
+  ],
+  "Start at system login (hidden in tray)": [
+   "在系统登录时启动（在托盘中隐藏）"
+  ],
+  "✕ hides it in the tray instead of closing it": [
+   "点击 ✕ 时最小化到系统托盘而不是关闭"
+  ],
+  "Look for a new version every time the app opens": [
+   "每次打开应用时检查新版本"
+  ],
+  "Change of theme": [
+   "更改主题"
+  ],
+  "Title bar": [
+   "标题栏"
+  ],
+  "{nome} is protected: your authorization is needed to open it.": [
+   "{nome} 已受保护：需要您的授权才能打开。"
+  ],
+  "the password must have at least {MIN_PASSWORD} characters": [
+   "密码必须包含至少 {MIN_PASSWORD} 个字符"
+  ],
+  "time's up: the key was not touched": [
+   "超时：安全密钥未被触摸"
+  ],
+  "this key wants its PIN: write it and try again": [
+   "此密钥需要输入 PIN：请输入后重试"
+  ],
+  "wrong PIN (after too many attempts the key locks itself)": [
+   "PIN 错误（尝试次数过多后密钥将被锁定）"
+  ],
+  "PIN locked: unplug the key and plug it in again, or it has to be reset": [
+   "PIN 已锁定：请拔下密钥并重新插入，或者需要重置"
+  ],
+  "this key is not among the registered ones": [
+   "此密钥不在已注册的密钥列表中"
+  ],
+  "the key was not touched in time": [
+   "未能在规定时间内触摸密钥"
+  ],
+  "no message": [
+   "无消息"
+  ],
+  "the key did not reply: {x}": [
+   "密钥未响应：{x}"
+  ],
+  "the reply of the key is not valid: {x}": [
+   "密钥的回复无效：{x}"
+  ],
+  "this key is not among the registered ones (no PIN was sent)": [
+   "此密钥不在已注册的密钥列表中（未发送 PIN）"
+  ],
+  "the PIN of the key is needed too": [
+   "同时需要该密钥的 PIN"
+  ],
+  "the signature of the key is not valid": [
+   "密钥签名无效"
+  ],
+  "authorization": [
+   "授权"
+  ],
+  "Authorization": [
+   "授权"
+  ],
+  "Both are needed: the password and the security key.": [
+   "两者均必需：密码和安全密钥。"
+  ],
+  "Password": [
+   "密码"
+  ],
+  "Unlock": [
+   "解锁"
+  ],
+  "Security key": [
+   "安全密钥"
+  ],
+  "PIN of the key": [
+   "密钥的 PIN"
+  ],
+  "Press the name of your key, then touch it when it blinks.": [
+   "点击你的密钥名称，然后在它闪烁时触摸它。"
+  ],
+  "↻ Look for the keys": [
+   "↻ 查找密钥"
+  ],
+  "I lost the password or the key": [
+   "我丢失了密码或密钥"
+  ],
+  "Cancel": [
+   "取消"
+  ],
+  "Good. Now the password.": [
+   "很好。现在请输入密码。"
+  ],
+  "Good. Now the security key.": [
+   "很好。现在请使用安全密钥。"
+  ],
+  "No key plugged in.": [
+   "未插入密钥。"
+  ],
+  "Wrong password.": [
+   "密码错误。"
+  ],
+  "Recovery code": [
+   "恢复代码"
+  ],
+  "Write the recovery code you saved when you turned the protection on:": [
+   "请填写您在启用保护时保存的恢复代码："
+  ],
+  "Wrong recovery code.": [
+   "恢复代码错误。"
+  ],
+  "Touch the security key (it is blinking)…": [
+   "请触摸安全密钥（它正在闪烁）…"
+  ],
+  "Set password": [
+   "设置密码"
+  ],
+  "Remove password": [
+   "移除密码"
+  ],
+  "Security keys (YubiKey, Token2…)": [
+   "安全密钥（YubiKey、Token2…）"
+  ],
+  "+ Register a key": [
+   "+ 注册密钥"
+  ],
+  "With the security key ask for the PIN too, not only the touch": [
+   "使用安全密钥时同时要求输入 PIN，而不只是触摸"
+  ],
+  "When and how": [
+   "何时及如何"
+  ],
+  "Ask to open {nome}": [
+   "打开 {nome} 时要求授权"
+  ],
+  "One is enough: password or key": [
+   "满足一个即可：密码或密钥"
+  ],
+  "Both are needed: password and key": [
+   "两者均必需：密码和密钥"
+  ],
+  "New recovery code": [
+   "新恢复代码"
+  ],
+  "It keeps out whoever uses your computer for a moment. It does not encrypt the files: whoever can reach them can still read them, and can remove the protection by deleting {file}.": [
+   "这可以防止他人趁您离开电脑时临时访问。它不会加密文件：能够访问文件的人仍然可以读取它们，并且可以通过删除 {file} 来解除保护。"
+  ],
+  "To change the protection your authorization is needed.": [
+   "更改此保护需要您的授权。"
+  ],
+  "Write down this code and keep it in a safe place: it opens {nome} if you lose the password or the key. It is shown only now.": [
+   "请记下此代码并妥善保管：如果您丢失了密码或密钥，可以用它来打开 {nome}。此代码仅显示这一次。"
+  ],
+  "Copy and close": [
+   "复制并关闭"
+  ],
+  "I wrote it down": [
+   "我已记录"
+  ],
+  "No password": [
+   "无密码"
+  ],
+  "Password set": [
+   "已设置密码"
+  ],
+  "Change password": [
+   "更改密码"
+  ],
+  "Remove": [
+   "移除"
+  ],
+  "Protection off: set a password or register a key.": [
+   "保护已关闭：请设置密码或注册密钥。"
+  ],
+  "The box below is not ticked: the authorization is never asked for.": [
+   "未勾选下方的复选框：将从不询问授权。"
+  ],
+  "New password (at least {MIN_PASSWORD} characters):": [
+   "新密码（至少 {MIN_PASSWORD} 个字符）："
+  ],
+  "Write it again:": [
+   "请再次输入："
+  ],
+  "The two passwords are different.": [
+   "两次输入的密码不一致。"
+  ],
+  "Key": [
+   "密钥"
+  ],
+  "The tools of libfido2 are missing (package “libfido2” or “fido2-tools”).": [
+   "缺少 libfido2 工具（软件包“libfido2”或“fido2-tools”）。"
+  ],
+  "No key plugged in: plug it in and try again.": [
+   "未插入密钥：请插入密钥后重试。"
+  ],
+  "Register a key": [
+   "注册密钥"
+  ],
+  "Write the PIN if the key has one, then press its name and touch it when it blinks.": [
+   "如果密钥有 PIN 码请输入，然后点击其名称并在闪烁时触摸它。"
+  ],
+  "PIN of the key (empty if it has none)": [
+   "密钥的 PIN 码（如果没有则留空）"
+  ],
+  "Name to give it, for example “YubiKey of the key ring”": [
+   "为此密钥起个名字，例如“钥匙串上的 YubiKey”"
+  ],
+  "Encrypted vault": [
+   "加密保险库"
+  ],
+  "Ready: what you protect becomes unreadable without its password or security key.": [
+   "就绪：如果没有密码或安全密钥，你保护的内容将无法读取。"
+  ],
+  "Vault folder": [
+   "保险库文件夹"
+  ],
+  "Usual folder": [
+   "常用文件夹"
+  ],
+  "Choose…": [
+   "请选择…"
+  ],
+  "It is used for what you protect from now on: what is already protected stays where it is.": [
+   "它将用于你从今以后保护的内容：已经保护的内容保持原样。"
+  ],
+  "🔒 Lock everything now": [
+   "🔒 立即锁定所有内容"
+  ],
+  "Everything is locked.": [
+   "所有内容已锁定。"
+  ],
+  "Still open, some program is using them: {nomi}": [
+   "仍处于打开状态，某些程序正在使用它们：{nomi}"
+  ],
   "to open «{nome}» you need the password or the security key": [
    "打开 «{nome}» 需要密码或安全密钥"
   ],
@@ -31,9 +295,6 @@
   ],
   "incorrect password": [
    "密码错误"
-  ],
-  "no message": [
-   "无消息"
   ],
   "{cosa} failed (cppcryptfs): {ultima}": [
    "{cosa} 失败 (cppcryptfs): {ultima}"
@@ -191,9 +452,6 @@
   "no key connected: connect it and press ↻": [
    "未连接密钥：请连接并按 ↻"
   ],
-  "Password": [
-   "密码"
-  ],
   "Security key (YubiKey, Token2…: touch + PIN)": [
    "安全密钥 (YubiKey, Token2…：触摸 + PIN)"
   ],
@@ -206,9 +464,6 @@
   "Repeat": [
    "重复"
   ],
-  "Key": [
-   "密钥"
-  ],
   "Search for connected keys again": [
    "重新搜索已连接的密钥"
   ],
@@ -220,9 +475,6 @@
   ],
   "Hide from the list (reopen with «Open hidden…» by typing the exact name)": [
    "从列表中隐藏（通过输入准确名称使用“打开隐藏…”重新打开）"
-  ],
-  "Cancel": [
-   "取消"
   ],
   "The password must have at least 8 characters.": [
    "密码必须至少包含 8 个字符。"
@@ -326,17 +578,11 @@
   "● protected with {metodo}. It is open now (readable only in memory, by you): it closes again when you close the program, open another one or press «Lock now».": [
    "● 使用 {metodo} 保护。现已打开（仅在内存中明文存在，仅对您可见）：关闭程序、打开另一个程序或按“立即锁定”时将再次关闭。"
   ],
-  "Encrypted vault": [
-   "加密保险库"
-  ],
   "Closes it and makes it unreadable": [
    "将其关闭并使其无法读取"
   ],
   "🔒 Lock now": [
    "🔒 立即锁定"
-  ],
-  "Change password": [
-   "更改密码"
   ],
   "Change method or key…": [
    "更改方法或密钥…"
@@ -364,9 +610,6 @@
   ],
   "By protecting it, everything in its folder goes into an encrypted folder (the vault, AES-256): without a password or security key, it is unreadable.": [
    "通过保护它，其文件夹中的所有内容都会进入加密文件夹（保险库，AES-256）：如果没有密码或安全密钥，它将无法读取。"
-  ],
-  "Vault folder": [
-   "保险库文件夹"
   ],
   "🔒 Protect…": [
    "🔒 保护…"
@@ -448,6 +691,309 @@
   ],
   "Back in the clear.": [
    "已恢复明文状态。"
+  ],
+  "Maximize / restore": [
+   "最大化 / 还原"
+  ],
+  "Minimize": [
+   "最小化"
+  ],
+  "{nome}: unexpected error": [
+   "{nome}：发生意外错误"
+  ],
+  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
+   "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
+  ],
+  "⚙ Settings": [
+   "⚙ 设置"
+  ],
+  "Show / hide": [
+   "显示 / 隐藏"
+  ],
+  "Settings…": [
+   "设置…"
+  ],
+  "Exit": [
+   "退出"
+  ],
+  "Updates": [
+   "更新"
+  ],
+  "{nome} {versione} is up to date.": [
+   "{nome} {versione} 已是最新版本。"
+  ],
+  "New version": [
+   "新版本"
+  ],
+  "{nome} {ultima} is available (here: {versione}).": [
+   "{nome} {ultima} 可用（当前版本：{versione}）。"
+  ],
+  "Update": [
+   "更新"
+  ],
+  "updating…": [
+   "正在更新…"
+  ],
+  "Done. Open {nome} again now, to use the new version?": [
+   "完成。现在重新打开 {nome} 以使用新版本吗？"
+  ],
+  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
+   "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
+  ],
+  "Opening and closing": [
+   "打开和关闭"
+  ],
+  "To close it for good: right-click on the icon in the tray → Exit.": [
+   "彻底关闭：右键点击托盘图标 → 退出。"
+  ],
+  "Change": [
+   "更改"
+  ],
+  "Theme": [
+   "主题"
+  ],
+  "Dark from": [
+   "深色模式开始时间"
+  ],
+  "until": [
+   "到"
+  ],
+  "+ New theme from this one": [
+   "+ 基于此主题创建新主题"
+  ],
+  "Folder of the themes": [
+   "主题文件夹"
+  ],
+  "Window": [
+   "窗口"
+  ],
+  "Size of the text (not with the theme of the system)": [
+   "文字大小（对系统主题无效）"
+  ],
+  "More languages…": [
+   "更多语言…"
+  ],
+  "Add a language with your own AI key, and look for corrected translations": [
+   "使用您自己的 AI 密钥添加语言，并查找更正后的翻译"
+  ],
+  "Valid from the next time you open the app.": [
+   "自下次打开应用时生效。"
+  ],
+  "Press a small square to change that color.": [
+   "点击一个小方块以更改该颜色。"
+  ],
+  "To change the colors create a theme of yours from this one.": [
+   "若要更改颜色，请基于当前主题创建您自己的主题。"
+  ],
+  "Name of the theme:": [
+   "主题名称："
+  ],
+  "New theme": [
+   "新主题"
+  ],
+  "Languages": [
+   "语言"
+  ],
+  "Look for updates now": [
+   "立即检查更新"
+  ],
+  "This copy ({cartella}) does not update itself.": [
+   "此副本 ({cartella}) 不会自动更新。"
+  ],
+  "Settings": [
+   "设置"
+  ],
+  "General": [
+   "常规"
+  ],
+  "Keys": [
+   "快捷键"
+  ],
+  "Appearance": [
+   "外观"
+  ],
+  "Protection": [
+   "保护"
+  ],
+  "Version": [
+   "版本"
+  ],
+  "Get new and corrected translations from GitHub": [
+   "从 GitHub 获取最新及更正的翻译"
+  ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Add a language": [
+   "添加语言"
+  ],
+  "New language:": [
+   "新语言："
+  ],
+  "Translated by:": [
+   "翻译者："
+  ],
+  "Forget the key": [
+   "清除密钥"
+  ],
+  "Get one": [
+   "获取密钥"
+  ],
+  "Your key:": [
+   "您的密钥："
+  ],
+  "Translate and add": [
+   "翻译并添加"
+  ],
+  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
+   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
+  ],
+  "Change the key…": [
+   "更改密钥…"
+  ],
+  "Enter the key…": [
+   "输入密钥…"
+  ],
+  "%1 (texts in English: %2)": [
+   "%1（英文文本：%2）"
+  ],
+  "Complete": [
+   "补全"
+  ],
+  "Save to a file…": [
+   "保存到文件…"
+  ],
+  "The key is not valid.": [
+   "密钥无效。"
+  ],
+  "The service is overloaded: try again in a while.": [
+   "服务负载过高：请稍后重试。"
+  ],
+  "The credit is over.": [
+   "额度已用完。"
+  ],
+  "The key is missing.": [
+   "缺少密钥。"
+  ],
+  "The limit of this key is reached: try again later.": [
+   "此密钥已达到使用限制：请稍后重试。"
+  ],
+  "It did not work: try again, or with another service.": [
+   "操作失败：请重试，或更换其他服务。"
+  ],
+  "No answer: check the connection.": [
+   "无响应：请检查网络连接。"
+  ],
+  "Working…": [
+   "处理中…"
+  ],
+  "Updated: %1": [
+   "已更新：%1"
+  ],
+  "The translations are up to date.": [
+   "翻译已是最新。"
+  ],
+  "%1 added. Texts still in English: %2.": [
+   "已添加 %1。仍为英文的文本：%2。"
+  ],
+  "%1 is ready: choose it above.": [
+   "%1 已就绪：请在上方选择。"
+  ],
+  "API key of %1:": [
+   "%1 的 API 密钥："
+  ],
+  "Key saved in the keyring.": [
+   "密钥已保存在密钥环中。"
+  ],
+  "There is no keyring: the key is in a file only you can read.": [
+   "未找到密钥环：密钥已保存在仅您可读的文件中。"
+  ],
+  "Where should the language be saved?": [
+   "语言文件应保存到哪里？"
+  ],
+  "Language saved.": [
+   "语言已保存。"
+  ],
+  "invalid value for {id}: {testo}": [
+   "{id} 的值无效：{testo}"
+  ],
+  "unknown option: {a}": [
+   "未知选项：{a}"
+  ],
+  "Click a box and press the keys you want. Two for each command; Delete empties the box.": [
+   "点击一个框并按下您想要的按键。每个命令两个按键；按 Delete 键可清空。"
+  ],
+  "Command": [
+   "命令"
+  ],
+  "Or": [
+   "或"
+  ],
+  "Back to the original keys": [
+   "恢复默认快捷键"
+  ],
+  "Those keys were of “{nome}”: now it does not have them any more.": [
+   "这些按键原属于 “{nome}”：现在它不再拥有这些按键了。"
+  ],
+  "Background": [
+   "背景"
+  ],
+  "Borders": [
+   "边框"
+  ],
+  "Fields": [
+   "字段"
+  ],
+  "Panels": [
+   "面板"
+  ],
+  "Primary": [
+   "主要"
+  ],
+  "Accent": [
+   "强调色"
+  ],
+  "Buttons": [
+   "按钮"
+  ],
+  "Danger": [
+   "危险"
+  ],
+  "Good": [
+   "好"
+  ],
+  "Warning": [
+   "警告"
+  ],
+  "Faint text": [
+   "淡色文本"
+  ],
+  "Text": [
+   "文本"
+  ],
+  "Text on the primary color": [
+   "主要颜色上的文本"
+  ],
+  "Always the same": [
+   "始终保持一致"
+  ],
+  "Light or dark by the clock": [
+   "根据时间自动切换浅色或深色"
+  ],
+  "Light or dark like the system": [
+   "跟随系统自动切换浅色或深色"
+  ],
+  "Like the theme": [
+   "跟随主题"
+  ],
+  "Of the app": [
+   "应用自带"
+  ],
+  "Of the system": [
+   "系统自带"
+  ],
+  "The one of the system": [
+   "系统默认"
   ],
   "duplicates · structure · minimal ai   v{VERSIONE}": [
    "重复项 · 结构 · 极简 AI   v{VERSIONE}"
@@ -1451,41 +1997,11 @@
   "sparkles": [
    "闪光"
   ],
-  "Language": [
-   "语言"
-  ],
-  "Start at system login (hidden in tray)": [
-   "在系统登录时启动（在托盘中隐藏）"
-  ],
-  "✕ hides it in the tray instead of closing it": [
-   "点击 ✕ 时最小化到系统托盘而不是关闭"
-  ],
-  "Check for updates on startup": [
-   "启动时检查更新"
-  ],
-  "System window title bar (from next start)": [
-   "系统窗口标题栏（从下次启动开始）"
-  ],
-  "Maximize / restore": [
-   "最大化 / 还原"
-  ],
-  "Minimize": [
-   "最小化"
-  ],
-  "{nome}: unexpected error": [
-   "{nome}：发生意外错误"
-  ],
-  "Something went wrong, but {nome} remains open.\n\n{breve}\n\nDetails in {registro}": [
-   "出错了，但 {nome} 保持打开状态。\n\n{breve}\n\n详细信息请参见 {registro}"
-  ],
   "📂 Open Path": [
    "📂 打开路径"
   ],
   "Open in file manager (PC folder or cloud mounted by Cloud-sync)": [
    "在文件管理器中打开（电脑文件夹或由 Cloud-sync 挂载的云盘）"
-  ],
-  "SESSION  ·  REMOTE": [
-   "会话  ·  远程"
   ],
   "○ NO SESSION": [
    "○ 无会话"
@@ -1676,89 +2192,8 @@
   "Apply": [
    "应用"
   ],
-  "Options": [
-   "选项"
-  ],
   "Icon": [
    "图标"
-  ],
-  "Language…": [
-   "语言…"
-  ],
-  "Choose the language of the program, or add one": [
-   "选择程序语言或添加新语言"
-  ],
-  "Behavior": [
-   "行为"
-  ],
-  "When I press X, send to tray instead of closing (running operations continue)": [
-   "当我按下 X 时，最小化到托盘而不是关闭（运行中的操作将继续）"
-  ],
-  "Start at system login (starts hidden in the tray)": [
-   "开机时自动启动（在托盘中隐藏启动）"
-  ],
-  "The system tray is not available in this session.": [
-   "当前会话不可用系统托盘。"
-  ],
-  "To actually exit: tray menu → Exit (or Ctrl+Q).": [
-   "实际退出：托盘菜单 → 退出（或按 Ctrl+Q）。"
-  ],
-  "Use system window title bar instead of themed buttons (takes effect from next start)": [
-   "使用系统窗口标题栏代替主题按钮（将在下次启动时生效）"
-  ],
-  "Updates": [
-   "更新"
-  ],
-  "Installed version: {VERSIONE}": [
-   "已安装版本：{VERSIONE}"
-  ],
-  "↻ Check for updates": [
-   "↻ 检查更新"
-  ],
-  "Check on GitHub if there is a new version (does not modify anything)": [
-   "在 GitHub 上检查是否有新版本（不会修改任何内容）"
-  ],
-  "Install and restart": [
-   "安装并重启"
-  ],
-  "Download new commits and reinstall (without sudo); sessions and key remain": [
-   "下载新提交并重新安装（无需 sudo）；会话和密钥将保留"
-  ],
-  "Check for updates at startup (if a new version is available, ask to install it)": [
-   "启动时检查更新（如果有新版本可用，则询问是否安装）"
-  ],
-  "Save": [
-   "保存"
-  ],
-  "Checking on GitHub…": [
-   "正在 GitHub 上检查…"
-  ],
-  "<span style='color:{GRN}'>✔ Tidy My Cloud is up to date</span> (version {installata}).": [
-   "<span style='color:{GRN}'>✔ Tidy My Cloud 已是最新版本</span>（版本 {installata}）。"
-  ],
-  "<span style='color:{YEL}'>Version {ultima} available</span> (installed: {installata}).<br><span style='color:{DIM}'>{novita}</span>": [
-   "<span style='color:{YEL}'>可用版本 {ultima}</span>（已安装：{installata}）。<br><span style='color:{DIM}'>{novita}</span>"
-  ],
-  "Install {ultima} and restart": [
-   "安装 {ultima} 并重启"
-  ],
-  "<span style='color:{RED}'>Check failed:</span> {e}": [
-   "<span style='color:{RED}'>检查失败：</span> {e}"
-  ],
-  "An operation is in progress (scan, execution…): wait for it to finish, then update.": [
-   "有操作正在进行中（扫描、执行…）：请等待其完成后再更新。"
-  ],
-  "Updating…": [
-   "正在更新…"
-  ],
-  "<span style='color:{GRN}'>✔ Updated: Tidy My Cloud is restarting…</span>": [
-   "<span style='color:{GRN}'>✔ 已更新：Tidy My Cloud 正在重启…</span>"
-  ],
-  "<span style='color:{RED}'>Update failed:</span> {e}": [
-   "<span style='color:{RED}'>更新失败：</span> {e}"
-  ],
-  "<span style='color:{GRN}'>✔ Downloaded: installing and reopening…</span>": [
-   "<span style='color:{GRN}'>✔ 已下载：正在安装并重新打开…</span>"
   ],
   "Exclusions": [
    "排除项"
@@ -1780,6 +2215,9 @@
   ],
   "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid.": [
    "被排除的文件绝不会被当作重复项、同名文件或垃圾清理；如果某个组中只剩下一个副本，该组将消失。文件夹仍会按结构移动。AI 请求不会改变：保存的响应依然有效。"
+  ],
+  "Save": [
+   "保存"
   ],
   "Not duplicates": [
    "非重复项"
@@ -1829,11 +2267,11 @@
   "Sessions…": [
    "会话…"
   ],
-  "🔒 Protected": [
-   "🔒 已保护"
-  ],
   "Protects the session with a password or security key (encrypted)": [
    "使用密码或安全密钥保护会话（已加密）"
+  ],
+  "🔒 Protected": [
+   "🔒 已保护"
   ],
   "Cloud inventory": [
    "云端清单"
@@ -1876,9 +2314,6 @@
   ],
   "folders separated by ;   e.g.  Photos/2014; Phone backup/Nexus 5": [
    "文件夹用 ; 分隔   例如：Photos/2014; Phone backup/Nexus 5"
-  ],
-  "Choose…": [
-   "请选择…"
   ],
   "↻ Rescan folders": [
    "↻ 重新扫描文件夹"
@@ -2819,20 +3254,8 @@
   "Discarding the interrupted execution. If anything was already done you will need to rescan before a new plan.": [
    "正在丢弃中断的执行。如果已有任何操作完成，您需要在制定新计划之前重新扫描。"
   ],
-  "Icon, tray, start with system": [
-   "图标、托盘、随系统启动"
-  ],
-  "⚙ Options": [
-   "⚙ 选项"
-  ],
-  "Show / hide": [
-   "显示 / 隐藏"
-  ],
-  "Options…": [
-   "选项…"
-  ],
-  "Exit": [
-   "退出"
+  "Vault": [
+   "保险库"
   ],
   "Wait for the current operation to finish.": [
    "请等待当前操作完成。"
@@ -2863,27 +3286,6 @@
   ],
   "READY": [
    "就绪"
-  ],
-  "Tidy My Cloud {ultima} is available (installed: {installata}).": [
-   "Tidy My Cloud {ultima} 可用（已安装：{installata}）。"
-  ],
-  "\n\nWhat's new:\n{novita}": [
-   "\n\n更新内容：\n{novita}"
-  ],
-  "\n\nUpdate now? Tidy My Cloud will restart on the same session.": [
-   "\n\n现在更新？Tidy My Cloud 将在同一会话上重启。"
-  ],
-  "Update": [
-   "更新"
-  ],
-  "Update available": [
-   "有可用更新"
-  ],
-  "options saved · does not start with the system": [
-   "选项已保存 · 不随系统启动"
-  ],
-  "options saved · starts with the system": [
-   "选项已保存 · 随系统启动"
   ],
   "opening only the first 20 of {percorsi}": [
    "仅打开 {percorsi} 中的前 20 个"
@@ -2936,131 +3338,11 @@
   "invalid path: {strip}": [
    "无效路径：{strip}"
   ],
-  "<span style='color:{CYA}'>▸</span> {t}": [
-   "<span style='color:{CYA}'>▸</span> {t}"
-  ],
-  "Running in the tray: click the icon to reopen, right-click → Exit to close.": [
-   "正在系统托盘运行：点击图标重新打开，右键点击 → 退出以关闭。"
-  ],
   "An operation is in progress. Closing will interrupt it; your choices are already saved and you can resume the run later. Close?": [
    "有一项操作正在进行中。关闭将中断它；你的选择已保存，你可以稍后恢复运行。要关闭吗？"
   ],
   "Operation in Progress": [
    "操作进行中"
-  ],
-  "Get new and corrected translations from GitHub": [
-   "从 GitHub 获取最新及更正的翻译"
-  ],
-  "Look for them now": [
-   "立即检查"
-  ],
-  "Add a language": [
-   "添加语言"
-  ],
-  "New language:": [
-   "新语言："
-  ],
-  "Translated by:": [
-   "翻译者："
-  ],
-  "Forget the key": [
-   "清除密钥"
-  ],
-  "Get one": [
-   "获取密钥"
-  ],
-  "Your key:": [
-   "您的密钥："
-  ],
-  "Translate and add": [
-   "翻译并添加"
-  ],
-  "The texts of the app go to the service you choose, with your key: any cost is yours. The language stays on this computer.": [
-   "应用文本将发送至您选择的服务并使用您的密钥：相关费用由您承担。语言将保留在此计算机上。"
-  ],
-  "Change the key…": [
-   "更改密钥…"
-  ],
-  "Enter the key…": [
-   "输入密钥…"
-  ],
-  "%1 (texts in English: %2)": [
-   "%1（英文文本：%2）"
-  ],
-  "Complete": [
-   "补全"
-  ],
-  "Save to a file…": [
-   "保存到文件…"
-  ],
-  "Remove": [
-   "移除"
-  ],
-  "The key is not valid.": [
-   "密钥无效。"
-  ],
-  "The service is overloaded: try again in a while.": [
-   "服务负载过高：请稍后重试。"
-  ],
-  "The credit is over.": [
-   "额度已用完。"
-  ],
-  "The key is missing.": [
-   "缺少密钥。"
-  ],
-  "The limit of this key is reached: try again later.": [
-   "此密钥已达到使用限制：请稍后重试。"
-  ],
-  "It did not work: try again, or with another service.": [
-   "操作失败：请重试，或更换其他服务。"
-  ],
-  "No answer: check the connection.": [
-   "无响应：请检查网络连接。"
-  ],
-  "Working…": [
-   "处理中…"
-  ],
-  "Updated: %1": [
-   "已更新：%1"
-  ],
-  "The translations are up to date.": [
-   "翻译已是最新。"
-  ],
-  "%1 added. Texts still in English: %2.": [
-   "已添加 %1。仍为英文的文本：%2。"
-  ],
-  "%1 is ready: choose it above.": [
-   "%1 已就绪：请在上方选择。"
-  ],
-  "API key of %1:": [
-   "%1 的 API 密钥："
-  ],
-  "Key saved in the keyring.": [
-   "密钥已保存在密钥环中。"
-  ],
-  "There is no keyring: the key is in a file only you can read.": [
-   "未找到密钥环：密钥已保存在仅您可读的文件中。"
-  ],
-  "Where should the language be saved?": [
-   "语言文件应保存到哪里？"
-  ],
-  "Language saved.": [
-   "语言已保存。"
-  ],
-  "Language of the system": [
-   "系统语言"
-  ],
-  "Valid from the next time you open the program.": [
-   "将在下次打开程序时生效。"
-  ],
-  "The language was not saved:\n{e}": [
-   "语言设置保存失败：\n{e}"
-  ],
-  "invalid value for {id}: {testo}": [
-   "{id} 的值无效：{testo}"
-  ],
-  "unknown option: {a}": [
-   "未知选项：{a}"
   ],
   "rclone already present": [
    "rclone 已存在"
@@ -3076,6 +3358,27 @@
   ],
   "the 'gio' command is missing (glib2 package): no files touched": [
    "缺少 'gio' 命令（glib2 软件包）：未修改任何文件"
+  ],
+  "Red alert": [
+   "红色警报"
+  ],
+  "Amber watch": [
+   "琥珀色警示"
+  ],
+  "Green phosphor": [
+   "绿色荧光"
+  ],
+  "Purple magma": [
+   "紫色岩浆"
+  ],
+  "Cyberpunk light": [
+   "Cyberpunk 浅色"
+  ],
+  "Cyberpunk": [
+   "Cyberpunk"
+  ],
+  "Duplicates and tidying of the cloud folders": [
+   "查找重复文件并整理云端文件夹"
   ]
  }
 }

@@ -8,8 +8,7 @@ import unittest
 from pathlib import Path
 
 QUI = Path(__file__).resolve().parents[1]
-MODULO = next(p for p in (QUI / "transcriber/errori_qt.py", QUI / "tidymycloud/errori_qt.py", QUI / "errori_qt.py",
-                          QUI / "soulspark/errori_qt.py") if p.exists())
+MODULO = QUI / "tidymycloud/base/errori_qt.py"
 PROVA = """
 import sys
 from pathlib import Path

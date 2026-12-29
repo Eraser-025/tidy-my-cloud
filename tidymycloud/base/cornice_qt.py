@@ -1,7 +1,6 @@
 """Finestra senza la barra del sistema: pulsanti riduci / ingrandisci / chiudi a tema, in alto a destra (a sinistra in arabo).
 
-Stesso file in Transcriber, Tidy My Cloud, Audio-Guida-Generator e Soul Spark (se si cambia, ricopiarlo in tutti).
-In Soul Spark la testata è scura anche nel tema chiaro: i colori qui sotto restano quelli originali.
+Viene da App Base. I colori li mette temi.py a ogni cambio di tema.
 
   cornice_qt.applica(finestra, trascina=[testata])   prima di finestra.show()
 
@@ -10,7 +9,7 @@ In Soul Spark la testata è scura anche nel tema chiaro: i colori qui sotto rest
   finestre (startSystemMove / startSystemResize), quindi funzionano anche su Wayland.
 - `margine()`: quanto spazio lasciare a destra nella testata per non finire sotto i pulsanti.
 - I testi sono in inglese: `cornice_qt.traduci = _` li fa passare dalle traduzioni dell'app.
-- `applica(..., attiva=False)` lascia la barra del sistema (opzione dei programmi).
+- `applica(..., attiva=False)` lascia la barra del sistema; `accendi(finestra, sì)` cambia a finestra aperta.
 """
 
 from PyQt6.QtCore import QEvent, QObject, QRectF, QSize, Qt
@@ -41,6 +40,11 @@ def margine():
 def margini(inizio, fine):
     """(sinistra, sopra, destra, sotto) per il layout della testata: Qt non gira i margini con le lingue da destra."""
     return (fine, 0, inizio, 0) if QApplication.layoutDirection() == Qt.LayoutDirection.RightToLeft else (inizio, 0, fine, 0)
+
+
+def _punto(ev):
+    """Dov'è il mouse sullo schermo, con Qt 6 e con Qt 5."""
+    return ev.globalPosition().toPoint() if hasattr(ev, "globalPosition") else ev.globalPos()
 
 
 class Pulsante(QAbstractButton):
@@ -131,6 +135,7 @@ def alterna_ingrandita(w):
 class _Cornice(QObject):
     """Sposta (dalla testata), ridimensiona (dai bordi) e tiene i pulsanti al loro posto."""
 
+    accesa = True
     w = None             # resta questo quando Python smaltisce la finestra: Qt può mandare ancora qualche evento
     cursore = False
 
@@ -181,7 +186,7 @@ class _Cornice(QObject):
             self.cursore = False
 
     def eventFilter(self, ogg, ev):
-        if self.w is None:
+        if self.w is None or not self.accesa:
             return False
         t = ev.type()
         if ogg is self.w:
@@ -195,9 +200,9 @@ class _Cornice(QObject):
                 self._metti_cursore(Qt.Edge(0))
             return False
         if t == QEvent.Type.MouseMove and not (ev.buttons() & Qt.MouseButton.LeftButton):
-            self._metti_cursore(self._bordi(ev.globalPosition().toPoint()))
+            self._metti_cursore(self._bordi(_punto(ev)))
         elif t == QEvent.Type.MouseButtonPress and ev.button() == Qt.MouseButton.LeftButton:
-            e = self._bordi(ev.globalPosition().toPoint())
+            e = self._bordi(_punto(ev))
             handle = self.w.windowHandle()
             if e and handle:
                 handle.startSystemResize(e)
@@ -213,14 +218,27 @@ class _Cornice(QObject):
 
 
 def applica(finestra, trascina=(), attiva=True):
-    """Toglie la barra del sistema e mette i pulsanti a tema (con attiva=False non cambia niente)."""
-    global _attiva
-    if not attiva:
-        return None
-    _attiva = True
-    finestra.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
+    """Prepara i pulsanti a tema; con attiva=True toglie subito la barra del sistema. Prima di finestra.show()."""
     finestra._cornice = _Cornice(finestra, trascina)
+    accendi(finestra, attiva)
     return finestra._cornice
 
 
-__all__ = ["alterna_ingrandita", "applica", "margine", "margini"]
+def accendi(finestra, attiva):
+    """Barra nostra o del sistema, anche a finestra aperta (Qt la nasconde un attimo: qui si riapre com'era)."""
+    global _attiva
+    c = finestra._cornice
+    _attiva = c.accesa = bool(attiva)
+    c.pulsanti.setVisible(_attiva)
+    if not _attiva:
+        c._metti_cursore(Qt.Edge(0))
+    if bool(finestra.windowFlags() & Qt.WindowType.FramelessWindowHint) != _attiva:
+        aperta, stato = finestra.isVisible(), finestra.windowState()
+        finestra.setWindowFlag(Qt.WindowType.FramelessWindowHint, _attiva)
+        if aperta:
+            finestra.setWindowState(stato)
+            finestra.show()
+    c.pulsanti.colloca()
+
+
+__all__ = ["accendi", "alterna_ingrandita", "applica", "margine", "margini"]
