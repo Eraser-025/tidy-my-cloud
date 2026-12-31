@@ -160,7 +160,8 @@ msgid "I lost the password or the key"
 msgstr "Пароль или ключ утерян"
 
 #: tidymycloud/base/blocco_qt.py tidymycloud/base/caveau_qt.py
-#: tidymycloud/base/finestra_qt.py tidymycloud/gui.py
+#: tidymycloud/base/finestra_qt.py tidymycloud/base/temi_qt.py
+#: tidymycloud/gui.py
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -686,7 +687,8 @@ msgid "I wrote down the recovery key in a safe place"
 msgstr "Я записал ключ восстановления в надежном месте"
 
 #: tidymycloud/base/caveau_qt.py tidymycloud/base/cornice_qt.py
-#: tidymycloud/base/impostazioni_qt.py tidymycloud/gui.py
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/temi_pannello_qt.py
+#: tidymycloud/gui.py
 msgid "Close"
 msgstr "Закрыть"
 
@@ -1019,12 +1021,28 @@ msgid "until"
 msgstr "до"
 
 #: tidymycloud/base/impostazioni_qt.py
-msgid "+ New theme from this one"
-msgstr "+ Новая тема на основе этой"
+msgid "Gallery of the themes…"
+msgstr "Галерея тем…"
 
 #: tidymycloud/base/impostazioni_qt.py
-msgid "Folder of the themes"
-msgstr "Папка тем"
+msgid "Colors, shapes and background, seeing them right away"
+msgstr "Цвета, формы и фон с мгновенным предпросмотром"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Create or change a theme…"
+msgstr "Создать или изменить тему…"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Delete this theme"
+msgstr "Удалить эту тему"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Themes of all the apps…"
+msgstr "Темы всех приложений…"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Which themes each app offers, and the standard one"
+msgstr "Какие темы предлагает каждое приложение и стандартная тема"
 
 #: tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py
 msgid "Look for them now"
@@ -1033,6 +1051,10 @@ msgstr "Проверить сейчас"
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Get new themes from GitHub"
 msgstr "Загружать новые темы с GitHub"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Folder of the themes"
+msgstr "Папка тем"
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Window"
@@ -1055,14 +1077,6 @@ msgid "Valid from the next time you open the app."
 msgstr "Вступит в силу при следующем открытии приложения."
 
 #: tidymycloud/base/impostazioni_qt.py
-msgid "Press a small square to change that color."
-msgstr "Нажмите на небольшой квадрат, чтобы изменить этот цвет."
-
-#: tidymycloud/base/impostazioni_qt.py
-msgid "To change the colors create a theme of yours from this one."
-msgstr "Чтобы изменить цвета, создайте свою тему на основе этой."
-
-#: tidymycloud/base/impostazioni_qt.py
 msgid "New themes: {nomi}"
 msgstr "Новые темы: {nomi}"
 
@@ -1071,12 +1085,8 @@ msgid "No new themes."
 msgstr "Новых тем нет."
 
 #: tidymycloud/base/impostazioni_qt.py
-msgid "Name of the theme:"
-msgstr "Имя темы:"
-
-#: tidymycloud/base/impostazioni_qt.py
-msgid "New theme"
-msgstr "Новая тема"
+msgid "Delete the theme «{nome}»? It disappears from all the apps."
+msgstr "Удалить тему «{nome}»? Она исчезнет во всех приложениях."
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Languages"
@@ -1266,7 +1276,203 @@ msgstr "Вернуть исходные клавиши"
 msgid "Those keys were of “{nome}”: now it does not have them any more."
 msgstr "Эти клавиши использовались в «{nome}»: теперь они больше не назначены."
 
-#: tidymycloud/base/temi.py
+#: tidymycloud/base/stili.py
+msgid "Flat"
+msgstr "Плоские"
+
+#: tidymycloud/base/stili.py
+msgid "Gel drops"
+msgstr "Гелевые капли"
+
+#: tidymycloud/base/stili.py tidymycloud/base/temi.py
+msgid "Glass"
+msgstr "Стекло"
+
+#: tidymycloud/base/stili.py
+msgid "Outline"
+msgstr "Контурные"
+
+#: tidymycloud/base/stili.py
+msgid "Shiny plastic"
+msgstr "Глянцевый пластик"
+
+#: tidymycloud/base/stili.py
+msgid "Solid color"
+msgstr "Сплошной цвет"
+
+#: tidymycloud/base/stili.py
+msgid "Alien skin"
+msgstr "Инопланетная кожа"
+
+#: tidymycloud/base/stili.py
+msgid "Brushed metal"
+msgstr "Шлифованный металл"
+
+#: tidymycloud/base/stili.py
+msgid "Chrome"
+msgstr "Хром"
+
+#: tidymycloud/base/stili.py
+msgid "Holographic film"
+msgstr "Голографическая пленка"
+
+#: tidymycloud/base/stili.py
+msgid "Neon tube"
+msgstr "Неоновая трубка"
+
+#: tidymycloud/base/stili.py
+msgid "Raised"
+msgstr "Объемные"
+
+#: tidymycloud/base/stili.py
+msgid "Clouds"
+msgstr "Облака"
+
+#: tidymycloud/base/stili.py
+msgid "Green hills"
+msgstr "Зеленые холмы"
+
+#: tidymycloud/base/stili.py
+msgid "None"
+msgstr "Нет"
+
+#: tidymycloud/base/stili.py
+msgid "Rays of light"
+msgstr "Лучи света"
+
+#: tidymycloud/base/stili.py
+msgid "Veils of light"
+msgstr "Вуали света"
+
+#: tidymycloud/base/stili.py
+msgid "Water waves"
+msgstr "Водные волны"
+
+#: tidymycloud/base/stili.py
+msgid "Grooves"
+msgstr "Желобки"
+
+#: tidymycloud/base/stili.py
+msgid "Northern lights"
+msgstr "Северное сияние"
+
+#: tidymycloud/base/stili.py
+msgid "Thin lines"
+msgstr "Тонкие линии"
+
+#: tidymycloud/base/stili.py
+msgid "Wide curves"
+msgstr "Широкие кривые"
+
+#: tidymycloud/base/stili.py
+msgid "Carbon fiber"
+msgstr "Углеродное волокно"
+
+#: tidymycloud/base/stili.py
+msgid "Grid to the horizon"
+msgstr "Сетка до горизонта"
+
+#: tidymycloud/base/stili.py
+msgid "Hexagons"
+msgstr "Шестиугольники"
+
+#: tidymycloud/base/stili.py
+msgid "Music bars"
+msgstr "Полосы эквалайзера"
+
+#: tidymycloud/base/stili.py
+msgid "Striped sun"
+msgstr "Полосатое солнце"
+
+#: tidymycloud/base/stili.py
+msgid "Circuits"
+msgstr "Электронные схемы"
+
+#: tidymycloud/base/stili.py
+msgid "Contour lines"
+msgstr "Горизонтали"
+
+#: tidymycloud/base/stili.py
+msgid "Graph paper"
+msgstr "Миллиметровая бумага"
+
+#: tidymycloud/base/stili.py
+msgid "Triangles"
+msgstr "Треугольники"
+
+#: tidymycloud/base/stili.py
+msgid "Visor"
+msgstr "Визор"
+
+#: tidymycloud/base/stili.py
+msgid "Hazard stripes"
+msgstr "Предупреждающие полосы"
+
+#: tidymycloud/base/stili.py
+msgid "Living cells"
+msgstr "Живые клетки"
+
+#: tidymycloud/base/stili.py
+msgid "Old screen"
+msgstr "Старый экран"
+
+#: tidymycloud/base/stili.py
+msgid "Rain of signs"
+msgstr "Дождь из знаков"
+
+#: tidymycloud/base/stili.py
+msgid "Stars"
+msgstr "Звезды"
+
+#: tidymycloud/base/stili.py
+msgid "Holographic wave"
+msgstr "Голографическая волна"
+
+#: tidymycloud/base/stili.py
+msgid "Liquid metal"
+msgstr "Жидкий металл"
+
+#: tidymycloud/base/stili.py
+msgid "Light"
+msgstr "Свет"
+
+#: tidymycloud/base/stili.py
+msgid "Line"
+msgstr "Линия"
+
+#: tidymycloud/base/stili.py
+msgid "Rainbow"
+msgstr "Радуга"
+
+#: tidymycloud/base/stili.py
+msgid "Stripes"
+msgstr "Полосы"
+
+#: tidymycloud/base/stili.py
+msgid "Twisted threads"
+msgstr "Переплетенные нити"
+
+#: tidymycloud/base/stili.py
+msgid "Small lights"
+msgstr "Огоньки"
+
+#: tidymycloud/base/stili.py
+msgid "Diagonal"
+msgstr "По диагонали"
+
+#: tidymycloud/base/stili.py
+msgid "Downwards"
+msgstr "Сверху вниз"
+
+#: tidymycloud/base/stili.py
+msgid "From a corner"
+msgstr "Из угла"
+
+#: tidymycloud/base/stili.py
+msgid "Sideways"
+msgstr "Сбоку"
+
+#: tidymycloud/base/temi.py tidymycloud/base/temi_qt.py
 msgid "Background"
 msgstr "Фон"
 
@@ -1345,6 +1551,318 @@ msgstr "Системный"
 #: tidymycloud/base/temi.py
 msgid "The one of the system"
 msgstr "Как в системе"
+
+#: tidymycloud/base/temi.py
+msgid "Cyberpunk and neon"
+msgstr "Киберпанк и неон"
+
+#: tidymycloud/base/temi.py
+msgid "Sky, water, nature"
+msgstr "Небо, вода, природа"
+
+#: tidymycloud/base/temi.py
+msgid "The early 2000s"
+msgstr "Ранние 2000-е"
+
+#: tidymycloud/base/temi.py
+msgid "Science fiction"
+msgstr "Научная фантастика"
+
+#: tidymycloud/base/temi.py
+msgid "Simple"
+msgstr "Простые"
+
+#: tidymycloud/base/temi.py
+msgid "Video games"
+msgstr "Видеоигры"
+
+#: tidymycloud/base/temi.py
+msgid "Yours"
+msgstr "Ваши"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Themes of all the apps"
+msgstr "Темы всех приложений"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Choose which themes each app offers. A theme that is off disappears from the lists; whoever is already using it keeps it."
+msgstr "Выберите темы, которые предлагает каждое приложение. Отключенная тема исчезает из списков; те, кто уже использует её, сохраняют её."
+
+#: tidymycloud/base/temi_pannello_qt.py tidymycloud/base/temi_qt.py
+msgid "All the themes"
+msgstr "Все темы"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Turn off the ones shown"
+msgstr "Отключить показанные"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Turn on the ones shown"
+msgstr "Включить показанные"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "All the apps"
+msgstr "Все приложения"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Standard theme"
+msgstr "Стандартная тема"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Like all the apps"
+msgstr "Как у всех приложений"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "The one of the app"
+msgstr "Тема приложения"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Checking your GitHub account…"
+msgstr "Проверка вашей учетной записи GitHub…"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Apply on this computer"
+msgstr "Применить на этом компьютере"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Publish for everyone"
+msgstr "Опубликовать для всех"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Everything on"
+msgstr "Включить всё"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Your account decides for everyone: «Publish for everyone» sends these choices to all the apps, also the ones of your friends."
+msgstr "Ваша учетная запись решает за всех: «Опубликовать для всех» отправляет эти настройки во все приложения, в том числе приложениям ваших друзей."
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Your choices are valid on this computer. The gray boxes were turned off by whoever publishes the themes."
+msgstr "Ваши настройки действуют на этом компьютере. Серые поля были отключены тем, кто публикует темы."
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "{app} would have no themes left: leave at least one on."
+msgstr "У {app} не останется тем: оставьте включенной хотя бы одну."
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Done: the apps of this computer follow these choices, the open ones within a few seconds."
+msgstr "Готово: приложения на этом компьютере применяют эти настройки (открытые — в течение нескольких секунд)."
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Send these choices to all the apps, also the ones of your friends?"
+msgstr "Отправить эти настройки во все приложения, в том числе приложениям ваших друзей?"
+
+#: tidymycloud/base/temi_pannello_qt.py
+msgid "Published: every app receives them within a day."
+msgstr "Опубликовано: каждое приложение получает их в течение дня."
+
+#: tidymycloud/base/temi_qt.py
+msgid "Themes"
+msgstr "Темы"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Click a theme and try the app: this window can stay open next to it."
+msgstr "Нажмите на тему, чтобы опробовать приложение: это окно может оставаться открытым рядом."
+
+#: tidymycloud/base/temi_qt.py
+msgid "Use this theme"
+msgstr "Использовать эту тему"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Title of the window"
+msgstr "Заголовок окна"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Button"
+msgstr "Кнопка"
+
+#: tidymycloud/base/temi_qt.py tidymycloud/gui.py
+msgid "Delete"
+msgstr "Удалить"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Main button"
+msgstr "Главная кнопка"
+
+#: tidymycloud/base/temi_qt.py
+msgid "A section"
+msgstr "Раздел"
+
+#: tidymycloud/base/temi_qt.py
+msgid "A smaller note"
+msgstr "Примечание поменьше"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Normal text, like the one of the app."
+msgstr "Обычный текст, как в приложении."
+
+#: tidymycloud/base/temi_qt.py
+msgid "A box"
+msgstr "Флажок"
+
+#: tidymycloud/base/temi_qt.py
+msgid "A field to write in"
+msgstr "Поле ввода"
+
+#: tidymycloud/base/temi_qt.py
+msgid "A choice"
+msgstr "Выбор"
+
+#: tidymycloud/base/temi_qt.py tidymycloud/gui.py
+msgid "Name"
+msgstr "Имя"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Value"
+msgstr "Значение"
+
+#: tidymycloud/base/temi_qt.py
+msgid "A warning"
+msgstr "Предупреждение"
+
+#: tidymycloud/base/temi_qt.py
+msgid "An error"
+msgstr "Ошибка"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Title strip"
+msgstr "Панель заголовка"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Theme editor"
+msgstr "Редактор тем"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Press a part of the window to change its color. The whole app changes with it."
+msgstr "Щелкните по части окна, чтобы изменить ее цвет. Изменится оформление всего приложения."
+
+#: tidymycloud/base/temi_qt.py
+msgid "My theme"
+msgstr "Моя тема"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Name of the theme"
+msgstr "Название темы"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Colors"
+msgstr "Цвета"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Shape"
+msgstr "Форма"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Buttons made of"
+msgstr "Кнопки из"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Corners of the panels"
+msgstr "Углы панелей"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Corners of the buttons"
+msgstr "Углы кнопок"
+
+#: tidymycloud/base/temi_qt.py
+msgid "How solid the panels are"
+msgstr "Плотность панелей"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Font of the titles"
+msgstr "Шрифт заголовков"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Font of the text"
+msgstr "Шрифт текста"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Size of the text"
+msgstr "Размер текста"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Buttons in capital letters"
+msgstr "Кнопки в верхнем регистре"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Glossy window buttons"
+msgstr "Глянцевые кнопки окна"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Direction"
+msgstr "Направление"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Drawing"
+msgstr "Узор"
+
+#: tidymycloud/base/temi_qt.py
+msgid "How visible it is"
+msgstr "Видимость"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Colored strip behind the title"
+msgstr "Цветная полоса за заголовком"
+
+#: tidymycloud/base/temi_qt.py
+msgid "With grooves, like the old music players"
+msgstr "С желобками, как у старых музыкальных плееров"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Line under the title"
+msgstr "Линия под заголовком"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Lightens or darkens only the colors of the texts, as little as needed"
+msgstr "Светлеет или темнеет только текст — ровно настолько, насколько нужно"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Make it readable"
+msgstr "Сделать читаемым"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Undo"
+msgstr "Отменить"
+
+#: tidymycloud/base/temi_qt.py tidymycloud/gui.py
+msgid "Save"
+msgstr "Сохранить"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Color {n}"
+msgstr "Цвет {n}"
+
+#: tidymycloud/base/temi_qt.py
+msgid "One more color"
+msgstr "Добавить цвет"
+
+#: tidymycloud/base/temi_qt.py
+msgid "One color less"
+msgstr "Убрать цвет"
+
+#: tidymycloud/base/temi_qt.py
+msgid "First color of the drawing"
+msgstr "Первый цвет узора"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Second color of the drawing"
+msgstr "Второй цвет узора"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Bottom"
+msgstr "Внизу"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Top"
+msgstr "Вверху"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Writing"
+msgstr "Надпись"
+
+#: tidymycloud/base/temi_qt.py
+msgid "Hard to read: {cosa}"
+msgstr "Трудно читать: {cosa}"
 
 #: tidymycloud/cli.py
 msgid "duplicates · structure · minimal ai   v{VERSIONE}"
@@ -2723,10 +3241,6 @@ msgid "Last modified"
 msgstr "Изменено"
 
 #: tidymycloud/gui.py
-msgid "Name"
-msgstr "Имя"
-
-#: tidymycloud/gui.py
 msgid "Remote"
 msgstr "Удаленно"
 
@@ -2973,10 +3487,6 @@ msgstr "Исключить файлы размером более"
 #: tidymycloud/gui.py
 msgid "Excluded files are never deleted as duplicates, homonyms, or junk; if only one copy remains in a group, the group disappears. Folders are still moved with the structure. The AI request does not change: the saved response remains valid."
 msgstr "Исключенные файлы никогда не удаляются как дубликаты, омонимы или системный мусор; если в группе осталась всего одна копия, группа исчезает. Папки по-прежнему перемещаются вместе со структурой. Запрос к ИИ не меняется: сохраненный ответ остается действительным."
-
-#: tidymycloud/gui.py
-msgid "Save"
-msgstr "Сохранить"
 
 #: tidymycloud/gui.py
 msgid "Not duplicates"
@@ -3951,10 +4461,6 @@ msgid "Versions"
 msgstr "Версии"
 
 #: tidymycloud/gui.py
-msgid "Delete"
-msgstr "Удалить"
-
-#: tidymycloud/gui.py
 msgid "SAME NAME"
 msgstr "ТЕ ЖЕ ИМЕНА"
 
@@ -4525,10 +5031,6 @@ msgstr "Красная тревога"
 #: tidymycloud/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "Желтый дозор"
-
-#: tidymycloud/base/temi/boreale.json
-msgid "Northern lights"
-msgstr "Северное сияние"
 
 #: tidymycloud/base/temi/cielo.json
 msgid "Clear sky"
