@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1 — 2026-12-31
+- **Cambio di tema molto più veloce**, anche dalla galleria.
+- **La scelta del tema** si apre in un pannello a tre colonne, divise per famiglia e con i colori di ogni tema: prima l'elenco usciva dallo schermo.
+- Dopo un aggiornamento l'app cerca subito i temi nuovi, senza aspettare il giorno dopo.
+
 ## 0.16.0 — 2026-12-31
 - **Galleria dei temi** con le figure (Impostazioni → Aspetto): un clic e il tema si vede su tutta l'app, che intanto si continua a usare.
 - **Editor dei temi**: premi un pezzo della finestra e ne cambi il colore; si scelgono anche forma dei pulsanti, caratteri, sfondo e testata. Avvisa se una scritta si legge male e sa correggerla. Un tema fatto in un'app vale per tutte.
