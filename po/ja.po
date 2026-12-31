@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
-#: tidymycloud/base/aggiornamenti.py
+#: tidymycloud/base/aggiornamenti.py tidymycloud/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHubに接続できません：{e}"
 
@@ -1026,6 +1026,14 @@ msgstr "+ このテーマを元に新しいテーマを作成"
 msgid "Folder of the themes"
 msgstr "テーマのフォルダ"
 
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "今すぐ確認する"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "GitHub から新しいテーマを取得する"
+
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Window"
 msgstr "ウィンドウ"
@@ -1053,6 +1061,14 @@ msgstr "色を変更するには、小さな四角形をクリックしてくだ
 #: tidymycloud/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "新しいテーマ: {nomi}"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "新しいテーマはありません。"
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -1101,10 +1117,6 @@ msgstr "バージョン"
 #: tidymycloud/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "GitHubから新しい修正された翻訳を取得する"
-
-#: tidymycloud/base/languages_qt.py
-msgid "Look for them now"
-msgstr "今すぐ確認する"
 
 #: tidymycloud/base/languages_qt.py
 msgid "Add a language"
@@ -4490,6 +4502,14 @@ msgstr "Windows ごみ箱: エラー {codice}（{blocco} ファイルのバッ�
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "'gio' コマンドがありません（glib2 パッケージ）: ファイルは変更されていません"
 
+#: tidymycloud/base/temi/acqua.json
+msgid "Aqua"
+msgstr "アクア"
+
+#: tidymycloud/base/temi/alieno.json
+msgid "Alien"
+msgstr "エイリアン"
+
 #: tidymycloud/base/temi/allerta.json
 msgid "Red alert"
 msgstr "レッドアラート"
@@ -4497,6 +4517,22 @@ msgstr "レッドアラート"
 #: tidymycloud/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "アンバーウォッチ"
+
+#: tidymycloud/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "オーロラ"
+
+#: tidymycloud/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "クリアスカイ"
+
+#: tidymycloud/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Y2K ホログラム"
+
+#: tidymycloud/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Y2K クローム"
 
 #: tidymycloud/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -4513,6 +4549,18 @@ msgstr "Cyberpunk light"
 #: tidymycloud/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: tidymycloud/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "地平線"
+
+#: tidymycloud/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "ブラックグラス"
+
+#: tidymycloud/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Vista ガラス"
 
 #: tidymycloud/programma.json
 msgid "Duplicates and tidying of the cloud folders"

@@ -1,6 +1,6 @@
 {
  "language": "ja",
- "revision": 15,
+ "revision": 17,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHubに接続できません：{e}"
@@ -767,6 +767,12 @@
   "Folder of the themes": [
    "テーマのフォルダ"
   ],
+  "Look for them now": [
+   "今すぐ確認する"
+  ],
+  "Get new themes from GitHub": [
+   "GitHub から新しいテーマを取得する"
+  ],
   "Window": [
    "ウィンドウ"
   ],
@@ -787,6 +793,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "色を変更するには、現在のテーマを元にして独自のテーマを作成してください。"
+  ],
+  "New themes: {nomi}": [
+   "新しいテーマ: {nomi}"
+  ],
+  "No new themes.": [
+   "新しいテーマはありません。"
   ],
   "Name of the theme:": [
    "テーマの名前:"
@@ -823,9 +835,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "GitHubから新しい修正された翻訳を取得する"
-  ],
-  "Look for them now": [
-   "今すぐ確認する"
   ],
   "Add a language": [
    "言語を追加"
@@ -3362,11 +3371,29 @@
   "the 'gio' command is missing (glib2 package): no files touched": [
    "'gio' コマンドがありません（glib2 パッケージ）: ファイルは変更されていません"
   ],
+  "Aqua": [
+   "アクア"
+  ],
+  "Alien": [
+   "エイリアン"
+  ],
   "Red alert": [
    "レッドアラート"
   ],
   "Amber watch": [
    "アンバーウォッチ"
+  ],
+  "Northern lights": [
+   "オーロラ"
+  ],
+  "Clear sky": [
+   "クリアスカイ"
+  ],
+  "Y2K hologram": [
+   "Y2K ホログラム"
+  ],
+  "Y2K chrome": [
+   "Y2K クローム"
   ],
   "Green phosphor": [
    "グリーン蛍光"
@@ -3379,6 +3406,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "地平線"
+  ],
+  "Black glass": [
+   "ブラックグラス"
+  ],
+  "Vista glass": [
+   "Vista ガラス"
   ],
   "Duplicates and tidying of the cloud folders": [
    "クラウドのフォルダーの重複検出と整理"

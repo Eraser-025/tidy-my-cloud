@@ -1,6 +1,6 @@
 {
  "language": "ar",
- "revision": 15,
+ "revision": 17,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHub لا يستجيب: {e}"
@@ -767,6 +767,12 @@
   "Folder of the themes": [
    "مجلد السمات"
   ],
+  "Look for them now": [
+   "البحث عنها الآن"
+  ],
+  "Get new themes from GitHub": [
+   "جلب السمات الجديدة من GitHub"
+  ],
   "Window": [
    "النافذة"
   ],
@@ -787,6 +793,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
+  ],
+  "New themes: {nomi}": [
+   "السمات الجديدة: {nomi}"
+  ],
+  "No new themes.": [
+   "لا توجد سمات جديدة."
   ],
   "Name of the theme:": [
    "اسم السمة:"
@@ -823,9 +835,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "احصل على ترجمات جديدة ومصححة من GitHub"
-  ],
-  "Look for them now": [
-   "البحث عنها الآن"
   ],
   "Add a language": [
    "إضافة لغة"
@@ -3382,11 +3391,29 @@
   "the 'gio' command is missing (glib2 package): no files touched": [
    "أمر 'gio' مفقود (حزمة glib2): لم يتم لمس أي ملف"
   ],
+  "Aqua": [
+   "أكوا"
+  ],
+  "Alien": [
+   "فضائي"
+  ],
   "Red alert": [
    "تنبيه أحمر"
   ],
   "Amber watch": [
    "مراقبة كهرمانية"
+  ],
+  "Northern lights": [
+   "الشفق القطبي"
+  ],
+  "Clear sky": [
+   "سماء صافية"
+  ],
+  "Y2K hologram": [
+   "هولوغرام Y2K"
+  ],
+  "Y2K chrome": [
+   "كروم Y2K"
   ],
   "Green phosphor": [
    "فوسفور أخضر"
@@ -3399,6 +3426,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "الأفق"
+  ],
+  "Black glass": [
+   "زجاج أسود"
+  ],
+  "Vista glass": [
+   "زجاج Vista"
   ],
   "Duplicates and tidying of the cloud folders": [
    "البحث عن الملفات المكررة وترتيب مجلدات السحابة"

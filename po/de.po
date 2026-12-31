@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: tidymycloud/base/aggiornamenti.py
+#: tidymycloud/base/aggiornamenti.py tidymycloud/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub ist nicht erreichbar: {e}"
 
@@ -1026,6 +1026,14 @@ msgstr "+ Neues Design aus diesem erstellen"
 msgid "Folder of the themes"
 msgstr "Ordner der Designs"
 
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "Jetzt suchen"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "Neue Designs von GitHub holen"
+
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Window"
 msgstr "Fenster"
@@ -1053,6 +1061,14 @@ msgstr "Klicke auf ein kleines Quadrat, um diese Farbe zu ändern."
 #: tidymycloud/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "Um die Farben zu ändern, erstelle basierend auf diesem Thema dein eigenes."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "Neue Designs: {nomi}"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "Keine neuen Designs."
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -1101,10 +1117,6 @@ msgstr "Version"
 #: tidymycloud/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "Neue und korrigierte Übersetzungen von GitHub abrufen"
-
-#: tidymycloud/base/languages_qt.py
-msgid "Look for them now"
-msgstr "Jetzt suchen"
 
 #: tidymycloud/base/languages_qt.py
 msgid "Add a language"
@@ -4494,6 +4506,14 @@ msgstr "Windows-Papierkorb: Fehler {codice} (Stapel von {blocco} Dateien)"
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "Der Befehl „gio“ fehlt (Paket glib2): keine Dateien geändert"
 
+#: tidymycloud/base/temi/acqua.json
+msgid "Aqua"
+msgstr "Aqua"
+
+#: tidymycloud/base/temi/alieno.json
+msgid "Alien"
+msgstr "Alien"
+
 #: tidymycloud/base/temi/allerta.json
 msgid "Red alert"
 msgstr "Roter Alarm"
@@ -4501,6 +4521,22 @@ msgstr "Roter Alarm"
 #: tidymycloud/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "Bernsteinfarbene Überwachung"
+
+#: tidymycloud/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "Nordlichter"
+
+#: tidymycloud/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "Klarer Himmel"
+
+#: tidymycloud/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Y2K-Hologramm"
+
+#: tidymycloud/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Y2K-Chrom"
 
 #: tidymycloud/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -4517,6 +4553,18 @@ msgstr "Cyberpunk hell"
 #: tidymycloud/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: tidymycloud/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "Horizont"
+
+#: tidymycloud/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "Schwarzes Glas"
+
+#: tidymycloud/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Vista-Glas"
 
 #: tidymycloud/programma.json
 msgid "Duplicates and tidying of the cloud folders"

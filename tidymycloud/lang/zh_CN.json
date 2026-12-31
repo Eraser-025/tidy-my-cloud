@@ -1,6 +1,6 @@
 {
  "language": "zh_CN",
- "revision": 15,
+ "revision": 17,
  "texts": {
   "GitHub is not reachable: {e}": [
    "GitHub 无法访问：{e}"
@@ -767,6 +767,12 @@
   "Folder of the themes": [
    "主题文件夹"
   ],
+  "Look for them now": [
+   "立即检查"
+  ],
+  "Get new themes from GitHub": [
+   "从 GitHub 获取新主题"
+  ],
   "Window": [
    "窗口"
   ],
@@ -787,6 +793,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "若要更改颜色，请基于当前主题创建您自己的主题。"
+  ],
+  "New themes: {nomi}": [
+   "新主题：{nomi}"
+  ],
+  "No new themes.": [
+   "没有新主题。"
   ],
   "Name of the theme:": [
    "主题名称："
@@ -823,9 +835,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "从 GitHub 获取最新及更正的翻译"
-  ],
-  "Look for them now": [
-   "立即检查"
   ],
   "Add a language": [
    "添加语言"
@@ -3362,11 +3371,29 @@
   "the 'gio' command is missing (glib2 package): no files touched": [
    "缺少 'gio' 命令（glib2 软件包）：未修改任何文件"
   ],
+  "Aqua": [
+   "水蓝"
+  ],
+  "Alien": [
+   "外星人"
+  ],
   "Red alert": [
    "红色警报"
   ],
   "Amber watch": [
    "琥珀色警示"
+  ],
+  "Northern lights": [
+   "极光"
+  ],
+  "Clear sky": [
+   "晴空"
+  ],
+  "Y2K hologram": [
+   "Y2K 全息"
+  ],
+  "Y2K chrome": [
+   "Y2K 金属"
   ],
   "Green phosphor": [
    "绿色荧光"
@@ -3379,6 +3406,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "地平线"
+  ],
+  "Black glass": [
+   "黑色玻璃"
+  ],
+  "Vista glass": [
+   "Vista 玻璃"
   ],
   "Duplicates and tidying of the cloud folders": [
    "查找重复文件并整理云端文件夹"

@@ -1,6 +1,6 @@
 {
  "language": "pt",
- "revision": 15,
+ "revision": 17,
  "texts": {
   "GitHub is not reachable: {e}": [
    "O GitHub não está acessível: {e}"
@@ -767,6 +767,12 @@
   "Folder of the themes": [
    "Pasta dos temas"
   ],
+  "Look for them now": [
+   "Procurar agora"
+  ],
+  "Get new themes from GitHub": [
+   "Obter novos temas do GitHub"
+  ],
   "Window": [
    "Janela"
   ],
@@ -787,6 +793,12 @@
   ],
   "To change the colors create a theme of yours from this one.": [
    "Para alterar as cores, crie o seu próprio tema a partir deste."
+  ],
+  "New themes: {nomi}": [
+   "Novos temas: {nomi}"
+  ],
+  "No new themes.": [
+   "Não há temas novos."
   ],
   "Name of the theme:": [
    "Nome do tema:"
@@ -823,9 +835,6 @@
   ],
   "Get new and corrected translations from GitHub": [
    "Obter traduções novas e corrigidas do GitHub"
-  ],
-  "Look for them now": [
-   "Procurar agora"
   ],
   "Add a language": [
    "Adicionar um idioma"
@@ -3366,11 +3375,29 @@
   "the 'gio' command is missing (glib2 package): no files touched": [
    "o comando 'gio' está em falta (pacote glib2): nenhum ficheiro foi modificado"
   ],
+  "Aqua": [
+   "Água"
+  ],
+  "Alien": [
+   "Alien"
+  ],
   "Red alert": [
    "Alerta vermelho"
   ],
   "Amber watch": [
    "Vistoria âmbar"
+  ],
+  "Northern lights": [
+   "Luzes do norte"
+  ],
+  "Clear sky": [
+   "Céu limpo"
+  ],
+  "Y2K hologram": [
+   "Holograma Y2K"
+  ],
+  "Y2K chrome": [
+   "Crómio Y2K"
   ],
   "Green phosphor": [
    "Fósforo verde"
@@ -3383,6 +3410,15 @@
   ],
   "Cyberpunk": [
    "Cyberpunk"
+  ],
+  "Horizon": [
+   "Horizonte"
+  ],
+  "Black glass": [
+   "Vidro preto"
+  ],
+  "Vista glass": [
+   "Vidro Vista"
   ],
   "Duplicates and tidying of the cloud folders": [
    "Duplicados e organização das pastas da nuvem"

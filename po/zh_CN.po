@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
 
-#: tidymycloud/base/aggiornamenti.py
+#: tidymycloud/base/aggiornamenti.py tidymycloud/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub 无法访问：{e}"
 
@@ -1026,6 +1026,14 @@ msgstr "+ 基于此主题创建新主题"
 msgid "Folder of the themes"
 msgstr "主题文件夹"
 
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "立即检查"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "从 GitHub 获取新主题"
+
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Window"
 msgstr "窗口"
@@ -1053,6 +1061,14 @@ msgstr "点击一个小方块以更改该颜色。"
 #: tidymycloud/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "若要更改颜色，请基于当前主题创建您自己的主题。"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "新主题：{nomi}"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "没有新主题。"
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -1101,10 +1117,6 @@ msgstr "版本"
 #: tidymycloud/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "从 GitHub 获取最新及更正的翻译"
-
-#: tidymycloud/base/languages_qt.py
-msgid "Look for them now"
-msgstr "立即检查"
 
 #: tidymycloud/base/languages_qt.py
 msgid "Add a language"
@@ -4490,6 +4502,14 @@ msgstr "Windows 回收站：错误 {codice}（共 {blocco} 个文件的批次）
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "缺少 'gio' 命令（glib2 软件包）：未修改任何文件"
 
+#: tidymycloud/base/temi/acqua.json
+msgid "Aqua"
+msgstr "水蓝"
+
+#: tidymycloud/base/temi/alieno.json
+msgid "Alien"
+msgstr "外星人"
+
 #: tidymycloud/base/temi/allerta.json
 msgid "Red alert"
 msgstr "红色警报"
@@ -4497,6 +4517,22 @@ msgstr "红色警报"
 #: tidymycloud/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "琥珀色警示"
+
+#: tidymycloud/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "极光"
+
+#: tidymycloud/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "晴空"
+
+#: tidymycloud/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "Y2K 全息"
+
+#: tidymycloud/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "Y2K 金属"
 
 #: tidymycloud/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -4513,6 +4549,18 @@ msgstr "Cyberpunk 浅色"
 #: tidymycloud/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: tidymycloud/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "地平线"
+
+#: tidymycloud/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "黑色玻璃"
+
+#: tidymycloud/base/temi/vista.json
+msgid "Vista glass"
+msgstr "Vista 玻璃"
 
 #: tidymycloud/programma.json
 msgid "Duplicates and tidying of the cloud folders"

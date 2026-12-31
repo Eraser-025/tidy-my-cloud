@@ -2,7 +2,7 @@
 msgid ""
 msgstr "Project-Id-Version: tidy-my-cloud\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: tidymycloud/base/aggiornamenti.py
+#: tidymycloud/base/aggiornamenti.py tidymycloud/base/impostazioni_qt.py
 msgid "GitHub is not reachable: {e}"
 msgstr "GitHub لا يستجيب: {e}"
 
@@ -1026,6 +1026,14 @@ msgstr "+ سمة جديدة من هذه السمة"
 msgid "Folder of the themes"
 msgstr "مجلد السمات"
 
+#: tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py
+msgid "Look for them now"
+msgstr "البحث عنها الآن"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "Get new themes from GitHub"
+msgstr "جلب السمات الجديدة من GitHub"
+
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Window"
 msgstr "النافذة"
@@ -1053,6 +1061,14 @@ msgstr "اضغط على مربع صغير لتغيير هذا اللون."
 #: tidymycloud/base/impostazioni_qt.py
 msgid "To change the colors create a theme of yours from this one."
 msgstr "لتغيير الألوان، أنشئ سمة خاصة بك بناءً على هذه السمة."
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "New themes: {nomi}"
+msgstr "السمات الجديدة: {nomi}"
+
+#: tidymycloud/base/impostazioni_qt.py
+msgid "No new themes."
+msgstr "لا توجد سمات جديدة."
 
 #: tidymycloud/base/impostazioni_qt.py
 msgid "Name of the theme:"
@@ -1101,10 +1117,6 @@ msgstr "الإصدار"
 #: tidymycloud/base/languages_qt.py
 msgid "Get new and corrected translations from GitHub"
 msgstr "احصل على ترجمات جديدة ومصححة من GitHub"
-
-#: tidymycloud/base/languages_qt.py
-msgid "Look for them now"
-msgstr "البحث عنها الآن"
 
 #: tidymycloud/base/languages_qt.py
 msgid "Add a language"
@@ -4510,6 +4522,14 @@ msgstr "سلة محذوفات ويندوز: خطأ {codice} (دفعة من {bloc
 msgid "the 'gio' command is missing (glib2 package): no files touched"
 msgstr "أمر 'gio' مفقود (حزمة glib2): لم يتم لمس أي ملف"
 
+#: tidymycloud/base/temi/acqua.json
+msgid "Aqua"
+msgstr "أكوا"
+
+#: tidymycloud/base/temi/alieno.json
+msgid "Alien"
+msgstr "فضائي"
+
 #: tidymycloud/base/temi/allerta.json
 msgid "Red alert"
 msgstr "تنبيه أحمر"
@@ -4517,6 +4537,22 @@ msgstr "تنبيه أحمر"
 #: tidymycloud/base/temi/ambra.json
 msgid "Amber watch"
 msgstr "مراقبة كهرمانية"
+
+#: tidymycloud/base/temi/boreale.json
+msgid "Northern lights"
+msgstr "الشفق القطبي"
+
+#: tidymycloud/base/temi/cielo.json
+msgid "Clear sky"
+msgstr "سماء صافية"
+
+#: tidymycloud/base/temi/cromo-notte.json
+msgid "Y2K hologram"
+msgstr "هولوغرام Y2K"
+
+#: tidymycloud/base/temi/cromo.json
+msgid "Y2K chrome"
+msgstr "كروم Y2K"
 
 #: tidymycloud/base/temi/fosforo.json
 msgid "Green phosphor"
@@ -4533,6 +4569,18 @@ msgstr "Cyberpunk الفاتح"
 #: tidymycloud/base/temi/neon.json
 msgid "Cyberpunk"
 msgstr "Cyberpunk"
+
+#: tidymycloud/base/temi/orizzonte.json
+msgid "Horizon"
+msgstr "الأفق"
+
+#: tidymycloud/base/temi/ossidiana.json
+msgid "Black glass"
+msgstr "زجاج أسود"
+
+#: tidymycloud/base/temi/vista.json
+msgid "Vista glass"
+msgstr "زجاج Vista"
 
 #: tidymycloud/programma.json
 msgid "Duplicates and tidying of the cloud folders"

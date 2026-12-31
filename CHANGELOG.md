@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1 — 2026-12-31
+- **Nove temi in più**: Aurora boreale, Orizzonte, Y2K cromato, Y2K olografico, Alieno, Vetro Vista, Cielo limpido, Vetro nero e Acqua. Alcuni cambiano anche la forma di pulsanti e pannelli, non solo i colori.
+- **I temi nuovi arrivano da soli**, come le lingue: una volta al giorno, o subito da Impostazioni → Aspetto → «Cerca adesso». Si può spegnere.
+- Cambiando tema l'app non rischia più di chiudersi di colpo.
+
 ## 0.15.0 — 2026-12-29
 - **La finestra nuova arriva anche su Windows**: temi, ⚙ Impostazioni, protezione dell'app con password, tray e avvio con il PC.
   Aggiornando dalla 0.13.0 sessioni e scelte restano al loro posto. Le chiavi di sicurezza su Windows non funzionano ancora.

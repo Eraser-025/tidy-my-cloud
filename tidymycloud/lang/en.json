@@ -3,7 +3,7 @@
  "texts": [
   {
    "text": "GitHub is not reachable: {e}",
-   "where": "tidymycloud/base/aggiornamenti.py"
+   "where": "tidymycloud/base/aggiornamenti.py tidymycloud/base/impostazioni_qt.py"
   },
   {
    "text": "GitHub is not reachable or access denied:",
@@ -1022,6 +1022,14 @@
    "where": "tidymycloud/base/impostazioni_qt.py"
   },
   {
+   "text": "Look for them now",
+   "where": "tidymycloud/base/impostazioni_qt.py tidymycloud/base/languages_qt.py"
+  },
+  {
+   "text": "Get new themes from GitHub",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
    "text": "Window",
    "where": "tidymycloud/base/impostazioni_qt.py"
   },
@@ -1047,6 +1055,14 @@
   },
   {
    "text": "To change the colors create a theme of yours from this one.",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "New themes: {nomi}",
+   "where": "tidymycloud/base/impostazioni_qt.py"
+  },
+  {
+   "text": "No new themes.",
    "where": "tidymycloud/base/impostazioni_qt.py"
   },
   {
@@ -1095,10 +1111,6 @@
   },
   {
    "text": "Get new and corrected translations from GitHub",
-   "where": "tidymycloud/base/languages_qt.py"
-  },
-  {
-   "text": "Look for them now",
    "where": "tidymycloud/base/languages_qt.py"
   },
   {
@@ -4490,12 +4502,36 @@
    "where": "tidymycloud/sistema.py"
   },
   {
+   "text": "Aqua",
+   "where": "tidymycloud/base/temi/acqua.json"
+  },
+  {
+   "text": "Alien",
+   "where": "tidymycloud/base/temi/alieno.json"
+  },
+  {
    "text": "Red alert",
    "where": "tidymycloud/base/temi/allerta.json"
   },
   {
    "text": "Amber watch",
    "where": "tidymycloud/base/temi/ambra.json"
+  },
+  {
+   "text": "Northern lights",
+   "where": "tidymycloud/base/temi/boreale.json"
+  },
+  {
+   "text": "Clear sky",
+   "where": "tidymycloud/base/temi/cielo.json"
+  },
+  {
+   "text": "Y2K hologram",
+   "where": "tidymycloud/base/temi/cromo-notte.json"
+  },
+  {
+   "text": "Y2K chrome",
+   "where": "tidymycloud/base/temi/cromo.json"
   },
   {
    "text": "Green phosphor",
@@ -4512,6 +4548,18 @@
   {
    "text": "Cyberpunk",
    "where": "tidymycloud/base/temi/neon.json"
+  },
+  {
+   "text": "Horizon",
+   "where": "tidymycloud/base/temi/orizzonte.json"
+  },
+  {
+   "text": "Black glass",
+   "where": "tidymycloud/base/temi/ossidiana.json"
+  },
+  {
+   "text": "Vista glass",
+   "where": "tidymycloud/base/temi/vista.json"
   },
   {
    "text": "Duplicates and tidying of the cloud folders",
